@@ -339,8 +339,27 @@ html:not(.app-mode) #splash{display:none!important}
     });
   })();
   </script>
-  <!-- OneSignal Web Push SDK (initialized only when a real App ID is configured) -->
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <!-- OneSignal Web Push SDK — loaded dynamically AFTER DOMContentLoaded (2026-11-28).
+       A static defer tag here blocked DOMContentLoaded, and with it the whole app
+       boot (26-boot.js inits on DOMContentLoaded), wherever cdn.onesignal.com is
+       unreachable — in Iran it is filtered and the connection hangs, so the app
+       sat on the splash screen and looked like the site did not open without a
+       VPN. The app queues OneSignal calls in window.OneSignalDeferred and treats
+       push as optional, so a late or never-arriving SDK is safe. -->
+  <script>
+  (function () {
+    function loadOS() {
+      try {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        s.async = true;
+        document.head.appendChild(s);
+      } catch (e) {}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadOS);
+    else loadOS();
+  })();
+  </script>
   <!-- Hotjar Tracking Code for https://muse-englishapp.pages.dev/ -->
   <!-- HOTJAR_AUTH_GATE (2026-11-24): after Google sign-in the page opens with the login tokens in the
        address (#access_token=...&refresh_token=...). Hotjar saved those addresses in its recordings, so
