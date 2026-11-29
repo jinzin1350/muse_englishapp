@@ -11,7 +11,10 @@
    Called from launchCelebration() (20-streak-celebrations.js), which runs after
    the rank-climb animation. Returns false when it can't help, and the old
    celebration runs instead.
-   Event: next_step {action: shown|go|later, step, date, after}. */
+   Event: next_step {action: shown|go|later, step, date, after, via}.
+   2026-11-29 (Alireza): the rank climb's "View Full Leaderboard" button used to skip
+   this sheet. Now nextStepAfterBoard() shows it after 5 s on the board (via: 'board');
+   there "Later" just closes it and leaves the learner on the board. */
 
 function nsLesson(date) {
   var m = (state.lessons || []).find(function (x) { return x && x.date === date; }) || null;
@@ -93,16 +96,17 @@ function nextStepShow(info) {
     document.body.classList.remove('duo-playing');
     requestAnimationFrame(function () { el.classList.add('on'); });
     try { el.querySelector('.qz-nudge-go').focus({ preventScroll: true }); } catch (e) {}
-    try { trackEvent('next_step', { action: 'shown', step: next || 'none', date: info.date, after: info.action || '' }); } catch (e) {}
+    var via = info.via || '';
+    try { trackEvent('next_step', { action: 'shown', step: next || 'none', date: info.date, after: info.action || '', via: via }); } catch (e) {}
 
     var finish = function (action) {
       document.removeEventListener('keydown', onKey);
-      try { trackEvent('next_step', { action: action, step: next || 'none', date: info.date, after: info.action || '' }); } catch (e) {}
+      try { trackEvent('next_step', { action: action, step: next || 'none', date: info.date, after: info.action || '', via: via }); } catch (e) {}
       closeCelebration();
       if (action === 'go' && next) {
         state.lessonTab = next;
         go('lesson', info.date);
-      } else {
+      } else if (!info.stay) {
         go('home');
       }
     };
@@ -114,4 +118,15 @@ function nextStepShow(info) {
     });
     return true;
   } catch (e) { return false; }
+}
+
+/* After the learner picked "View Full Leaderboard" on the rank climb: give them ~5 s
+   with the board, then the same sheet. Skipped when another quiz or pop-up is up. */
+function nextStepAfterBoard(info) {
+  if (!info || (info.action !== 'word_quiz' && info.action !== 'grammar_quiz')) return;
+  setTimeout(function () {
+    if (!state.user || document.body.classList.contains('duo-playing')) return;
+    if (document.getElementById('celebration') || document.getElementById('app-modal') || document.getElementById('tut-ov')) return;
+    nextStepShow({ correct: info.correct, total: info.total, date: info.date, xp: info.xp, action: info.action, via: 'board', stay: true });
+  }, 5000);
 }

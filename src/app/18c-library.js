@@ -94,7 +94,8 @@ function renderLibrary(v, kind, arg) {
   var listEl = v.querySelector('#lib-list');
   var paint = function (list) {
     if (state.view !== libView(kind) || state.libLevel !== lv) return;
-    var items = list.filter(function (x) { return pod ? x.p : x.s; });
+    var today = todayStr();   /* lessons can go up before the learner's day starts: hide tomorrow's */
+    var items = list.filter(function (x) { return (pod ? x.p : x.s) && x.d <= today; });
     if (!items.length) {
       listEl.innerHTML = '<div class="empty">' + (pod ? T('برای این سطح هنوز پادکستی نداریم.', 'No podcasts for this level yet.')
         : T('برای این سطح هنوز شدوئینگی نداریم.', 'No shadowing for this level yet.')) + '</div>';

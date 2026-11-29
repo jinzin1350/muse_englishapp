@@ -12286,7 +12286,8 @@ function renderLibrary(v, kind, arg) {
   var listEl = v.querySelector('#lib-list');
   var paint = function (list) {
     if (state.view !== libView(kind) || state.libLevel !== lv) return;
-    var items = list.filter(function (x) { return pod ? x.p : x.s; });
+    var today = todayStr();   /* lessons can go up before the learner's day starts: hide tomorrow's */
+    var items = list.filter(function (x) { return (pod ? x.p : x.s) && x.d <= today; });
     if (!items.length) {
       listEl.innerHTML = '<div class="empty">' + (pod ? T('برای این سطح هنوز پادکستی نداریم.', 'No podcasts for this level yet.')
         : T('برای این سطح هنوز شدوئینگی نداریم.', 'No shadowing for this level yet.')) + '</div>';
@@ -12362,7 +12363,10 @@ async function libOpen(kind, lv, date, btn) {
    Called from launchCelebration() (20-streak-celebrations.js), which runs after
    the rank-climb animation. Returns false when it can't help, and the old
    celebration runs instead.
-   Event: next_step {action: shown|go|later, step, date, after}. */
+   Event: next_step {action: shown|go|later, step, date, after, via}.
+   2026-11-29 (Alireza): the rank climb's "View Full Leaderboard" button used to skip
+   this sheet. Now nextStepAfterBoard() shows it after 5 s on the board (via: 'board');
+   there "Later" just closes it and leaves the learner on the board. */
 
 function nsLesson(date) {
   var m = (state.lessons || []).find(function (x) { return x && x.date === date; }) || null;
@@ -12444,16 +12448,17 @@ function nextStepShow(info) {
     document.body.classList.remove('duo-playing');
     requestAnimationFrame(function () { el.classList.add('on'); });
     try { el.querySelector('.qz-nudge-go').focus({ preventScroll: true }); } catch (e) {}
-    try { trackEvent('next_step', { action: 'shown', step: next || 'none', date: info.date, after: info.action || '' }); } catch (e) {}
+    var via = info.via || '';
+    try { trackEvent('next_step', { action: 'shown', step: next || 'none', date: info.date, after: info.action || '', via: via }); } catch (e) {}
 
     var finish = function (action) {
       document.removeEventListener('keydown', onKey);
-      try { trackEvent('next_step', { action: action, step: next || 'none', date: info.date, after: info.action || '' }); } catch (e) {}
+      try { trackEvent('next_step', { action: action, step: next || 'none', date: info.date, after: info.action || '', via: via }); } catch (e) {}
       closeCelebration();
       if (action === 'go' && next) {
         state.lessonTab = next;
         go('lesson', info.date);
-      } else {
+      } else if (!info.stay) {
         go('home');
       }
     };
@@ -12465,6 +12470,17 @@ function nextStepShow(info) {
     });
     return true;
   } catch (e) { return false; }
+}
+
+/* After the learner picked "View Full Leaderboard" on the rank climb: give them ~5 s
+   with the board, then the same sheet. Skipped when another quiz or pop-up is up. */
+function nextStepAfterBoard(info) {
+  if (!info || (info.action !== 'word_quiz' && info.action !== 'grammar_quiz')) return;
+  setTimeout(function () {
+    if (!state.user || document.body.classList.contains('duo-playing')) return;
+    if (document.getElementById('celebration') || document.getElementById('app-modal') || document.getElementById('tut-ov')) return;
+    nextStepShow({ correct: info.correct, total: info.total, date: info.date, xp: info.xp, action: info.action, via: 'board', stay: true });
+  }, 5000);
 }
 /* ---------------- quiz engine ---------------- */
 async function startQuiz(kind, dateStr) {
@@ -13663,6 +13679,9 @@ function showRankClimb(before, after, info, onDone) {
   ov.querySelector('#rkc-cta').addEventListener('click', function () {
     if (ov.parentNode) ov.parentNode.removeChild(ov);
     go('challenge');
+    /* Claude 2026-11-29 (Alireza): this button used to skip the "what's next" sheet
+       (only Continue reached it). Now the sheet follows a few seconds on the board. */
+    nextStepAfterBoard(info);
   });
 
   const boardEl = ov.querySelector('#rkc-board');
@@ -15253,7 +15272,13 @@ function bindEvents() {
       t.setAttribute('aria-expanded', String(!t.closest('[data-audio-card]').querySelector('.transcript-panel').classList.contains('hidden')));
     }
     else if (a === 'speed') { player.el.playbackRate = parseFloat(t.getAttribute('data-rate')); refreshTrackCards(); }
-    else if (a === 'quiz-start') { state._quizFrom = t.getAttribute('data-from') || ''; startQuiz(t.getAttribute('data-kind')); }
+    else if (a === 'quiz-start') {
+      /* Claude 2026-11-29 (Alireza OK): a tap on the quiz button during the first-run tour
+         (its "quiz" step points at this button) ends the tour. Before, the tour's next
+         step navigated away and wiped the quiz: 4 new learners in 3 days lost their first quiz. */
+      if (tutState.active) { endTutorial(); try { trackEvent('tour_end', { how: 'quiz' }); } catch (e) {} }
+      state._quizFrom = t.getAttribute('data-from') || ''; startQuiz(t.getAttribute('data-kind'));
+    }
     else if (a === 'quiz-opt') answerQuiz(parseInt(t.getAttribute('data-idx'), 10));
     else if (a === 'quiz-next') nextQuiz();
     else if (a === 'duo-opt') duoAnswer(parseInt(t.getAttribute('data-idx'), 10));
@@ -15502,7 +15527,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202611270029';
+var APP_VERSION = '202611292323';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

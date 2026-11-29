@@ -388,6 +388,9 @@ function showRankClimb(before, after, info, onDone) {
   ov.querySelector('#rkc-cta').addEventListener('click', function () {
     if (ov.parentNode) ov.parentNode.removeChild(ov);
     go('challenge');
+    /* Claude 2026-11-29 (Alireza): this button used to skip the "what's next" sheet
+       (only Continue reached it). Now the sheet follows a few seconds on the board. */
+    nextStepAfterBoard(info);
   });
 
   const boardEl = ov.querySelector('#rkc-board');

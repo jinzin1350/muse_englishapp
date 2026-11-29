@@ -68,7 +68,13 @@ function bindEvents() {
       t.setAttribute('aria-expanded', String(!t.closest('[data-audio-card]').querySelector('.transcript-panel').classList.contains('hidden')));
     }
     else if (a === 'speed') { player.el.playbackRate = parseFloat(t.getAttribute('data-rate')); refreshTrackCards(); }
-    else if (a === 'quiz-start') { state._quizFrom = t.getAttribute('data-from') || ''; startQuiz(t.getAttribute('data-kind')); }
+    else if (a === 'quiz-start') {
+      /* Claude 2026-11-29 (Alireza OK): a tap on the quiz button during the first-run tour
+         (its "quiz" step points at this button) ends the tour. Before, the tour's next
+         step navigated away and wiped the quiz: 4 new learners in 3 days lost their first quiz. */
+      if (tutState.active) { endTutorial(); try { trackEvent('tour_end', { how: 'quiz' }); } catch (e) {} }
+      state._quizFrom = t.getAttribute('data-from') || ''; startQuiz(t.getAttribute('data-kind'));
+    }
     else if (a === 'quiz-opt') answerQuiz(parseInt(t.getAttribute('data-idx'), 10));
     else if (a === 'quiz-next') nextQuiz();
     else if (a === 'duo-opt') duoAnswer(parseInt(t.getAttribute('data-idx'), 10));
