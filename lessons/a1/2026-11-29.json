@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-29",
+  "theme": "health & body",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "hay fever",
+      "pos": "noun",
+      "meaning": "Allergy to pollen, causing sneezing and itchy eyes.",
+      "example": "I get hay fever every spring.",
+      "example_fa": "هر بهار تب یونجه می‌گیرم.",
+      "pronunciation": "HAY FEE-ver",
+      "persian": "تب یونجه",
+      "photo": "media/a1/2026-11-29/photos/hay-fever.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/hay-fever.mp3"
+    },
+    {
+      "word": "headache",
+      "pos": "noun",
+      "meaning": "A pain inside your head.",
+      "example": "I have a bad headache today.",
+      "example_fa": "امروز سردرد بدی دارم.",
+      "pronunciation": "HED-ayk",
+      "persian": "سردرد",
+      "photo": "media/a1/2026-11-29/photos/headache.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/headache.mp3"
+    },
+    {
+      "word": "health",
+      "pos": "noun",
+      "meaning": "The state of your body and mind.",
+      "example": "Good food is important for your health.",
+      "example_fa": "غذای خوب برای سلامتی‌ات مهم است.",
+      "pronunciation": "HELTH",
+      "persian": "سلامتی",
+      "photo": "media/a1/2026-11-29/photos/health.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/health.mp3"
+    },
+    {
+      "word": "heart",
+      "pos": "noun",
+      "meaning": "The organ that pumps blood.",
+      "example": "Your heart beats all the time.",
+      "example_fa": "قلبت همیشه می‌زند.",
+      "pronunciation": "HART",
+      "persian": "قلب",
+      "photo": "media/a1/2026-11-29/photos/heart.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/heart.mp3"
+    },
+    {
+      "word": "heart attack",
+      "pos": "noun",
+      "meaning": "A sudden serious medical problem with your heart.",
+      "example": "He had a heart attack last year.",
+      "example_fa": "او پارسال حمله قلبی داشت.",
+      "pronunciation": "HART uh-TAK",
+      "persian": "حمله قلبی، سکته قلبی",
+      "photo": "media/a1/2026-11-29/photos/heart-attack.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/heart-attack.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-11-29/pronunciation.mp3",
+  "podcast": null,
+  "shadowing": {
+    "title": "My Healthy Day",
+    "audio": "media/a1/2026-11-29/shadowing.mp3",
+    "transcript": "media/a1/2026-11-29/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-11-29/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-11-29/shadowing-sentences/001.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/002.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/003.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/004.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/005.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/006.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/007.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/008.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/009.mp3",
+      "media/a1/2026-11-29/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'hay fever' mean?",
+      "options": [
+        "The state of your body and mind.",
+        "A sudden serious medical problem with your heart.",
+        "The organ that pumps blood.",
+        "Allergy to pollen, causing sneezing and itchy eyes.",
+        "A pain inside your head."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'headache' mean?",
+      "options": [
+        "The organ that pumps blood.",
+        "Allergy to pollen, causing sneezing and itchy eyes.",
+        "A sudden serious medical problem with your heart.",
+        "The state of your body and mind.",
+        "A pain inside your head."
+      ],
+      "answer": 4
+    },
+    {
+      "question": "What does 'health' mean?",
+      "options": [
+        "A pain inside your head.",
+        "The organ that pumps blood.",
+        "The state of your body and mind.",
+        "A sudden serious medical problem with your heart.",
+        "Allergy to pollen, causing sneezing and itchy eyes."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'heart' mean?",
+      "options": [
+        "The organ that pumps blood.",
+        "Allergy to pollen, causing sneezing and itchy eyes.",
+        "The state of your body and mind.",
+        "A sudden serious medical problem with your heart.",
+        "A pain inside your head."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'heart attack' mean?",
+      "options": [
+        "Allergy to pollen, causing sneezing and itchy eyes.",
+        "A pain inside your head.",
+        "The organ that pumps blood.",
+        "The state of your body and mind.",
+        "A sudden serious medical problem with your heart."
+      ],
+      "answer": 4
+    }
+  ]
+}

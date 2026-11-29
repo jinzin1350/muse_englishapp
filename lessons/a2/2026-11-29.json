@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-29",
+  "theme": "work & career",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "aim",
+      "pos": "noun",
+      "meaning": "a goal or purpose",
+      "example": "My aim is to learn English well.",
+      "example_fa": "هدفم این است که انگلیسی را خوب یاد بگیرم.",
+      "pronunciation": "AYM",
+      "persian": "هدف، قصد",
+      "photo": "media/a2/2026-11-29/photos/aim.jpg",
+      "word_audio": "media/a2/2026-11-29/word-audio/aim.mp3"
+    },
+    {
+      "word": "air force",
+      "pos": "noun",
+      "meaning": "the part of the army that uses planes",
+      "example": "My uncle works in the air force.",
+      "example_fa": "عمویم در نیروی هوایی کار می‌کند.",
+      "pronunciation": "AIR FORS",
+      "persian": "نیروی هوایی",
+      "photo": "media/a2/2026-11-29/photos/air-force.jpg",
+      "word_audio": "media/a2/2026-11-29/word-audio/air-force.mp3"
+    },
+    {
+      "word": "ambition",
+      "pos": "noun",
+      "meaning": "A strong desire to achieve something.",
+      "example": "Her ambition is to become a doctor.",
+      "example_fa": "آرزوی او این است که دکتر شود.",
+      "pronunciation": "am-BISH-un",
+      "persian": "جاه‌طلبی، آرزو",
+      "photo": "media/a2/2026-11-29/photos/ambition.jpg",
+      "word_audio": "media/a2/2026-11-29/word-audio/ambition.mp3"
+    },
+    {
+      "word": "application (job)",
+      "pos": "noun",
+      "meaning": "A formal written request for a job.",
+      "example": "I sent my application for the new job.",
+      "example_fa": "درخواستم را برای کار جدید فرستادم.",
+      "pronunciation": "ap-li-KAY-shun",
+      "persian": "درخواست کار",
+      "photo": "media/a2/2026-11-29/photos/application.jpg",
+      "word_audio": "media/a2/2026-11-29/word-audio/application.mp3"
+    },
+    {
+      "word": "apply for sth",
+      "pos": "phrasal verb",
+      "meaning": "To ask officially for something, like a job or visa.",
+      "example": "I want to apply for a new passport.",
+      "example_fa": "می‌خواهم برای یک گذرنامه جدید درخواست بدهم.",
+      "pronunciation": "uh-PLY for SUM-thing",
+      "persian": "درخواست دادن برای",
+      "photo": "media/a2/2026-11-29/photos/apply-for-sth.jpg",
+      "word_audio": "media/a2/2026-11-29/word-audio/apply-for-sth.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-11-29/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Dream Job in the Air Force",
+    "audio": "media/a2/2026-11-29/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-11-29/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Sara and the Air Force",
+    "audio": "media/a2/2026-11-29/shadowing.mp3",
+    "transcript": "media/a2/2026-11-29/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-11-29/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-11-29/shadowing-sentences/001.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/002.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/003.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/004.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/005.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/006.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/007.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/008.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/009.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/010.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/011.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/012.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/013.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/014.mp3",
+      "media/a2/2026-11-29/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'aim' mean?",
+      "options": [
+        "the part of the army that uses planes",
+        "A strong desire to achieve something.",
+        "A formal written request for a job.",
+        "a goal or purpose"
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'air force' mean?",
+      "options": [
+        "A formal written request for a job.",
+        "the part of the army that uses planes",
+        "To ask officially for something, like a job or visa.",
+        "a goal or purpose"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'ambition' mean?",
+      "options": [
+        "A strong desire to achieve something.",
+        "A formal written request for a job.",
+        "a goal or purpose",
+        "To ask officially for something, like a job or visa."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'application (job)' mean?",
+      "options": [
+        "a goal or purpose",
+        "the part of the army that uses planes",
+        "A formal written request for a job.",
+        "To ask officially for something, like a job or visa."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'apply for sth' mean?",
+      "options": [
+        "A formal written request for a job.",
+        "the part of the army that uses planes",
+        "To ask officially for something, like a job or visa.",
+        "a goal or purpose"
+      ],
+      "answer": 2
+    }
+  ]
+}
