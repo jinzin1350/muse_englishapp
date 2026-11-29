@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "oral-b-io-series-2-limited-night-black",
+      "name_fa": "مسواک برقی اورال-بی iO سری ۲",
+      "name_en": "Oral-B iO Series 2 Limited Rechargeable Electric Toothbrush, Night Black",
+      "price_cad": 59.99,
+      "regular_cad": 99.99,
+      "discount_pct": 40,
+      "added_fa": "یکشنبه، ۲۹ نوامبر ۲۰۲۶",
+      "image": "img/oral-b-io-series-2-limited-night-black.jpg",
+      "url": "https://www.amazon.ca/dp/B0DLLGG2Z8?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "سنسور فشار برای محافظت از لثه، ۳ حالت و کیف سفر"
+    },
+    {
+      "id": "soundcore-q20i-anc-headphones-pink",
+      "name_fa": "هدفون نویزکنسلینگ ساندکور Q20i",
+      "name_en": "soundcore by Anker Q20i Hybrid Active Noise Cancelling Headphones, Pink",
+      "price_cad": 47.48,
+      "regular_cad": 99.99,
+      "discount_pct": 53,
+      "added_fa": "یکشنبه، ۲۹ نوامبر ۲۰۲۶",
+      "image": "img/soundcore-q20i-anc-headphones-pink.jpg",
+      "url": "https://www.amazon.ca/dp/B0F4884LN3?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "حذف نویز هیبریدی، ۴۰ ساعت شارژ و صدای Hi-Res"
+    },
+    {
       "id": "samsung-essential-monitor-s3-27-ips",
       "name_fa": "مانیتور سامسونگ Essential S3",
       "name_en": "Samsung 27-inch Essential Monitor S3 IPS 100Hz LS27D300GANXZA",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "هشت‌کاره ۸٫۵ کوارتی؛ جای ۱۴ وسیلهٔ آشپزخانه را می‌گیرد"
-    },
-    {
-      "id": "shure-mv7-plus-podcast-microphone",
-      "name_fa": "میکروفون شور MV7+",
-      "name_en": "Shure MV7+ Podcast Dynamic Microphone",
-      "price_cad": 309.0,
-      "regular_cad": 410.0,
-      "discount_pct": 25,
-      "added_fa": "جمعه، ۲۷ نوامبر ۲۰۲۶",
-      "image": "img/shure-mv7-plus-podcast-microphone.jpg",
-      "url": "https://www.amazon.ca/dp/B0CTJ7PVN1?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "خروجی دوگانه USB-C و XLR، جداسازی صدا و پنل لمسی LED"
-    },
-    {
-      "id": "delonghi-magnifica-evo-lattecrema-ecam29084sb",
-      "name_fa": "اسپرسوساز دلونگی Magnifica Evo",
-      "name_en": "De'Longhi Magnifica Evo with LatteCrema ECAM29084SB",
-      "price_cad": 599.98,
-      "regular_cad": 999.99,
-      "discount_pct": 40,
-      "added_fa": "جمعه، ۲۷ نوامبر ۲۰۲۶",
-      "image": "img/delonghi-magnifica-evo-lattecrema-ecam29084sb.jpg",
-      "url": "https://www.amazon.ca/dp/B0B38KRTV6?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "هفت نوشیدنی لمسی، فوم شیر LatteCrema و آسیاب داخلی ۱۳ درجه"
     }
   ],
-  "updated_fa": "شنبه ۷ آذر"
+  "updated_fa": "یکشنبه ۸ آذر"
 }
