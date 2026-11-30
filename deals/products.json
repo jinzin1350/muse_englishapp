@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "black-decker-dustbuster-chv1410l",
+      "name_fa": "جاروی دستی شارژی بلک‌اند‌دکر داست‌باستر",
+      "name_en": "BLACK+DECKER dustbuster Handheld Vacuum, Cordless, 16V (CHV1410L)",
+      "price_cad": 64.99,
+      "regular_cad": 99.99,
+      "discount_pct": 35,
+      "added_fa": "دوشنبه، ۳۰ نوامبر ۲۰۲۶",
+      "image": "img/black-decker-dustbuster-chv1410l.jpg",
+      "url": "https://www.amazon.ca/dp/B006LXOJC0?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "بی‌سیم و سبک برای تمیزکاری سریع خانه و ماشین، با بیش از ۱۰۵ هزار امتیاز"
+    },
+    {
+      "id": "goveelife-smart-3l-humidifier",
+      "name_fa": "رطوبت‌ساز هوشمند گووی‌لایف ۳ لیتری",
+      "name_en": "GoveeLife Smart 3L Humidifier for Bedroom, Top Fill Cool Mist with Essential Oil Diffuser",
+      "price_cad": 47.99,
+      "regular_cad": 89.99,
+      "discount_pct": 47,
+      "added_fa": "دوشنبه، ۳۰ نوامبر ۲۰۲۶",
+      "image": "img/goveelife-smart-3l-humidifier.jpg",
+      "url": "https://www.amazon.ca/dp/B0C2GT613F?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "کنترل با اپ و الکسا، پرکردن از بالا و چراغ خواب؛ برای هوای خشک زمستان عالی است"
+    },
+    {
       "id": "tp-link-tapo-c210-2k-pan-tilt-camera",
       "name_fa": "دوربین داخلی تاپو C210",
       "name_en": "TP-Link Tapo C210 2K Pan/Tilt Indoor Security WiFi Camera",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "حذف نویز هیبریدی، ۴۰ ساعت شارژ و صدای Hi-Res"
-    },
-    {
-      "id": "samsung-essential-monitor-s3-27-ips",
-      "name_fa": "مانیتور سامسونگ Essential S3",
-      "name_en": "Samsung 27-inch Essential Monitor S3 IPS 100Hz LS27D300GANXZA",
-      "price_cad": 124.99,
-      "regular_cad": 189.99,
-      "discount_pct": 34,
-      "added_fa": "شنبه، ۲۸ نوامبر ۲۰۲۶",
-      "image": "img/samsung-essential-monitor-s3-27-ips.jpg",
-      "url": "https://www.amazon.ca/dp/B0DS6JLPZW?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "پنل IPS بیست‌وهفت اینچی و نرخ نوسازی ۱۰۰ هرتز"
-    },
-    {
-      "id": "canon-pixma-g620-megatank-photo-printer",
-      "name_fa": "چاپگر عکس کانن PIXMA G620",
-      "name_en": "Canon PIXMA G620 Wireless MegaTank Photo Printer",
-      "price_cad": 349.98,
-      "regular_cad": 439.99,
-      "discount_pct": 20,
-      "added_fa": "شنبه، ۲۸ نوامبر ۲۰۲۶",
-      "image": "img/canon-pixma-g620-megatank-photo-printer.jpg",
-      "url": "https://www.amazon.ca/dp/B095TSZNZZ?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "مخزن جوهر ۶ رنگ و چاپ تا ۳۸۰۰ عکس با یک سری جوهر"
     }
   ],
-  "updated_fa": "یکشنبه ۸ آذر"
+  "updated_fa": "دوشنبه ۹ آذر"
 }
