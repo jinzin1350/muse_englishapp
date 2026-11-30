@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-30",
+  "theme": "technology",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "check your email",
+      "pos": "phrase",
+      "meaning": "To look at new messages in your email account.",
+      "example": "I check my email every morning.",
+      "example_fa": "من هر روز صبح ایمیلم را چک می‌کنم.",
+      "pronunciation": "CHEK yor EE-mayl",
+      "persian": "ایمیل خود را چک کردن",
+      "photo": "media/b1/2026-11-30/photos/check-your-email.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/check-your-email.mp3"
+    },
+    {
+      "word": "checkout [online shopping]",
+      "pos": "noun",
+      "meaning": "The process of paying for items online.",
+      "example": "Proceed to checkout to complete your order.",
+      "example_fa": "برای تکمیل سفارش خود به مرحله پرداخت نهایی بروید.",
+      "pronunciation": "CHEK-owt",
+      "persian": "پرداخت نهایی (خرید آنلاین)",
+      "photo": "media/b1/2026-11-30/photos/checkout.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/checkout.mp3"
+    },
+    {
+      "word": "click on (a link)",
+      "pos": "phrasal verb",
+      "meaning": "To press the mouse button on a link.",
+      "example": "Click on this link for more information.",
+      "example_fa": "برای اطلاعات بیشتر روی این لینک کلیک کنید.",
+      "pronunciation": "KLIK on (uh LINK)",
+      "persian": "روی (لینک) کلیک کردن",
+      "photo": "media/b1/2026-11-30/photos/click-on-a-link.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/click-on-a-link.mp3"
+    },
+    {
+      "word": "connect",
+      "pos": "verb",
+      "meaning": "To join two or more things together.",
+      "example": "Can you connect this cable to the TV?",
+      "example_fa": "می‌توانی این کابل را به تلویزیون وصل کنی؟",
+      "pronunciation": "kuh-NEKT",
+      "persian": "وصل کردن، ارتباط دادن",
+      "photo": "media/b1/2026-11-30/photos/connect.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/connect.mp3"
+    },
+    {
+      "word": "copy",
+      "pos": "verb",
+      "meaning": "To make an exact duplicate of something.",
+      "example": "Can you copy this document for me?",
+      "example_fa": "می‌توانی از این سند برایم کپی بگیری؟",
+      "pronunciation": "KAH-pee",
+      "persian": "کپی کردن، رونوشت گرفتن",
+      "photo": "media/b1/2026-11-30/photos/copy.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/copy.mp3"
+    },
+    {
+      "word": "Could I speak to …?",
+      "pos": "phrase",
+      "meaning": "A polite way to ask to talk to someone.",
+      "example": "Hello, could I speak to Mr. Smith, please?",
+      "example_fa": "سلام، می‌توانم لطفاً با آقای اسمیت صحبت کنم؟",
+      "pronunciation": "kood EYE SPEEK too",
+      "persian": "می‌توانم با ... صحبت کنم؟",
+      "photo": "media/b1/2026-11-30/photos/could-i-speak-to.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/could-i-speak-to.mp3"
+    },
+    {
+      "word": "crash [computer]",
+      "pos": "verb",
+      "meaning": "When a computer suddenly stops working.",
+      "example": "My computer crashed and I lost my work.",
+      "example_fa": "کامپیوترم از کار افتاد و کارم را از دست دادم.",
+      "pronunciation": "KRASH",
+      "persian": "از کار افتادن (کامپیوتر)",
+      "photo": "media/b1/2026-11-30/photos/crash.jpg",
+      "word_audio": "media/b1/2026-11-30/word-audio/crash.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-11-30/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Technology Words for Every Day",
+    "audio": "media/b1/2026-11-30/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-11-30/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Sara and the New Laptop",
+    "audio": "media/b1/2026-11-30/shadowing.mp3",
+    "transcript": "media/b1/2026-11-30/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-11-30/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-11-30/shadowing-sentences/001.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/002.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/003.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/004.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/005.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/006.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/007.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/008.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/009.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/010.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/011.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/012.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/013.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/014.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/015.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/016.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/017.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/018.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/019.mp3",
+      "media/b1/2026-11-30/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'check your email' mean?",
+      "options": [
+        "The process of paying for items online.",
+        "To look at new messages in your email account.",
+        "To join two or more things together.",
+        "A polite way to ask to talk to someone."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'checkout [online shopping]' mean?",
+      "options": [
+        "A polite way to ask to talk to someone.",
+        "To join two or more things together.",
+        "To look at new messages in your email account.",
+        "The process of paying for items online."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'click on (a link)' mean?",
+      "options": [
+        "To make an exact duplicate of something.",
+        "When a computer suddenly stops working.",
+        "A polite way to ask to talk to someone.",
+        "To press the mouse button on a link."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'connect' mean?",
+      "options": [
+        "To make an exact duplicate of something.",
+        "The process of paying for items online.",
+        "To join two or more things together.",
+        "When a computer suddenly stops working."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'copy' mean?",
+      "options": [
+        "The process of paying for items online.",
+        "To make an exact duplicate of something.",
+        "To join two or more things together.",
+        "To look at new messages in your email account."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'Could I speak to …?' mean?",
+      "options": [
+        "A polite way to ask to talk to someone.",
+        "To look at new messages in your email account.",
+        "To press the mouse button on a link.",
+        "To join two or more things together."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'crash [computer]' mean?",
+      "options": [
+        "To look at new messages in your email account.",
+        "To make an exact duplicate of something.",
+        "When a computer suddenly stops working.",
+        "To join two or more things together."
+      ],
+      "answer": 2
+    }
+  ]
+}

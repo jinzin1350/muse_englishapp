@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-30",
+  "theme": "food & cooking",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "pineapple",
+      "pos": "noun",
+      "meaning": "a large tropical fruit with a spiky skin.",
+      "example": "I like fresh pineapple juice.",
+      "example_fa": "من آب آناناس تازه دوست دارم.",
+      "pronunciation": "PYNE-ap-uhl",
+      "persian": "آناناس",
+      "photo": "media/a1/2026-11-30/photos/pineapple.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/pineapple.mp3"
+    },
+    {
+      "word": "potato(es)",
+      "pos": "noun",
+      "meaning": "A common vegetable that grows underground.",
+      "example": "We need some potatoes for dinner.",
+      "example_fa": "برای شام به چند سیب‌زمینی نیاز داریم.",
+      "pronunciation": "puh-TAY-toh",
+      "persian": "سیب‌زمینی",
+      "photo": "media/a1/2026-11-30/photos/potatoes.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/potatoes.mp3"
+    },
+    {
+      "word": "salad",
+      "pos": "noun",
+      "meaning": "A mix of raw vegetables, often with dressing.",
+      "example": "I ordered a chicken salad for lunch.",
+      "example_fa": "برای ناهار یک سالاد مرغ سفارش دادم.",
+      "pronunciation": "SAL-uhd",
+      "persian": "سالاد",
+      "photo": "media/a1/2026-11-30/photos/salad.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/salad.mp3"
+    },
+    {
+      "word": "saucepan",
+      "pos": "noun",
+      "meaning": "A deep pot with a lid, used for cooking.",
+      "example": "She boiled water in a saucepan.",
+      "example_fa": "او در یک قابلمه آب جوشاند.",
+      "pronunciation": "SAWS-puhn",
+      "persian": "قابلمه",
+      "photo": "media/a1/2026-11-30/photos/saucepan.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/saucepan.mp3"
+    },
+    {
+      "word": "starter",
+      "pos": "noun",
+      "meaning": "The first small course of a meal.",
+      "example": "I'll have soup as a starter.",
+      "example_fa": "من به‌عنوان پیش‌غذا سوپ می‌خورم.",
+      "pronunciation": "STAR-tuhr",
+      "persian": "پیش‌غذا",
+      "photo": "media/a1/2026-11-30/photos/starter.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/starter.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-11-30/pronunciation.mp3",
+  "podcast": null,
+  "shadowing": {
+    "title": "A Yummy Lunch at Home",
+    "audio": "media/a1/2026-11-30/shadowing.mp3",
+    "transcript": "media/a1/2026-11-30/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-11-30/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-11-30/shadowing-sentences/001.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/002.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/003.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/004.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/005.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/006.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/007.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/008.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/009.mp3",
+      "media/a1/2026-11-30/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'pineapple' mean?",
+      "options": [
+        "A mix of raw vegetables, often with dressing.",
+        "a large tropical fruit with a spiky skin.",
+        "The first small course of a meal.",
+        "A deep pot with a lid, used for cooking.",
+        "A common vegetable that grows underground."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'potato(es)' mean?",
+      "options": [
+        "A common vegetable that grows underground.",
+        "The first small course of a meal.",
+        "a large tropical fruit with a spiky skin.",
+        "A mix of raw vegetables, often with dressing.",
+        "A deep pot with a lid, used for cooking."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'salad' mean?",
+      "options": [
+        "A deep pot with a lid, used for cooking.",
+        "The first small course of a meal.",
+        "a large tropical fruit with a spiky skin.",
+        "A mix of raw vegetables, often with dressing.",
+        "A common vegetable that grows underground."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'saucepan' mean?",
+      "options": [
+        "a large tropical fruit with a spiky skin.",
+        "A deep pot with a lid, used for cooking.",
+        "A common vegetable that grows underground.",
+        "The first small course of a meal.",
+        "A mix of raw vegetables, often with dressing."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'starter' mean?",
+      "options": [
+        "a large tropical fruit with a spiky skin.",
+        "A mix of raw vegetables, often with dressing.",
+        "The first small course of a meal.",
+        "A common vegetable that grows underground.",
+        "A deep pot with a lid, used for cooking."
+      ],
+      "answer": 2
+    }
+  ]
+}

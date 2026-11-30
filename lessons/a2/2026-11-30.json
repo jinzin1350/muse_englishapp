@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-30",
+  "theme": "education & learning",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "admission",
+      "pos": "noun",
+      "meaning": "The right to enter a place or join a group.",
+      "example": "Admission to the museum is free.",
+      "example_fa": "ورود به موزه رایگان است.",
+      "pronunciation": "ad-MISH-uhn",
+      "persian": "پذیرش، ورود",
+      "photo": "media/a2/2026-11-30/photos/admission.jpg",
+      "word_audio": "media/a2/2026-11-30/word-audio/admission.mp3"
+    },
+    {
+      "word": "adverb",
+      "pos": "noun",
+      "meaning": "A word that describes a verb, adjective, or another adverb.",
+      "example": "\"Quickly\" is an adverb.",
+      "example_fa": "«به‌سرعت» یک قید است.",
+      "pronunciation": "AD-vurb",
+      "persian": "قید",
+      "photo": "media/a2/2026-11-30/photos/adverb.jpg",
+      "word_audio": "media/a2/2026-11-30/word-audio/adverb.mp3"
+    },
+    {
+      "word": "advice",
+      "pos": "uncountable noun",
+      "meaning": "Suggestions about what someone should do.",
+      "example": "Can you give me some advice?",
+      "example_fa": "می‌توانی کمی به من مشاوره بدهی؟",
+      "pronunciation": "ad-VYSE",
+      "persian": "نصیحت، مشاوره",
+      "photo": "media/a2/2026-11-30/photos/advice.jpg",
+      "word_audio": "media/a2/2026-11-30/word-audio/advice.mp3"
+    },
+    {
+      "word": "aloud",
+      "pos": "adverb",
+      "meaning": "Speaking so others can hear.",
+      "example": "Please read the story aloud.",
+      "example_fa": "لطفاً داستان را با صدای بلند بخوان.",
+      "pronunciation": "uh-LOWD",
+      "persian": "با صدای بلند",
+      "photo": "media/a2/2026-11-30/photos/aloud.jpg",
+      "word_audio": "media/a2/2026-11-30/word-audio/aloud.mp3"
+    },
+    {
+      "word": "alphabet",
+      "pos": "noun",
+      "meaning": "All the letters used in a language.",
+      "example": "The English alphabet has 26 letters.",
+      "example_fa": "الفبای انگلیسی بیست و شش حرف دارد.",
+      "pronunciation": "AL-fuh-bet",
+      "persian": "الفبا",
+      "photo": "media/a2/2026-11-30/photos/alphabet.jpg",
+      "word_audio": "media/a2/2026-11-30/word-audio/alphabet.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-11-30/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Learning at School",
+    "audio": "media/a2/2026-11-30/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-11-30/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Sara Learns at School",
+    "audio": "media/a2/2026-11-30/shadowing.mp3",
+    "transcript": "media/a2/2026-11-30/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-11-30/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-11-30/shadowing-sentences/001.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/002.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/003.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/004.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/005.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/006.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/007.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/008.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/009.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/010.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/011.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/012.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/013.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/014.mp3",
+      "media/a2/2026-11-30/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'admission' mean?",
+      "options": [
+        "A word that describes a verb, adjective, or another adverb.",
+        "Speaking so others can hear.",
+        "The right to enter a place or join a group.",
+        "All the letters used in a language."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'adverb' mean?",
+      "options": [
+        "The right to enter a place or join a group.",
+        "A word that describes a verb, adjective, or another adverb.",
+        "Suggestions about what someone should do.",
+        "All the letters used in a language."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'advice' mean?",
+      "options": [
+        "The right to enter a place or join a group.",
+        "All the letters used in a language.",
+        "A word that describes a verb, adjective, or another adverb.",
+        "Suggestions about what someone should do."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'aloud' mean?",
+      "options": [
+        "A word that describes a verb, adjective, or another adverb.",
+        "All the letters used in a language.",
+        "The right to enter a place or join a group.",
+        "Speaking so others can hear."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'alphabet' mean?",
+      "options": [
+        "A word that describes a verb, adjective, or another adverb.",
+        "The right to enter a place or join a group.",
+        "Suggestions about what someone should do.",
+        "All the letters used in a language."
+      ],
+      "answer": 3
+    }
+  ]
+}
