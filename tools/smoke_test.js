@@ -76,6 +76,11 @@ async function run(browser, lang) {
   check(await has('#askm:not([hidden]) .askm-chip'), tag + 'Ask Muse chat opens with suggestions');
   await pg.click('.askm-chip'); await pg.waitForTimeout(1000);
   check(await has('.askm-msg.muse b') && await has('.askm-link[data-askm-arg="past-simple"]'), tag + 'Ask Muse shows the streamed answer and the app link');
+  /* previous chats (2026-12-01): opens (empty in demo), hides the composer, and goes back */
+  await pg.click('#askm-hist'); await pg.waitForTimeout(400);
+  check(await has('#askm .askm-hempty') && await pg.$eval('#askm-form', function (f) { return getComputedStyle(f).display === 'none'; }), tag + 'Ask Muse previous chats opens');
+  await pg.click('#askm .askm-hback'); await pg.waitForTimeout(300);
+  check(await pg.$eval('#askm-form', function (f) { return getComputedStyle(f).display !== 'none'; }), tag + 'Ask Muse goes back to today\'s chat');
   await pg.click('#askm-x'); await pg.waitForTimeout(400);
   check(await pg.$eval('#askm', function (e) { return e.hidden; }), tag + 'Ask Muse chat closes');
 

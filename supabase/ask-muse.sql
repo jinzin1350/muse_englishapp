@@ -8,6 +8,8 @@
 --       ai_chat_finish -> stores Muse's answer and the token usage
 --       ai_chat_fail   -> marks the question as failed when DeepSeek failed (it is not counted)
 --   the app (src/app/17-ask-muse.js):   ai_chat_today  -> today's chat + how many questions are left
+--                                       ai_chat_history -> the learner's own past chats (added 2026-12-01)
+--                                       ai_chat_thread  -> one of those chats, read only (added 2026-12-01)
 --   the admin panel (/manage/ask-muse): ai_chat_admin  -> usage, cost and recent questions
 --
 -- Daily limits (per learner's local day, profiles.timezone, default Asia/Tehran): see ai_chat_limit().
@@ -315,3 +317,51 @@ grant execute on function public.ai_chat_finish(bigint, uuid, text, jsonb) to au
 grant execute on function public.ai_chat_fail(bigint, uuid) to authenticated;
 grant execute on function public.ai_chat_today() to authenticated;
 grant execute on function public.ai_chat_admin(integer) to authenticated;
+
+-- ---------------------------------------------------------------------------------------------
+-- 2026-12-01 (Claude, requested by Alireza): learners can reopen their own past chats.
+-- Applied on Supabase 2026-12-01 as migration "ask_muse_chat_history". Additive and read-only.
+create or replace function public.ai_chat_history(p_limit integer default 60)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(jsonb_agg(x order by x.last_at desc), '[]'::jsonb)
+  from (
+    select t.id, t.day, t.created_at as at, max(m.created_at) as last_at,
+           count(*) filter (where m.role = 'user') as questions,
+           count(*) as messages,
+           (select left(regexp_replace(q.body, '\s+', ' ', 'g'), 140) from ai_chat_messages q
+             where q.thread_id = t.id and q.role = 'user' and not q.failed order by q.id limit 1) as preview
+      from ai_chat_threads t
+      join ai_chat_messages m on m.thread_id = t.id and not m.failed
+     where t.user_id = auth.uid()
+     group by t.id
+     order by max(m.created_at) desc
+     limit greatest(1, least(coalesce(p_limit, 60), 200))
+  ) x;
+$$;
+
+create or replace function public.ai_chat_thread(p_thread uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare uid uuid := auth.uid(); d date; msgs jsonb;
+begin
+  if uid is null then return jsonb_build_object('ok', false); end if;
+  select day into d from ai_chat_threads where id = p_thread and user_id = uid;
+  if not found then return jsonb_build_object('ok', false); end if;
+  select coalesce(jsonb_agg(jsonb_build_object('id', id, 'role', role, 'body', body, 'at', created_at) order by id), '[]'::jsonb)
+    into msgs from ai_chat_messages where thread_id = p_thread and not failed;
+  return jsonb_build_object('ok', true, 'thread_id', p_thread, 'day', d, 'messages', msgs);
+end $$;
+
+revoke all on function public.ai_chat_history(integer) from public, anon;
+revoke all on function public.ai_chat_thread(uuid) from public, anon;
+grant execute on function public.ai_chat_history(integer) to authenticated;
+grant execute on function public.ai_chat_thread(uuid) to authenticated;

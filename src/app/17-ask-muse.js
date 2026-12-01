@@ -10,9 +10,15 @@
      grammar answer sheets; '[data-fa-skip]' keeps the Persian UI engine out of the chat.
    - 2026-11-26 (Alireza): links in Muse's answers never leave a running quiz (body.duo-playing).
      There they show "after the quiz" and a tap only explains that; everywhere else they open the page.
-     Before, a tap killed the quiz (3 of 10 mid-quiz exits since Nov 25 were these links). */
+     Before, a tap killed the quiz (3 of 10 mid-quiz exits since Nov 25 were these links).
+   - 2026-12-01 (Alireza): "previous chats". Threads are per day and ai_chat_today returns only
+     today's latest one, so past questions looked deleted. The history button (#askm-hist) lists
+     every chat of the learner, today's too (rpc ai_chat_history), and opens one for reading
+     (rpc ai_chat_thread). Old chats are read-only; "Ask a new question" goes back to today's chat.
+     ASKM.mode: 'chat' | 'history' | 'old'. Events: ask_muse_history {n}, ask_muse_history_open {days_ago}. */
 var ASKM = { enabled: null, p: null, open: false, busy: false, loaded: false, msgs: [], quota: null,
-  fresh: false, links: null, linksP: null, ctx: null, lastFocus: null };
+  fresh: false, links: null, linksP: null, ctx: null, lastFocus: null,
+  mode: 'chat', hist: null, histErr: false, old: null, threadId: null };
 var ASKM_HIDE = { landing: 1, signin: 1, signup: 1, preview: 1, waiting: 1, ielts: 1, 'grammar-test': 1, ptest: 1,
   certificate: 1, admin: 1, 'admin-teacher': 1, teacher: 1, planner: 1, 'choose-teacher': 1, 'become-teacher': 1, support: 1 };
 
@@ -217,6 +223,7 @@ function askmBuild() {
       '<header class="askm-head">' +
         '<img class="askm-ava" src="/media/ask-muse/atish-face.webp" alt="" width="40" height="40">' +
         '<div class="askm-head-t"><h2 id="askm-title"></h2><p class="askm-quota" id="askm-quota"></p></div>' +
+        '<button type="button" class="askm-ibtn" id="askm-hist"></button>' +
         '<button type="button" class="askm-ibtn" id="askm-new"></button>' +
         '<button type="button" class="askm-ibtn" data-askm-close id="askm-x"><span aria-hidden="true">✕</span></button>' +
       '</header>' +
@@ -256,6 +263,12 @@ function askmBuild() {
       return;
     }
     if (e.target.closest('#askm-new')) { askmNewChat(); return; }
+    if (e.target.closest('#askm-hist')) { askmShowHistory(); return; }
+    var th = e.target.closest('[data-askm-thread]');
+    if (th) { askmOpenThread(th.getAttribute('data-askm-thread')); return; }
+    var bk = e.target.closest('[data-askm-back]');
+    if (bk) { if (bk.getAttribute('data-askm-back') === 'history') askmShowHistory(); else askmBackToChat(); return; }
+    if (e.target.closest('[data-askm-hist-retry]')) { ASKM.hist = null; askmShowHistory(); return; }
     var rt = e.target.closest('[data-askm-retry]');
     if (rt) { askmSend(rt.getAttribute('data-askm-retry')); return; }
     if (e.target.closest('[data-askm-upgrade]')) { askmUpgrade(); return; }
@@ -302,6 +315,10 @@ function askmLabels() {
   nb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
   nb.setAttribute('aria-label', askmT('گفتگوی تازه', 'New chat'));
   nb.title = askmT('گفتگوی تازه', 'New chat');
+  var hb = el.querySelector('#askm-hist');
+  hb.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4.5v4h4M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  hb.setAttribute('aria-label', askmT('گفتگوهای قبلی', 'Previous chats'));
+  hb.title = askmT('گفتگوهای قبلی', 'Previous chats');
   el.querySelector('#askm-x').setAttribute('aria-label', askmT('بستن', 'Close'));
   el.querySelector('#askm-in').placeholder = askmT('سؤالت رو بنویس…', 'Type your question…');
   el.querySelector('#askm-send').setAttribute('aria-label', askmT('ارسال', 'Send'));
@@ -315,6 +332,7 @@ function askMuseOpen(opts) {
   askmLabels();
   ASKM.ctx = opts.ctx || askmContext();
   ASKM.lastFocus = document.activeElement;
+  ASKM.mode = 'chat';
   el.classList.toggle('askm-inquiz', askmInQuiz());
   el.hidden = false;
   document.documentElement.classList.add('askm-on');
@@ -355,6 +373,7 @@ async function askmLoadToday() {
     var d = r && r.data;
     if (d && d.ok) {
       ASKM.quota = { used: d.used, limit: d.limit, remaining: d.remaining, vip: !!d.vip };
+      if (!ASKM.fresh) ASKM.threadId = d.thread_id || null;
       if (!ASKM.fresh) ASKM.msgs = (d.messages || []).map(function (m) { return { role: m.role, text: m.body }; });
     }
   } catch (e) {}
@@ -365,6 +384,8 @@ function askmNewChat() {
   if (ASKM.busy) return;
   ASKM.msgs = [];
   ASKM.fresh = true;
+  ASKM.threadId = null;
+  ASKM.mode = 'chat';
   ASKM.ctx = askmContext();
   askmRender();
   var t = document.getElementById('askm-in');
@@ -424,6 +445,14 @@ function askmRender() {
   var el = document.getElementById('askm');
   if (!el || el.hidden) return;
   var list = el.querySelector('#askm-list');
+  el.classList.toggle('askm-hist-on', ASKM.mode !== 'chat');
+  el.querySelector('#askm-hist').setAttribute('aria-pressed', ASKM.mode !== 'chat' ? 'true' : 'false');
+  if (ASKM.mode !== 'chat') {
+    el.querySelector('#askm-quota').textContent = askmQuotaText();
+    list.innerHTML = ASKM.mode === 'history' ? askmHistoryHTML() : askmOldHTML();
+    list.setAttribute('aria-busy', 'false');
+    return;
+  }
   var html = '<div class="askm-msg muse">' + askmFmt(askmGreeting()) + '</div>';
   ASKM.msgs.forEach(function (m, i) {
     if (m.role === 'user') {
@@ -467,6 +496,8 @@ async function askmSend(text) {
   var ta = document.getElementById('askm-in');
   if (ta) { ta.value = ''; askmGrow(); }
   ASKM.msgs = ASKM.msgs.filter(function (m) { return m.role !== 'error'; });
+  ASKM.mode = 'chat';
+  ASKM.hist = null;                                  /* the list changes with this question */
   ASKM.msgs.push({ role: 'user', text: text });
   var ans = { role: 'assistant', text: '', streaming: true };
   ASKM.msgs.push(ans);
@@ -540,6 +571,111 @@ async function askmSend(text) {
   ans.streaming = false;
   ASKM.busy = false;
   askmRender();
+}
+
+/* ---- previous chats (2026-12-01) ---- */
+function askmDayLabel(day) {
+  var t = todayStr();
+  if (day === t) return askmT('امروز', 'Today');
+  var y = new Date(t + 'T12:00:00Z'); y.setUTCDate(y.getUTCDate() - 1);
+  if (day === y.toISOString().slice(0, 10)) return askmT('دیروز', 'Yesterday');
+  try {
+    return new Intl.DateTimeFormat(askmFa() ? 'fa-IR-u-ca-persian' : 'en-US', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+      .format(new Date(day + 'T12:00:00Z'));
+  } catch (e) { return day; }
+}
+function askmTime(ts) {
+  try { return new Date(ts).toLocaleTimeString(askmFa() ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+}
+function askmBarHTML(back, title) {
+  var fa = askmFa();
+  var label = back === 'history' ? askmT('همهٔ گفتگوها', 'All chats') : askmT('گفتگوی امروز', 'Today\u2019s chat');
+  return '<div class="askm-hbar"><button type="button" class="askm-hback" data-askm-back="' + back + '">' +
+    '<span aria-hidden="true">' + (fa ? '→' : '←') + '</span> ' + esc(label) + '</button><b>' + esc(title) + '</b></div>';
+}
+function askmHistoryHTML() {
+  var html = askmBarHTML('chat', askmT('گفتگوهای قبلی', 'Previous chats'));
+  if (ASKM.histErr) {
+    return html + '<div class="askm-hempty"><p>' + esc(askmT('فهرست باز نشد. اینترنتت رو چک کن و دوباره امتحان کن.', 'The list didn\u2019t load. Check your connection and try again.')) +
+      '</p><button type="button" class="askm-retry" data-askm-hist-retry>' + esc(askmT('دوباره امتحان کن', 'Try again')) + '</button></div>';
+  }
+  if (!ASKM.hist) return html + '<div class="askm-hempty"><span class="askm-dots" aria-label="' + esc(askmT('در حال بارگذاری', 'Loading')) + '"><i></i><i></i><i></i></span></div>';
+  if (!ASKM.hist.length) {
+    return html + '<div class="askm-hempty"><p>' + esc(askmT('هنوز گفتگوی قبلی نداری. سؤال‌هایی که از Muse می‌پرسی اینجا می‌مونن تا هر وقت خواستی دوباره بخونیشون.',
+      'No previous chats yet. The questions you ask Muse stay here, so you can read them again any time.')) + '</p></div>';
+  }
+  return html + '<p class="askm-hhint">' + esc(askmT('یکی رو باز کن تا دوباره بخونیش و اشتباه‌هات رو مرور کنی.', 'Open one to read it again and go over your mistakes.')) + '</p>' +
+    ASKM.hist.map(function (h) {
+      var cur = h.id === ASKM.threadId && !ASKM.fresh;
+      var n = Number(h.questions) || 0;
+      var count = askmFa() ? askmNum(n) + ' سؤال' : n + (n === 1 ? ' question' : ' questions');
+      return '<button type="button" class="askm-hitem" data-askm-thread="' + esc(h.id) + '">' +
+        /* each part in its own isolated span: Persian digits and the time's colon reorder otherwise */
+        '<span class="askm-hmeta">' + [esc(askmDayLabel(h.day)), h.last_at ? esc(askmTime(h.last_at)) : '', esc(count),
+          cur ? '<em>' + esc(askmT('گفتگوی الان', 'current chat')) + '</em>' : ''].filter(Boolean).map(function (x) { return '<bdi>' + x + '</bdi>'; })
+          .join('<span class="askm-hsep" aria-hidden="true">·</span>') + '</span>' +
+        '<span class="askm-hq" dir="auto">' + esc(h.preview || '…') + '</span></button>';
+    }).join('');
+}
+function askmOldHTML() {
+  var o = ASKM.old || {};
+  var html = askmBarHTML('history', askmT('گفتگوی ', 'Chat: ') + askmDayLabel(o.day || ''));
+  if (o.err) return html + '<div class="askm-hempty"><p>' + esc(askmT('این گفتگو باز نشد. دوباره امتحان کن.', 'This chat didn\u2019t open. Try again.')) + '</p></div>';
+  if (!o.msgs) return html + '<div class="askm-hempty"><span class="askm-dots"><i></i><i></i><i></i></span></div>';
+  html += '<p class="askm-hhint">' + esc(askmT('فقط برای خوندن. برای سؤال تازه برگرد به گفتگوی امروز.', 'Read only. To ask something new, go back to today\u2019s chat.')) + '</p>';
+  o.msgs.forEach(function (m) {
+    if (m.role === 'user') html += '<div class="askm-msg me"><p dir="auto">' + esc(m.body) + '</p></div>';
+    else if (m.role === 'assistant') html += '<div class="askm-msg muse">' + askmFmt(m.body) + '</div>';
+  });
+  return html + '<button type="button" class="askm-hnew" data-askm-back="chat">' + esc(askmT('یه سؤال تازه بپرس', 'Ask a new question')) + '</button>';
+}
+function askmFocusBack() {
+  setTimeout(function () { var b = document.querySelector('#askm .askm-hback'); if (b) b.focus({ preventScroll: true }); }, 30);
+}
+async function askmShowHistory() {
+  if (ASKM.busy) return;
+  ASKM.mode = 'history';
+  ASKM.histErr = false;
+  askmRender();
+  var list = document.getElementById('askm-list');
+  if (list) list.scrollTop = 0;
+  askmFocusBack();
+  if (ASKM.hist) return;
+  if (!sb || !state.user || state.user.demo) { ASKM.hist = []; askmRender(); return; }
+  try {
+    var r = await sb.rpc('ai_chat_history', { p_limit: 60 });
+    if (r.error) throw r.error;
+    ASKM.hist = Array.isArray(r.data) ? r.data : [];
+    trackEvent('ask_muse_history', { n: ASKM.hist.length });
+  } catch (e) { ASKM.histErr = true; }
+  if (ASKM.mode === 'history') askmRender();
+}
+async function askmOpenThread(id) {
+  var h = (ASKM.hist || []).find(function (x) { return x.id === id; }) || {};
+  if (id === ASKM.threadId && !ASKM.fresh) { askmBackToChat(); return; }   /* that's the live chat */
+  ASKM.mode = 'old';
+  ASKM.old = { id: id, day: h.day || '', msgs: null, err: false };
+  askmRender();
+  var list = document.getElementById('askm-list');
+  if (list) list.scrollTop = 0;
+  askmFocusBack();
+  try {
+    var daysAgo = h.day ? Math.round((new Date(todayStr() + 'T12:00:00Z') - new Date(h.day + 'T12:00:00Z')) / 86400000) : -1;
+    trackEvent('ask_muse_history_open', { days_ago: daysAgo });
+    var r = await sb.rpc('ai_chat_thread', { p_thread: id });
+    if (r.error || !r.data || !r.data.ok) throw r.error || new Error('no thread');
+    if (!ASKM.old || ASKM.old.id !== id) return;
+    ASKM.old.msgs = r.data.messages || [];
+    if (r.data.day) ASKM.old.day = r.data.day;
+  } catch (e) { if (ASKM.old && ASKM.old.id === id) ASKM.old.err = true; }
+  if (ASKM.mode === 'old') { askmRender(); var l2 = document.getElementById('askm-list'); if (l2) l2.scrollTop = 0; }
+}
+function askmBackToChat() {
+  ASKM.mode = 'chat';
+  ASKM.old = null;
+  askmRender();
+  var t = document.getElementById('askm-in');
+  if (t && !t.disabled && window.matchMedia('(pointer: fine)').matches) t.focus();
 }
 
 /* the "why" button lives inside quiz screens (not in #askm), so it gets its own listener */
