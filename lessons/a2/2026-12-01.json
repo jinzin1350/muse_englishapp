@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-01",
+  "theme": "health & body",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "die",
+      "pos": "verb",
+      "meaning": "To stop living.",
+      "example": "My old dog died last year.",
+      "pronunciation": "DYE",
+      "persian": "مردن",
+      "example_fa": "سگ پیرم پارسال مرد.",
+      "photo": "media/a2/2026-12-01/photos/die.jpg",
+      "word_audio": "media/a2/2026-12-01/word-audio/die.mp3"
+    },
+    {
+      "word": "disease",
+      "pos": "noun",
+      "meaning": "An illness that affects people, animals, or plants.",
+      "example": "Many diseases can be prevented by vaccination.",
+      "pronunciation": "diz-EEZ",
+      "persian": "بیماری",
+      "example_fa": "بسیاری از بیماری‌ها را می‌توان با واکسیناسیون پیشگیری کرد.",
+      "photo": "media/a2/2026-12-01/photos/disease.jpg",
+      "word_audio": "media/a2/2026-12-01/word-audio/disease.mp3"
+    },
+    {
+      "word": "elbow",
+      "pos": "noun",
+      "meaning": "The middle part of your arm where it bends.",
+      "example": "I hit my elbow on the table.",
+      "pronunciation": "EL-boh",
+      "persian": "آرنج",
+      "example_fa": "آرنجم به میز خورد.",
+      "photo": "media/a2/2026-12-01/photos/elbow.jpg",
+      "word_audio": "media/a2/2026-12-01/word-audio/elbow.mp3"
+    },
+    {
+      "word": "exhausted",
+      "pos": "adjective",
+      "meaning": "Very tired.",
+      "example": "I was exhausted after the long trip.",
+      "pronunciation": "ig-ZAW-stid",
+      "persian": "خسته، از پا افتاده",
+      "example_fa": "بعد از سفر طولانی خیلی خسته بودم.",
+      "photo": "media/a2/2026-12-01/photos/exhausted.jpg",
+      "word_audio": "media/a2/2026-12-01/word-audio/exhausted.mp3"
+    },
+    {
+      "word": "feel",
+      "pos": "verb",
+      "meaning": "To experience a physical sensation.",
+      "example": "I feel cold today.",
+      "pronunciation": "FEEL",
+      "persian": "حس کردن، احساس کردن",
+      "example_fa": "امروز احساس سرما می‌کنم.",
+      "photo": "media/a2/2026-12-01/photos/feel.jpg",
+      "word_audio": "media/a2/2026-12-01/word-audio/feel.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-01/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Health and Body",
+    "audio": "media/a2/2026-12-01/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-01/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Tom Feels Sick",
+    "audio": "media/a2/2026-12-01/shadowing.mp3",
+    "transcript": "media/a2/2026-12-01/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-01/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-01/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-01/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'die' mean?",
+      "options": [
+        "To stop living.",
+        "An illness that affects people, animals, or plants.",
+        "Very tired.",
+        "The middle part of your arm where it bends."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'disease' mean?",
+      "options": [
+        "The middle part of your arm where it bends.",
+        "To stop living.",
+        "An illness that affects people, animals, or plants.",
+        "Very tired."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'elbow' mean?",
+      "options": [
+        "To experience a physical sensation.",
+        "To stop living.",
+        "An illness that affects people, animals, or plants.",
+        "The middle part of your arm where it bends."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'exhausted' mean?",
+      "options": [
+        "To experience a physical sensation.",
+        "The middle part of your arm where it bends.",
+        "Very tired.",
+        "To stop living."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'feel' mean?",
+      "options": [
+        "Very tired.",
+        "An illness that affects people, animals, or plants.",
+        "To experience a physical sensation.",
+        "The middle part of your arm where it bends."
+      ],
+      "answer": 2
+    }
+  ]
+}

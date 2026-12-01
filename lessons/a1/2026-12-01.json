@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-01",
+  "theme": "travel & transport",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "check",
+      "pos": "noun",
+      "meaning": "The bill in a restaurant. (US English)",
+      "example": "Can we have the check, please?",
+      "pronunciation": "CHEK",
+      "persian": "صورتحساب (رستوران)",
+      "photo": "media/a1/2026-12-01/photos/check.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/check.mp3",
+      "example_fa": "می‌شود لطفاً صورتحساب را بیاورید؟"
+    },
+    {
+      "word": "coach tour",
+      "pos": "noun phrase",
+      "meaning": "A holiday travelling by coach.",
+      "example": "My grandparents went on a coach tour of Scotland.",
+      "pronunciation": "KOHCH TOOR",
+      "persian": "تور با اتوبوس",
+      "photo": "media/a1/2026-12-01/photos/coach tour.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/coach tour.mp3",
+      "example_fa": "پدربزرگ و مادربزرگم به یک تور اتوبوسی در اسکاتلند رفتند."
+    },
+    {
+      "word": "currency",
+      "pos": "noun",
+      "meaning": "The money used in a country.",
+      "example": "What is the currency in Japan?",
+      "pronunciation": "KUR-un-see",
+      "persian": "واحد پول، ارز",
+      "photo": "media/a1/2026-12-01/photos/currency.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/currency.mp3",
+      "example_fa": "واحد پول ژاپن چیست؟"
+    },
+    {
+      "word": "enjoy",
+      "pos": "verb",
+      "meaning": "To get pleasure from something.",
+      "example": "I enjoy reading books.",
+      "pronunciation": "in-JOY",
+      "persian": "لذت بردن",
+      "photo": "media/a1/2026-12-01/photos/enjoy.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/enjoy.mp3",
+      "example_fa": "من از خواندن کتاب لذت می‌برم."
+    },
+    {
+      "word": "ferry",
+      "pos": "noun",
+      "meaning": "A boat that carries people and cars.",
+      "example": "We took a ferry to the island.",
+      "pronunciation": "FEH-ree",
+      "persian": "کشتی مسافربری، فری",
+      "photo": "media/a1/2026-12-01/photos/ferry.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/ferry.mp3",
+      "example_fa": "ما با کشتی مسافربری به جزیره رفتیم."
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-01/pronunciation.mp3",
+  "podcast": null,
+  "shadowing": {
+    "title": "A Ferry Trip to the Island",
+    "audio": "media/a1/2026-12-01/shadowing.mp3",
+    "transcript": "media/a1/2026-12-01/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-01/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-01/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-01/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'check' mean?",
+      "options": [
+        "The bill in a restaurant. (US English)",
+        "A holiday travelling by coach.",
+        "A boat that carries people and cars.",
+        "To get pleasure from something."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'coach tour' mean?",
+      "options": [
+        "The money used in a country.",
+        "The bill in a restaurant. (US English)",
+        "To get pleasure from something.",
+        "A holiday travelling by coach."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'currency' mean?",
+      "options": [
+        "The money used in a country.",
+        "The bill in a restaurant. (US English)",
+        "To get pleasure from something.",
+        "A holiday travelling by coach."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'enjoy' mean?",
+      "options": [
+        "To get pleasure from something.",
+        "A boat that carries people and cars.",
+        "A holiday travelling by coach.",
+        "The money used in a country."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'ferry' mean?",
+      "options": [
+        "The bill in a restaurant. (US English)",
+        "A holiday travelling by coach.",
+        "To get pleasure from something.",
+        "A boat that carries people and cars."
+      ],
+      "answer": 3
+    }
+  ]
+}
