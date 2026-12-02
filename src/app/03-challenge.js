@@ -703,8 +703,8 @@ function mulberry32(a) {
      rest:    casuals     ~40 pts/day (~6.7 per 4h block)
    Weekly board resets every Monday (fresh race). All-time keeps the previous
    stable shuffle. A small deterministic jitter per block keeps it from looking
-   robotic. Real users must stay active to hold the top — idling 2-3 days
-   lets the grinders pass them. */
+   robotic. Since 2026-12-02 the fakes rank BELOW every real user (see
+   mergeBoard) — their points only order them among themselves. */
 function fakeBoard(weekly) {
   if (!weekly) return fakeBoardLegacy();
   const now = Date.now();
@@ -758,20 +758,25 @@ function fakeBoardLegacy() {
   return rows;
 }
 
-/* Merge real leaderboard rows with the fake arena, rank everyone. */
+/* Merge real leaderboard rows with the fake arena, rank everyone.
+   Alireza's rule (2026-12-02): real learners ALWAYS rank above the fake
+   arena, whatever the points — fakes only fill the board below the last
+   real user, so a real learner is never buried under invented names. */
 function mergeBoard(realRows, weekly) {
   const meId = state.user.id;
   const seen = {};
-  const all = [];
+  const real = [];
   (realRows || []).forEach(function (r) {
     seen[r.user_id] = true;
-    all.push({ user_id: r.user_id, display_name: r.display_name, points: Number(r.points) || 0 });
+    real.push({ user_id: r.user_id, display_name: r.display_name, points: Number(r.points) || 0 });
   });
-  fakeBoard(weekly).forEach(function (f) { all.push(f); });
   if (meId && !seen[meId] && !state.user.demo) {
-    all.push({ user_id: meId, display_name: state.user.displayName || 'You', points: state.myPoints || 0 });
+    real.push({ user_id: meId, display_name: state.user.displayName || 'You', points: state.myPoints || 0 });
   }
-  all.sort(function (a, b) { return b.points - a.points; });
+  real.sort(function (a, b) { return b.points - a.points; });
+  const fakes = fakeBoard(weekly);
+  fakes.sort(function (a, b) { return b.points - a.points; });
+  const all = real.concat(fakes);
   all.forEach(function (r, i) { r.rnk = i + 1; });
   return all;
 }
