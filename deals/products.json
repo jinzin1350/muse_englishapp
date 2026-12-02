@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "nespresso-vertuo-pop-plus-aeroccino",
+      "name_fa": "قهوه‌ساز نسپرسو Vertuo Pop+ با کف‌ساز شیر",
+      "name_en": "Nespresso Vertuo Pop+ Coffee and Espresso Machine with Aeroccino Milk Frother, Liquorice Black",
+      "price_cad": 119.49,
+      "regular_cad": 239.0,
+      "discount_pct": 50,
+      "added_fa": "چهارشنبه، ۲ دسامبر ۲۰۲۶",
+      "image": "img/nespresso-vertuo-pop-plus-aeroccino.jpg",
+      "url": "https://www.amazon.ca/dp/B0C3P361SQ?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "شش اندازه نوشیدنی، کف‌ساز شیر Aeroccino و طراحی جمع‌وجور برای آشپزخانه"
+    },
+    {
+      "id": "shark-rocket-pet-pro-iz162hc",
+      "name_fa": "جارو شارژی شارک Rocket Pet Pro",
+      "name_en": "Shark Rocket Pet Pro Cordless Stick Vacuum IZ162HC",
+      "price_cad": 199.99,
+      "regular_cad": null,
+      "discount_pct": null,
+      "added_fa": "چهارشنبه، ۲ دسامبر ۲۰۲۶",
+      "image": "img/shark-rocket-pet-pro-iz162hc.jpg",
+      "url": "https://www.amazon.ca/dp/B01N1XVJPZ?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "برس خودتمیزشونده برای موی حیوانات، تا ۴۰ دقیقه شارژ و فیلتر HEPA"
+    },
+    {
       "id": "jbl-endurance-race-2-blue",
       "name_fa": "ایرباد ورزشی جی‌بی‌ال Endurance Race 2",
       "name_en": "JBL Endurance Race 2 Waterproof Sports True Wireless Earbuds, Blue",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "حذف نویز هیبریدی، باتری ۴۰ ساعته و صدای Hi-Res با قیمت اقتصادی"
-    },
-    {
-      "id": "shark-navigator-lift-away-nv360",
-      "name_fa": "جاروبرقی شارک Navigator NV360",
-      "name_en": "Shark Navigator Lift-Away Deluxe Upright Vacuum NV360 with HEPA Filter",
-      "price_cad": 199.99,
-      "regular_cad": 349.99,
-      "discount_pct": 43,
-      "added_fa": "دوشنبه، ۳۰ نوامبر ۲۰۲۶",
-      "image": "img/shark-navigator-lift-away-nv360.jpg",
-      "url": "https://www.amazon.ca/dp/B00JH98GR4?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "مخزن جداشونده لیفت‌اوی، فیلتر HEPA و فرمان چرخان"
-    },
-    {
-      "id": "sennheiser-momentum-4-black",
-      "name_fa": "هدفون سنهایزر Momentum 4",
-      "name_en": "Sennheiser Momentum 4 Wireless Headphones, Black",
-      "price_cad": 249.95,
-      "regular_cad": 499.95,
-      "discount_pct": 50,
-      "added_fa": "دوشنبه، ۳۰ نوامبر ۲۰۲۶",
-      "image": "img/sennheiser-momentum-4-black.jpg",
-      "url": "https://www.amazon.ca/dp/B0B6GHW1SX?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "باتری ۶۰ ساعته، حذف نویز تطبیقی و صدای امضای سنهایزر"
     }
   ],
-  "updated_fa": "سه‌شنبه ۱۰ آذر"
+  "updated_fa": "چهارشنبه ۱۱ آذر"
 }
