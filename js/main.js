@@ -15668,7 +15668,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612020613';
+var APP_VERSION = '202612022349';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16544,8 +16544,16 @@ function paintChat(v, me, reqs, convs, dir, blocked) {
 
   h += '<div id="cht-note" class="muted" style="text-align:center;margin-top:.7rem"></div>';
 
+  /* promo (Black Friday 2026): chat open to everyone — chat_my_state
+     reports chat_open while the promo runs; the server gates follow it. */
+  const canChat = me.is_vip || me.chat_open;
+  if (!me.is_vip && me.chat_open) {
+    h += '<div class="vip-price" style="margin-top:1rem"><div style="font-size:2rem">🎉</div>' +
+      '<p style="font-weight:800;margin:.4rem 0">' + esc(fa ? 'بلک فرایدی: چت پارتنر زبان برای همه رایگانه!' : 'Black Friday: partner chat is free for everyone!') + '</p>' +
+      '<p class="muted" style="margin:0 0 .8rem">' + esc(fa ? 'تا ۲۵ آذر می‌تونی درخواست چت بفرستی، درخواست‌ها رو قبول کنی و با پارتنرت پیام بدی.' : 'Until Dec 16 you can send requests, accept them and message your partner.') + '</p></div>';
+  }
   /* non-VIP upsell */
-  if (!me.is_vip) {
+  if (!me.is_vip && !me.chat_open) {
     h += '<div class="vip-price" style="margin-top:1rem"><div style="font-size:2rem">👑</div>' +
       '<p style="font-weight:800;margin:.4rem 0">' + esc(fa ? 'چت پارتنر زبان مخصوص اعضای VIP ـه' : 'Partner chat is for VIP members') + '</p>' +
       '<p class="muted" style="margin:0 0 .8rem">' + esc(fa ? 'با VIP می‌تونی درخواست چت بفرستی، درخواست‌ها رو قبول کنی و پیام بدی.' : 'With VIP you can send requests, accept them and exchange messages.') + '</p>' +
@@ -16559,7 +16567,7 @@ function paintChat(v, me, reqs, convs, dir, blocked) {
       return '<div class="cht-row">' + chtAvatar(r.other_name) +
         '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
         '<div class="cht-meta">' + esc(fa ? 'می‌خواد باهات چت کنه' : 'Wants to chat with you') + '</div></div>' +
-        (me.is_vip
+        (canChat
           ? '<button class="btn btn-orange btn-sm" data-resp="' + r.request_id + '" data-acc="1">' + esc(fa ? 'قبول' : 'Accept') + '</button>' +
             '<button class="btn btn-ghost btn-sm" data-resp="' + r.request_id + '" data-acc="0">' + esc(fa ? 'رد' : 'Decline') + '</button>'
           : '<a class="btn btn-orange btn-sm" href="#/vip">' + esc(fa ? 'قبول با VIP' : 'Accept with VIP') + '</a>') +
@@ -16592,7 +16600,7 @@ function paintChat(v, me, reqs, convs, dir, blocked) {
     h += '<p class="muted" style="text-align:center">' + esc(fa ? 'هنوز گفتگویی نداری. از لیست پایین یه پارتنر پیدا کن.' : 'No chats yet. Find a partner in the list below.') + '</p>';
   }
 
-  /* directory — everyone can look; sending a request needs VIP */
+  /* directory — everyone can look; sending a request needs VIP (or an open promo) */
   {
     h += '<h2 class="vip-sec-title">' + esc(fa ? 'پیدا کردن پارتنر' : 'Find a partner') + '</h2>';
     if (dir.length) {
