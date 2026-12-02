@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-02",
+  "theme": "review day",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "starter",
+      "pos": "noun",
+      "meaning": "The first small course of a meal.",
+      "example": "I'll have soup as a starter.",
+      "example_fa": "من به‌عنوان پیش‌غذا سوپ می‌خورم.",
+      "pronunciation": "STAR-tuhr",
+      "persian": "پیش‌غذا",
+      "photo": "media/a1/2026-11-30/photos/starter.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/starter.mp3"
+    },
+    {
+      "word": "headache",
+      "pos": "noun",
+      "meaning": "A pain inside your head.",
+      "example": "I have a bad headache today.",
+      "example_fa": "امروز سردرد بدی دارم.",
+      "pronunciation": "HED-ayk",
+      "persian": "سردرد",
+      "photo": "media/a1/2026-11-29/photos/headache.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/headache.mp3"
+    },
+    {
+      "word": "heart attack",
+      "pos": "noun",
+      "meaning": "A sudden serious medical problem with your heart.",
+      "example": "He had a heart attack last year.",
+      "example_fa": "او پارسال حمله قلبی داشت.",
+      "pronunciation": "HART uh-TAK",
+      "persian": "حمله قلبی، سکته قلبی",
+      "photo": "media/a1/2026-11-29/photos/heart-attack.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/heart-attack.mp3"
+    },
+    {
+      "word": "potato(es)",
+      "pos": "noun",
+      "meaning": "A common vegetable that grows underground.",
+      "example": "We need some potatoes for dinner.",
+      "example_fa": "برای شام به چند سیب‌زمینی نیاز داریم.",
+      "pronunciation": "puh-TAY-toh",
+      "persian": "سیب‌زمینی",
+      "photo": "media/a1/2026-11-30/photos/potatoes.jpg",
+      "word_audio": "media/a1/2026-11-30/word-audio/potatoes.mp3"
+    },
+    {
+      "word": "ferry",
+      "pos": "noun",
+      "meaning": "A boat that carries people and cars.",
+      "example": "We took a ferry to the island.",
+      "pronunciation": "FEH-ree",
+      "persian": "کشتی مسافربری، فری",
+      "photo": "media/a1/2026-12-01/photos/ferry.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/ferry.mp3",
+      "example_fa": "ما با کشتی مسافربری به جزیره رفتیم."
+    },
+    {
+      "word": "coach tour",
+      "pos": "noun phrase",
+      "meaning": "A holiday travelling by coach.",
+      "example": "My grandparents went on a coach tour of Scotland.",
+      "pronunciation": "KOHCH TOOR",
+      "persian": "تور با اتوبوس",
+      "photo": "media/a1/2026-12-01/photos/coach tour.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/coach tour.mp3",
+      "example_fa": "پدربزرگ و مادربزرگم به یک تور اتوبوسی در اسکاتلند رفتند."
+    },
+    {
+      "word": "check",
+      "pos": "noun",
+      "meaning": "The bill in a restaurant. (US English)",
+      "example": "Can we have the check, please?",
+      "pronunciation": "CHEK",
+      "persian": "صورتحساب (رستوران)",
+      "photo": "media/a1/2026-12-01/photos/check.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/check.mp3",
+      "example_fa": "می‌شود لطفاً صورتحساب را بیاورید؟"
+    },
+    {
+      "word": "health",
+      "pos": "noun",
+      "meaning": "The state of your body and mind.",
+      "example": "Good food is important for your health.",
+      "example_fa": "غذای خوب برای سلامتی‌ات مهم است.",
+      "pronunciation": "HELTH",
+      "persian": "سلامتی",
+      "photo": "media/a1/2026-11-29/photos/health.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/health.mp3"
+    },
+    {
+      "word": "enjoy",
+      "pos": "verb",
+      "meaning": "To get pleasure from something.",
+      "example": "I enjoy reading books.",
+      "pronunciation": "in-JOY",
+      "persian": "لذت بردن",
+      "photo": "media/a1/2026-12-01/photos/enjoy.jpg",
+      "word_audio": "media/a1/2026-12-01/word-audio/enjoy.mp3",
+      "example_fa": "من از خواندن کتاب لذت می‌برم."
+    },
+    {
+      "word": "heart",
+      "pos": "noun",
+      "meaning": "The organ that pumps blood.",
+      "example": "Your heart beats all the time.",
+      "example_fa": "قلبت همیشه می‌زند.",
+      "pronunciation": "HART",
+      "persian": "قلب",
+      "photo": "media/a1/2026-11-29/photos/heart.jpg",
+      "word_audio": "media/a1/2026-11-29/word-audio/heart.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-02/pronunciation.mp3",
+  "podcast": null,
+  "shadowing": {
+    "title": "A Healthy Trip and Lunch",
+    "audio": "media/a1/2026-12-02/shadowing.mp3",
+    "transcript": "media/a1/2026-12-02/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-02/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-02/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-02/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'starter' mean?",
+      "options": [
+        "A common vegetable that grows underground.",
+        "The first small course of a meal.",
+        "The state of your body and mind.",
+        "The bill in a restaurant. (US English)"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'headache' mean?",
+      "options": [
+        "A pain inside your head.",
+        "A sudden serious medical problem with your heart.",
+        "The state of your body and mind.",
+        "A common vegetable that grows underground."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'heart attack' mean?",
+      "options": [
+        "A common vegetable that grows underground.",
+        "The bill in a restaurant. (US English)",
+        "A sudden serious medical problem with your heart.",
+        "To get pleasure from something."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'potato(es)' mean?",
+      "options": [
+        "A pain inside your head.",
+        "To get pleasure from something.",
+        "The first small course of a meal.",
+        "A common vegetable that grows underground."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'ferry' mean?",
+      "options": [
+        "The state of your body and mind.",
+        "A boat that carries people and cars.",
+        "The bill in a restaurant. (US English)",
+        "A pain inside your head."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'coach tour' mean?",
+      "options": [
+        "A sudden serious medical problem with your heart.",
+        "A pain inside your head.",
+        "A holiday travelling by coach.",
+        "The state of your body and mind."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'check' mean?",
+      "options": [
+        "The organ that pumps blood.",
+        "The first small course of a meal.",
+        "A sudden serious medical problem with your heart.",
+        "The bill in a restaurant. (US English)"
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'health' mean?",
+      "options": [
+        "A boat that carries people and cars.",
+        "The state of your body and mind.",
+        "A holiday travelling by coach.",
+        "The first small course of a meal."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'enjoy' mean?",
+      "options": [
+        "A pain inside your head.",
+        "A sudden serious medical problem with your heart.",
+        "To get pleasure from something.",
+        "A boat that carries people and cars."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'heart' mean?",
+      "options": [
+        "A pain inside your head.",
+        "The organ that pumps blood.",
+        "A sudden serious medical problem with your heart.",
+        "The bill in a restaurant. (US English)"
+      ],
+      "answer": 1
+    }
+  ],
+  "review": true,
+  "review_of": [
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "review_window_words": 15,
+  "review_sampled": 10
+}
