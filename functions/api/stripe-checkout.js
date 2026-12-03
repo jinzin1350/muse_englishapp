@@ -44,6 +44,14 @@ function isIranPhone(phone) {
 }
 
 export async function onRequestPost(context) {
+  try {
+    return await handleCheckout(context);
+  } catch (e) {
+    return json({ error: 'exception', detail: String((e && e.message) || e) }, 502);
+  }
+}
+
+async function handleCheckout(context) {
   const env = context.env;
   const req = context.request;
   const key = env.STRIPE_SECRET_KEY || '';
@@ -87,7 +95,8 @@ export async function onRequestPost(context) {
   });
   const session = await sRes.json();
   if (!sRes.ok || !session.url) {
-    return json({ error: 'stripe', detail: (session && session.error && session.error.code) || 'unknown' }, 502);
+    const err = (session && session.error) || {};
+    return json({ error: 'stripe', detail: err.code || 'unknown', message: err.message || '' }, 502);
   }
   return json({ url: session.url });
 }
