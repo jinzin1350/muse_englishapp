@@ -15668,7 +15668,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612031611';
+var APP_VERSION = '202612031618';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16314,7 +16314,7 @@ function vipIsIranPhone(phone) {
 }
 
 function vipAmount(fa, iran) {
-  return iran ? (fa ? '۱۹۹٬۰۰۰ تومان' : '199,000 Toman') : '$6.99';
+  return iran ? (fa ? '۱۹۹٬۰۰۰ تومان' : '199,000 Toman') : (fa ? '۶.۹۹ دلار کانادا' : 'CA$6.99');
 }
 
 function renderVip(v) {

@@ -32,7 +32,7 @@ function vipIsIranPhone(phone) {
 }
 
 function vipAmount(fa, iran) {
-  return iran ? (fa ? '۱۹۹٬۰۰۰ تومان' : '199,000 Toman') : '$6.99';
+  return iran ? (fa ? '۱۹۹٬۰۰۰ تومان' : '199,000 Toman') : (fa ? '۶.۹۹ دلار کانادا' : 'CA$6.99');
 }
 
 function renderVip(v) {
