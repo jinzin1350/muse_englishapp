@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-03",
+ "theme": "cities & daily life",
+ "level": "b2",
+ "cefr": "B2",
+ "words": [
+  {
+   "word": "bus service",
+   "pos": "noun",
+   "meaning": "The system of buses available in an area.",
+   "example": "The town has an excellent bus service.",
+   "pronunciation": "BUS SUR-vis",
+   "persian": "خدمات اتوبوسرانی",
+   "photo": "media/b2/2026-12-03/photos/bus service.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/bus service.mp3"
+  },
+  {
+   "word": "bustling",
+   "pos": "adjective",
+   "meaning": "Full of activity and people moving around.",
+   "example": "The market was bustling with shoppers.",
+   "pronunciation": "BUS-ling",
+   "persian": "شلوغ، پر جنب و جوش",
+   "photo": "media/b2/2026-12-03/photos/bustling.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/bustling.mp3"
+  },
+  {
+   "word": "car hire",
+   "pos": "noun",
+   "meaning": "The service of renting a car.",
+   "example": "We used car hire to explore the island.",
+   "pronunciation": "KAR HY-er",
+   "persian": "اجاره خودرو",
+   "photo": "media/b2/2026-12-03/photos/car hire.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/car hire.mp3"
+  },
+  {
+   "word": "chemist’s",
+   "pos": "noun",
+   "meaning": "A shop where you buy medicines and toiletries.",
+   "example": "I bought some shampoo at the chemist's.",
+   "pronunciation": "KEM-ists",
+   "persian": "داروخانه",
+   "photo": "media/b2/2026-12-03/photos/chemist’s.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/chemist’s.mp3"
+  },
+  {
+   "word": "citizens’ advice bureau",
+   "pos": "noun phrase",
+   "meaning": "An office giving free advice to people.",
+   "example": "They got help from the citizens' advice bureau.",
+   "pronunciation": "SIT-i-zunz ad-VYS BYOO-roh",
+   "persian": "دفتر مشاوره شهروندان",
+   "photo": "media/b2/2026-12-03/photos/citizens’ advice bureau.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/citizens’ advice bureau.mp3"
+  },
+  {
+   "word": "city",
+   "pos": "noun",
+   "meaning": "A large and important town.",
+   "example": "London is a very big city.",
+   "pronunciation": "SIT-ee",
+   "persian": "شهر بزرگ",
+   "photo": "media/b2/2026-12-03/photos/city.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/city.mp3"
+  },
+  {
+   "word": "City Hall",
+   "pos": "proper noun",
+   "meaning": "The main building for a city's government.",
+   "example": "The mayor works at City Hall.",
+   "pronunciation": "SIT-ee HAWL",
+   "persian": "شهرداری",
+   "photo": "media/b2/2026-12-03/photos/City Hall.jpg",
+   "word_audio": "media/b2/2026-12-03/word-audio/City Hall.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/b2/2026-12-03/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Life in the City",
+  "audio": "media/b2/2026-12-03/podcast.mp3",
+  "cover": null,
+  "transcript": "media/b2/2026-12-03/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "A Day in the Bustling City",
+  "audio": "media/b2/2026-12-03/shadowing.mp3",
+  "transcript": "media/b2/2026-12-03/shadowing-transcript.txt",
+  "sentence_audio": [
+   "media/b2/2026-12-03/shadowing-sentences/001.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/002.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/003.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/004.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/005.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/006.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/007.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/008.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/009.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/010.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/011.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/012.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/013.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/014.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/015.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/016.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/017.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/018.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/019.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/020.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/021.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/022.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/023.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/024.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/025.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/026.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/027.mp3",
+   "media/b2/2026-12-03/shadowing-sentences/028.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'bus service' mean?",
+   "options": [
+    "The system of buses available in an area.",
+    "The service of renting a car.",
+    "An office giving free advice to people.",
+    "The main building for a city's government."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'bustling' mean?",
+   "options": [
+    "An office giving free advice to people.",
+    "Full of activity and people moving around.",
+    "A large and important town.",
+    "A shop where you buy medicines and toiletries."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'car hire' mean?",
+   "options": [
+    "An office giving free advice to people.",
+    "The service of renting a car.",
+    "The system of buses available in an area.",
+    "Full of activity and people moving around."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'chemist’s' mean?",
+   "options": [
+    "Full of activity and people moving around.",
+    "The main building for a city's government.",
+    "The service of renting a car.",
+    "A shop where you buy medicines and toiletries."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'citizens’ advice bureau' mean?",
+   "options": [
+    "Full of activity and people moving around.",
+    "An office giving free advice to people.",
+    "The system of buses available in an area.",
+    "A large and important town."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'city' mean?",
+   "options": [
+    "The system of buses available in an area.",
+    "The service of renting a car.",
+    "A large and important town.",
+    "Full of activity and people moving around."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'City Hall' mean?",
+   "options": [
+    "An office giving free advice to people.",
+    "The service of renting a car.",
+    "The main building for a city's government.",
+    "Full of activity and people moving around."
+   ],
+   "answer": 2
+  }
+ ]
+}

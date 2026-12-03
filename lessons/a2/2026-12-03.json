@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-03",
+ "theme": "money & shopping",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "charge v",
+   "pos": "verb",
+   "meaning": "To ask for money for a service or goods.",
+   "example": "How much do you charge for a haircut?",
+   "example_fa": "برای یک اصلاح مو چقدر می‌گیری؟",
+   "pronunciation": "CHARJ",
+   "persian": "هزینه گرفتن، شارژ کردن",
+   "photo": "media/a2/2026-12-03/photos/charge-v.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/charge-v.mp3"
+  },
+  {
+   "word": "currency",
+   "pos": "noun",
+   "meaning": "The money used in a country.",
+   "example": "What is the currency in Japan?",
+   "example_fa": "واحد پول ژاپن چیست؟",
+   "pronunciation": "KUR-un-see",
+   "persian": "واحد پول، ارز",
+   "photo": "media/a2/2026-12-03/photos/currency.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/currency.mp3"
+  },
+  {
+   "word": "deposit",
+   "pos": "noun, verb",
+   "meaning": "(n) Money paid as a first part; (v) to put money in a bank.",
+   "example": "I paid a deposit for the apartment.",
+   "example_fa": "برای آپارتمان بیعانه پرداخت کردم.",
+   "pronunciation": "dee-POZ-it",
+   "persian": "(ن) ودیعه، بیعانه؛ (ف) واریز کردن",
+   "photo": "media/a2/2026-12-03/photos/deposit.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/deposit.mp3"
+  },
+  {
+   "word": "entrance",
+   "pos": "noun",
+   "meaning": "A door or gate where you go in.",
+   "example": "The entrance to the park is open.",
+   "example_fa": "ورودی پارک باز است.",
+   "pronunciation": "EN-truns",
+   "persian": "ورودی، در",
+   "photo": "media/a2/2026-12-03/photos/entrance.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/entrance.mp3"
+  },
+  {
+   "word": "euro",
+   "pos": "noun",
+   "meaning": "The currency used in many European countries.",
+   "example": "This coffee costs two euros.",
+   "example_fa": "این قهوه دو یورو قیمت دارد.",
+   "pronunciation": "YOOR-oh",
+   "persian": "یورو",
+   "photo": "media/a2/2026-12-03/photos/euro.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/euro.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-03/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Money and Shopping in Paris",
+  "audio": "media/a2/2026-12-03/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-03/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "Sara Goes Shopping in Paris",
+  "audio": "media/a2/2026-12-03/shadowing.mp3",
+  "transcript": "media/a2/2026-12-03/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-03/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-03/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-03/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'charge v' mean?",
+   "options": [
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "The money used in a country.",
+    "To ask for money for a service or goods.",
+    "A door or gate where you go in."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'currency' mean?",
+   "options": [
+    "A door or gate where you go in.",
+    "The money used in a country.",
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "To ask for money for a service or goods."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'deposit' mean?",
+   "options": [
+    "To ask for money for a service or goods.",
+    "A door or gate where you go in.",
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "The money used in a country."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'entrance' mean?",
+   "options": [
+    "A door or gate where you go in.",
+    "The money used in a country.",
+    "To ask for money for a service or goods.",
+    "(n) Money paid as a first part; (v) to put money in a bank."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'euro' mean?",
+   "options": [
+    "The money used in a country.",
+    "The currency used in many European countries.",
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "To ask for money for a service or goods."
+   ],
+   "answer": 1
+  }
+ ]
+}

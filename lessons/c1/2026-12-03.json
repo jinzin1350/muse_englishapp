@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-03",
+ "theme": "technology",
+ "level": "c1",
+ "cefr": "C1",
+ "words": [
+  {
+   "word": "smart home",
+   "pos": "noun phrase",
+   "meaning": "A house with automated devices for convenience and security.",
+   "example": "Our smart home allows us to control lights remotely.",
+   "pronunciation": "SMART HOHM",
+   "persian": "خانه هوشمند",
+   "photo": "media/c1/2026-12-03/photos/smart-home.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/smart-home.mp3"
+  },
+  {
+   "word": "smart ID card",
+   "pos": "noun phrase",
+   "meaning": "An identification card with an embedded microchip.",
+   "example": "Employees use a smart ID card to access the building.",
+   "pronunciation": "SMART eye-DEE KARD",
+   "persian": "کارت شناسایی هوشمند",
+   "photo": "media/c1/2026-12-03/photos/smart-id-card.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/smart-id-card.mp3"
+  },
+  {
+   "word": "space tourism",
+   "pos": "noun phrase",
+   "meaning": "Travel into space for recreational purposes.",
+   "example": "Space tourism is becoming a reality for the super-rich.",
+   "pronunciation": "SPAYS TOOR-iz-um",
+   "persian": "گردشگری فضایی",
+   "photo": "media/c1/2026-12-03/photos/space-tourism.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/space-tourism.mp3"
+  },
+  {
+   "word": "techie",
+   "pos": "noun",
+   "meaning": "A person who is very interested in technology.",
+   "example": "My brother is a real techie; he loves new gadgets.",
+   "pronunciation": "TEK-ee",
+   "persian": "متخصص فناوری",
+   "photo": "media/c1/2026-12-03/photos/techie.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/techie.mp3"
+  },
+  {
+   "word": "technical",
+   "pos": "adjective",
+   "meaning": "Relating to a particular subject, art, or craft.",
+   "example": "The report contains many technical terms.",
+   "pronunciation": "TEK-ni-kul",
+   "persian": "فنی، تخصصی",
+   "photo": "media/c1/2026-12-03/photos/technical.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/technical.mp3"
+  },
+  {
+   "word": "technically",
+   "pos": "adverb",
+   "meaning": "According to a strict interpretation of facts.",
+   "example": "Technically, the deadline is tomorrow, but we can extend it.",
+   "pronunciation": "TEK-ni-klee",
+   "persian": "از لحاظ فنی، در واقع",
+   "photo": "media/c1/2026-12-03/photos/technically.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/technically.mp3"
+  },
+  {
+   "word": "technological",
+   "pos": "adjective",
+   "meaning": "Relating to or involving technology.",
+   "example": "We are living in a period of rapid technological advancement.",
+   "pronunciation": "tek-nuh-LOJ-i-kul",
+   "persian": "فناورانه، تکنولوژیکی",
+   "photo": "media/c1/2026-12-03/photos/technological.jpg",
+   "word_audio": "media/c1/2026-12-03/word-audio/technological.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/c1/2026-12-03/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Technology in Daily Life",
+  "audio": "media/c1/2026-12-03/podcast.mp3",
+  "cover": null,
+  "transcript": "media/c1/2026-12-03/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "The Techie, the Smart Home, and the Rocket",
+  "audio": "media/c1/2026-12-03/shadowing.mp3",
+  "transcript": "media/c1/2026-12-03/shadowing-transcript.txt",
+  "sentence_audio": [
+   "media/c1/2026-12-03/shadowing-sentences/001.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/002.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/003.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/004.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/005.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/006.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/007.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/008.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/009.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/010.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/011.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/012.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/013.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/014.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/015.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/016.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/017.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/018.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/019.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/020.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/021.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/022.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/023.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/024.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/025.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/026.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/027.mp3",
+   "media/c1/2026-12-03/shadowing-sentences/028.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'smart home' mean?",
+   "options": [
+    "A house with automated devices for convenience and security.",
+    "A person who is very interested in technology.",
+    "According to a strict interpretation of facts.",
+    "Relating to or involving technology."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'smart ID card' mean?",
+   "options": [
+    "According to a strict interpretation of facts.",
+    "An identification card with an embedded microchip.",
+    "Relating to or involving technology.",
+    "Relating to a particular subject, art, or craft."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'space tourism' mean?",
+   "options": [
+    "A person who is very interested in technology.",
+    "An identification card with an embedded microchip.",
+    "Relating to or involving technology.",
+    "Travel into space for recreational purposes."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'techie' mean?",
+   "options": [
+    "A person who is very interested in technology.",
+    "Relating to or involving technology.",
+    "A house with automated devices for convenience and security.",
+    "According to a strict interpretation of facts."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'technical' mean?",
+   "options": [
+    "Relating to a particular subject, art, or craft.",
+    "An identification card with an embedded microchip.",
+    "Travel into space for recreational purposes.",
+    "According to a strict interpretation of facts."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'technically' mean?",
+   "options": [
+    "According to a strict interpretation of facts.",
+    "Relating to or involving technology.",
+    "Travel into space for recreational purposes.",
+    "A house with automated devices for convenience and security."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'technological' mean?",
+   "options": [
+    "Relating to a particular subject, art, or craft.",
+    "Relating to or involving technology.",
+    "Travel into space for recreational purposes.",
+    "A house with automated devices for convenience and security."
+   ],
+   "answer": 1
+  }
+ ]
+}

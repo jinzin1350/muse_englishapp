@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-03",
+  "theme": "family & relationships",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "niece",
+      "pos": "noun",
+      "meaning": "The daughter of your brother or sister.",
+      "example": "My niece loves to play with dolls.",
+      "example_fa": "خواهرزاده‌ام دوست دارد با عروسک‌ها بازی کند.",
+      "pronunciation": "NEES",
+      "persian": "خواهرزاده، برادرزاده",
+      "photo": "media/a1/2026-12-03/photos/niece.jpg",
+      "word_audio": "media/a1/2026-12-03/word-audio/niece.mp3"
+    },
+    {
+      "word": "only child",
+      "pos": "noun phrase",
+      "meaning": "A child who has no brothers or sisters.",
+      "example": "She is an only child.",
+      "example_fa": "او تک‌فرزند است.",
+      "pronunciation": "OHN-lee CHYLD",
+      "persian": "تک فرزند",
+      "photo": "media/a1/2026-12-03/photos/only child.jpg",
+      "word_audio": "media/a1/2026-12-03/word-audio/only child.mp3"
+    },
+    {
+      "word": "parents",
+      "pos": "noun",
+      "meaning": "Your mother and father.",
+      "example": "My parents are coming to visit next week.",
+      "example_fa": "والدینم هفته آینده برای دیدن من می‌آیند.",
+      "pronunciation": "PAIR-unts",
+      "persian": "والدین",
+      "photo": "media/a1/2026-12-03/photos/parents.jpg",
+      "word_audio": "media/a1/2026-12-03/word-audio/parents.mp3"
+    },
+    {
+      "word": "relations",
+      "pos": "noun",
+      "meaning": "People in your family.",
+      "example": "All my relations came to the party.",
+      "example_fa": "همه خویشاوندانم به مهمانی آمدند.",
+      "pronunciation": "rih-LAY-shunz",
+      "persian": "خویشاوندان، بستگان",
+      "photo": "media/a1/2026-12-03/photos/relations.jpg",
+      "word_audio": "media/a1/2026-12-03/word-audio/relations.mp3"
+    },
+    {
+      "word": "relatives",
+      "pos": "noun",
+      "meaning": "People who are in your family.",
+      "example": "We visited our relatives last summer.",
+      "example_fa": "تابستان گذشته به دیدن خویشاوندانمان رفتیم.",
+      "pronunciation": "REL-uh-tivz",
+      "persian": "خویشاوندان، بستگان",
+      "photo": "media/a1/2026-12-03/photos/relatives.jpg",
+      "word_audio": "media/a1/2026-12-03/word-audio/relatives.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-03/pronunciation.mp3",
+  "podcast": null,
+  "shadowing": {
+    "title": "My Family",
+    "audio": "media/a1/2026-12-03/shadowing.mp3",
+    "transcript": "media/a1/2026-12-03/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-03/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-03/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-03/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'niece' mean?",
+      "options": [
+        "The daughter of your brother or sister.",
+        "People in your family.",
+        "A child who has no brothers or sisters.",
+        "Your mother and father."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'only child' mean?",
+      "options": [
+        "People in your family.",
+        "A child who has no brothers or sisters.",
+        "Your mother and father.",
+        "The daughter of your brother or sister."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'parents' mean?",
+      "options": [
+        "Your mother and father.",
+        "The daughter of your brother or sister.",
+        "A child who has no brothers or sisters.",
+        "People in your family."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'relations' mean?",
+      "options": [
+        "The daughter of your brother or sister.",
+        "Your mother and father.",
+        "People in your family.",
+        "A child who has no brothers or sisters."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'relatives' mean?",
+      "options": [
+        "Your mother and father.",
+        "People who are in your family.",
+        "A child who has no brothers or sisters.",
+        "The daughter of your brother or sister."
+      ],
+      "answer": 1
+    }
+  ]
+}
