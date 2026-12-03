@@ -47,7 +47,7 @@ export async function onRequestPost(context) {
   try {
     return await handleCheckout(context);
   } catch (e) {
-    return json({ error: 'exception', detail: String((e && e.message) || e) }, 502);
+    return json({ error: 'exception', detail: String((e && e.message) || e) }, 500);
   }
 }
 
@@ -70,10 +70,10 @@ async function handleCheckout(context) {
   const user = await uRes.json();
 
   const pRes = await fetch(SB_URL + '/rest/v1/profiles?id=eq.' + user.id + '&select=phone,is_vip', { headers: sbHeaders });
-  if (!pRes.ok) return json({ error: 'profile' }, 502);
+  if (!pRes.ok) return json({ error: 'profile' }, 500);
   const rows = await pRes.json();
   const prof = rows && rows[0];
-  if (!prof) return json({ error: 'profile' }, 502);
+  if (!prof) return json({ error: 'profile' }, 500);
   if (prof.is_vip) return json({ error: 'already_vip' }, 409);
   if (isIranPhone(prof.phone)) return json({ error: 'iran_region' }, 400);
 
@@ -96,7 +96,7 @@ async function handleCheckout(context) {
   const session = await sRes.json();
   if (!sRes.ok || !session.url) {
     const err = (session && session.error) || {};
-    return json({ error: 'stripe', detail: err.code || 'unknown', message: err.message || '' }, 502);
+    return json({ error: 'stripe', detail: err.code || 'unknown', message: err.message || '' }, 500);
   }
   return json({ url: session.url });
 }
