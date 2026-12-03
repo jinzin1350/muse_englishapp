@@ -2704,7 +2704,10 @@ async function apRenderSupportThread(v, userId) {
   });
 }/* ---------------- admin panel: Ask Muse usage and cost (/manage/ask-muse). Claude, 2026-11-14 ----------------
    Data: ai_chat_admin() in supabase/ask-muse.sql (admins only). Cost is computed by
-   functions/api/assistant.js from DeepSeek's token counts (cache hits, misses, output) and prices. */
+   functions/api/assistant.js from DeepSeek's token counts (cache hits, misses, output) and prices.
+   2026-12-03 (Muse/Sagtole, on Alireza's direct order while Claude was unavailable):
+   added the "Per learner (all time)" card below — totals per learner from the new
+   ai_chat_admin_users() RPC (ask-muse-admin-users-rpc.sql, run by Alireza). */
 async function apRenderAskMuse(v) {
   v.innerHTML = apShell('ask-muse',
     '<div class="ap-head"><h1>🔥 Ask Muse</h1><p class="muted">The AI tutor chat in the app (DeepSeek, deepseek-flash, thinking off). ' +
@@ -2736,6 +2739,7 @@ async function apRenderAskMuse(v) {
           '</td><td>' + x.miss + '</td><td>' + x.out + '</td><td>' + usd(x.cost_usd) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : '<div class="empty">No questions yet.</div>') +
     '</div>' +
+    '<div class="card"><h3>Per learner (all time)</h3><div id="ap-askm-users"><div class="empty">Loading…</div></div></div>' +
     '<div class="card"><h3>Latest questions</h3>' +
     (recent.length ? recent.map(function (m) {
       return '<div class="ap-askm-q"><div class="muted">' + esc((m.name || m.email || '').toString()) +
@@ -2746,6 +2750,25 @@ async function apRenderAskMuse(v) {
         '</div>';
     }).join('') : '<div class="empty">No questions yet.</div>') +
     '</div>';
+  /* Per-learner all-time totals (2026-12-03, Muse on Alireza's order). */
+  var uh = host.querySelector('#ap-askm-users');
+  if (uh) {
+    try {
+      var ur = await sb.rpc('ai_chat_admin_users');
+      if (ur.error) throw ur.error;
+      var urows = ur.data || [];
+      uh.innerHTML = urows.length ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Level</th><th>Questions</th><th>Last asked</th></tr></thead><tbody>' +
+        urows.map(function (u) {
+          return '<tr><td>' + esc(u.name || u.email || u.user_id) + (u.is_vip ? ' 👑' : '') +
+            (u.name && u.email ? '<div class="muted">' + esc(u.email) + '</div>' : '') +
+            '</td><td>' + esc(String(u.level || '').toUpperCase()) + '</td><td>' + u.questions +
+            '</td><td>' + esc(new Date(u.last_at).toLocaleDateString()) + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+        : '<div class="empty">No questions yet.</div>';
+    } catch (e) {
+      uh.innerHTML = '<div class="empty">Per-learner totals need the ai_chat_admin_users() RPC — run ask-muse-admin-users-rpc.sql in Supabase.</div>';
+    }
+  }
 }
 /* ---------------- admin panel: installed app vs browser (/manage/installs). Claude, 2026-11-25 ----------------
    Data: app_events rows written by src/app/04-lesson-data-audio-pwa.js:
