@@ -1,4 +1,4 @@
-/* Cloudflare Pages Function: Stripe Checkout for Muse VIP ($6.99/mo).
+/* Cloudflare Pages Function: Stripe Checkout for Muse VIP (CA$6.99/mo + tax).
  * Muse (Sagtole), 2026-12-03, on Alireza's order.
  *
  *   POST /api/stripe-checkout   Authorization: Bearer <Supabase access token>
@@ -81,6 +81,13 @@ async function handleCheckout(context) {
   form.set('mode', 'subscription');
   form.set('line_items[0][price]', priceId);
   form.set('line_items[0][quantity]', '1');
+  /* Tax (Alireza's order 2026-12-03): added ON TOP at checkout — the price
+     is tax_behavior=exclusive and the product carries the SaaS tax code
+     (txcd_10103001). Stripe Tax calculates from the customer's address,
+     but only where an active tax registration exists; the head-office +
+     Canada GST/HST registration are his Dashboard -> Tax steps. Until
+     then sessions still succeed, with zero tax calculated. */
+  form.set('automatic_tax[enabled]', 'true');
   form.set('client_reference_id', user.id);
   form.set('metadata[user_id]', user.id);
   form.set('subscription_data[metadata][user_id]', user.id);
