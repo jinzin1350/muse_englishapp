@@ -5360,6 +5360,15 @@ body.cht-open #askm-fab{display:none !important;}
 .cht-inputbar{display:flex;gap:.5rem;margin-top:1rem}
 .cht-input{flex:1;border:1.5px solid #ead9c2;border-radius:14px;padding:.75rem .9rem;font:inherit;background:#fff;min-width:0}
 .cht-input:focus{outline:none;border-color:#f2630a}
+.cht-active{background:#e5f6e0;color:#2e7d1e;border-radius:999px;font-size:.7rem;font-weight:800;padding:.12rem .5rem}
+.cht-sugg-title{font-size:1rem;font-weight:800;margin:1.1rem 0 .5rem}
+.cht-starters{margin-top:1rem;background:#fff8ef;border:1px solid #ead9c2;border-radius:14px;padding:.6rem .7rem}
+.cht-starters-title{font-weight:800;font-size:.86rem;color:#8a5a12;margin-bottom:.5rem}
+.cht-starters-row{display:flex;gap:.45rem;overflow-x:auto;padding-bottom:.2rem}
+.cht-starter{flex:none;text-align:start;background:#fff;border:1.5px solid #f0c48a;border-radius:12px;padding:.45rem .6rem;font:inherit;cursor:pointer;max-width:15rem}
+.cht-starter span{display:block;font-weight:700;font-size:.86rem}
+.cht-starter small{display:block;color:#8a7a63;font-size:.74rem;margin-top:.15rem}
+.cht-starter:active{border-color:#f2630a}
 
 /* ===== Ask Muse (از Muse بپرس): AI tutor chat. Claude, 2026-11-14. Owned by Claude: src/app/17-ask-muse.js ===== */
 #askm-fab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:65;width:60px;height:60px;padding:0;border-radius:50%;

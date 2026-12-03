@@ -57,7 +57,8 @@ var PTS_LABELS = {
   podcast_milestone: 'Podcast milestone',
   shadowing_speaking: 'Speaking practice',
   summary_complete: 'Podcast summary',
-  quest_daily: 'Daily quest'
+  quest_daily: 'Daily quest',
+  chat_msg: 'Chat with a partner'
 };
 
 function ptsKey(kind) {
@@ -231,6 +232,9 @@ function questDefs() {
     { key: 'challenge', icon: '🏆', xp: 15, target: 1, title: 'Check out the challenge',
       progress: function () { return challengeVisited() ? 1 : 0; },
       unit: '', link: '#/challenge' },
+    { key: 'chat', icon: '💬', xp: 20, target: 1, title: 'Chat with a language partner',
+      progress: function () { return done('chat_msg'); },
+      unit: '', link: '#/chat' },
     { key: 'pastlesson', icon: '📚', xp: 20, target: 1, title: 'Review a past lesson',
       progress: function () { return pastLessonDone() ? 1 : 0; },
       unit: '', link: '#/lessons' }
@@ -260,7 +264,16 @@ function questDefs() {
   const dayNum = Math.floor(Date.parse(d + 'T12:00:00') / 86400000);
   const a = dayNum % rest.length;
   const b = (dayNum + 3) % rest.length;
-  return [anchor, rest[a], rest[b]];
+  const picks = [anchor, rest[a], rest[b]];
+  /* Partner-chat quest shows EVERY day while the Black Friday chat promo
+     runs (through 2026-12-16); after that it stays in the rotation pool. */
+  try {
+    if (d <= '2026-12-16') {
+      const cq = pool.find(function (x) { return x.key === 'chat'; });
+      if (cq && !picks.some(function (x) { return x.key === 'chat'; })) picks[2] = cq;
+    }
+  } catch (e) {}
+  return picks;
 }
 /* Quests auto-reward (2026-10-09, Alireza's call): no claim button — the moment a
    quest's progress hits its target, the XP is granted automatically. awardPoints
