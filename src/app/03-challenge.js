@@ -265,13 +265,11 @@ function questDefs() {
   const a = dayNum % rest.length;
   const b = (dayNum + 3) % rest.length;
   const picks = [anchor, rest[a], rest[b]];
-  /* Partner-chat quest shows EVERY day while the Black Friday chat promo
-     runs (through 2026-12-16); after that it stays in the rotation pool. */
+  /* Partner-chat quest shows EVERY day (Alireza's order 2026-12-03):
+     one of the three daily quests is always the chat quest. */
   try {
-    if (d <= '2026-12-16') {
-      const cq = pool.find(function (x) { return x.key === 'chat'; });
-      if (cq && !picks.some(function (x) { return x.key === 'chat'; })) picks[2] = cq;
-    }
+    const cq = pool.find(function (x) { return x.key === 'chat'; });
+    if (cq && !picks.some(function (x) { return x.key === 'chat'; })) picks[2] = cq;
   } catch (e) {}
   return picks;
 }
