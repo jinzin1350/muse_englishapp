@@ -1,31 +1,49 @@
-/* TEMPORARY diagnostic (Muse, 2026-12-03): why does stripe-checkout 502?
- * Does a bare fetch to Stripe with the configured key and returns what
- * Stripe says. No secrets in the output. DELETE after diagnosis. */
-export async function onRequestGet(context) {
+/* TEMPORARY diagnostic #2 (Muse, 2026-12-03): full replica of the
+ * stripe-checkout flow with stage markers, to find which step kills the
+ * worker. DELETE after diagnosis. */
+const SB_URL = 'https://hxkxowjbnbfyqiifuydn.supabase.co';
+const SB_ANON_FALLBACK = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4a3hvd2pibmJmeXFpaWZ1eWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NDM5MzQsImV4cCI6MjEwNjMxOTkzNH0.M0fviKDLncJomoldPABR5BDhQjLIdM8WowfoT-FA8ik';
+
+export async function onRequestPost(context) {
   const env = context.env;
-  const key = env.STRIPE_SECRET_KEY || '';
-  const priceId = env.STRIPE_PRICE_ID || '';
-  const out = {
-    key_prefix: key ? key.slice(0, 8) : '(missing)',
-    key_len: key.length,
-    price_id: priceId || '(missing)',
-  };
+  const out = { stage: 'start' };
   try {
+    const key = env.STRIPE_SECRET_KEY || '';
+    const priceId = env.STRIPE_PRICE_ID || '';
+    const auth = context.request.headers.get('Authorization') || '';
+    const token = auth.indexOf('Bearer ') === 0 ? auth.slice(7) : '';
+    const sbHeaders = { apikey: SB_ANON_FALLBACK, Authorization: 'Bearer ' + token };
+    out.stage = 'auth';
+    const uRes = await fetch(SB_URL + '/auth/v1/user', { headers: sbHeaders });
+    out.auth_status = uRes.status;
+    const user = await uRes.json();
+    out.user_id = user.id;
+    out.stage = 'profile';
+    const pRes = await fetch(SB_URL + '/rest/v1/profiles?id=eq.' + user.id + '&select=phone,is_vip', { headers: sbHeaders });
+    out.profile_status = pRes.status;
+    const rows = await pRes.json();
+    out.phone = rows && rows[0] && rows[0].phone;
+    out.stage = 'stripe';
     const form = new URLSearchParams();
     form.set('mode', 'subscription');
     form.set('line_items[0][price]', priceId);
     form.set('line_items[0][quantity]', '1');
+    form.set('client_reference_id', user.id);
+    form.set('metadata[user_id]', user.id);
+    form.set('subscription_data[metadata][user_id]', user.id);
+    if (user.email) form.set('customer_email', user.email);
     form.set('success_url', 'https://museenglishapp.com/#/vip');
     form.set('cancel_url', 'https://museenglishapp.com/#/vip');
-    const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+    const sRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
     });
-    out.stripe_status = r.status;
-    out.stripe_body = (await r.text()).slice(0, 300);
+    out.stripe_status = sRes.status;
+    out.stripe_body = (await sRes.text()).slice(0, 250);
+    out.stage = 'done';
   } catch (e) {
-    out.fetch_error = String((e && e.message) || e);
+    out.caught = String((e && e.message) || e);
   }
   return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json' } });
 }
