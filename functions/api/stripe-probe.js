@@ -40,7 +40,12 @@ export async function onRequestPost(context) {
       body: form.toString(),
     });
     out.stripe_status = sRes.status;
-    out.stripe_body = (await sRes.text()).slice(0, 250);
+    const session = await sRes.json();
+    if (!sRes.ok || !session.url) {
+      const err = (session && session.error) || {};
+      return new Response(JSON.stringify({ error: 'stripe', detail: err.code || 'unknown', message: err.message || '' }),
+        { status: 502, headers: { 'Content-Type': 'application/json' } });
+    }
     out.stage = 'done';
   } catch (e) {
     out.caught = String((e && e.message) || e);
