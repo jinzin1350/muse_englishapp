@@ -1,6 +1,20 @@
 {
   "products": [
     {
+      "id": "philips-sonicare-diamondclean-9000-2026-12-02",
+      "name_fa": "مسواک برقی فیلیپس سونیکر دایموندکلین ۹۰۰۰",
+      "name_en": "Philips Sonicare DiamondClean 9000 Electric Toothbrush",
+      "price_cad": 124.95,
+      "regular_cad": 249.99,
+      "discount_pct": 50,
+      "added_fa": "پنجشنبه، ۳ دسامبر ۲۰۲۶",
+      "image": "img/philips-sonicare-diamondclean-9000-2026-12-02.jpg",
+      "url": "https://www.amazon.ca/dp/B0B5VQSC32?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "سنسور فشار و ۱۲ حالت مسواک‌زدن؛ نصف قیمت معمول"
+    },
+    {
       "id": "delonghi-magnifica-evo-ecam29043sb",
       "name_fa": "اسپرسوساز دلونگی Magnifica Evo",
       "name_en": "De'Longhi Magnifica Evo Automatic Espresso Machine ECAM29043SB with Manual Milk Frother",
@@ -97,21 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "ضدآب IP68، قفل چرخشی و تا ۴۸ ساعت پخش با کیس"
-    },
-    {
-      "id": "ninja-creami-deluxe-nc501",
-      "name_fa": "بستنی‌ساز نینجا CREAMi Deluxe",
-      "name_en": "Ninja CREAMi Deluxe 11-in-1 Ice Cream & Frozen Treat Maker NC501",
-      "price_cad": 179.99,
-      "regular_cad": 249.99,
-      "discount_pct": 28,
-      "added_fa": "سه‌شنبه، ۱ دسامبر ۲۰۲۶",
-      "image": "img/ninja-creami-deluxe-nc501.jpg",
-      "url": "https://www.amazon.ca/dp/B0CHBNXJ24?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "۱۱ برنامه، ظرف‌های بزرگ خانوادگی و بستنی خانگی با یک دکمه"
     }
   ],
-  "updated_fa": "چهارشنبه ۱۱ آذر"
+  "updated_fa": "پنجشنبه ۱۲ آذر"
 }
