@@ -1,6 +1,20 @@
 {
   "products": [
     {
+      "id": "anker-soundcore-q20i-2026-12-02",
+      "name_fa": "هدفون نویزکنسلینگ انکر ساندکور Q20i",
+      "name_en": "soundcore by Anker Q20i Hybrid ANC Headphones",
+      "price_cad": 49.99,
+      "regular_cad": 99.99,
+      "discount_pct": 50,
+      "added_fa": "پنجشنبه، ۳ دسامبر ۲۰۲۶",
+      "image": "img/anker-soundcore-q20i-2026-12-02.jpg",
+      "url": "https://www.amazon.ca/dp/B0CQXMXJC5?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "نویزکنسلینگ هیبریدی و ۴۰ ساعت باتری؛ برای سفر و رفت‌وآمد روزانه"
+    },
+    {
       "id": "philips-sonicare-diamondclean-9000-2026-12-02",
       "name_fa": "مسواک برقی فیلیپس سونیکر دایموندکلین ۹۰۰۰",
       "name_en": "Philips Sonicare DiamondClean 9000 Electric Toothbrush",
@@ -97,20 +111,6 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "برس خودتمیزشونده برای موی حیوانات، تا ۴۰ دقیقه شارژ و فیلتر HEPA"
-    },
-    {
-      "id": "jbl-endurance-race-2-blue",
-      "name_fa": "ایرباد ورزشی جی‌بی‌ال Endurance Race 2",
-      "name_en": "JBL Endurance Race 2 Waterproof Sports True Wireless Earbuds, Blue",
-      "price_cad": 39.98,
-      "regular_cad": 109.98,
-      "discount_pct": 64,
-      "added_fa": "سه‌شنبه، ۱ دسامبر ۲۰۲۶",
-      "image": "img/jbl-endurance-race-2-blue.jpg",
-      "url": "https://www.amazon.ca/dp/B0DVTGBCBL?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "ضدآب IP68، قفل چرخشی و تا ۴۸ ساعت پخش با کیس"
     }
   ],
   "updated_fa": "پنجشنبه ۱۲ آذر"
