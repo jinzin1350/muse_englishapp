@@ -15668,7 +15668,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612031433';
+var APP_VERSION = '202612031536';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16411,8 +16411,30 @@ function paintVip(v) {
     : '') +
     '<h2 class="vip-sec-title">' + esc(fa ? 'تعرفه‌ها' : 'Pricing') + '</h2>' +
     '<div class="prc-single">' + prcCardHTML(fa, iran, isVip) + '</div>' +
-    '<p class="muted" style="text-align:center;margin-top:.9rem;font-size:.88rem">' + esc(fa ? 'قیمت بر اساس شماره تلفنت مشخص می‌شه؛ پرداخت آنلاین به‌زودی وصل می‌شه و فعلاً فعال‌سازی از پشتیبانیه.' : 'Your price follows your phone number. Online payment is coming soon; activation is via Support for now.') + '</p>' +
+    '<p class="muted" style="text-align:center;margin-top:.9rem;font-size:.88rem">' + esc(iran
+      ? (fa ? 'قیمت بر اساس شماره تلفنت مشخص می‌شه؛ پرداخت آنلاین به‌زودی وصل می‌شه و فعلاً فعال‌سازی از پشتیبانیه.' : 'Your price follows your phone number. Online payment is coming soon; activation is via Support for now.')
+      : (fa ? 'قیمت بر اساس شماره تلفنت مشخص می‌شه؛ پرداخت آنلاین با کارت از طریق Stripe و فعال‌سازی VIP بلافاصله بعد از پرداخته.' : 'Your price follows your phone number. Pay online by card via Stripe — VIP activates right after payment.')) + '</p>' +
     vipCompareHTML(fa);
+  /* Stripe pay button (non-Iran profiles only; Muse, 2026-12-03).
+     Falls back to Support while Stripe is not configured yet. */
+  var payBtn = v.querySelector('#vip-pay-btn');
+  if (payBtn) payBtn.addEventListener('click', async function () {
+    payBtn.disabled = true;
+    var old = payBtn.textContent;
+    payBtn.textContent = fa ? 'در حال اتصال به درگاه پرداخت…' : 'Connecting to the payment page…';
+    try {
+      var sess = await sb.auth.getSession();
+      var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';
+      var r = await fetch('/api/stripe-checkout', { method: 'POST', headers: { Authorization: 'Bearer ' + tok } });
+      var d = await r.json().catch(function () { return {}; });
+      if (r.ok && d.url) { location.href = d.url; return; }
+      if (d.error === 'already_vip') { location.reload(); return; }
+      location.hash = '#/support';
+    } catch (e) {
+      payBtn.disabled = false;
+      payBtn.textContent = old;
+    }
+  });
 }
 
 /* ---------- Pricing section on the VIP page: both tariffs, the user's
@@ -16428,7 +16450,9 @@ function prcCardHTML(fa, iranCard, isVip) {
     '<div class="prc-amount">' + esc(vipAmount(fa, iranCard)) + '</div>' +
     '<p class="prc-per">' + esc(fa ? 'در ماه' : 'per month') + '</p>' +
     (!isVip
-      ? '<a class="btn btn-orange btn-block" href="#/support" style="padding:0.9rem 1.1rem;font-size:1.05rem;margin-top:1rem">' + esc(fa ? 'فعال‌سازی VIP' : 'Activate VIP') + '</a>'
+      ? (iranCard
+          ? '<a class="btn btn-orange btn-block" href="#/support" style="padding:0.9rem 1.1rem;font-size:1.05rem;margin-top:1rem">' + esc(fa ? 'فعال‌سازی VIP' : 'Activate VIP') + '</a>'
+          : '<button class="btn btn-orange btn-block" id="vip-pay-btn" style="padding:0.9rem 1.1rem;font-size:1.05rem;margin-top:1rem">' + esc(fa ? '💳 پرداخت با کارت — فعال‌سازی VIP' : '💳 Pay by card — Activate VIP') + '</button>')
       : '') +
     '<p class="prc-note">' + esc(note) + '</p>' +
   '</div>';
