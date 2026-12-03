@@ -53,11 +53,14 @@ async function apRenderAskMuse(v) {
       var ur = await sb.rpc('ai_chat_admin_users');
       if (ur.error) throw ur.error;
       var urows = ur.data || [];
-      uh.innerHTML = urows.length ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Level</th><th>Questions</th><th>Last asked</th></tr></thead><tbody>' +
+      uh.innerHTML = urows.length ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Level</th><th>Phone</th><th>Joined</th><th>Questions</th><th>Last asked</th></tr></thead><tbody>' +
         urows.map(function (u) {
           return '<tr><td>' + esc(u.name || u.email || u.user_id) + (u.is_vip ? ' 👑' : '') +
             (u.name && u.email ? '<div class="muted">' + esc(u.email) + '</div>' : '') +
-            '</td><td>' + esc(String(u.level || '').toUpperCase()) + '</td><td>' + u.questions +
+            '</td><td>' + esc(String(u.level || '').toUpperCase()) +
+            '</td><td>' + (u.phone ? '<span dir="ltr">' + esc(u.phone) + '</span>' : '—') +
+            '</td><td>' + (u.joined ? esc(new Date(u.joined).toLocaleDateString()) : '—') +
+            '</td><td>' + u.questions +
             '</td><td>' + esc(new Date(u.last_at).toLocaleDateString()) + '</td></tr>';
         }).join('') + '</tbody></table></div>'
         : '<div class="empty">No questions yet.</div>';
