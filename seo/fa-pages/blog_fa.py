@@ -64,7 +64,7 @@ THEMES = {
     "the science of training": "علم تمرین", "emotions & character: the inner weather": "احساسات و شخصیت: آب‌وهوای درون",
     "the strong, healthy body": "بدن قوی و سالم", "technology & society": "فناوری و جامعه",
     "money & shopping: the art of spending smart": "پول و خرید: هنر هوشمندانه خرج کردن",
-    "economics & finance": "اقتصاد و امور مالی",
+    "economics & finance": "اقتصاد و امور مالی", "home & housing": "خانه و مسکن",
 }
 # Short labels on the level-page cards ("Family words: …").
 SHORT = {
@@ -76,7 +76,7 @@ SHORT = {
     "nature basics": "طبیعت", "my body": "بدن من", "success": "موفقیت", "everyday technology": "فناوری روزمره",
     "body signals": "نشانه‌های بدن", "daily routines": "کارهای روزانه", "feelings": "احساسات", "city life": "زندگی شهری",
     "culture": "فرهنگ", "the science of training": "علم تمرین", "the strong, healthy body": "بدن قوی و سالم",
-    "the modern workplace": "محیط کار امروزی", "economics": "اقتصاد",
+    "the modern workplace": "محیط کار امروزی", "economics": "اقتصاد", "home": "خانه",
 }
 # Vocabulary hub topics (display names, normalised) and their slugs.
 TOPICS = {
@@ -85,6 +85,8 @@ TOPICS = {
     "food & drink": "غذا و نوشیدنی", "home & housing": "خانه و مسکن", "nature & animals": "طبیعت و حیوانات",
     "shopping & money": "خرید و پول", "sports & hobbies": "ورزش و سرگرمی", "technology": "فناوری",
     "travel & transport": "سفر و حمل‌ونقل", "weather & environment": "آب‌وهوا و محیط زیست", "work & jobs": "کار و شغل",
+    "basics": "پایه", "basic english": "پایه", "clothes & fashion": "لباس و مد",
+    "media, entertainment & arts": "رسانه، سرگرمی و هنر", "society & culture": "جامعه و فرهنگ",
 }
 
 def theme_fa(s):
@@ -184,7 +186,7 @@ def S(t, old, new):
     return t.replace(old, new)
 
 POS = [("noun phrase", "گروه اسمی"), ("verb phrase", "گروه فعلی"), ("adjective phrase", "گروه وصفی"), ("adverbial phrase", "گروه قیدی"),
-       ("phrasal verb", "فعل عبارتی"), ("proper noun", "اسم خاص"), ("uncountable noun", "اسم غیرقابل‌شمارش"), ("noun (plural)", "اسم جمع"), ("plural noun", "اسم جمع"),
+       ("phrasal verb", "فعل عبارتی"), ("prepositional phrase", "گروه حرف‌اضافه‌ای"), ("proper noun", "اسم خاص"), ("uncountable noun", "اسم غیرقابل‌شمارش"), ("noun (plural)", "اسم جمع"), ("plural noun", "اسم جمع"),
        ("modal verb", "فعل وجهی"), ("auxiliary verb", "فعل کمکی"), ("noun", "اسم"), ("verb", "فعل"), ("adjective", "صفت"),
        ("adverb", "قید"), ("phrase", "عبارت"), ("idiom", "اصطلاح"), ("preposition", "حرف اضافه"), ("conjunction", "حرف ربط"),
        ("pronoun", "ضمیر"), ("number", "عدد"), ("abbreviation", "مخفف"), ("suffix", "پسوند"), ("prefix", "پیشوند"),
@@ -454,6 +456,11 @@ VT = {
     "travel-transport": ("سفر و حمل‌ونقل", "فرودگاه، هتل، آدرس پرسیدن و وسایل نقلیه"),
     "weather-environment": ("آب‌وهوا و محیط زیست", "آب‌وهوا، فصل‌ها، بلایای طبیعی و محیط زیست"),
     "work-jobs": ("کار و شغل", "شغل‌ها، محیط کار و انگلیسی تجاری"),
+    # 2026-12-04: "basics" passed 40 words on Nov 22; the other three are the remaining taxonomy hubs (seo/vocab-taxonomy.json).
+    "basics": ("پایه", "عددها، رنگ‌ها، روزها و ماه‌ها، گفتن ساعت، و سلام و معرفی"),
+    "clothes-fashion": ("لباس و مد", "لباس، کفش و اکسسوری، جنس و طرح پارچه، و مد"),
+    "media-arts": ("رسانه، سرگرمی و هنر", "موسیقی، فیلم و تلویزیون، کتاب، اخبار و هنر"),
+    "society-culture": ("جامعه و فرهنگ", "آداب و رسوم، مهاجرت، قانون، باورها و سیاست"),
 }
 SUB = {
     "appearance": "توصیف ظاهر", "body-parts": "اعضای بدن", "illnesses-symptoms": "بیماری‌ها و علائم", "doctor-hospital": "پیش دکتر و در بیمارستان",
@@ -479,6 +486,15 @@ SUB = {
     "pollution-recycling": "آلودگی و بازیافت", "climate-energy": "تغییرات اقلیمی و انرژی", "jobs": "شغل‌ها و حرفه‌ها",
     "workplace-office": "در محل کار", "job-search-interviews": "کاریابی و مصاحبهٔ کاری", "careers-success": "مسیر شغلی و موفقیت",
     "business": "انگلیسی تجاری", "employment-issues": "اشتغال و بازار کار",
+    # 2026-12-04
+    "advertising-marketing": "تبلیغات و بازاریابی", "games": "بازی‌ها و بازی‌های ویدیویی", "hobbies": "سرگرمی‌ها و اوقات فراغت",
+    "school-subjects": "درس‌های مدرسه", "numbers": "عددها", "colors": "رنگ‌ها", "days-months-dates": "روزها، ماه‌ها و تاریخ",
+    "time": "گفتن ساعت", "greetings-introductions": "سلام، احوال‌پرسی و معرفی", "celebrations": "جشن‌ها و مناسبت‌ها",
+    "chores": "کارهای خانه", "online-shopping": "خرید اینترنتی", "remote-work": "دورکاری", "modern-life": "زندگی امروزی",
+    "clothes": "لباس‌ها", "accessories-shoes": "کفش و اکسسوری", "patterns-materials": "طرح و جنس پارچه", "fashion-style": "مد و استایل",
+    "music": "موسیقی", "movies-tv": "فیلم و تلویزیون", "books-reading": "کتاب و کتاب‌خوانی", "news-media": "اخبار و رسانه", "art": "هنر",
+    "culture-traditions": "فرهنگ و آداب و رسوم", "migration": "مهاجرت", "crime-law": "جرم و قانون",
+    "beliefs-superstitions": "باورها و خرافات", "social-issues": "مسائل اجتماعی", "government-politics": "حکومت و سیاست",
 }
 PHRASE_FA = {
     "Describe a symptom.": "توصیف یک علامت بیماری.", "Ask for help.": "کمک خواستن.", "Understand instructions.": "فهمیدن دستورها.",
@@ -635,7 +651,8 @@ def do_vocab_topic(path, slug):
     like = ""
     if sample:
         like = "، مثل " + ("، ".join(sample[:-1]) + " و " + sample[-1] if len(sample) > 1 else sample[0])
-    desc = "%s لغت انگلیسی دربارهٔ %s%s، با عکس، تلفظ صوتی، مثال و معنی فارسی؛ از سطح %s تا %s. رایگان." % (fa(n), name, like, lo.upper(), hi.upper())
+    about_txt = "پایهٔ انگلیسی" if slug == "basics" else "انگلیسی دربارهٔ %s" % name
+    desc = "%s لغت %s%s، با عکس، تلفظ صوتی، مثال و معنی فارسی؛ از سطح %s تا %s. رایگان." % (fa(n), about_txt, like, lo.upper(), hi.upper())
     t = head_common(t, title, desc)
     t = ld_fix(t, title, {**CRUMBS, en + " Vocabulary": "لغت‌های " + name}, desc)
     t = gnav_fa(t, "/blog/vocabulary/")
