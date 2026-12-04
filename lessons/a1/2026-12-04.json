@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-04",
+ "theme": "education & learning",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "cello",
+   "pos": "noun",
+   "meaning": "A large wooden musical instrument, like a big violin.",
+   "example": "She learned to play the cello.",
+   "example_fa": "او یاد گرفت ویولنسل بنوازد.",
+   "pronunciation": "CHEL-oh",
+   "persian": "ویولنسل",
+   "photo": "media/a1/2026-12-04/photos/cello.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/cello.mp3"
+  },
+  {
+   "word": "chemistry",
+   "pos": "noun",
+   "meaning": "The scientific study of substances and their reactions.",
+   "example": "I studied chemistry at school.",
+   "example_fa": "من در مدرسه شیمی خواندم.",
+   "pronunciation": "KEM-iss-tree",
+   "persian": "شیمی",
+   "photo": "media/a1/2026-12-04/photos/chemistry.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/chemistry.mp3"
+  },
+  {
+   "word": "degree",
+   "pos": "noun",
+   "meaning": "A unit for measuring temperature.",
+   "example": "It's 20 degrees Celsius today.",
+   "example_fa": "امروز هوا ۲۰ درجه سانتی‌گراد است.",
+   "pronunciation": "dih-GREE",
+   "persian": "درجه (دما)",
+   "photo": "media/a1/2026-12-04/photos/degree.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/degree.mp3"
+  },
+  {
+   "word": "do a course",
+   "pos": "phrase",
+   "meaning": "To study a series of lessons.",
+   "example": "I want to do a photography course.",
+   "example_fa": "می‌خواهم یک دوره عکاسی بگذرانم.",
+   "pronunciation": "DOO uh KORSS",
+   "persian": "دوره گذراندن",
+   "photo": "media/a1/2026-12-04/photos/do-a-course.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/do-a-course.mp3"
+  },
+  {
+   "word": "do an exam",
+   "pos": "phrase",
+   "meaning": "To take a test.",
+   "example": "I need to do an exam next week.",
+   "example_fa": "هفته آینده باید امتحان بدهم.",
+   "pronunciation": "DOO an ig-ZAM",
+   "persian": "امتحان دادن",
+   "photo": "media/a1/2026-12-04/photos/do-an-exam.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/do-an-exam.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-04/pronunciation.mp3",
+ "podcast": null,
+ "shadowing": {
+  "title": "Anna's School Week",
+  "audio": "media/a1/2026-12-04/shadowing.mp3",
+  "transcript": "media/a1/2026-12-04/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-04/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-04/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-04/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'cello' mean?",
+   "options": [
+    "A unit for measuring temperature.",
+    "To take a test.",
+    "To study a series of lessons.",
+    "A large wooden musical instrument, like a big violin."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'chemistry' mean?",
+   "options": [
+    "A large wooden musical instrument, like a big violin.",
+    "The scientific study of substances and their reactions.",
+    "To study a series of lessons.",
+    "A unit for measuring temperature."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'degree' mean?",
+   "options": [
+    "To study a series of lessons.",
+    "The scientific study of substances and their reactions.",
+    "A unit for measuring temperature.",
+    "A large wooden musical instrument, like a big violin."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'do a course' mean?",
+   "options": [
+    "A large wooden musical instrument, like a big violin.",
+    "To take a test.",
+    "A unit for measuring temperature.",
+    "To study a series of lessons."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'do an exam' mean?",
+   "options": [
+    "A large wooden musical instrument, like a big violin.",
+    "To take a test.",
+    "The scientific study of substances and their reactions.",
+    "A unit for measuring temperature."
+   ],
+   "answer": 1
+  }
+ ]
+}

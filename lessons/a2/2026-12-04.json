@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-04",
+ "theme": "food & cooking",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "flavour",
+   "pos": "noun",
+   "meaning": "The taste of food or drink.",
+   "example": "This ice cream has a delicious strawberry flavour.",
+   "example_fa": "این بستنی طعم توت‌فرنگی خوشمزه‌ای دارد.",
+   "pronunciation": "FLAY-vuh",
+   "persian": "طعم، مزه",
+   "photo": "media/a2/2026-12-04/photos/flavour.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/flavour.mp3"
+  },
+  {
+   "word": "frying pan",
+   "pos": "noun",
+   "meaning": "a flat pan for frying food.",
+   "example": "Heat the oil in the frying pan.",
+   "example_fa": "روغن را در ماهیتابه گرم کن.",
+   "pronunciation": "FRY-ing PAN",
+   "persian": "ماهیتابه",
+   "photo": "media/a2/2026-12-04/photos/frying-pan.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/frying-pan.mp3"
+  },
+  {
+   "word": "garlic",
+   "pos": "noun",
+   "meaning": "a plant with a strong smell, used in cooking.",
+   "example": "I like to add garlic to my food.",
+   "example_fa": "دوست دارم به غذایم سیر اضافه کنم.",
+   "pronunciation": "GAR-lik",
+   "persian": "سیر",
+   "photo": "media/a2/2026-12-04/photos/garlic.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/garlic.mp3"
+  },
+  {
+   "word": "good/bad at sth",
+   "pos": "phrase",
+   "meaning": "able or unable to do something well.",
+   "example": "I am good at cooking pasta.",
+   "example_fa": "من در پختن پاستا خوب هستم.",
+   "pronunciation": "GOOD at, BAD at",
+   "persian": "در کاری خوب/بد بودن",
+   "photo": "media/a2/2026-12-04/photos/good-bad-at-sth.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/good-bad-at-sth.mp3"
+  },
+  {
+   "word": "grapes",
+   "pos": "plural noun",
+   "meaning": "small, round, sweet fruits that grow in bunches.",
+   "example": "We bought a bunch of grapes.",
+   "example_fa": "ما یک خوشه انگور خریدیم.",
+   "pronunciation": "GRAYPS",
+   "persian": "انگور",
+   "photo": "media/a2/2026-12-04/photos/grapes.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/grapes.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-04/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Tasty Food at Home",
+  "audio": "media/a2/2026-12-04/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-04/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "Sara Cooks at Home",
+  "audio": "media/a2/2026-12-04/shadowing.mp3",
+  "transcript": "media/a2/2026-12-04/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-04/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-04/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-04/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'flavour' mean?",
+   "options": [
+    "The taste of food or drink.",
+    "able or unable to do something well.",
+    "a flat pan for frying food.",
+    "a plant with a strong smell, used in cooking."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'frying pan' mean?",
+   "options": [
+    "The taste of food or drink.",
+    "a flat pan for frying food.",
+    "able or unable to do something well.",
+    "small, round, sweet fruits that grow in bunches."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'garlic' mean?",
+   "options": [
+    "a flat pan for frying food.",
+    "able or unable to do something well.",
+    "The taste of food or drink.",
+    "a plant with a strong smell, used in cooking."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'good/bad at sth' mean?",
+   "options": [
+    "The taste of food or drink.",
+    "able or unable to do something well.",
+    "a flat pan for frying food.",
+    "small, round, sweet fruits that grow in bunches."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'grapes' mean?",
+   "options": [
+    "small, round, sweet fruits that grow in bunches.",
+    "The taste of food or drink.",
+    "a flat pan for frying food.",
+    "a plant with a strong smell, used in cooking."
+   ],
+   "answer": 0
+  }
+ ]
+}
