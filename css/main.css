@@ -3376,9 +3376,11 @@ button.hq-xp.is-claim:active { transform: scale(.96); }
     cursor: pointer; font-family: inherit; text-decoration: none; white-space: nowrap; padding: 0.3rem 0; }
 
   /* Quest rows */
-  .dh-qrow { display: flex; align-items: center; gap: 0.8rem; background: #FDF9F1; border-radius: 18px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
+  .dh-qrow { position: relative; display: flex; align-items: center; gap: 0.8rem; background: #FDF9F1; border-radius: 18px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
   .dh-qrow:last-child { margin-bottom: 0; }
   .dh-qmain { display: flex; align-items: center; gap: 0.9rem; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+  /* stretched link: whole quest row tappable, XP badge included */
+  .dh-qmain::after { content: ''; position: absolute; inset: 0; }
   .dh-qico { width: 54px; height: 54px; border-radius: 14px; background: #F6EDDC; display: flex; align-items: center;
     justify-content: center; font-size: 1.6rem; flex: none; }
   .dh-qbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
@@ -3540,9 +3542,11 @@ button.hq-xp.is-claim:active { transform: scale(.96); }
 .hm-q-title{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:700;color:#232B4D;line-height:1.15;}
 .hm-q-sub{font-size:14.5px;color:#7C8499;margin-top:3px;}
 .hm-q-target{flex:0 0 auto;width:104px;height:auto;display:block;filter:drop-shadow(0 8px 12px rgba(200,60,40,.22));}
-.hm-q-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(35,43,77,.05);min-height:72px;}
+.hm-q-row{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;margin-bottom:10px;box-shadow:0 4px 14px rgba(35,43,77,.05);min-height:72px;}
 .hm-q-row.is-done{opacity:.78;}
 .hm-q-body{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-decoration:none;}
+/* stretched link: the WHOLE quest row is tappable (XP badge + chevron included), not just the body */
+.hm-q-body::after{content:'';position:absolute;inset:0;}
 .hm-q-ico{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:#FFF6E8;display:flex;align-items:center;justify-content:center;font-size:23px;}
 .hm-q-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left;}
 .hm-q-rtitle{font-size:14px;font-weight:700;color:#232B4D;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
