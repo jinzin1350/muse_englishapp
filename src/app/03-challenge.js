@@ -59,7 +59,6 @@ var PTS_LABELS = {
   summary_complete: 'Podcast summary',
   quest_daily: 'Daily quest',
   chat_msg: 'Chat with a partner',
-  voice_compare: 'Voice compare'
 };
 
 function ptsKey(kind) {

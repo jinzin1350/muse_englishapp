@@ -394,7 +394,7 @@ function shadowingTabHTML(m) {
     '<p class="muted">Tap the play button to hear a sentence, then the mic button ' +
     'to record yourself reading it aloud (up to 15 seconds). ' +
     'You get a score for each sentence — tap 🔊 on a red word to hear it. ' +
-    'The 🎙️ button records your own voice so you can compare it with the original.</p>' +
+    'After you record, you can play your own voice back and compare it with the original.</p>' +
     faToggleBtn(m) + '<div id="sp-sentences"></div></div>';
 }
 
@@ -605,23 +605,22 @@ function splitSentences(text, audioCount) {
     ? sentItems : lineItems;
 }
 
-/* Per-sentence speaking practice: live transcription (Web Speech API) +
-   word-level analysis vs that sentence.
-   NOTE: transcription runs ALONE on the mic — no simultaneous MediaRecorder.
-   On Android Chrome, two concurrent mic consumers fight and the recognizer
-   gets silence (observed: zero words transcribed). */
+/* Per-sentence speaking practice: the learner records each sentence once
+   (MediaRecorder -> /api/transcribe -> Whisper), the transcript is scored
+   word-by-word against the sentence, and the SAME clip stays playable so
+   the learner can compare their own voice with the studio original. */
 async function wireShadowingPractice(body, m) {
   const list = body.querySelector('#sp-sentences');
   if (!list) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  /* iOS routing: on iPhone/iPad every browser is WebKit, and its speech
-     recognizer is a dead stub (exists but never returns words). iOS goes the
-     record-and-transcribe route (MediaRecorder -> /api/transcribe -> Whisper);
-     Android/desktop keep the instant live-recognition path. */
-  const ua = navigator.userAgent || '';
-  const isIOS = /iPad|iPhone|iPod/.test(ua) ||
-    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1); /* iPadOS desktop mode */
-  const useServerSTT = isIOS && typeof window.MediaRecorder !== 'undefined' &&
+  /* Every platform records now (2026-12-05, Alireza's order): one take of
+     the mic must serve BOTH the score and the learner's own-voice playback,
+     and the live Web Speech recognizer captures no audio to play back.
+     So the mic path is MediaRecorder -> /api/transcribe -> Whisper -> the
+     SAME analysis/scoring, on all browsers that can record. Web Speech
+     recognition remains only as a fallback where MediaRecorder or
+     getUserMedia is missing (very old browsers). */
+  const useServerSTT = typeof window.MediaRecorder !== 'undefined' &&
     !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 
   let targetText = '';
@@ -653,13 +652,12 @@ async function wireShadowingPractice(body, m) {
       '<div class="sp-btns">' +
       '<button class="sp-play" data-i="' + i + '" aria-label="Play sentence ' + (i + 1) + '"><img src="/icons/sp-play.png" alt=""></button>' +
       '<button class="sp-mic" data-i="' + i + '" aria-label="Record sentence ' + (i + 1) + '"><img src="/icons/sp-rec.png" alt=""></button>' +
-      '<button class="sp-voice" data-i="' + i + '" aria-label="Record your voice for sentence ' + (i + 1) + '">🎙️</button>' +
       '<button class="save-word-btn sp-save" data-i="' + i + '" aria-label="Save sentence ' + (i + 1) + ' for review" title="Save for later practice"><img src="/icons/bookmark.png" alt=""></button>' +
       '</div></div>' +
       (faLines[i] && faLines[i].trim() ? '<div class="sp-sent-fa" dir="rtl">' + esc(faLines[i].trim()) + '</div>' : '') +
       '<div class="sp-sent-live hidden"><span class="sp-pulse"></span>' +
       '<span class="sp-sent-live-text" dir="auto"></span><span class="sp-sent-count"></span></div>' +
-      '<div class="sp-sent-result"></div><div class="sp-voice-bar"></div></div>';
+      '<div class="sp-sent-result"></div></div>';
   }).join('');
   refreshSpSaveButtons(m.date);
 
@@ -677,9 +675,6 @@ async function wireShadowingPractice(body, m) {
       b.disabled = !!active;
       if (active) b.classList.remove('speaking');
     });
-    /* Voice-compare recording is a separate mic pass — off while a scored
-       attempt is running (two mic consumers starve the recognizer). */
-    list.querySelectorAll('.sp-voice').forEach(function (b) { b.disabled = !!active; });
   }
 
   let speakingI = -1;
@@ -724,112 +719,39 @@ async function wireShadowingPractice(body, m) {
     catch (e) { stopSpeaking(); }
   }
 
-  /* Record-and-compare (2026-12-05, Alireza's order): a separate MediaRecorder
-     pass so learners can hear their OWN voice next to the studio original.
-     Deliberately NOT simultaneous with the scored recognizer — on Android
-     Chrome two mic consumers starve the recognizer (see the note on
-     wireShadowingPractice). Clips live in memory on this device only;
-     nothing is uploaded or stored. First recording of the day earns 5 XP
-     (awardPoints ref = the date, so the scores upsert keeps it once/day). */
+  /* Own-voice playback (2026-12-05): the scored recording itself — the
+     MediaRecorder clip that gets transcribed — is kept in memory so the
+     learner can play their own take next to the studio original. One
+     recording, no second read. The audio never leaves the device; only
+     the transcript goes to the scoring service. */
   const myVoice = {}; /* sentence index -> object URL */
-  let voiceRec = null; /* {i, stream, rec, chunks, timerId, left} */
-  let voicePlayEl = null;
-  function stopVoicePlay() {
-    try { if (voicePlayEl) { voicePlayEl.pause(); voicePlayEl.src = ''; voicePlayEl = null; } } catch (e) {}
-    list.querySelectorAll('.sp-voice-play.playing').forEach(function (b) { b.classList.remove('playing'); });
+  let cmpPlayEl = null;
+  function stopCmpPlay() {
+    try { if (cmpPlayEl) { cmpPlayEl.pause(); cmpPlayEl.src = ''; cmpPlayEl = null; } } catch (e) {}
+    list.querySelectorAll('.sp-cmp-mine.playing').forEach(function (b) { b.classList.remove('playing'); });
   }
-  function renderVoiceBar(i) {
-    const row = list.querySelector('.sp-sent[data-i="' + i + '"]');
-    if (!row) return;
-    const bar = row.querySelector('.sp-voice-bar');
-    if (!bar) return;
-    if (!myVoice[i]) { bar.innerHTML = ''; return; }
-    bar.innerHTML = '<span class="sp-voice-label">🎙️ Your voice:</span>' +
-      '<button class="sp-voice-play" data-i="' + i + '">▶ Play mine</button>' +
-      '<button class="sp-voice-orig" data-i="' + i + '">🔊 Original</button>';
+  function setVoiceUrl(i, url) {
+    if (myVoice[i]) { try { URL.revokeObjectURL(myVoice[i]); } catch (e) {} }
+    myVoice[i] = url;
   }
-  function setVoiceUI() {
-    list.querySelectorAll('.sp-voice').forEach(function (b) {
-      const isRec = !!voiceRec && +b.getAttribute('data-i') === voiceRec.i;
-      b.classList.toggle('recording', isRec);
-      b.disabled = !!active || (!!voiceRec && !isRec);
-    });
-    if (voiceRec) list.querySelectorAll('.sp-mic,.sp-play').forEach(function (b) { b.disabled = true; });
+  function cmpBarHTML(i) {
+    if (!myVoice[i]) return '';
+    return '<div class="sp-cmp-bar"><span class="sp-cmp-label">\u{1F399}\u{FE0F} Your voice:</span>' +
+      '<button class="sp-cmp-mine" data-i="' + i + '">\u25B6 Play mine</button>' +
+      '<button class="sp-cmp-orig" data-i="' + i + '">\u{1F50A} Original</button></div>';
   }
-  function finishVoice() {
-    const v = voiceRec; if (!v) return;
-    voiceRec = null;
-    if (v.timerId) clearInterval(v.timerId);
-    try { if (v.stream) v.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
-    const row = list.querySelector('.sp-sent[data-i="' + v.i + '"]');
-    if (row) row.querySelector('.sp-sent-live').classList.add('hidden');
-    if (v.chunks.length) {
-      if (myVoice[v.i]) { try { URL.revokeObjectURL(myVoice[v.i]); } catch (e) {} }
-      const blob = new Blob(v.chunks, { type: (v.rec && v.rec.mimeType) || 'audio/mp4' });
-      myVoice[v.i] = URL.createObjectURL(blob);
-      renderVoiceBar(v.i);
-      trackEvent('voice_compare', { sentence: v.i + 1, date: m.date || null });
-      try { awardPoints('voice_compare', 5, todayStr()); } catch (e) {}
-    }
-    setMicUI(); setVoiceUI();
-  }
-  function stopVoiceRec() {
-    const v = voiceRec; if (!v) return;
-    if (v.rec && v.rec.state !== 'inactive') {
-      v.rec.onstop = function () { finishVoice(); };
-      try { v.rec.stop(); } catch (e) { finishVoice(); }
-    } else finishVoice();
-  }
-  function startVoice(i) {
-    if (active || voiceRec) return;
-    stopSpeaking(); stopVoicePlay();
-    const row = list.querySelector('.sp-sent[data-i="' + i + '"]');
-    const md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia || typeof window.MediaRecorder === 'undefined') {
-      if (row) row.querySelector('.sp-voice-bar').innerHTML =
-        '<div class="empty">🎙️ Voice recording is not available on this device.</div>';
-      return;
-    }
-    md.getUserMedia({ audio: true }).then(function (stream) {
-      if (active) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
-      let rec;
-      try { rec = new MediaRecorder(stream); }
-      catch (e) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e2) {} return; }
-      const v = { i: i, stream: stream, rec: rec, chunks: [], timerId: null, left: MAXS };
-      voiceRec = v;
-      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) v.chunks.push(ev.data); };
-      try { rec.start(250); }
-      catch (e) { voiceRec = null; try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e2) {} return; }
-      if (!row) { stopVoiceRec(); return; }
-      const live = row.querySelector('.sp-sent-live');
-      const liveText = row.querySelector('.sp-sent-live-text');
-      const count = row.querySelector('.sp-sent-count');
-      live.classList.remove('hidden');
-      liveText.textContent = '🎙️ Recording your voice… tap 🎙️ again to stop.';
-      count.textContent = '0:' + String(MAXS).padStart(2, '0');
-      setVoiceUI();
-      v.timerId = setInterval(function () {
-        if (voiceRec !== v) return;
-        v.left--;
-        count.textContent = '0:' + String(Math.max(v.left, 0)).padStart(2, '0');
-        if (v.left <= 0) stopVoiceRec();
-      }, 1000);
-    }).catch(function () {
-      if (row) row.querySelector('.sp-voice-bar').innerHTML =
-        '<div class="empty">🎙️ Microphone blocked — allow microphone access and try again.</div>';
-    });
-  }
-  function playVoice(i) {
+  function playMine(i) {
     if (!myVoice[i]) return;
-    stopSpeaking(); stopVoicePlay();
-    const btn = list.querySelector('.sp-voice-play[data-i="' + i + '"]');
+    stopSpeaking(); stopCmpPlay();
+    const btn = list.querySelector('.sp-sent[data-i="' + i + '"] .sp-cmp-mine');
     try {
-      voicePlayEl = new Audio(myVoice[i]);
+      cmpPlayEl = new Audio(myVoice[i]);
       if (btn) btn.classList.add('playing');
-      voicePlayEl.onended = voicePlayEl.onerror = function () { stopVoicePlay(); };
-      const p = voicePlayEl.play();
-      if (p && p.catch) p.catch(function () { stopVoicePlay(); });
-    } catch (e) { stopVoicePlay(); }
+      cmpPlayEl.onended = cmpPlayEl.onerror = function () { stopCmpPlay(); };
+      const pr = cmpPlayEl.play();
+      if (pr && pr.catch) pr.catch(function () { stopCmpPlay(); });
+    } catch (e) { stopCmpPlay(); }
+    trackEvent('voice_compare_play', { sentence: i + 1, date: m.date || null });
   }
 
   function speakWord(w) {
@@ -975,6 +897,7 @@ async function wireShadowingPractice(body, m) {
     if (a.timerId) clearInterval(a.timerId);
     try { if (a.stream) a.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     const blob = new Blob(a.chunks, { type: (a.rec && a.rec.mimeType) || 'audio/mp4' });
+    setVoiceUrl(a.i, URL.createObjectURL(blob));
     a.resBox.innerHTML = '<div class="sp-analyzing"><span class="sp-pulse"></span> 🔍 Transcribing…</div>';
     let text = '', err = '';
     try {
@@ -994,7 +917,7 @@ async function wireShadowingPractice(body, m) {
       return;
     }
     /* Same pipeline as the live path: collapse repeats, analyze, score, persist. */
-    await finishAttempt(a.i, spCollapseRepeats(text.trim()), a.resBox, '');
+    await finishAttempt(a.i, spCollapseRepeats(text.trim()), a.resBox, '', true);
   }
 
   async function stopActive(silent) {
@@ -1034,7 +957,7 @@ async function wireShadowingPractice(body, m) {
     await finishAttempt(a.i, spCollapseRepeats(said), a.resBox, a.lastError);
   }
 
-  async function finishAttempt(i, said, resBox, lastError) {
+  async function finishAttempt(i, said, resBox, lastError, hasVoice) {
     try {
       if (!said) {
         resBox.innerHTML = '<div class="empty">🎤 We didn\'t catch any words' +
@@ -1074,6 +997,7 @@ async function wireShadowingPractice(body, m) {
         }
       }
       resBox.innerHTML = spSentResultHTML(a, said, awarded ? pts : 0);
+      if (hasVoice) resBox.insertAdjacentHTML('beforeend', cmpBarHTML(i));
       resBox.querySelectorAll('.sp-hear').forEach(function (b) {
         b.addEventListener('click', function () { speakWord(b.getAttribute('data-w')); });
       });
@@ -1109,18 +1033,11 @@ async function wireShadowingPractice(body, m) {
     const spSave = ev.target.closest('.sp-save');
     if (spSave) { toggleSaveSpSentence(m, sentences, +spSave.getAttribute('data-i')); return; }
     const play = ev.target.closest('.sp-play');
-    if (play && !play.disabled) { playSentence(+play.getAttribute('data-i')); return; }
-    const vPlay = ev.target.closest('.sp-voice-play');
-    if (vPlay) { playVoice(+vPlay.getAttribute('data-i')); return; }
-    const vOrig = ev.target.closest('.sp-voice-orig');
-    if (vOrig && !active && !voiceRec) { playSentence(+vOrig.getAttribute('data-i')); return; }
-    const voice = ev.target.closest('.sp-voice');
-    if (voice && !voice.disabled) {
-      const vi = +voice.getAttribute('data-i');
-      if (voiceRec && voiceRec.i === vi) stopVoiceRec();
-      else startVoice(vi);
-      return;
-    }
+    if (play && !play.disabled) { stopCmpPlay(); playSentence(+play.getAttribute('data-i')); return; }
+    const cMine = ev.target.closest('.sp-cmp-mine');
+    if (cMine) { playMine(+cMine.getAttribute('data-i')); return; }
+    const cOrig = ev.target.closest('.sp-cmp-orig');
+    if (cOrig && !active) { stopCmpPlay(); playSentence(+cOrig.getAttribute('data-i')); return; }
     const mic = ev.target.closest('.sp-mic');
     if (!mic || mic.disabled) return;
     const i = +mic.getAttribute('data-i');
