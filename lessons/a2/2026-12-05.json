@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-05",
+  "theme": "nature & environment",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "air pollution",
+      "pos": "noun",
+      "meaning": "harmful substances in the air",
+      "example": "Air pollution is a big problem in cities.",
+      "example_fa": "آلودگی هوا مشکل بزرگی در شهرهاست.",
+      "pronunciation": "AIR puh-LOO-shun",
+      "persian": "آلودگی هوا",
+      "photo": "media/a2/2026-12-05/photos/air-pollution.jpg",
+      "word_audio": "media/a2/2026-12-05/word-audio/air-pollution.mp3"
+    },
+    {
+      "word": "animal",
+      "pos": "noun",
+      "meaning": "A living thing that is not a plant.",
+      "example": "A dog is a friendly animal.",
+      "example_fa": "سگ حیوان مهربانی است.",
+      "pronunciation": "AN-uh-mul",
+      "persian": "حیوان",
+      "photo": "media/a2/2026-12-05/photos/animal.jpg",
+      "word_audio": "media/a2/2026-12-05/word-audio/animal.mp3"
+    },
+    {
+      "word": "ant",
+      "pos": "noun",
+      "meaning": "A small insect that lives in large groups.",
+      "example": "An ant carried a big crumb.",
+      "example_fa": "یک مورچه یک خرده نان بزرگ را حمل کرد.",
+      "pronunciation": "ANT",
+      "persian": "مورچه",
+      "photo": "media/a2/2026-12-05/photos/ant.jpg",
+      "word_audio": "media/a2/2026-12-05/word-audio/ant.mp3"
+    },
+    {
+      "word": "army",
+      "pos": "noun",
+      "meaning": "A large group of soldiers fighting for a country.",
+      "example": "My grandfather served in the army.",
+      "example_fa": "پدربزرگم در ارتش خدمت کرد.",
+      "pronunciation": "AR-mee",
+      "persian": "ارتش، سپاه",
+      "photo": "media/a2/2026-12-05/photos/army.jpg",
+      "word_audio": "media/a2/2026-12-05/word-audio/army.mp3"
+    },
+    {
+      "word": "atmosphere",
+      "pos": "noun",
+      "meaning": "The feeling or mood in a place.",
+      "example": "The restaurant had a lovely atmosphere.",
+      "example_fa": "رستوران فضای دلپذیری داشت.",
+      "pronunciation": "AT-mus-feer",
+      "persian": "جو، فضا",
+      "photo": "media/a2/2026-12-05/photos/atmosphere.jpg",
+      "word_audio": "media/a2/2026-12-05/word-audio/atmosphere.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-05/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Nature in the Park",
+    "audio": "media/a2/2026-12-05/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-05/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Ant, the Animal, and the Clean Park",
+    "audio": "media/a2/2026-12-05/shadowing.mp3",
+    "transcript": "media/a2/2026-12-05/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-05/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-05/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-05/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'air pollution' mean?",
+      "options": [
+        "The feeling or mood in a place.",
+        "harmful substances in the air",
+        "A living thing that is not a plant.",
+        "A small insect that lives in large groups."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'animal' mean?",
+      "options": [
+        "A small insect that lives in large groups.",
+        "A living thing that is not a plant.",
+        "A large group of soldiers fighting for a country.",
+        "harmful substances in the air"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'ant' mean?",
+      "options": [
+        "A small insect that lives in large groups.",
+        "A living thing that is not a plant.",
+        "A large group of soldiers fighting for a country.",
+        "harmful substances in the air"
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'army' mean?",
+      "options": [
+        "harmful substances in the air",
+        "A living thing that is not a plant.",
+        "A large group of soldiers fighting for a country.",
+        "The feeling or mood in a place."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'atmosphere' mean?",
+      "options": [
+        "The feeling or mood in a place.",
+        "harmful substances in the air",
+        "A living thing that is not a plant.",
+        "A large group of soldiers fighting for a country."
+      ],
+      "answer": 0
+    }
+  ]
+}

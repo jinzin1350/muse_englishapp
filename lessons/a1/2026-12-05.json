@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-05",
+  "theme": "health & body",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "hip",
+      "pos": "noun",
+      "meaning": "The part of your body above your leg.",
+      "example": "She put her hands on her hips.",
+      "example_fa": "او دست‌هایش را روی باسنش گذاشت.",
+      "pronunciation": "HIP",
+      "persian": "لگن، باسن",
+      "photo": "media/a1/2026-12-05/photos/hip.jpg",
+      "word_audio": "media/a1/2026-12-05/word-audio/hip.mp3"
+    },
+    {
+      "word": "How are you?",
+      "pos": "phrase",
+      "meaning": "A common greeting asking about someone's health or state.",
+      "example": "Hello, how are you today?",
+      "example_fa": "سلام، امروز حالت چطور است؟",
+      "pronunciation": "HOW ar YOO",
+      "persian": "حال شما چطور است؟",
+      "photo": "media/a1/2026-12-05/photos/how-are-you.jpg",
+      "word_audio": "media/a1/2026-12-05/word-audio/how-are-you.mp3"
+    },
+    {
+      "word": "How heavy are you?",
+      "pos": "phrase",
+      "meaning": "Used to ask about someone's weight.",
+      "example": "The doctor asked, \"How heavy are you?\"",
+      "example_fa": "دکتر پرسید: «وزنت چقدر است؟»",
+      "pronunciation": "HOW HEV-ee ar YOO",
+      "persian": "وزنت چقدر است؟",
+      "photo": "media/a1/2026-12-05/photos/how-heavy-are-you.jpg",
+      "word_audio": "media/a1/2026-12-05/word-audio/how-heavy-are-you.mp3"
+    },
+    {
+      "word": "How much do you weigh?",
+      "pos": "phrase",
+      "meaning": "Used to ask about someone's weight.",
+      "example": "The nurse asked, \"How much do you weigh?\"",
+      "example_fa": "پرستار پرسید: «وزنت چقدر است؟»",
+      "pronunciation": "HOW much doo yoo WAY",
+      "persian": "وزنت چقدر است؟",
+      "photo": "media/a1/2026-12-05/photos/how-much-do-you-weigh.jpg",
+      "word_audio": "media/a1/2026-12-05/word-audio/how-much-do-you-weigh.mp3"
+    },
+    {
+      "word": "How old is he?",
+      "pos": "phrase",
+      "meaning": "Used to ask about someone's age.",
+      "example": "How old is he? He is ten.",
+      "example_fa": "او چند سال دارد؟ او ده سال دارد.",
+      "pronunciation": "HOW ohld iz HEE",
+      "persian": "او چند سال دارد؟",
+      "photo": "media/a1/2026-12-05/photos/how-old-is-he.jpg",
+      "word_audio": "media/a1/2026-12-05/word-audio/how-old-is-he.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-05/pronunciation.mp3",
+  "podcast": null,
+  "shadowing": {
+    "title": "A Visit to the Doctor",
+    "audio": "media/a1/2026-12-05/shadowing.mp3",
+    "transcript": "media/a1/2026-12-05/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-05/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-05/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-05/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'hip' mean?",
+      "options": [
+        "A common greeting asking about someone's health or state.",
+        "The part of your body above your leg.",
+        "Used to ask about someone's age.",
+        "Used to ask about someone's weight."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'How are you?' mean?",
+      "options": [
+        "Used to ask about someone's weight.",
+        "Used to ask about someone's age.",
+        "A common greeting asking about someone's health or state.",
+        "The part of your body above your leg."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'How heavy are you?' mean?",
+      "options": [
+        "Used to ask about someone's weight.",
+        "A common greeting asking about someone's health or state.",
+        "The part of your body above your leg.",
+        "Used to ask about someone's age."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'How much do you weigh?' mean?",
+      "options": [
+        "The part of your body above your leg.",
+        "A common greeting asking about someone's health or state.",
+        "Used to ask about someone's weight.",
+        "Used to ask about someone's age."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'How old is he?' mean?",
+      "options": [
+        "The part of your body above your leg.",
+        "Used to ask about someone's weight.",
+        "A common greeting asking about someone's health or state.",
+        "Used to ask about someone's age."
+      ],
+      "answer": 3
+    }
+  ]
+}
