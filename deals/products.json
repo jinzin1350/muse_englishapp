@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "oral-b-pro-300-sensitive-clean",
+      "name_fa": "مسواک برقی اورال-بی Pro 300 سنسیتیو کلین سفید",
+      "name_en": "Oral-B Pro 300 Sensitive Clean Vitality Electric Toothbrush, White",
+      "price_cad": 19.97,
+      "regular_cad": null,
+      "discount_pct": null,
+      "added_fa": "شنبه، ۵ دسامبر ۲۰۲۶",
+      "image": "img/oral-b-pro-300-sensitive-clean.jpg",
+      "url": "https://www.amazon.ca/dp/B0B5B5LSNT?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "تمیزکنندگی بهتر از مسواک دستی، تایمر ۲ دقیقه‌ای و مناسب لثه حساس"
+    },
+    {
+      "id": "jbl-vibe-beam-2-white",
+      "name_fa": "ایربادز بی‌سیم نویزکنسلینگ جی‌بی‌ال Vibe Beam 2 سفید",
+      "name_en": "JBL Vibe Beam 2 True Wireless Noise Cancelling Earbuds, White",
+      "price_cad": 49.98,
+      "regular_cad": 99.98,
+      "discount_pct": 50,
+      "added_fa": "شنبه، ۵ دسامبر ۲۰۲۶",
+      "image": "img/jbl-vibe-beam-2-white.jpg",
+      "url": "https://www.amazon.ca/dp/B0DN4BG1RW?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "حذف نویز فعال، باتری ۴۰ ساعته و صدای بیس جی‌بی‌ال"
+    },
+    {
       "id": "samsung-galaxy-watch8-44mm-silver",
       "name_fa": "ساعت هوشمند سامسونگ Galaxy Watch8 نقره‌ای ۴۴ میلی‌متری",
       "name_en": "Samsung Galaxy Watch8 Smartwatch, 44mm, Silver, Bluetooth (CAD Version)",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "برس خودتمیزشونده برای موی حیوانات، فیلتر HEPA و بدنه جداشونده برای پله‌ها"
-    },
-    {
-      "id": "anker-soundcore-q20i-2026-12-02",
-      "name_fa": "هدفون نویزکنسلینگ انکر ساندکور Q20i",
-      "name_en": "soundcore by Anker Q20i Hybrid ANC Headphones",
-      "price_cad": 49.99,
-      "regular_cad": 99.99,
-      "discount_pct": 50,
-      "added_fa": "پنجشنبه، ۳ دسامبر ۲۰۲۶",
-      "image": "img/anker-soundcore-q20i-2026-12-02.jpg",
-      "url": "https://www.amazon.ca/dp/B0CQXMXJC5?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "نویزکنسلینگ هیبریدی و ۴۰ ساعت باتری؛ برای سفر و رفت‌وآمد روزانه"
-    },
-    {
-      "id": "philips-sonicare-diamondclean-9000-2026-12-02",
-      "name_fa": "مسواک برقی فیلیپس سونیکر دایموندکلین ۹۰۰۰",
-      "name_en": "Philips Sonicare DiamondClean 9000 Electric Toothbrush",
-      "price_cad": 124.95,
-      "regular_cad": 249.99,
-      "discount_pct": 50,
-      "added_fa": "پنجشنبه، ۳ دسامبر ۲۰۲۶",
-      "image": "img/philips-sonicare-diamondclean-9000-2026-12-02.jpg",
-      "url": "https://www.amazon.ca/dp/B0B5VQSC32?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "سنسور فشار و ۱۲ حالت مسواک‌زدن؛ نصف قیمت معمول"
     }
   ],
-  "updated_fa": "جمعه ۱۳ آذر"
+  "updated_fa": "شنبه ۱۴ آذر"
 }
