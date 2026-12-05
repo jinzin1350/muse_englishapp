@@ -9523,6 +9523,9 @@ function paintHome(v, mistakes, attempts) {
   // 1b — Previous lessons (days before today) → archive page
   html += prevLessonsHTML(lessons);
 
+  // 1c — Job tracks (nails / hair / makeup) live here, under the lesson
+  html += jobCardsHTML();
+
   // 0b2 — Grammar guides banner (smart: explore / continue / completed)
   const simple = homeSimpleMode();
   const catalogHTML =
@@ -9996,6 +9999,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
     dhPodcastHTML(today) +
     '<section class="dh-card dh-challenge">' + dhChallengeHTML() + '</section></div>';
   html += prevLessonsHTML(lessons);
+  html += jobCardsHTML();
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
   if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
@@ -15968,7 +15972,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612052012';
+var APP_VERSION = '202612052021';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17596,10 +17600,14 @@ function scnCardHTML(track, sub) {
 }
 function scenarioCardsHTML() {
   return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
-    scnCardHTML('nails', '100 real client conversations · with pro tips') +
-    scnCardHTML('hair', '100 real client conversations · with pro tips') +
-    scnCardHTML('makeup', '100 real client conversations · with pro tips') +
     scnCardHTML('general', 'Everyday conversations, step by step');
+}
+/* The three job tracks sit lower on Home — under Today's Lesson, after
+   Previous lessons (2026-12-05, Alireza's order). */
+function jobCardsHTML() {
+  return scnCardHTML('nails', '100 real client conversations · with pro tips') +
+    scnCardHTML('hair', '100 real client conversations · with pro tips') +
+    scnCardHTML('makeup', '100 real client conversations · with pro tips');
 }
 /* ---------------- word map (#/words): WordUp-style vocab study ----------------
    v2 (2026-11-07, Alireza's screenshots): dashboard (Words Uncovered /

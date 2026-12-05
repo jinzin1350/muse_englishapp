@@ -92,6 +92,9 @@ function paintHome(v, mistakes, attempts) {
   // 1b — Previous lessons (days before today) → archive page
   html += prevLessonsHTML(lessons);
 
+  // 1c — Job tracks (nails / hair / makeup) live here, under the lesson
+  html += jobCardsHTML();
+
   // 0b2 — Grammar guides banner (smart: explore / continue / completed)
   const simple = homeSimpleMode();
   const catalogHTML =
@@ -565,6 +568,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
     dhPodcastHTML(today) +
     '<section class="dh-card dh-challenge">' + dhChallengeHTML() + '</section></div>';
   html += prevLessonsHTML(lessons);
+  html += jobCardsHTML();
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
   if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
