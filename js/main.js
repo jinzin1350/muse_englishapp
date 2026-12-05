@@ -1360,7 +1360,8 @@ var PTS_LABELS = {
   shadowing_speaking: 'Speaking practice',
   summary_complete: 'Podcast summary',
   quest_daily: 'Daily quest',
-  chat_msg: 'Chat with a partner'
+  chat_msg: 'Chat with a partner',
+  voice_compare: 'Voice compare'
 };
 
 function ptsKey(kind) {
@@ -11280,7 +11281,8 @@ function shadowingTabHTML(m) {
   return '<div class="card plain sp-card"><h3 class="serif">🎤 Speaking practice</h3>' +
     '<p class="muted">Tap the play button to hear a sentence, then the mic button ' +
     'to record yourself reading it aloud (up to 15 seconds). ' +
-    'You get a score for each sentence — tap 🔊 on a red word to hear it.</p>' +
+    'You get a score for each sentence — tap 🔊 on a red word to hear it. ' +
+    'The 🎙️ button records your own voice so you can compare it with the original.</p>' +
     faToggleBtn(m) + '<div id="sp-sentences"></div></div>';
 }
 
@@ -11539,12 +11541,13 @@ async function wireShadowingPractice(body, m) {
       '<div class="sp-btns">' +
       '<button class="sp-play" data-i="' + i + '" aria-label="Play sentence ' + (i + 1) + '"><img src="/icons/sp-play.png" alt=""></button>' +
       '<button class="sp-mic" data-i="' + i + '" aria-label="Record sentence ' + (i + 1) + '"><img src="/icons/sp-rec.png" alt=""></button>' +
+      '<button class="sp-voice" data-i="' + i + '" aria-label="Record your voice for sentence ' + (i + 1) + '">🎙️</button>' +
       '<button class="save-word-btn sp-save" data-i="' + i + '" aria-label="Save sentence ' + (i + 1) + ' for review" title="Save for later practice"><img src="/icons/bookmark.png" alt=""></button>' +
       '</div></div>' +
       (faLines[i] && faLines[i].trim() ? '<div class="sp-sent-fa" dir="rtl">' + esc(faLines[i].trim()) + '</div>' : '') +
       '<div class="sp-sent-live hidden"><span class="sp-pulse"></span>' +
       '<span class="sp-sent-live-text" dir="auto"></span><span class="sp-sent-count"></span></div>' +
-      '<div class="sp-sent-result"></div></div>';
+      '<div class="sp-sent-result"></div><div class="sp-voice-bar"></div></div>';
   }).join('');
   refreshSpSaveButtons(m.date);
 
@@ -11562,6 +11565,9 @@ async function wireShadowingPractice(body, m) {
       b.disabled = !!active;
       if (active) b.classList.remove('speaking');
     });
+    /* Voice-compare recording is a separate mic pass — off while a scored
+       attempt is running (two mic consumers starve the recognizer). */
+    list.querySelectorAll('.sp-voice').forEach(function (b) { b.disabled = !!active; });
   }
 
   let speakingI = -1;
@@ -11604,6 +11610,114 @@ async function wireShadowingPractice(body, m) {
     u.onend = u.onerror = function () { if (speakingI === i) stopSpeaking(); };
     try { speechSynthesis.speak(u); }
     catch (e) { stopSpeaking(); }
+  }
+
+  /* Record-and-compare (2026-12-05, Alireza's order): a separate MediaRecorder
+     pass so learners can hear their OWN voice next to the studio original.
+     Deliberately NOT simultaneous with the scored recognizer — on Android
+     Chrome two mic consumers starve the recognizer (see the note on
+     wireShadowingPractice). Clips live in memory on this device only;
+     nothing is uploaded or stored. First recording of the day earns 5 XP
+     (awardPoints ref = the date, so the scores upsert keeps it once/day). */
+  const myVoice = {}; /* sentence index -> object URL */
+  let voiceRec = null; /* {i, stream, rec, chunks, timerId, left} */
+  let voicePlayEl = null;
+  function stopVoicePlay() {
+    try { if (voicePlayEl) { voicePlayEl.pause(); voicePlayEl.src = ''; voicePlayEl = null; } } catch (e) {}
+    list.querySelectorAll('.sp-voice-play.playing').forEach(function (b) { b.classList.remove('playing'); });
+  }
+  function renderVoiceBar(i) {
+    const row = list.querySelector('.sp-sent[data-i="' + i + '"]');
+    if (!row) return;
+    const bar = row.querySelector('.sp-voice-bar');
+    if (!bar) return;
+    if (!myVoice[i]) { bar.innerHTML = ''; return; }
+    bar.innerHTML = '<span class="sp-voice-label">🎙️ Your voice:</span>' +
+      '<button class="sp-voice-play" data-i="' + i + '">▶ Play mine</button>' +
+      '<button class="sp-voice-orig" data-i="' + i + '">🔊 Original</button>';
+  }
+  function setVoiceUI() {
+    list.querySelectorAll('.sp-voice').forEach(function (b) {
+      const isRec = !!voiceRec && +b.getAttribute('data-i') === voiceRec.i;
+      b.classList.toggle('recording', isRec);
+      b.disabled = !!active || (!!voiceRec && !isRec);
+    });
+    if (voiceRec) list.querySelectorAll('.sp-mic,.sp-play').forEach(function (b) { b.disabled = true; });
+  }
+  function finishVoice() {
+    const v = voiceRec; if (!v) return;
+    voiceRec = null;
+    if (v.timerId) clearInterval(v.timerId);
+    try { if (v.stream) v.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    const row = list.querySelector('.sp-sent[data-i="' + v.i + '"]');
+    if (row) row.querySelector('.sp-sent-live').classList.add('hidden');
+    if (v.chunks.length) {
+      if (myVoice[v.i]) { try { URL.revokeObjectURL(myVoice[v.i]); } catch (e) {} }
+      const blob = new Blob(v.chunks, { type: (v.rec && v.rec.mimeType) || 'audio/mp4' });
+      myVoice[v.i] = URL.createObjectURL(blob);
+      renderVoiceBar(v.i);
+      trackEvent('voice_compare', { sentence: v.i + 1, date: m.date || null });
+      try { awardPoints('voice_compare', 5, todayStr()); } catch (e) {}
+    }
+    setMicUI(); setVoiceUI();
+  }
+  function stopVoiceRec() {
+    const v = voiceRec; if (!v) return;
+    if (v.rec && v.rec.state !== 'inactive') {
+      v.rec.onstop = function () { finishVoice(); };
+      try { v.rec.stop(); } catch (e) { finishVoice(); }
+    } else finishVoice();
+  }
+  function startVoice(i) {
+    if (active || voiceRec) return;
+    stopSpeaking(); stopVoicePlay();
+    const row = list.querySelector('.sp-sent[data-i="' + i + '"]');
+    const md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia || typeof window.MediaRecorder === 'undefined') {
+      if (row) row.querySelector('.sp-voice-bar').innerHTML =
+        '<div class="empty">🎙️ Voice recording is not available on this device.</div>';
+      return;
+    }
+    md.getUserMedia({ audio: true }).then(function (stream) {
+      if (active) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} return; }
+      let rec;
+      try { rec = new MediaRecorder(stream); }
+      catch (e) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e2) {} return; }
+      const v = { i: i, stream: stream, rec: rec, chunks: [], timerId: null, left: MAXS };
+      voiceRec = v;
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) v.chunks.push(ev.data); };
+      try { rec.start(250); }
+      catch (e) { voiceRec = null; try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e2) {} return; }
+      if (!row) { stopVoiceRec(); return; }
+      const live = row.querySelector('.sp-sent-live');
+      const liveText = row.querySelector('.sp-sent-live-text');
+      const count = row.querySelector('.sp-sent-count');
+      live.classList.remove('hidden');
+      liveText.textContent = '🎙️ Recording your voice… tap 🎙️ again to stop.';
+      count.textContent = '0:' + String(MAXS).padStart(2, '0');
+      setVoiceUI();
+      v.timerId = setInterval(function () {
+        if (voiceRec !== v) return;
+        v.left--;
+        count.textContent = '0:' + String(Math.max(v.left, 0)).padStart(2, '0');
+        if (v.left <= 0) stopVoiceRec();
+      }, 1000);
+    }).catch(function () {
+      if (row) row.querySelector('.sp-voice-bar').innerHTML =
+        '<div class="empty">🎙️ Microphone blocked — allow microphone access and try again.</div>';
+    });
+  }
+  function playVoice(i) {
+    if (!myVoice[i]) return;
+    stopSpeaking(); stopVoicePlay();
+    const btn = list.querySelector('.sp-voice-play[data-i="' + i + '"]');
+    try {
+      voicePlayEl = new Audio(myVoice[i]);
+      if (btn) btn.classList.add('playing');
+      voicePlayEl.onended = voicePlayEl.onerror = function () { stopVoicePlay(); };
+      const p = voicePlayEl.play();
+      if (p && p.catch) p.catch(function () { stopVoicePlay(); });
+    } catch (e) { stopVoicePlay(); }
   }
 
   function speakWord(w) {
@@ -11884,6 +11998,17 @@ async function wireShadowingPractice(body, m) {
     if (spSave) { toggleSaveSpSentence(m, sentences, +spSave.getAttribute('data-i')); return; }
     const play = ev.target.closest('.sp-play');
     if (play && !play.disabled) { playSentence(+play.getAttribute('data-i')); return; }
+    const vPlay = ev.target.closest('.sp-voice-play');
+    if (vPlay) { playVoice(+vPlay.getAttribute('data-i')); return; }
+    const vOrig = ev.target.closest('.sp-voice-orig');
+    if (vOrig && !active && !voiceRec) { playSentence(+vOrig.getAttribute('data-i')); return; }
+    const voice = ev.target.closest('.sp-voice');
+    if (voice && !voice.disabled) {
+      const vi = +voice.getAttribute('data-i');
+      if (voiceRec && voiceRec.i === vi) stopVoiceRec();
+      else startVoice(vi);
+      return;
+    }
     const mic = ev.target.closest('.sp-mic');
     if (!mic || mic.disabled) return;
     const i = +mic.getAttribute('data-i');
@@ -15679,7 +15804,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612031704';
+var APP_VERSION = '202612051537';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

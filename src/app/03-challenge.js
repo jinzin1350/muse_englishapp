@@ -58,7 +58,8 @@ var PTS_LABELS = {
   shadowing_speaking: 'Speaking practice',
   summary_complete: 'Podcast summary',
   quest_daily: 'Daily quest',
-  chat_msg: 'Chat with a partner'
+  chat_msg: 'Chat with a partner',
+  voice_compare: 'Voice compare'
 };
 
 function ptsKey(kind) {
