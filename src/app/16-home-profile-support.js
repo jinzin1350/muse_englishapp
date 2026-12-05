@@ -16,6 +16,42 @@ function maybeReloadLessons(v) {
   }).catch(function () {});
 }
 
+/* Simple Home for A1/A2 (2026-12-05, Alireza's call): beginners get
+   "today only" — lesson, quests, scenarios, today's-words review — and
+   the whole catalog (IELTS, word bank/map, tricky bits, due counters,
+   libraries) moves into a collapsed «More» block at the bottom of Home
+   instead of shouting from the first screen. B1+ keep the full Home. */
+function homeSimpleMode() {
+  const lv = normalizeLevel(state.user && state.user.level);
+  return lv === 'a1' || lv === 'a2';
+}
+function todayWordsCardHTML(today) {
+  if (!today || today.review) return '';
+  const n = (today.words || []).length;
+  if (!n) return '';
+  return '<a class="hwc hm-today-words" href="#/lesson/' + esc(today.date) + '/words">' +
+    '<span class="hwc-ico" aria-hidden="true">📖</span>' +
+    '<span class="hwc-txt"><b>Review today\u2019s words</b>' +
+    '<span>' + n + ' words · from today\u2019s lesson</span></span>' +
+    '<span class="hwc-go" aria-hidden="true">›</span></a>';
+}
+function homeMoreOpenHTML() {
+  return '<button class="hm-more-btn" id="home-more-btn" aria-expanded="false">More <span class="hm-more-arrow">⌄</span></button>' +
+    '<div id="home-more" hidden>';
+}
+function wireHomeMore() {
+  const mb = document.getElementById('home-more-btn');
+  if (!mb) return;
+  mb.addEventListener('click', function () {
+    const box = document.getElementById('home-more');
+    if (!box) return;
+    const open = box.hidden;
+    box.hidden = !open;
+    mb.setAttribute('aria-expanded', String(open));
+    mb.firstChild.textContent = open ? 'Less ' : 'More ';
+  });
+}
+
 /* ---------------- Mobile Home v2 (2026-10-19 redesign) ---------------- */
 function paintHome(v, mistakes, attempts) {
   if (isDesktop()) { paintHomeDesktop(v, mistakes, attempts); return; }
@@ -57,28 +93,31 @@ function paintHome(v, mistakes, attempts) {
   html += prevLessonsHTML(lessons);
 
   // 0b2 — Grammar guides banner (smart: explore / continue / completed)
-  html += '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>'; /* podcast & shadowing library: 18c-library.js, Claude */
-  html += '<div id="home-review-wrap"></div><div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>';
+  const simple = homeSimpleMode();
+  const catalogHTML =
+    '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>' + /* podcast & shadowing library: 18c-library.js, Claude */
+    '<div id="home-review-wrap"></div><div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>' +
+    '<div id="home-ielts-wrap"></div>' +
+    '<div id="home-vocab-wrap"></div>' +
+    '<div id="home-words-wrap"></div>' +
+    '<div id="home-sentence-wrap"></div>';
+  if (!simple) html += catalogHTML;
   html += '<div id="home-grammar-wrap"></div>';
-  html += '<div id="home-ielts-wrap"></div>';
-  html += '<div id="home-vocab-wrap"></div>';
-  html += '<div id="home-words-wrap"></div>';
-  html += '<div id="home-sentence-wrap"></div>';
 
   // 0c — Homework from teacher (filled async; empty when none pending)
   html += '<div id="home-hw-wrap"></div>';
 
   // 2 — Review (mistakes) — 2026-10-20 mockup redesign (hml-*)
   const todayMistakes = today ? mistakes.filter(function (x) { return x.date === today.date; }) : [];
-  html += '<div class="hml-head"><h2>Review</h2>' +
+  let reviewHTML = '<div class="hml-head"><h2>Review</h2>' +
     (mistakes.length ? '<a class="hml-viewall" href="#/review">View all ›</a>' : '') + '</div>';
   if (!mistakes.length) {
-    html += '<div class="card plain"><p class="muted" style="margin:0">Nothing to review yet — wrong answers will appear here so you can practice them again.</p></div>';
+    reviewHTML += '<div class="card plain"><p class="muted" style="margin:0">Nothing to review yet — wrong answers will appear here so you can practice them again.</p></div>';
   } else {
     const reviewAction = todayMistakes.length
       ? 'data-action="review-today" data-date="' + esc(today.date) + '"'
       : 'data-action="practice-again"';
-    html += '<button class="hml-rev" ' + reviewAction + ' aria-label="Review your mistakes">' +
+    reviewHTML += '<button class="hml-rev" ' + reviewAction + ' aria-label="Review your mistakes">' +
       '<img class="hml-rev-flame" src="/media/home/mascot-read-book.png" alt="" loading="lazy">' +
       '<span class="hml-rev-main">' +
         '<span class="hml-rev-num"><b>' + mistakes.length + '</b>to review</span>' +
@@ -87,6 +126,14 @@ function paintHome(v, mistakes, attempts) {
       '</span>' +
       '<img class="hml-rev-check" src="/media/home/ico-checkcard.png" alt="" loading="lazy">' +
     '</button>';
+  }
+  if (simple) {
+    /* Beginners see a small, finishable review: today's words only. The
+       full mistakes banner waits under «More». */
+    html += '<div class="hml-head"><h2>Review</h2></div>' + (todayWordsCardHTML(today) ||
+      '<div class="card plain"><p class="muted" style="margin:0">Nothing to review yet — finish today\u2019s lesson first.</p></div>');
+  } else {
+    html += reviewHTML;
   }
 
   // 3 — Progress — 2026-10-20 mockup redesign (hml-*)
@@ -124,10 +171,14 @@ function paintHome(v, mistakes, attempts) {
       '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button></div>';
   }
 
+  // Simple mode: the catalog + the full mistakes banner live under «More».
+  if (simple) html += homeMoreOpenHTML() + catalogHTML + reviewHTML + '</div>';
+
   // 5 — Support banner (very bottom of Home, Alireza's order 2026-11-10)
   html += supportBannerHTML();
 
   v.innerHTML = html;
+  wireHomeMore();
   paintReviewDue(); paintGrammarBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
   paintVocabBanner();
   paintWordsBanner();
@@ -496,21 +547,25 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += installBannerHTML();
   html += wordCounterHTML();
   html += scenarioCardsHTML();
+  const simpleD = homeSimpleMode();
+  const catalogHTMLD =
+    '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>' + /* podcast & shadowing library: 18c-library.js, Claude */
+    '<div id="home-review-wrap"></div><div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>' +
+    '<div id="home-ielts-wrap"></div>' +
+    '<div id="home-vocab-wrap"></div>' +
+    '<div id="home-words-wrap"></div>' +
+    '<div id="home-sentence-wrap"></div>';
   html += '<div class="dh-grid">' + dhQuestsHTML() +
-    '<div class="dh-col">' + dhLessonHTML(today) + dhMistakesHTML(mistakes) + '</div></div>';
-  html += '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>'; /* podcast & shadowing library: 18c-library.js, Claude */
-  html += '<div id="home-review-wrap"></div><div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>';
+    '<div class="dh-col">' + dhLessonHTML(today) + (simpleD ? '' : dhMistakesHTML(mistakes)) + '</div></div>';
+  if (!simpleD) html += catalogHTMLD;
   html += '<div id="home-grammar-wrap"></div>';
-  html += '<div id="home-ielts-wrap"></div>';
-  html += '<div id="home-vocab-wrap"></div>';
-  html += '<div id="home-words-wrap"></div>';
-  html += '<div id="home-sentence-wrap"></div>';
   html += '<div id="home-hw-wrap"></div>';
   html += '<div class="dh-grid3">' +
     '<section class="dh-card" id="dh-progress">' + dhProgressHTML({}) + '</section>' +
     dhPodcastHTML(today) +
     '<section class="dh-card dh-challenge">' + dhChallengeHTML() + '</section></div>';
   html += prevLessonsHTML(lessons);
+  if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
   if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
       '<p class="muted">You\u2019re on a roll — get a short notification when each new lesson is ready.</p>' +
@@ -520,6 +575,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '</div>';
   html += supportBannerHTML();
   v.innerHTML = html;
+  wireHomeMore();
   wireDhPlayer();
   refreshDhProgress();
   paintReviewDue(); paintGrammarBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();

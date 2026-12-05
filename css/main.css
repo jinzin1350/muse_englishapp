@@ -2723,6 +2723,14 @@ body.duo-playing{padding-bottom:0!important;}
 .hwc-bar-row .hwc-bar{flex:1;margin-top:0;height:9px}
 .hwc-count{font-weight:800;color:#5a4a33;font-size:.86rem;font-variant-numeric:tabular-nums;flex:none}
 .scn-card .hwc-ico{font-size:38px}
+/* Simple Home (A1/A2): «More» expander + today's-words review card */
+.hm-more-btn{width:100%;margin:.7rem 0 0;padding:.8rem;border-radius:14px;cursor:pointer;
+  border:1.5px dashed rgba(217,123,43,.5);background:#fff8ec;color:#b35c1e;
+  font:inherit;font-weight:800}
+.hm-more-arrow{display:inline-block;transition:transform .2s}
+.hm-more-btn[aria-expanded="true"] .hm-more-arrow{transform:rotate(180deg)}
+#home-more{margin-top:.6rem}
+.hm-today-words{margin:.2rem 0 .6rem}
 .wm-row{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;margin-bottom:.5rem;
   background:#fff;border:1px solid #eee2cd;border-radius:14px}
 .wm-row.wm-done{background:#fff8ec;border-color:rgba(217,123,43,.45)}
