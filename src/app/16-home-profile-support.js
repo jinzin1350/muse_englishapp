@@ -27,9 +27,17 @@ function paintHome(v, mistakes, attempts) {
 
   // 0b — Streak banner (mockup v5): mascot artwork bg, painted with local
   // data first, then refreshed with cloud state by refreshHomeStreak().
-  html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
-  html += installBannerHTML();
-  html += wordCounterHTML();
+  // Mobile (2026-12-05, Alireza): streak + word counter merged into ONE
+  // compact box so the scenario cards and Today's Lesson sit higher.
+  if (typeof isDesktop === 'function' && isDesktop()) {
+    html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
+    html += installBannerHTML();
+    html += wordCounterHTML();
+  } else {
+    html += '<div class="hm-topbox"><div id="home-streak-wrap">' + streakRowCompactHTML(getStreakLocal()) + '</div>' +
+      '<div class="hm-top-div"></div>' + wordCounterHTML(true) + '</div>';
+    html += installBannerHTML();
+  }
   html += scenarioCardsHTML();
 
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak

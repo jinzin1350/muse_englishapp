@@ -95,6 +95,26 @@ function streakBannerHTML(st, dates) {
   '</a>';
 }
 
+/* Compact streak row for the merged home top box (2026-12-05, Alireza:
+   streak + word counter in ONE box so the Uber/real-life cards and
+   Today's Lesson move up). Same strings as streakBannerHTML so fa-ui
+   labels apply unchanged. */
+function streakRowCompactHTML(st) {
+  st = st || {};
+  const n = st.current_streak || 0;
+  const sub = n > 0 ? 'Keep going! Learn a little every day ❤️' : 'Finish a lesson to ignite it 🔥';
+  const numline = '<b>' + n + '</b> ' + (n === 1 ? 'day!' : 'days!');
+  return '<a class="hm-top-streak" href="#/scores"' + (_faOn ? '' : ' dir=\'ltr\' lang=\'en\'') + ' aria-label="View your progress">' +
+    '<span class="hm-top-mascot"><img src="/media/home/streak-mascot.webp" alt=""></span>' +
+    '<span class="hm-top-txt">' +
+      '<span class="hm-top-line"><span class="hm-top-kicker">Your streak is</span>' +
+      '<span class="hm-top-num">' + numline + '</span></span>' +
+      '<span class="hm-top-sub">' + sub + '</span>' +
+    '</span>' +
+    '<span class="hm-top-go" aria-hidden="true">›</span>' +
+  '</a>';
+}
+
 function lessonBannerHTML(m) {
   const p = getDayProgress(m.date);
   const done = dayDoneCount(m.date);

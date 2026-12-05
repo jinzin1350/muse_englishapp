@@ -2685,6 +2685,27 @@ body.duo-playing{padding-bottom:0!important;}
 .hwc-bar{display:block;height:8px;border-radius:99px;background:#f3e3c8;overflow:hidden;margin-top:4px}
 .hwc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5a623,#f26430)}
 .hwc-go{font-size:22px;color:#c8a165;flex:none}
+/* Merged home top box: streak row + word counter in ONE compact card
+   (2026-12-05, Alireza — less vertical space on mobile Home) */
+.hm-topbox{background:linear-gradient(180deg,#fffaf0,#fff6e8);border:1.5px solid rgba(217,123,43,.35);
+  border-radius:20px;padding:.6rem .8rem .65rem;margin:.2rem 0 .6rem;
+  box-shadow:0 2px 10px rgba(101,74,33,.06)}
+.hm-top-streak{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit}
+.hm-top-mascot{flex:none;width:48px;height:48px;border-radius:14px;overflow:hidden;background:#ffe9c9}
+.hm-top-mascot img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-top-txt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.hm-top-line{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.hm-top-kicker{font-size:.82rem;font-weight:700;color:#8a6d3b}
+.hm-top-num{font-size:1.25rem;font-weight:800;color:#f26430;line-height:1.1}
+.hm-top-num b{font-size:1.5rem}
+.hm-top-sub{font-size:.8rem;color:#7a6a52}
+.hm-top-go{font-size:22px;color:#c8a165;flex:none}
+.hm-top-div{height:1px;background:#f0e0c2;margin:.55rem 0 .45rem}
+.hwc-compact{margin:0;padding:.05rem 0 0;border:none;background:transparent;border-radius:0}
+.hwc-compact .hwc-ico{font-size:22px}
+.hwc-compact .hwc-txt b{font-size:.95rem}
+.hwc-compact .hwc-txt span{font-size:.8rem}
+.hwc-compact .hwc-bar{height:7px}
 .wm-row{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;margin-bottom:.5rem;
   background:#fff;border:1px solid #eee2cd;border-radius:14px}
 .wm-row.wm-done{background:#fff8ec;border-color:rgba(217,123,43,.45)}

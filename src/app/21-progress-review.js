@@ -89,7 +89,7 @@ function checkWordMilestones() {
   }
   return n;
 }
-function wordCounterHTML() {
+function wordCounterHTML(compact) {
   const n = checkWordMilestones();
   let next = 0, prev = 0;
   for (let i = 0; i < WORD_MILESTONES.length; i++) {
@@ -108,7 +108,7 @@ function wordCounterHTML() {
       '<span class="hwc-bar"><i style="width:' + pct + '%"></i></span></span>' +
       '<span class="hwc-go" aria-hidden="true">›</span>';
   }
-  return '<a class="hwc" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';
+  return '<a class="hwc' + (compact ? ' hwc-compact' : '') + '" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';
 }
 async function loadWordMilestones() {
   const host = document.getElementById('word-milestones');

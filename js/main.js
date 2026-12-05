@@ -6068,6 +6068,26 @@ function streakBannerHTML(st, dates) {
   '</a>';
 }
 
+/* Compact streak row for the merged home top box (2026-12-05, Alireza:
+   streak + word counter in ONE box so the Uber/real-life cards and
+   Today's Lesson move up). Same strings as streakBannerHTML so fa-ui
+   labels apply unchanged. */
+function streakRowCompactHTML(st) {
+  st = st || {};
+  const n = st.current_streak || 0;
+  const sub = n > 0 ? 'Keep going! Learn a little every day ❤️' : 'Finish a lesson to ignite it 🔥';
+  const numline = '<b>' + n + '</b> ' + (n === 1 ? 'day!' : 'days!');
+  return '<a class="hm-top-streak" href="#/scores"' + (_faOn ? '' : ' dir=\'ltr\' lang=\'en\'') + ' aria-label="View your progress">' +
+    '<span class="hm-top-mascot"><img src="/media/home/streak-mascot.webp" alt=""></span>' +
+    '<span class="hm-top-txt">' +
+      '<span class="hm-top-line"><span class="hm-top-kicker">Your streak is</span>' +
+      '<span class="hm-top-num">' + numline + '</span></span>' +
+      '<span class="hm-top-sub">' + sub + '</span>' +
+    '</span>' +
+    '<span class="hm-top-go" aria-hidden="true">›</span>' +
+  '</a>';
+}
+
 function lessonBannerHTML(m) {
   const p = getDayProgress(m.date);
   const done = dayDoneCount(m.date);
@@ -9434,9 +9454,17 @@ function paintHome(v, mistakes, attempts) {
 
   // 0b — Streak banner (mockup v5): mascot artwork bg, painted with local
   // data first, then refreshed with cloud state by refreshHomeStreak().
-  html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
-  html += installBannerHTML();
-  html += wordCounterHTML();
+  // Mobile (2026-12-05, Alireza): streak + word counter merged into ONE
+  // compact box so the scenario cards and Today's Lesson sit higher.
+  if (typeof isDesktop === 'function' && isDesktop()) {
+    html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
+    html += installBannerHTML();
+    html += wordCounterHTML();
+  } else {
+    html += '<div class="hm-topbox"><div id="home-streak-wrap">' + streakRowCompactHTML(getStreakLocal()) + '</div>' +
+      '<div class="hm-top-div"></div>' + wordCounterHTML(true) + '</div>';
+    html += installBannerHTML();
+  }
   html += scenarioCardsHTML();
 
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak
@@ -13742,7 +13770,7 @@ async function refreshHomeStreak() {
     const res = await Promise.all([getStreakState(), Promise.resolve(getStreakDayDates())]);
     const wrap = document.getElementById('home-streak-wrap');
     if (!wrap || state.view !== 'home') return;
-    wrap.innerHTML = streakBannerHTML(res[0], res[1]);
+    wrap.innerHTML = wrap.closest('.hm-topbox') ? streakRowCompactHTML(res[0]) : streakBannerHTML(res[0], res[1]);
   } catch (e) {}
 }
 /* ---------------- celebration sequence ----------------
@@ -14452,7 +14480,7 @@ function checkWordMilestones() {
   }
   return n;
 }
-function wordCounterHTML() {
+function wordCounterHTML(compact) {
   const n = checkWordMilestones();
   let next = 0, prev = 0;
   for (let i = 0; i < WORD_MILESTONES.length; i++) {
@@ -14471,7 +14499,7 @@ function wordCounterHTML() {
       '<span class="hwc-bar"><i style="width:' + pct + '%"></i></span></span>' +
       '<span class="hwc-go" aria-hidden="true">›</span>';
   }
-  return '<a class="hwc" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';
+  return '<a class="hwc' + (compact ? ' hwc-compact' : '') + '" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';
 }
 async function loadWordMilestones() {
   const host = document.getElementById('word-milestones');
@@ -15870,7 +15898,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612051858';
+var APP_VERSION = '202612051915';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

@@ -197,7 +197,7 @@ async function refreshHomeStreak() {
     const res = await Promise.all([getStreakState(), Promise.resolve(getStreakDayDates())]);
     const wrap = document.getElementById('home-streak-wrap');
     if (!wrap || state.view !== 'home') return;
-    wrap.innerHTML = streakBannerHTML(res[0], res[1]);
+    wrap.innerHTML = wrap.closest('.hm-topbox') ? streakRowCompactHTML(res[0]) : streakBannerHTML(res[0], res[1]);
   } catch (e) {}
 }
 /* ---------------- celebration sequence ----------------
