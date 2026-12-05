@@ -29,6 +29,7 @@ function paintHome(v, mistakes, attempts) {
   // data first, then refreshed with cloud state by refreshHomeStreak().
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
+  html += wordCounterHTML();
 
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak
   // (2026-11-09, Alireza's order: new users must get the point of the app
@@ -484,6 +485,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   let html = '<div class="dhome">';
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
+  html += wordCounterHTML();
   html += '<div class="dh-grid">' + dhQuestsHTML() +
     '<div class="dh-col">' + dhLessonHTML(today) + dhMistakesHTML(mistakes) + '</div></div>';
   html += '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>'; /* podcast & shadowing library: 18c-library.js, Claude */

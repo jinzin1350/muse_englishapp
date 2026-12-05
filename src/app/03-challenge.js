@@ -56,6 +56,7 @@ var PTS_LABELS = {
   mystery_box: 'Mystery box',
   podcast_milestone: 'Podcast milestone',
   shadowing_speaking: 'Speaking practice',
+  word_milestone: 'Word milestone',
   summary_complete: 'Podcast summary',
   quest_daily: 'Daily quest',
   chat_msg: 'Chat with a partner',

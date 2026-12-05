@@ -56,6 +56,92 @@ function avgOfAttempts(arr) {
   return t ? Math.round((c / t) * 100) : null;
 }
 
+/* ---------------- Word counter + milestones (2026-12-05, Alireza) -------
+   "Words learned" = for every day the learner finished the Words step
+   (progress[date].words — server-folded from the words_viewed points
+   record, so it is cross-device), the number of NEW words in that day's
+   lesson. Review days reuse old words and count 0. Counts come from the
+   loaded lesson manifests (the ~45 days the app fetches at entry).
+   Milestones award XP equal to the milestone, once ever (the scores
+   upsert on user+action+ref pins it), and double as the learner's
+   permanent word certificates on the Progress page. */
+var WORD_MILESTONES = [50, 100, 200, 500, 1000];
+function wordsLearnedCount() {
+  try {
+    const prog = getAllProgress();
+    const byDate = {};
+    (state.lessons || []).forEach(function (mn) {
+      if (mn && mn.date) byDate[mn.date] = mn.review ? 0 : (mn.words || []).length;
+    });
+    let n = 0;
+    Object.keys(prog).forEach(function (d) {
+      if (prog[d] && prog[d].words && byDate[d]) n += byDate[d];
+    });
+    return n;
+  } catch (e) { return 0; }
+}
+function checkWordMilestones() {
+  const n = wordsLearnedCount();
+  if (state.user && !state.user.demo && state.user.id) {
+    WORD_MILESTONES.forEach(function (t) {
+      if (n >= t) { try { awardPoints('word_milestone', t, 'words-' + t); } catch (e) {} }
+    });
+  }
+  return n;
+}
+function wordCounterHTML() {
+  const n = checkWordMilestones();
+  let next = 0, prev = 0;
+  for (let i = 0; i < WORD_MILESTONES.length; i++) {
+    if (n < WORD_MILESTONES[i]) { next = WORD_MILESTONES[i]; prev = i ? WORD_MILESTONES[i - 1] : 0; break; }
+  }
+  let inner;
+  if (!next) {
+    inner = '<span class="hwc-ico" aria-hidden="true">🏆</span>' +
+      '<span class="hwc-txt"><b>' + n.toLocaleString('en-US') + ' words learned!</b>' +
+      '<span>You hit every word goal — amazing!</span></span>';
+  } else {
+    const pct = Math.max(2, Math.round(((n - prev) / (next - prev)) * 100));
+    inner = '<span class="hwc-ico" aria-hidden="true">📚</span>' +
+      '<span class="hwc-txt"><b>You\u2019ve learned ' + n.toLocaleString('en-US') + ' words so far</b>' +
+      '<span>Next goal: ' + next + ' words · reward +' + next + ' XP</span>' +
+      '<span class="hwc-bar"><i style="width:' + pct + '%"></i></span></span>' +
+      '<span class="hwc-go" aria-hidden="true">›</span>';
+  }
+  return '<a class="hwc" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';
+}
+async function loadWordMilestones() {
+  const host = document.getElementById('word-milestones');
+  if (!host) return;
+  const n = wordsLearnedCount();
+  const earned = {};
+  try {
+    if (cloudReady() && state.user && state.user.id) {
+      const r = await sb.from('scores').select('ref,created_at')
+        .eq('user_id', state.user.id).eq('action', 'word_milestone');
+      if (!r.error && Array.isArray(r.data)) r.data.forEach(function (row) {
+        const mm = /^words-(\d+)$/.exec(row.ref || '');
+        if (mm) earned[+mm[1]] = row.created_at;
+      });
+    }
+  } catch (e) {}
+  if (!document.getElementById('word-milestones')) return;
+  const name = (state.user && state.user.displayName) || '';
+  host.innerHTML = WORD_MILESTONES.map(function (t) {
+    const when = earned[t];
+    if (when) {
+      return '<div class="wm-row wm-done"><span class="wm-badge">📚</span>' +
+        '<span class="wm-main"><b>' + t + ' words learned</b>' +
+        '<small>Certificate' + (name ? ' for ' + esc(name) : '') + ' · ' + esc(certDateLong(when)) + '</small></span>' +
+        '<span class="wm-state">🏅 Earned</span></div>';
+    }
+    return '<div class="wm-row"><span class="wm-badge">🔒</span>' +
+      '<span class="wm-main"><b>' + t + ' words</b>' +
+      '<small>' + Math.max(0, t - n) + ' words to go · reward +' + t + ' XP</small></span>' +
+      '<span class="wm-state">' + n + ' / ' + t + '</span></div>';
+  }).join('');
+}
+
 function renderScores(v) {
   paintScores(v, lsGet('scores'), null);
   if (cloudReady()) {
@@ -80,6 +166,8 @@ function paintScores(v, arr, prog) {
   html += progStatsHTML(prog);
   html += '<div class="section-title"><h2>🏅 My certificates</h2></div>' +
     '<div id="my-certs"><div class="empty">Loading certificates…</div></div>';
+  html += '<div class="section-title"><h2>📚 Word milestones</h2></div>' +
+    '<div id="word-milestones"><div class="empty">Loading…</div></div>';
   html += '<div class="section-title"><h2>🎯 Grammar check-up</h2></div>' +
     '<div id="gt-progress-card">' + gtestProgressCardHTML(gtestEntries(null)) + '</div>';
   html += rewardsPlaceholderHTML();
@@ -97,6 +185,7 @@ function paintScores(v, arr, prog) {
   v.innerHTML = html;
   refreshRewardsSection();
   loadMyCerts();
+  loadWordMilestones();
   loadGTestProgress();
   loadScoreAnalytics();
   loadSummaryHistory();

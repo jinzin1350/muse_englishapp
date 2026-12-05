@@ -2674,6 +2674,25 @@ body.duo-playing{padding-bottom:0!important;}
 .sp-cmp-mine,.sp-cmp-orig{border:1px solid rgba(217,123,43,.45);background:#fff8ec;color:#7a4d16;
   border-radius:999px;padding:.32rem .75rem;font:inherit;font-size:.88rem;cursor:pointer}
 .sp-cmp-mine.playing{box-shadow:0 0 0 3px rgba(242,109,13,.55)}
+/* Word counter card on Home + word-milestone certificates (2026-12-05) */
+.hwc{display:flex;align-items:center;gap:.7rem;margin:.6rem 0;padding:.7rem .85rem;
+  background:#fff8ec;border:1.5px solid rgba(217,123,43,.4);border-radius:16px;
+  text-decoration:none;color:inherit}
+.hwc-ico{font-size:26px;flex:none}
+.hwc-txt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hwc-txt b{font-size:1rem}
+.hwc-txt span{font-size:.85rem;color:#7a6a52}
+.hwc-bar{display:block;height:8px;border-radius:99px;background:#f3e3c8;overflow:hidden;margin-top:4px}
+.hwc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f5a623,#f26430)}
+.hwc-go{font-size:22px;color:#c8a165;flex:none}
+.wm-row{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;margin-bottom:.5rem;
+  background:#fff;border:1px solid #eee2cd;border-radius:14px}
+.wm-row.wm-done{background:#fff8ec;border-color:rgba(217,123,43,.45)}
+.wm-badge{font-size:22px;flex:none}
+.wm-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.wm-main small{color:#7a6a52}
+.wm-state{font-weight:700;font-size:.85rem;color:#a3762a;flex:none}
+.wm-row:not(.wm-done) .wm-state{color:#b0a58f}
 .sp-sent-live{display:flex;align-items:center;gap:.5rem;margin:.55rem 0 0;padding:.55rem .8rem;
   background:#fff8ec;border:1px dashed rgba(217,123,43,.4);border-radius:12px;color:#5a4a33;font-size:.9rem}
 .sp-sent-live-text{flex:1}
