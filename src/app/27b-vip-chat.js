@@ -4,7 +4,7 @@
    (max 5/day, enforced server-side), and chat 1:1 once accepted.
    Engagement pack (2026-12-03): waves (kind='wave' on chat_requests,
    SQL: your_files/vip-chat-wave-starters.sql), suggested partners,
-   ready-sentence ice-breakers with a daily topic in the thread, and a
+   (ready-sentence ice-breakers: removed 2026-12-05), and a
    daily chat quest (+10 XP for the day's first message via
    awardPoints('chat_msg', …, todayStr()) + the quest_daily reward).
    All data flows through the chat_* RPCs (migration:
@@ -66,78 +66,8 @@ function chtDirRow(d, fa) {
     '</div>' + action + '</div>';
 }
 
-/* Ice-breakers: ready English sentences with a Persian gloss, one topic
-   per day (deterministic by day-of-year, same for everyone). Tapping a
-   chip fills the composer — the learner still presses Send. */
-const CHT_TOPICS = [
-  { icon: '👋', fa: 'معرفی', en: 'Introductions', items: [
-    ["Hi! I'm learning English. What's your name?", 'سلام! دارم انگلیسی یاد می‌گیرم. اسمت چیه؟'],
-    ['Where are you from?', 'اهل کجایی؟'],
-    ['Nice to meet you!', 'از آشناییت خوشحالم!'],
-    ["Let's practise English together!", 'بیا با هم انگلیسی تمرین کنیم!']
-  ]},
-  { icon: '🎨', fa: 'سرگرمی‌ها', en: 'Hobbies', items: [
-    ['What do you do in your free time?', 'اوقات فراغتت چی کار می‌کنی؟'],
-    ['I love music and movies.', 'عاشق موسیقی و فیلمم.'],
-    ['Do you play any sports?', 'ورزش می‌کنی؟'],
-    ['My hobby is cooking.', 'سرگرمی من آشپزیه.']
-  ]},
-  { icon: '✈️', fa: 'سفر', en: 'Travel', items: [
-    ['Do you like travelling?', 'سفر دوست داری؟'],
-    ['I want to visit Canada one day.', 'می‌خوام یه روز کانادا رو ببینم.'],
-    ['What is your favourite city?', 'شهر مورد علاقه‌ت کدومه؟'],
-    ['Last year I travelled to Isfahan.', 'پارسال سفر کردم اصفهان.']
-  ]},
-  { icon: '🍕', fa: 'غذا', en: 'Food', items: [
-    ['What is your favourite food?', 'غذای مورد علاقه‌ت چیه؟'],
-    ['I love Persian food, especially ghormeh sabzi.', 'عاشق غذای ایرانیم، مخصوصاً قرمه‌سبزی.'],
-    ['Can you cook?', 'آشپزی بلدی؟'],
-    ['I drink tea every morning.', 'هر روز صبح چای می‌خورم.']
-  ]},
-  { icon: '🎬', fa: 'فیلم و موسیقی', en: 'Movies & music', items: [
-    ['What kind of movies do you like?', 'چه فیلمی دوست داری؟'],
-    ['I watched a great movie last night.', 'دیشب یه فیلم عالی دیدم.'],
-    ['Who is your favourite singer?', 'خوانندهٔ مورد علاقه‌ت کیه؟'],
-    ['I listen to music every day.', 'هر روز موسیقی گوش می‌دم.']
-  ]},
-  { icon: '💼', fa: 'کار و درس', en: 'Work & study', items: [
-    ['What do you do?', 'شغلت چیه؟'],
-    ['I study English every day.', 'هر روز انگلیسی می‌خونم.'],
-    ['Why do you learn English?', 'چرا انگلیسی یاد می‌گیری؟'],
-    ['My job is interesting but busy.', 'کارم جالبه ولی شلوغه.']
-  ]},
-  { icon: '🌤️', fa: 'شهر و آب‌وهوا', en: 'City & weather', items: [
-    ['How is the weather today?', 'هوا امروز چطوره؟'],
-    ['It is cold and rainy here.', 'اینجا سرده و بارونیه.'],
-    ['Do you like your city?', 'شهرت رو دوست داری؟'],
-    ['My city is big and busy.', 'شهر من بزرگ و شلوغه.']
-  ]},
-  { icon: '📅', fa: 'برنامه‌ها', en: 'Plans', items: [
-    ['What are you doing this weekend?', 'این آخر هفته چی کار می‌کنی؟'],
-    ['Tomorrow I am going to study English.', 'فردا می‌خوام انگلیسی بخونم.'],
-    ["Let's practise again tomorrow!", 'بیا فردا دوباره تمرین کنیم!'],
-    ['What time is it in your city now?', 'الان شهر تو ساعت چنده؟']
-  ]}
-];
-
-function chtDailyTopic() {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const doy = Math.floor((now - start) / 86400000);
-  return CHT_TOPICS[doy % CHT_TOPICS.length];
-}
-
-function chtStartersHTML(fa) {
-  const t = chtDailyTopic();
-  const chip = function (it) {
-    return '<button class="cht-starter" data-starter="' + esc(it[0]) + '"><span dir="ltr">' + esc(it[0]) + '</span><small>' + esc(it[1]) + '</small></button>';
-  };
-  /* a <details>: renderChatThread folds it once the chat has a few messages (Claude 2026-12-05) */
-  return '<details class="cht-starters" open><summary class="cht-starters-title">' +
-    esc(fa ? '💬 جمله‌های آماده · موضوع امروز: ' : "💬 Ready sentences · today's topic: ") +
-    t.icon + ' ' + esc(fa ? t.fa : t.en) + '</summary>' +
-    '<div class="cht-starters-row">' + t.items.map(chip).join('') + '</div></details>';
-}
+/* Ready-sentence ice-breakers (CHT_TOPICS, chtStartersHTML) were removed on 2026-12-05 at Alireza's request;
+   they are in git history (commit 7a55b876) if they're ever wanted back. */
 
 function chtSoonHTML(fa) {
   return '<div class="vip-hero"><div class="vip-crown">💬</div>' +
@@ -328,7 +258,7 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
 /* ---------------- 1:1 thread ----------------
    Redesigned 2026-12-05 by Claude (Alireza): compact header with a ⋯ menu for Report / Block,
    the conversation fills the screen, the composer stays at the bottom (the tab bar is hidden
-   in a thread on phones: body.cht-thread), ready sentences fold into a <details>.
+   in a thread on phones: body.cht-thread). Ready sentences removed the same day (Alireza).
    Muse inside the chat (askMuseQuick in 17-ask-muse.js, same quota as Ask Muse):
    - the ✨ Muse button: English in the box -> "fix it", Persian in the box -> "say it in English";
      the answer's first line is the message, "Use it" puts it in the box;
@@ -395,7 +325,6 @@ async function renderChatThread(v, partnerId) {
     '<div id="cht-note" class="chtv-note" role="status"></div>' +
     '<div class="cht-msgs" id="cht-msgs" aria-live="polite"></div>' +
     '<div class="chtv-foot">' +
-      chtStartersHTML(fa) +
       '<div class="cht-help" id="cht-help" hidden></div>' +
       '<div class="cht-inputbar">' +
         '<button class="cht-muse" id="cht-muse" title="' + esc(chtT('کمک Muse: درست کردن پیام یا گفتنش به انگلیسی', 'Muse: fix your message or say it in English')) + '">✨ Muse</button>' +
@@ -414,8 +343,6 @@ async function renderChatThread(v, partnerId) {
   chtLastMsgs = [];
   await chtLoadMsgs(partnerId, true);
   chtRpc('chat_mark_read', { p_partner: partnerId });
-  const det = v.querySelector('.cht-starters');
-  if (det) det.open = chtLastMsgs.length < 3;   /* fold the ready sentences once the chat is going */
 
   chtTimer = setInterval(async function () {
     if (chtPartnerId !== partnerId) { chtStopPoll(); return; }
@@ -447,14 +374,6 @@ async function renderChatThread(v, partnerId) {
   document.getElementById('cht-send').addEventListener('click', send);
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
   input.addEventListener('input', syncHint);
-
-  v.querySelectorAll('[data-starter]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      input.value = b.getAttribute('data-starter') || '';
-      syncHint();
-      input.focus();
-    });
-  });
 
   /* ✨ Muse on my draft */
   document.getElementById('cht-muse').addEventListener('click', function () { chtMuseDraft(); });
@@ -511,8 +430,6 @@ async function chtMuseDraft() {
   if (!input || !box || chtMuseBusy) return;
   const draft = input.value.trim();
   box.hidden = false;
-  const det = document.querySelector('.chtv .cht-starters');
-  if (det) det.open = false;                         /* room for Muse's answer on small phones */
   if (!draft) {
     box.innerHTML = '<p class="cht-help-txt">' + esc(chtT('اول پیامت رو بنویس (انگلیسی یا فارسی)، بعد ✨ Muse رو بزن.', 'First write your message (in English or Persian), then tap ✨ Muse.')) + '</p>' +
       '<div class="cht-help-btns"><button data-help-close>' + esc(chtT('باشه', 'OK')) + '</button></div>';
@@ -564,7 +481,7 @@ let chtLastMsgs = [];
 function chtBubblesHTML(list) {
   const me = state.user && state.user.id;
   if (!list.length) {
-    return '<div class="cht-empty">👋<p>' + esc(chtT('هنوز پیامی نیست. با یه سلام یا یکی از جمله‌های آماده شروع کن.', 'No messages yet. Start with a hello or one of the ready sentences.')) + '</p></div>';
+    return '<div class="cht-empty">👋<p>' + esc(chtT('هنوز پیامی نیست. با یه سلام شروع کن!', 'No messages yet. Start with a hello!')) + '</p></div>';
   }
   return list.map(function (m) {
     const mine = m.sender_id === me;
