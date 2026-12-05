@@ -15870,7 +15870,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612051727';
+var APP_VERSION = '202612051829';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17215,9 +17215,10 @@ async function chtLoadMsgs(partnerId, forceScroll) {
      built to be promoted in Iranian Uber-driver groups in Canada.
    Data: data/scenarios/<track>.json (static, generated from the approved
    content files — never hand-edit the Persian). Audio: one studio clip
-   per dialogue line at media/scenarios/<track>/<slug>/lNN.mp3 (served
-   R2-first by the media function); a line whose clip is not generated
-   yet falls back to device TTS. Completion is pinned server-side by the
+   per dialogue line at media/scenarios/<track>/<slug>/lNN.mp3 plus a
+   model.mp3 for the your-turn answer (served R2-first by the media
+   function). Studio clips only — NO device-TTS fallback (his order).
+   Completion is pinned server-side by the
    scenario_done points row (ref = <track>/<slug>, +10 XP, once) and
    mirrored in localStorage for instant hub checkmarks. */
 
@@ -17258,32 +17259,32 @@ async function scnSyncDone() {
 var _scnAudio = null;
 function scnStopAudio() {
   try { if (_scnAudio) { _scnAudio.pause(); _scnAudio.src = ''; _scnAudio = null; } } catch (e) {}
-  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   document.querySelectorAll('.scn-line.playing, .scn-playall.playing').forEach(function (b) { b.classList.remove('playing'); });
 }
-function scnSpeak(en, btn) {
-  /* Device-TTS fallback for lines whose studio clip is not ready yet. */
-  try {
-    if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(en);
-    u.lang = 'en-US'; u.rate = 0.92;
-    if (btn) { btn.classList.add('playing'); u.onend = u.onerror = function () { btn.classList.remove('playing'); }; }
-    speechSynthesis.speak(u);
-  } catch (e) {}
-}
-function scnPlayLine(track, slug, idx, en, btn) {
+/* Studio clips ONLY (Alireza, 2026-12-05): no device-TTS fallback anywhere
+   in scenarios — it double-played alongside the clip (the play() promise
+   can reject while the audio still starts). A line whose clip is not
+   generated/uploaded yet simply stays silent when tapped. */
+function scnPlayClip(src, btn, onDone) {
   scnStopAudio();
-  const src = 'media/scenarios/' + track + '/' + slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3';
   try {
     const a = new Audio(playableSrc(src));
     _scnAudio = a;
     if (btn) btn.classList.add('playing');
-    a.onended = function () { if (btn) btn.classList.remove('playing'); };
-    a.onerror = function () { if (btn) btn.classList.remove('playing'); scnSpeak(en, btn); };
+    let finished = false;
+    const done = function () {
+      if (finished) return; finished = true;
+      if (btn) btn.classList.remove('playing');
+      if (onDone) onDone();
+    };
+    a.onended = done;
+    a.onerror = done;
     const p = a.play();
-    if (p && p.catch) p.catch(function () { scnSpeak(en, btn); });
-  } catch (e) { scnSpeak(en, btn); }
+    if (p && p.catch) p.catch(function () { /* rejected play(): stay silent, never fall back to TTS */ });
+  } catch (e) { if (onDone) onDone(); }
+}
+function scnPlayLine(track, slug, idx, en, btn) {
+  scnPlayClip('media/scenarios/' + track + '/' + slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3', btn);
 }
 function scnPlayAll(track, scn, btn) {
   scnStopAudio();
@@ -17292,13 +17293,11 @@ function scnPlayAll(track, scn, btn) {
   const step = function () {
     if (state.view !== SCN_TRACKS[track].route) { if (btn) btn.classList.remove('playing'); return; }
     if (i >= scn.dialogue.length) { if (btn) btn.classList.remove('playing'); return; }
-    const line = scn.dialogue[i];
     const rowBtn = document.querySelector('.scn-line[data-i="' + i + '"]');
-    scnPlayLine(track, scn.slug, i, line.en, rowBtn);
-    const a = _scnAudio;
+    const idx = i;
     i++;
-    if (a) { a.onended = function () { if (rowBtn) rowBtn.classList.remove('playing'); setTimeout(step, 350); }; }
-    else setTimeout(step, 1200); /* TTS fallback: rough pacing */
+    scnPlayClip('media/scenarios/' + track + '/' + scn.slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3', rowBtn,
+      function () { setTimeout(step, 350); });
   };
   step();
 }
@@ -17408,7 +17407,9 @@ async function renderScenarioPlayer(v, track, slug) {
     turnShow.classList.add('hidden');
   });
   const turnPlay = document.getElementById('scn-turn-play');
-  if (turnPlay) turnPlay.addEventListener('click', function () { scnSpeak(scn.yourTurn.modelEn, turnPlay); });
+  if (turnPlay) turnPlay.addEventListener('click', function () {
+    scnPlayClip('media/scenarios/' + track + '/' + slug + '/model.mp3', turnPlay);
+  });
   if (scn.quiz && scn.quiz.length) {
     const answers = {};
     v.querySelectorAll('.scn-opt').forEach(function (btn) {
