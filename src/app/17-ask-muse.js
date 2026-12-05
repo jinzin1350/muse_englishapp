@@ -573,6 +573,59 @@ async function askmSend(text) {
   askmRender();
 }
 
+/* ---- one-shot answers for other screens (2026-12-05) ----
+   Used by the language-partner chat helper (27b-vip-chat.js): same server, daily quota and
+   today's thread as the sheet, so these questions also show up in "previous chats".
+   onDelta(fullTextSoFar) is called while the answer streams. Resolves {ok: true, text} or
+   {ok: false, error: 'limit' | 'auth' | 'busy' | 'fail' | 'offline', vip}. */
+async function askMuseQuick(message, ctx, onDelta) {
+  message = String(message || '').trim().slice(0, 800);
+  if (!message) return { ok: false, error: 'fail' };
+  ASKM.loaded = false;                       /* today's chat and the history list change */
+  ASKM.hist = null;
+  try { trackEvent('ask_muse_send', { view: (ctx && ctx.view) || 'other', mode: (ctx && ctx.mode) || '' }); } catch (e) {}
+  try {
+    var token = await askmToken();
+    var res = await fetch('/api/assistant', {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, token ? { Authorization: 'Bearer ' + token } : {}),
+      body: JSON.stringify({ message: message, context: ctx || {}, newThread: false, lang: askmFa() ? 'fa' : 'en' }),
+    });
+    if (res.status === 429) {
+      var j = await res.json().catch(function () { return {}; });
+      if (j.error === 'limit') {
+        ASKM.quota = { used: j.used, limit: j.limit, remaining: 0, vip: !!j.vip };
+        try { trackEvent('ask_muse_limit', { vip: !!j.vip, view: (ctx && ctx.view) || 'other' }); } catch (e) {}
+        return { ok: false, error: 'limit', vip: !!j.vip };
+      }
+      return { ok: false, error: 'busy' };
+    }
+    if (res.status === 401) return { ok: false, error: 'auth' };
+    if (!res.ok || !res.body) return { ok: false, error: 'fail' };
+    var reader = res.body.getReader(), dec = new TextDecoder(), buf = '', text = '', bad = false, last = 0;
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      buf += dec.decode(r.value, { stream: true });
+      var parts = buf.split('\n\n');
+      buf = parts.pop();
+      parts.forEach(function (p) {
+        var line = p.trim();
+        if (line.indexOf('data:') !== 0) return;
+        var ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { return; }
+        if (ev.type === 'start') ASKM.quota = { used: (ev.limit || 0) - (ev.remaining || 0), limit: ev.limit, remaining: ev.remaining, vip: ASKM.quota ? ASKM.quota.vip : false };
+        else if (ev.type === 'delta') text += ev.t || '';
+        else if (ev.type === 'error') bad = true;
+      });
+      var now = Date.now();
+      if (onDelta && text && now - last > 60) { last = now; try { onDelta(text); } catch (e) {} }
+    }
+    if (bad || !text) return { ok: false, error: 'fail' };
+    if (onDelta) try { onDelta(text); } catch (e) {}
+    return { ok: true, text: text };
+  } catch (e) { return { ok: false, error: 'offline' }; }
+}
+
 /* ---- previous chats (2026-12-01) ---- */
 function askmDayLabel(day) {
   var t = todayStr();

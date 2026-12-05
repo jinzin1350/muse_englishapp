@@ -5381,6 +5381,67 @@ body.cht-open #askm-fab{display:none !important;}
 .cht-starter span{display:block;font-weight:700;font-size:.86rem}
 .cht-starter small{display:block;color:#8a7a63;font-size:.74rem;margin-top:.15rem}
 .cht-starter:active{border-color:#f2630a}
+/* ---- 1:1 thread, redesigned (Claude 2026-12-05) ---- */
+@media (max-width:1023px){ body.cht-thread .tabbar{display:none} }
+body.cht-thread.logged-in{padding-bottom:0}
+.chtv{display:flex;flex-direction:column;min-height:calc(100dvh - 84px)}
+.chtv-head{display:flex;align-items:center;gap:.55rem;padding:.35rem 0 .7rem;border-bottom:1px solid #f1e2cc;position:sticky;top:66px;z-index:6;background:#FFF9F3}
+.chtv-back{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;color:#c47b12;flex:none}
+.chtv-back:hover{background:#fdf0d5}
+.chtv-head .cht-av{width:2.5rem;height:2.5rem}
+.chtv-who{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem}
+.chtv-who .cht-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.02rem}
+.chtv-more{position:relative;flex:none}
+.chtv-dots{width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:none;color:#8a7a63;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.chtv-dots:hover,.chtv-dots[aria-expanded="true"]{background:#fdf0d5;color:#a86e00}
+.chtv-menu{position:absolute;inset-inline-end:0;top:calc(100% + 4px);z-index:20;min-width:12rem;background:#fff;border:1px solid #ead9c2;border-radius:14px;box-shadow:0 12px 30px rgba(120,80,30,.16);padding:.35rem;display:flex;flex-direction:column}
+.chtv-menu[hidden]{display:none}
+.chtv-menu button{border:0;background:none;font:inherit;font-weight:700;text-align:start;padding:.65rem .75rem;border-radius:10px;cursor:pointer;color:var(--ink,#17212B)}
+.chtv-menu button:hover{background:#fff4e6}
+.chtv-menu button.danger{color:#c0392b}
+.chtv-note{text-align:center;color:#8a7a63;font-size:.88rem;min-height:0}
+.chtv-note:not(:empty){padding:.5rem 0}
+.chtv .cht-msgs{flex:1;margin-top:.8rem;padding-bottom:.6rem;gap:.35rem}
+.chtv .cht-b{max-width:80%;padding:.5rem .75rem .35rem;border-radius:18px;border-end-start-radius:6px;box-shadow:0 1px 2px rgba(120,80,30,.06)}
+.chtv .cht-b.me{border-radius:18px;border-end-end-radius:6px}
+.cht-body{display:block;line-height:1.55;word-break:break-word}
+.cht-foot{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;margin-top:.15rem}
+.chtv .cht-time{display:inline;margin:0;font-size:.66rem}
+.cht-mean{border:0;background:#fff4e6;color:#a86e00;font:inherit;font-size:.72rem;font-weight:800;padding:.12rem .5rem;border-radius:999px;cursor:pointer;margin-inline-end:auto}
+.cht-mean[aria-expanded="true"]{background:#f6e2c4}
+.cht-meaning{align-self:flex-start;max-width:86%;margin:-.1rem 0 .3rem;background:#fffaf2;border:1px dashed #e8c79a;border-radius:14px;padding:.5rem .75rem;font-size:.9rem;line-height:1.7;color:#4a3a25}
+.cht-meaning p{margin:.1rem 0}
+.cht-meaning.err{color:#8a5a12}
+.cht-empty{margin:auto;text-align:center;color:#8a7a63;font-size:2rem;padding:2rem 1rem}
+.cht-empty p{font-size:.95rem;margin:.4rem 0 0;line-height:1.7}
+.chtv-foot{position:sticky;bottom:0;z-index:5;background:linear-gradient(to top,#FFF9F3 86%,rgba(255,249,243,0));padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom))}
+.chtv .cht-starters{margin:0 0 .5rem;padding:.45rem .6rem}
+.chtv .cht-starters-title{cursor:pointer;list-style:none;margin:0;font-size:.84rem;display:flex;align-items:center;gap:.3rem}
+.chtv .cht-starters-title::-webkit-details-marker{display:none}
+.chtv .cht-starters-title::after{content:"▾";margin-inline-start:auto;color:#c9a46c;transition:transform .15s}
+.chtv details:not([open]) .cht-starters-title::after{transform:rotate(-90deg)}
+[dir="rtl"] .chtv details:not([open]) .cht-starters-title::after{transform:rotate(90deg)}
+.chtv .cht-starters-row{margin-top:.45rem}
+.chtv .cht-starter{padding:.4rem .6rem}
+.cht-help{background:#fff;border:1.5px solid #f0c48a;border-radius:16px;padding:.65rem .8rem;margin-bottom:.5rem;box-shadow:0 6px 18px rgba(200,120,40,.12)}
+.cht-help[hidden]{display:none}
+.cht-help-k{font-weight:800;font-size:.84rem;color:#a86e00}
+.cht-help-msg{margin:.35rem 0 .2rem;font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink,#17212B)}
+.cht-help-why{font-size:.86rem;color:#5d4c35;line-height:1.7}
+.cht-help-why p{margin:.1rem 0}
+.cht-help-txt{margin:0;font-size:.9rem;color:#5d4c35;line-height:1.7}
+.cht-help-btns{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.5rem}
+.cht-help-btns button{border:1px solid #ead9c2;background:#fff;border-radius:999px;padding:.4rem .9rem;font:inherit;font-weight:800;font-size:.86rem;cursor:pointer;color:#6b5a43}
+.cht-help-btns button.go{background:linear-gradient(135deg,#ff8a3d,#f2630a);border-color:transparent;color:#fff}
+.chtv .cht-inputbar{margin:0;align-items:center;gap:.4rem}
+.chtv .cht-input{border-radius:999px;padding:.7rem 1rem}
+.cht-muse{flex:none;border:1.5px solid #f0c48a;background:#fff8ef;color:#a86e00;border-radius:999px;padding:.55rem .75rem;font:inherit;font-weight:800;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.cht-muse:active{background:#fdf0d5}
+.cht-send{flex:none;width:2.9rem;height:2.9rem;border-radius:50%;border:0;background:linear-gradient(135deg,#ff8a3d,#f2630a);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px rgba(242,99,10,.3)}
+.cht-send:disabled{opacity:.6}
+.cht-hint{margin:.45rem .3rem 0;font-size:.78rem;color:#8a7a63;line-height:1.6}
+.cht-hint[hidden]{display:none}
+.chtv-back:focus-visible,.chtv-dots:focus-visible,.cht-muse:focus-visible,.cht-send:focus-visible,.cht-mean:focus-visible,.cht-help-btns button:focus-visible{outline:3px solid #f2630a;outline-offset:2px}
 
 /* ===== Ask Muse (از Muse بپرس): AI tutor chat. Claude, 2026-11-14. Owned by Claude: src/app/17-ask-muse.js ===== */
 #askm-fab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:65;width:60px;height:60px;padding:0;border-radius:50%;

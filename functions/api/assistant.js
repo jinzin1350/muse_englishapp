@@ -4,6 +4,8 @@
  *   POST /api/assistant  { message, context, newThread, lang }  with  Authorization: Bearer <Supabase access token>
  *        -> text/event-stream of  data: {"type":"start"|"delta"|"done"|"error", ...}
  *        -> 429 { error: "limit", used, limit, vip }  when today's questions are used up
+ *   context.view 'chat' + context.mode 'fix' | 'say' | 'meaning' + context.text: the language-partner
+ *   chat helper (src/app/27b-vip-chat.js, 2026-12-05). fix/say answers start with the message on line 1.
  *
  * Model: DeepSeek "deepseek-flash" (cheapest), thinking OFF (thinking: {type: "disabled"}).
  * Database (supabase/ask-muse.sql): ai_chat_begin checks the daily quota (10 a day, VIP 50) and returns
@@ -294,6 +296,11 @@ function screenText(c) {
     lines.push('Grammar guide: "' + clip(c.title, 80) + '" (' + clip(c.slug, 60) + ').');
   } else if (view === 'vocab' && c.slug) {
     lines.push('Vocabulary topic: "' + clip(c.title, 80) + '" (' + clip(c.slug, 60) + ').');
+  } else if (view === 'chat' && CHAT_MODES[c.mode]) {
+    /* Language-partner chat helper (2026-12-05): the learner is chatting with another learner and
+       asks Muse to fix their message, say it in English, or explain the partner's message. */
+    lines.push('Screen: chat with a language partner (another learner of English). Correcting, translating or explaining chat messages is always English practice, whatever the message is about.');
+    lines.push(CHAT_MODES[c.mode].replace('%s', clip(c.text, 400)));
   } else {
     lines.push('Screen: ' + view + (c.title ? ' "' + clip(c.title, 80) + '"' : '') + '.');
   }
@@ -308,6 +315,20 @@ function screenText(c) {
   }
   return lines.join('\n');
 }
+
+const CHAT_MODES = {
+  fix: 'The learner wrote this chat message and wants it checked before sending: "%s"\n' +
+    'Reply in exactly this format. Line 1: the corrected message in natural, friendly chat English at the learner\'s level ' +
+    '(only the message: no quotes, no label, no bold; if it is already correct, repeat it unchanged). Line 2: empty. ' +
+    'Then at most 2 short lines in the reply language: what you changed and why, or that it was already right.',
+  say: 'The learner wrote what they want to say to their partner, probably in Persian: "%s"\n' +
+    'Reply in exactly this format. Line 1: that message in natural, friendly chat English at the learner\'s level ' +
+    '(only the message: no quotes, no label, no bold). Line 2: empty. Then at most 2 short lines in the reply language: ' +
+    'one or two useful words from it with their meaning.',
+  meaning: 'Their partner sent this chat message: "%s"\n' +
+    'Explain what it means: first a natural translation in the reply language, then any tricky word or phrase in one line. ' +
+    'If the partner\'s English has a mistake, give the correct form in one short line, kindly. At most 4 short lines.',
+};
 
 function userTurn(message, context) {
   return '[Screen]\n' + screenText(context) + '\n[Learner]\n' + message;
@@ -366,7 +387,8 @@ export async function onRequestPost(context) {
   const ctx = (body.context && typeof body.context === 'object') ? body.context : {};
   const lang = body.lang === 'fa' || body.lang === 'en' ? body.lang : '';
   const prompt = userTurn(message, ctx);
-  const ctxSmall = { view: clip(ctx.view, 30) || 'home', slug: clip(ctx.slug, 60) || undefined, wrong: !!(ctx.q && ctx.q.question) };
+  const ctxSmall = { view: clip(ctx.view, 30) || 'home', slug: clip(ctx.slug, 60) || undefined, wrong: !!(ctx.q && ctx.q.question),
+    mode: CHAT_MODES[ctx.mode] ? ctx.mode : undefined };
 
   const begin = await rpc(env, token, 'ai_chat_begin', {
     p_body: message, p_prompt: prompt, p_context: ctxSmall, p_new: !!body.newThread, p_lang: lang,

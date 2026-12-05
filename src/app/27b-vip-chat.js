@@ -132,10 +132,11 @@ function chtStartersHTML(fa) {
   const chip = function (it) {
     return '<button class="cht-starter" data-starter="' + esc(it[0]) + '"><span dir="ltr">' + esc(it[0]) + '</span><small>' + esc(it[1]) + '</small></button>';
   };
-  return '<div class="cht-starters"><div class="cht-starters-title">' +
-    esc(fa ? '💬 جمله‌های آماده — موضوع امروز: ' : "💬 Ready sentences — today's topic: ") +
-    t.icon + ' ' + esc(fa ? t.fa : t.en) + '</div>' +
-    '<div class="cht-starters-row">' + t.items.map(chip).join('') + '</div></div>';
+  /* a <details>: renderChatThread folds it once the chat has a few messages (Claude 2026-12-05) */
+  return '<details class="cht-starters" open><summary class="cht-starters-title">' +
+    esc(fa ? '💬 جمله‌های آماده · موضوع امروز: ' : "💬 Ready sentences · today's topic: ") +
+    t.icon + ' ' + esc(fa ? t.fa : t.en) + '</summary>' +
+    '<div class="cht-starters-row">' + t.items.map(chip).join('') + '</div></details>';
 }
 
 function chtSoonHTML(fa) {
@@ -146,6 +147,7 @@ function chtSoonHTML(fa) {
 
 function renderChatRoute(v, arg) {
   document.body.classList.add('cht-open');
+  document.body.classList.toggle('cht-thread', !!arg);   /* phones: no tab bar inside a thread */
   try { trackEvent('chat_view', { view: arg ? 'thread' : 'list' }); } catch (e) {}
   if (arg) renderChatThread(v, arg);
   else renderChat(v);
@@ -323,10 +325,47 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
   });
 }
 
-/* ---------------- 1:1 thread ---------------- */
+/* ---------------- 1:1 thread ----------------
+   Redesigned 2026-12-05 by Claude (Alireza): compact header with a ⋯ menu for Report / Block,
+   the conversation fills the screen, the composer stays at the bottom (the tab bar is hidden
+   in a thread on phones: body.cht-thread), ready sentences fold into a <details>.
+   Muse inside the chat (askMuseQuick in 17-ask-muse.js, same quota as Ask Muse):
+   - the ✨ Muse button: English in the box -> "fix it", Persian in the box -> "say it in English";
+     the answer's first line is the message, "Use it" puts it in the box;
+   - "✨ Meaning" under each partner message explains it in Persian (kept per message id,
+     so the 7 s polling re-render doesn't lose it).
+   Events: chat_muse {mode: fix|say|meaning, ok}. */
+
+let chtMeanings = {};
+let chtMuseBusy = false;
+
+function chtT(f, e) { return chtFa() ? f : e; }
+function chtHasFa(t) { return /[\u0600-\u06FF]/.test(t || ''); }
+/* Muse's text for the chat: app links ([[grammar:…]]) only work inside the Ask Muse sheet, so drop them;
+   direction from the script (an explanation that starts with an English word is still Persian). */
+function chtMuseFmt(t) { return askmFmt(String(t || '').replace(/\[\[[^\]]*\]\]/g, '').trim()); }
+function chtDir(t) { return chtHasFa(t) ? 'rtl' : 'ltr'; }
+
+/* Muse's answer for fix/say: line 1 = the message, the rest = why. */
+function chtSplitSuggestion(text) {
+  const lines = String(text || '').split('\n');
+  let i = 0;
+  while (i < lines.length && !lines[i].trim()) i++;
+  const first = (lines[i] || '').trim().replace(/^[-•]\s*/, '').replace(/\*\*/g, '')
+    .replace(/^(corrected( message)?|correct version|in english|english|message|پیام( درست)?|انگلیسی)\s*[:：]\s*/i, '')   /* in case a label slips in */
+    .replace(/^["“«']+|["”»']+$/g, '').trim();
+  return { msg: first, why: lines.slice(i + 1).join('\n').trim() };
+}
+
+function chtMuseErr(code) {
+  if (code === 'limit') return chtT('سؤال‌های امروزت از Muse تموم شد. فردا دوباره می‌تونی.', 'You’ve used today’s Muse questions. You can ask again tomorrow.');
+  if (code === 'auth') return chtT('برای کمک گرفتن از Muse باید وارد حسابت بشی.', 'Please sign in to use Muse.');
+  return chtT('الان نشد. دوباره امتحان کن.', 'That didn’t work. Try again.');
+}
 
 async function renderChatThread(v, partnerId) {
   chtStopPoll();
+  chtMeanings = {};
   const fa = chtFa();
   v.innerHTML = '<p class="muted" style="text-align:center;margin-top:2rem">' + esc(fa ? 'در حال بارگذاری…' : 'Loading…') + '</p>';
   const convs = await chtRpc('chat_list_conversations');
@@ -339,23 +378,44 @@ async function renderChatThread(v, partnerId) {
   }
   chtPartnerId = partnerId;
   const name = conv.partner_name || '';
+  const back = fa ? '<path d="M9 5l7 7-7 7"/>' : '<path d="M15 5l-7 7 7 7"/>';
 
   v.innerHTML =
-    '<div class="cht-head"><a href="#/chat" class="cht-back">' + esc(fa ? '‹ برگشت' : '‹ Back') + '</a>' +
+    '<div class="chtv"' + (fa ? ' dir="rtl"' : '') + '>' +
+    '<div class="chtv-head">' +
+      '<a href="#/chat" class="chtv-back" aria-label="' + esc(chtT('برگشت به چت‌ها', 'Back to chats')) + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + back + '</svg></a>' +
       chtAvatar(name) +
-      '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(name) + '</span>' + chtLvl(conv.partner_level) + '</div>' +
-      '<button class="btn btn-ghost btn-sm" id="cht-report">' + esc(fa ? 'گزارش' : 'Report') + '</button>' +
-      '<button class="btn btn-ghost btn-sm" id="cht-block">' + esc(fa ? 'بلاک' : 'Block') + '</button></div>' +
-    '<div id="cht-note" class="muted" style="text-align:center"></div>' +
-    '<div class="cht-msgs" id="cht-msgs"></div>' +
-    chtStartersHTML(fa) +
-    '<div class="cht-inputbar"><input class="cht-input" id="cht-input" type="text" maxlength="1000" placeholder="' + esc(fa ? 'پیام بنویس…' : 'Write a message…') + '">' +
-    '<button class="btn btn-orange" id="cht-send">' + esc(fa ? 'ارسال' : 'Send') + '</button></div>';
+      '<div class="chtv-who"><span class="cht-name" dir="auto">' + esc(name) + '</span>' + chtLvl(conv.partner_level) + '</div>' +
+      '<div class="chtv-more"><button class="chtv-dots" id="cht-more" aria-haspopup="true" aria-expanded="false" aria-label="' + esc(chtT('گزینه‌ها', 'Options')) + '">' +
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>' +
+        '<div class="chtv-menu" id="cht-menu" hidden>' +
+          '<button id="cht-report">🚩 ' + esc(chtT('گزارش به پشتیبانی', 'Report to Support')) + '</button>' +
+          '<button id="cht-block" class="danger">⛔ ' + esc(chtT('بلاک کردن', 'Block')) + '</button></div></div>' +
+    '</div>' +
+    '<div id="cht-note" class="chtv-note" role="status"></div>' +
+    '<div class="cht-msgs" id="cht-msgs" aria-live="polite"></div>' +
+    '<div class="chtv-foot">' +
+      chtStartersHTML(fa) +
+      '<div class="cht-help" id="cht-help" hidden></div>' +
+      '<div class="cht-inputbar">' +
+        '<button class="cht-muse" id="cht-muse" title="' + esc(chtT('کمک Muse: درست کردن پیام یا گفتنش به انگلیسی', 'Muse: fix your message or say it in English')) + '">✨ Muse</button>' +
+        '<input class="cht-input" id="cht-input" type="text" dir="auto" maxlength="1000" autocomplete="off" placeholder="' + esc(chtT('پیامت رو بنویس…', 'Write a message…')) + '">' +
+        '<button class="cht-send" id="cht-send" aria-label="' + esc(chtT('ارسال', 'Send')) + '"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"' + (fa ? ' style="transform:scaleX(-1)"' : '') + '><path d="M3.4 20.4l17.4-7.5a1 1 0 000-1.8L3.4 3.6a1 1 0 00-1.4 1.1L4 11l9 1-9 1-2 6.3a1 1 0 001.4 1.1z"/></svg></button>' +
+      '</div>' +
+      '<p class="cht-hint" id="cht-hint">' + esc(chtT('✨ Muse کمکت می‌کنه: انگلیسی بنویس تا درستش کنه، یا فارسی بنویس تا انگلیسیش رو بگه.',
+        '✨ Muse helps: write in English and it fixes your message, or write in Persian and it says it in English.')) + '</p>' +
+    '</div></div>';
 
   const note = function (msg) { const n = document.getElementById('cht-note'); if (n) n.textContent = msg; };
+  const input = document.getElementById('cht-input');
+  const hint = document.getElementById('cht-hint');
+  const syncHint = function () { if (hint) hint.hidden = !!(input && input.value.trim()); };
 
+  chtLastMsgs = [];
   await chtLoadMsgs(partnerId, true);
   chtRpc('chat_mark_read', { p_partner: partnerId });
+  const det = v.querySelector('.cht-starters');
+  if (det) det.open = chtLastMsgs.length < 3;   /* fold the ready sentences once the chat is going */
 
   chtTimer = setInterval(async function () {
     if (chtPartnerId !== partnerId) { chtStopPoll(); return; }
@@ -363,7 +423,6 @@ async function renderChatThread(v, partnerId) {
     if (changed) chtRpc('chat_mark_read', { p_partner: partnerId });
   }, 7000);
 
-  const input = document.getElementById('cht-input');
   const send = async function () {
     const body = (input.value || '').trim();
     if (!body) return;
@@ -374,6 +433,8 @@ async function renderChatThread(v, partnerId) {
     const code = r.ok ? String(r.data) : 'error';
     if (code === 'ok') {
       input.value = '';
+      syncHint();
+      chtHelpClose();
       /* daily chat XP + quest signal: ref = today, so only the day's
          first sent message awards (scores upsert + local done-log). */
       try { awardPoints('chat_msg', 10, todayStr()); } catch (e) {}
@@ -383,26 +444,55 @@ async function renderChatThread(v, partnerId) {
     else if (code === 'blocked') note(fa ? 'این گفتگو بسته شده.' : 'This chat is closed.');
     else note(fa ? 'پیام فرستاده نشد، دوباره تلاش کن.' : 'Message not sent, try again.');
   };
-  const sendBtn = document.getElementById('cht-send');
-  if (sendBtn) sendBtn.addEventListener('click', send);
-  if (input) input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+  document.getElementById('cht-send').addEventListener('click', send);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
+  input.addEventListener('input', syncHint);
 
   v.querySelectorAll('[data-starter]').forEach(function (b) {
     b.addEventListener('click', function () {
-      const inp = document.getElementById('cht-input');
-      if (inp) { inp.value = b.getAttribute('data-starter') || ''; inp.focus(); }
+      input.value = b.getAttribute('data-starter') || '';
+      syncHint();
+      input.focus();
     });
   });
 
-  const blockBtn = document.getElementById('cht-block');
-  if (blockBtn) blockBtn.addEventListener('click', async function () {
+  /* ✨ Muse on my draft */
+  document.getElementById('cht-muse').addEventListener('click', function () { chtMuseDraft(); });
+  document.getElementById('cht-help').addEventListener('click', function (e) {
+    if (e.target.closest('[data-help-use]')) {
+      const box = document.getElementById('cht-help');
+      input.value = box.getAttribute('data-msg') || input.value;
+      syncHint();
+      chtHelpClose();
+      input.focus();
+      try { trackEvent('chat_muse', { mode: 'use' }); } catch (err) {}
+    } else if (e.target.closest('[data-help-close]')) chtHelpClose();
+  });
+
+  /* ✨ Meaning of a partner's message */
+  document.getElementById('cht-msgs').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-cht-mean]');
+    if (b) chtMeaning(b.getAttribute('data-cht-mean'));
+  });
+
+  /* ⋯ menu */
+  const more = document.getElementById('cht-more'), menu = document.getElementById('cht-menu');
+  const closeMenu = function () { menu.hidden = true; more.setAttribute('aria-expanded', 'false'); };
+  more.addEventListener('click', function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true'); });
+  document.addEventListener('click', function off(e) {
+    if (!document.getElementById('cht-menu')) { document.removeEventListener('click', off); return; }
+    if (!e.target.closest('.chtv-more')) closeMenu();
+  });
+
+  document.getElementById('cht-block').addEventListener('click', async function () {
+    closeMenu();
     if (!window.confirm(fa ? 'این کاربر بلاک بشه؟ گفتگو بسته می‌شه.' : 'Block this learner? The chat will close.')) return;
     const r = await chtRpc('chat_block', { p_user: partnerId });
     if (r.ok) { chtStopPoll(); location.hash = '#/chat'; }
   });
 
-  const reportBtn = document.getElementById('cht-report');
-  if (reportBtn) reportBtn.addEventListener('click', async function () {
+  document.getElementById('cht-report').addEventListener('click', async function () {
+    closeMenu();
     if (!window.confirm(fa ? 'این گفتگو به پشتیبانی گزارش بشه؟' : 'Report this chat to Support?')) return;
     try {
       const rr = await sb.rpc('send_support_message', { p_body: '🚩 VIP chat report — partner: ' + name + ' (' + partnerId + ')' });
@@ -411,21 +501,98 @@ async function renderChatThread(v, partnerId) {
   });
 }
 
+function chtHelpClose() {
+  const box = document.getElementById('cht-help');
+  if (box) { box.hidden = true; box.innerHTML = ''; box.removeAttribute('data-msg'); }
+}
+
+async function chtMuseDraft() {
+  const input = document.getElementById('cht-input'), box = document.getElementById('cht-help');
+  if (!input || !box || chtMuseBusy) return;
+  const draft = input.value.trim();
+  box.hidden = false;
+  const det = document.querySelector('.chtv .cht-starters');
+  if (det) det.open = false;                         /* room for Muse's answer on small phones */
+  if (!draft) {
+    box.innerHTML = '<p class="cht-help-txt">' + esc(chtT('اول پیامت رو بنویس (انگلیسی یا فارسی)، بعد ✨ Muse رو بزن.', 'First write your message (in English or Persian), then tap ✨ Muse.')) + '</p>' +
+      '<div class="cht-help-btns"><button data-help-close>' + esc(chtT('باشه', 'OK')) + '</button></div>';
+    input.focus();
+    return;
+  }
+  const mode = chtHasFa(draft) ? 'say' : 'fix';
+  const title = mode === 'say' ? chtT('✨ به انگلیسی:', '✨ In English:') : chtT('✨ Muse درستش کرد:', '✨ Muse’s version:');
+  const paint = function (text, done) {
+    const sp = chtSplitSuggestion(text);
+    box.setAttribute('data-msg', sp.msg);
+    box.innerHTML = '<div class="cht-help-k">' + esc(title) + '</div>' +
+      (sp.msg ? '<p class="cht-help-msg" dir="ltr" lang="en">' + esc(sp.msg) + '</p>' : '') +
+      (sp.why ? '<div class="cht-help-why" dir="' + chtDir(sp.why) + '">' + chtMuseFmt(sp.why) + '</div>' : '') +
+      (done ? '<div class="cht-help-btns">' + (sp.msg ? '<button class="go" data-help-use>' + esc(chtT('بذارش توی پیام', 'Use it')) + '</button>' : '') +
+        '<button data-help-close>' + esc(chtT('بستن', 'Close')) + '</button></div>' : '<span class="askm-dots"><i></i><i></i><i></i></span>');
+  };
+  chtMuseBusy = true;
+  box.innerHTML = '<div class="cht-help-k">' + esc(title) + '</div><span class="askm-dots" aria-label="' + esc(chtT('Muse داره فکر می‌کنه', 'Muse is thinking')) + '"><i></i><i></i><i></i></span>';
+  const label = mode === 'say' ? chtT('✨ اینو به انگلیسی بگو: ', '✨ Say this in English: ') : chtT('✨ پیامم رو درست کن: ', '✨ Fix my message: ');
+  const r = await askMuseQuick(label + draft, { view: 'chat', mode: mode, text: draft }, function (t) { paint(t, false); });
+  chtMuseBusy = false;
+  try { trackEvent('chat_muse', { mode: mode, ok: r.ok ? 1 : 0 }); } catch (e) {}
+  if (!document.getElementById('cht-help')) return;
+  if (r.ok) paint(r.text, true);
+  else box.innerHTML = '<p class="cht-help-txt">' + esc(chtMuseErr(r.error)) + '</p><div class="cht-help-btns"><button data-help-close>' + esc(chtT('بستن', 'Close')) + '</button></div>';
+}
+
+async function chtMeaning(id) {
+  const cur = chtMeanings[id];
+  if (cur && !cur.err) { delete chtMeanings[id]; chtRepaint(); return; }   /* second tap hides it */
+  const m = (chtLastMsgs || []).find(function (x) { return String(x.id) === String(id); });
+  if (!m || chtMuseBusy) return;
+  chtMeanings[id] = { text: '', busy: true };
+  chtRepaint();
+  chtMuseBusy = true;
+  const r = await askMuseQuick(chtT('✨ معنی این پیام چیه؟ ', '✨ What does this message mean? ') + m.body,
+    { view: 'chat', mode: 'meaning', text: m.body },
+    function (t) { if (chtMeanings[id]) { chtMeanings[id].text = t; chtRepaint(); } });
+  chtMuseBusy = false;
+  try { trackEvent('chat_muse', { mode: 'meaning', ok: r.ok ? 1 : 0 }); } catch (e) {}
+  if (!chtMeanings[id]) return;
+  chtMeanings[id] = r.ok ? { text: r.text, busy: false } : { text: chtMuseErr(r.error), busy: false, err: true };
+  chtRepaint();
+}
+
+let chtLastMsgs = [];
+
+function chtBubblesHTML(list) {
+  const me = state.user && state.user.id;
+  if (!list.length) {
+    return '<div class="cht-empty">👋<p>' + esc(chtT('هنوز پیامی نیست. با یه سلام یا یکی از جمله‌های آماده شروع کن.', 'No messages yet. Start with a hello or one of the ready sentences.')) + '</p></div>';
+  }
+  return list.map(function (m) {
+    const mine = m.sender_id === me;
+    const time = new Date(m.created_at).toLocaleTimeString(chtFa() ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+    const mean = chtMeanings[m.id];
+    return '<div class="cht-b' + (mine ? ' me' : '') + '"><span class="cht-body" dir="auto">' + esc(m.body) + '</span>' +
+      '<span class="cht-foot">' + (mine ? '' : '<button class="cht-mean" data-cht-mean="' + esc(String(m.id)) + '" aria-expanded="' + (mean ? 'true' : 'false') + '">✨ ' + esc(chtT('معنی', 'Meaning')) + '</button>') +
+      '<span class="cht-time">' + esc(time) + '</span></span></div>' +
+      (mean ? '<div class="cht-meaning' + (mean.err ? ' err' : '') + '" dir="' + chtDir(mean.text || (chtFa() ? '\u0641' : '')) + '">' +
+        (mean.text ? (mean.err ? esc(mean.text) : chtMuseFmt(mean.text)) : '') + (mean.busy ? '<span class="askm-dots"><i></i><i></i><i></i></span>' : '') + '</div>' : '');
+  }).join('');
+}
+
+function chtRepaint() {
+  const box = document.getElementById('cht-msgs');
+  if (box) box.innerHTML = chtBubblesHTML(chtLastMsgs);
+}
+
 async function chtLoadMsgs(partnerId, forceScroll) {
   const box = document.getElementById('cht-msgs');
   if (!box) return false;
   const r = await chtRpc('chat_get_messages', { p_partner: partnerId, p_limit: 100 });
   if (!r.ok || !Array.isArray(r.data)) return false;
-  const me = state.user && state.user.id;
   const sig = r.data.map(function (m) { return m.id; }).join(',');
   if (!forceScroll && sig === chtLastSig) return false;
   chtLastSig = sig;
-  box.innerHTML = r.data.length ? r.data.map(function (m) {
-    const mine = m.sender_id === me;
-    const time = new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    return '<div class="cht-b' + (mine ? ' me' : '') + '"><span dir="auto">' + esc(m.body) + '</span><span class="cht-time">' + esc(time) + '</span></div>';
-  }).join('') : '<p class="muted" style="text-align:center">' + esc(chtFa() ? 'هنوز پیامی نیست — اولین پیام رو تو بفرست!' : 'No messages yet — send the first one!') + '</p>';
-  box.scrollTop = box.scrollHeight;
+  chtLastMsgs = r.data;
+  box.innerHTML = chtBubblesHTML(r.data);
   window.scrollTo(0, document.body.scrollHeight);
   return true;
 }
