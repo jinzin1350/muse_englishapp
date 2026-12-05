@@ -15870,7 +15870,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612051829';
+var APP_VERSION = '202612051858';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17303,10 +17303,19 @@ function scnPlayAll(track, scn, btn) {
 }
 
 function scnSpeakerLabel(track, scn, who) {
-  if (track === 'uber') return who === 'driver' ? '🚗 Driver' : '🧍 Passenger';
+  if (track === 'uber') return who === 'driver' ? 'Driver' : 'Passenger';
   const sp = scn.speakers || {};
-  return esc(sp[who] || who);
+  return sp[who] || who;
 }
+function scnAvatarHTML(track, scn, who) {
+  if (track === 'uber') {
+    return '<span class="scn-avatar ' + (who === 'driver' ? 'av-driver' : 'av-pass') + '">' +
+      (who === 'driver' ? '🚗' : '🧑') + '</span>';
+  }
+  const name = scnSpeakerLabel(track, scn, who);
+  return '<span class="scn-avatar ' + (who === 'a' ? 'av-a' : 'av-b') + '">' + esc(name.charAt(0).toUpperCase()) + '</span>';
+}
+function scnIsMine(track, who) { return track === 'uber' ? who === 'driver' : who === 'a'; }
 
 function renderScenarioTrack(v, track, arg) {
   if (arg) { renderScenarioPlayer(v, track, arg); return; }
@@ -17349,23 +17358,28 @@ async function renderScenarioPlayer(v, track, slug) {
   const scn = list.find(function (s) { return s.slug === slug; });
   if (!scn) { v.innerHTML = '<div class="empty">Not found.</div>'; return; }
   const isDone = scnIsDone(track, slug);
+  const myIdx = list.findIndex(function (s) { return s.slug === slug; });
+  const prevScn = myIdx > 0 ? list[myIdx - 1] : null;
+  const nextScn = myIdx >= 0 && myIdx < list.length - 1 ? list[myIdx + 1] : null;
   let html = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>' +
     '<h1 class="scn-h1" dir="rtl" lang="fa">' + esc(scn.titleFa) + '</h1>' +
-    '<p class="scn-sub">' + esc(scn.titleEn) + ' · <span class="badge-level">' + esc(String(scn.level || '').toUpperCase()) + '</span></p>' +
+    '<p class="scn-sub">' + esc(scn.titleEn) + ' · <span class="badge-level">' + esc(String(scn.level || '').toUpperCase()) + '</span>' +
+    (myIdx >= 0 ? ' · <span class="scn-prog">' + (myIdx + 1) + ' / ' + list.length + '</span>' : '') + '</p>' +
     (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">' + esc(scn.settingFa) + '</p>' : '') +
     '<button class="btn scn-playall" id="scn-playall">▶ Play all</button>' +
     '<div class="scn-dialogue">' +
     scn.dialogue.map(function (line, i) {
-      const mine = (track === 'uber' && line.who === 'driver');
+      const mine = scnIsMine(track, line.who);
       return '<div class="scn-msg' + (mine ? ' mine' : '') + '">' +
-        '<div class="scn-who">' + scnSpeakerLabel(track, scn, line.who) + '</div>' +
-        '<div class="scn-bubble"><span class="scn-en">' + esc(line.en) + '</span>' +
-        '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button>' +
+        '<div class="scn-who-row">' + scnAvatarHTML(track, scn, line.who) +
+        '<span class="scn-who">' + esc(scnSpeakerLabel(track, scn, line.who)) + '</span></div>' +
+        '<div class="scn-bubble"><div class="scn-en-row"><span class="scn-en">' + esc(line.en) + '</span>' +
+        '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button></div>' +
         '<div class="scn-fa" dir="rtl" lang="fa">' + esc(line.fa) + '</div></div></div>';
     }).join('') + '</div>';
 
   if (scn.keyPhrases && scn.keyPhrases.length) {
-    html += '<div class="section-title"><h2 dir="rtl" lang="fa">عبارت‌های کلیدی</h2></div><div class="scn-phrases">' +
+    html += '<div class="section-title"><h2 dir="rtl" lang="fa">عبارت‌های کلیدی</h2></div><div class="scn-phrases-card">' +
       scn.keyPhrases.map(function (p) {
         return '<div class="scn-phrase"><b>' + esc(p.en) + '</b><span dir="rtl" lang="fa">' + esc(p.fa) + '</span></div>';
       }).join('') + '</div>';
@@ -17390,9 +17404,21 @@ async function renderScenarioPlayer(v, track, slug) {
       '<p class="scn-en">' + esc(scn.yourTurn.modelEn) + ' <button class="scn-line" id="scn-turn-play" aria-label="Play the model answer">🔊</button></p>' +
       '<p class="scn-fa" dir="rtl" lang="fa">' + esc(scn.yourTurn.modelFa) + '</p></div></div>';
   }
-  html += '<button class="btn scn-complete" id="scn-complete">' +
+  html += '<button class="btn scn-complete' + (isDone ? ' is-done' : '') + '" id="scn-complete">' +
     (isDone ? '✅ Done — great job!' : '✅ Mark as done · +10 XP') + '</button>';
+  html += '<div class="scn-nav">' +
+    (prevScn
+      ? '<a class="scn-nav-btn" href="#/' + meta.route + '/' + esc(prevScn.slug) + '"><span class="scn-nav-arrow">‹</span><span class="scn-nav-txt"><small>Previous</small><b>' + esc(prevScn.titleEn) + '</b></span></a>'
+      : '<span class="scn-nav-btn scn-nav-off"></span>') +
+    (nextScn
+      ? '<a class="scn-nav-btn scn-nav-next" href="#/' + meta.route + '/' + esc(nextScn.slug) + '"><span class="scn-nav-txt"><small>Next</small><b>' + esc(nextScn.titleEn) + '</b></span><span class="scn-nav-arrow">›</span></a>'
+      : '<span class="scn-nav-btn scn-nav-off"></span>') +
+    '</div>';
   v.innerHTML = html;
+
+  v.querySelectorAll('.scn-nav a, .scn-back').forEach(function (a) {
+    a.addEventListener('click', function () { scnStopAudio(); });
+  });
 
   document.getElementById('scn-playall').addEventListener('click', function () { scnPlayAll(track, scn, this); });
   v.querySelectorAll('.scn-line[data-i]').forEach(function (btn) {
@@ -17439,6 +17465,7 @@ async function renderScenarioPlayer(v, track, slug) {
     scnMarkDone(track, slug);
     try { awardPoints('scenario_done', 10, track + '/' + slug); } catch (e) {}
     this.textContent = '✅ Done — great job!';
+    this.classList.add('is-done');
     trackEvent('scenario_done', { track: track, slug: slug });
   });
   trackEvent('scenario_open', { track: track, slug: slug });
