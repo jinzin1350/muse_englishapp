@@ -1359,6 +1359,7 @@ var PTS_LABELS = {
   podcast_milestone: 'Podcast milestone',
   shadowing_speaking: 'Speaking practice',
   word_milestone: 'Word milestone',
+  scenario_done: 'Scenario complete',
   summary_complete: 'Podcast summary',
   quest_daily: 'Daily quest',
   chat_msg: 'Chat with a partner',
@@ -3353,13 +3354,13 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
    signup page, and after sign-up/sign-in + onboarding lands back on the route.
    localStorage (not sessionStorage) so it survives an email-confirm tab; 24h TTL. */
-const RETURN_VIEWS = ['ielts', 'grammar-test'];
+const RETURN_VIEWS = ['ielts', 'grammar-test', 'uber', 'scenarios'];
 const RETURN_KEY = 'muse_return_v1';
 function saveReturnRoute(view) {
   try { localStorage.setItem(RETURN_KEY, JSON.stringify({ h: '#/' + view, t: Date.now() })); } catch (e) {}
@@ -3560,6 +3561,8 @@ function show(view, arg) {
   else if (view === 'words') renderWords(v, arg);
   else if (view === 'tricky') renderTricky(v, arg);
   else if (view === 'ptest') renderPTest(v, arg);
+  else if (view === 'uber') renderScenarioTrack(v, 'uber', arg);
+  else if (view === 'scenarios') renderScenarioTrack(v, 'general', arg);
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
 }
@@ -9434,6 +9437,7 @@ function paintHome(v, mistakes, attempts) {
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
   html += wordCounterHTML();
+  html += scenarioCardsHTML();
 
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak
   // (2026-11-09, Alireza's order: new users must get the point of the app
@@ -9890,6 +9894,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
   html += wordCounterHTML();
+  html += scenarioCardsHTML();
   html += '<div class="dh-grid">' + dhQuestsHTML() +
     '<div class="dh-col">' + dhLessonHTML(today) + dhMistakesHTML(mistakes) + '</div></div>';
   html += '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>'; /* podcast & shadowing library: 18c-library.js, Claude */
@@ -15865,7 +15870,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612051704';
+var APP_VERSION = '202612051727';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17200,6 +17205,254 @@ async function chtLoadMsgs(partnerId, forceScroll) {
   box.innerHTML = chtBubblesHTML(r.data);
   window.scrollTo(0, document.body.scrollHeight);
   return true;
+}
+/* ---------------- Scenarios (2026-12-05, Alireza) ----------------
+   Two tracks, one player:
+   - #/scenarios «انگلیسی برای زندگی واقعی»: everyday dialogues with a
+     fill-in-the-blank quiz.
+   - #/uber «انگلیسی برای راننده‌های اوبر»: 100 driver-passenger dialogues
+     in 12 categories, each with a Persian tip-earning note (نکتهٔ تیپ) —
+     built to be promoted in Iranian Uber-driver groups in Canada.
+   Data: data/scenarios/<track>.json (static, generated from the approved
+   content files — never hand-edit the Persian). Audio: one studio clip
+   per dialogue line at media/scenarios/<track>/<slug>/lNN.mp3 (served
+   R2-first by the media function); a line whose clip is not generated
+   yet falls back to device TTS. Completion is pinned server-side by the
+   scenario_done points row (ref = <track>/<slug>, +10 XP, once) and
+   mirrored in localStorage for instant hub checkmarks. */
+
+var SCN_TRACKS = {
+  uber: { route: 'uber', file: 'uber', ico: '🚗', titleFa: 'انگلیسی برای راننده‌های اوبر', titleEn: 'English for Uber Drivers' },
+  general: { route: 'scenarios', file: 'general', ico: '🎭', titleFa: 'انگلیسی برای زندگی واقعی', titleEn: 'Real-Life English' }
+};
+var _scnCache = {};
+function scnLoad(track) {
+  if (_scnCache[track]) return _scnCache[track];
+  _scnCache[track] = fetch('data/scenarios/' + SCN_TRACKS[track].file + '.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .catch(function () { return []; });
+  return _scnCache[track];
+}
+function scnDoneMap() {
+  try { return JSON.parse(localStorage.getItem('muse_scenarios_v1') || '{}'); } catch (e) { return {}; }
+}
+function scnMarkDone(track, slug) {
+  const map = scnDoneMap();
+  map[track + '/' + slug] = Date.now();
+  try { localStorage.setItem('muse_scenarios_v1', JSON.stringify(map)); } catch (e) {}
+}
+function scnIsDone(track, slug) { return !!scnDoneMap()[track + '/' + slug]; }
+/* Fold the server-side completion rows into the local map (cross-device). */
+async function scnSyncDone() {
+  try {
+    if (!cloudReady() || !state.user || !state.user.id) return;
+    const r = await sb.from('scores').select('ref').eq('user_id', state.user.id).eq('action', 'scenario_done').limit(500);
+    if (r.error || !Array.isArray(r.data)) return;
+    const map = scnDoneMap();
+    let changed = false;
+    r.data.forEach(function (row) { if (row.ref && !map[row.ref]) { map[row.ref] = 1; changed = true; } });
+    if (changed) { try { localStorage.setItem('muse_scenarios_v1', JSON.stringify(map)); } catch (e) {} }
+  } catch (e) {}
+}
+
+var _scnAudio = null;
+function scnStopAudio() {
+  try { if (_scnAudio) { _scnAudio.pause(); _scnAudio.src = ''; _scnAudio = null; } } catch (e) {}
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  document.querySelectorAll('.scn-line.playing, .scn-playall.playing').forEach(function (b) { b.classList.remove('playing'); });
+}
+function scnSpeak(en, btn) {
+  /* Device-TTS fallback for lines whose studio clip is not ready yet. */
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(en);
+    u.lang = 'en-US'; u.rate = 0.92;
+    if (btn) { btn.classList.add('playing'); u.onend = u.onerror = function () { btn.classList.remove('playing'); }; }
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function scnPlayLine(track, slug, idx, en, btn) {
+  scnStopAudio();
+  const src = 'media/scenarios/' + track + '/' + slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3';
+  try {
+    const a = new Audio(playableSrc(src));
+    _scnAudio = a;
+    if (btn) btn.classList.add('playing');
+    a.onended = function () { if (btn) btn.classList.remove('playing'); };
+    a.onerror = function () { if (btn) btn.classList.remove('playing'); scnSpeak(en, btn); };
+    const p = a.play();
+    if (p && p.catch) p.catch(function () { scnSpeak(en, btn); });
+  } catch (e) { scnSpeak(en, btn); }
+}
+function scnPlayAll(track, scn, btn) {
+  scnStopAudio();
+  let i = 0;
+  if (btn) btn.classList.add('playing');
+  const step = function () {
+    if (state.view !== SCN_TRACKS[track].route) { if (btn) btn.classList.remove('playing'); return; }
+    if (i >= scn.dialogue.length) { if (btn) btn.classList.remove('playing'); return; }
+    const line = scn.dialogue[i];
+    const rowBtn = document.querySelector('.scn-line[data-i="' + i + '"]');
+    scnPlayLine(track, scn.slug, i, line.en, rowBtn);
+    const a = _scnAudio;
+    i++;
+    if (a) { a.onended = function () { if (rowBtn) rowBtn.classList.remove('playing'); setTimeout(step, 350); }; }
+    else setTimeout(step, 1200); /* TTS fallback: rough pacing */
+  };
+  step();
+}
+
+function scnSpeakerLabel(track, scn, who) {
+  if (track === 'uber') return who === 'driver' ? '🚗 Driver' : '🧍 Passenger';
+  const sp = scn.speakers || {};
+  return esc(sp[who] || who);
+}
+
+function renderScenarioTrack(v, track, arg) {
+  if (arg) { renderScenarioPlayer(v, track, arg); return; }
+  renderScenarioHub(v, track);
+}
+
+async function renderScenarioHub(v, track) {
+  const meta = SCN_TRACKS[track];
+  v.innerHTML = '<div class="empty">Loading…</div>';
+  const list = await scnLoad(track);
+  await scnSyncDone();
+  if (state.view !== meta.route) return;
+  const done = list.filter(function (s) { return scnIsDone(track, s.slug); }).length;
+  let html = '<a class="scn-back" href="#/home">‹ Home</a>' +
+    '<h1 class="scn-h1">' + meta.ico + ' ' + esc(meta.titleEn) + '</h1>' +
+    '<p class="scn-sub" dir="rtl" lang="fa">' + esc(meta.titleFa) + ' · ' + done + ' / ' + list.length + '</p>';
+  const cats = [];
+  list.forEach(function (s) { if (cats.indexOf(s.category) === -1) cats.push(s.category); });
+  cats.forEach(function (cat) {
+    const items = list.filter(function (s) { return s.category === cat; });
+    html += '<div class="section-title"><h2>' + esc(items[0].categoryFa || cat) + '</h2></div>';
+    html += items.map(function (s) {
+      const isDone = scnIsDone(track, s.slug);
+      return '<a class="scn-row" href="#/' + meta.route + '/' + esc(s.slug) + '">' +
+        '<span class="scn-row-main"><b dir="rtl" lang="fa">' + esc(s.titleFa) + '</b>' +
+        '<small>' + esc(s.titleEn) + ' · ' + esc(String(s.level || '').toUpperCase()) + '</small></span>' +
+        '<span class="scn-row-state">' + (isDone ? '✅' : '›') + '</span></a>';
+    }).join('');
+  });
+  v.innerHTML = html;
+  trackEvent('scenario_hub', { track: track, done: done });
+}
+
+async function renderScenarioPlayer(v, track, slug) {
+  const meta = SCN_TRACKS[track];
+  v.innerHTML = '<div class="empty">Loading…</div>';
+  const list = await scnLoad(track);
+  await scnSyncDone();
+  if (state.view !== meta.route) return;
+  const scn = list.find(function (s) { return s.slug === slug; });
+  if (!scn) { v.innerHTML = '<div class="empty">Not found.</div>'; return; }
+  const isDone = scnIsDone(track, slug);
+  let html = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>' +
+    '<h1 class="scn-h1" dir="rtl" lang="fa">' + esc(scn.titleFa) + '</h1>' +
+    '<p class="scn-sub">' + esc(scn.titleEn) + ' · <span class="badge-level">' + esc(String(scn.level || '').toUpperCase()) + '</span></p>' +
+    (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">' + esc(scn.settingFa) + '</p>' : '') +
+    '<button class="btn scn-playall" id="scn-playall">▶ Play all</button>' +
+    '<div class="scn-dialogue">' +
+    scn.dialogue.map(function (line, i) {
+      const mine = (track === 'uber' && line.who === 'driver');
+      return '<div class="scn-msg' + (mine ? ' mine' : '') + '">' +
+        '<div class="scn-who">' + scnSpeakerLabel(track, scn, line.who) + '</div>' +
+        '<div class="scn-bubble"><span class="scn-en">' + esc(line.en) + '</span>' +
+        '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button>' +
+        '<div class="scn-fa" dir="rtl" lang="fa">' + esc(line.fa) + '</div></div></div>';
+    }).join('') + '</div>';
+
+  if (scn.keyPhrases && scn.keyPhrases.length) {
+    html += '<div class="section-title"><h2 dir="rtl" lang="fa">عبارت‌های کلیدی</h2></div><div class="scn-phrases">' +
+      scn.keyPhrases.map(function (p) {
+        return '<div class="scn-phrase"><b>' + esc(p.en) + '</b><span dir="rtl" lang="fa">' + esc(p.fa) + '</span></div>';
+      }).join('') + '</div>';
+  }
+  if (scn.tipFa) {
+    html += '<div class="scn-tip" dir="rtl" lang="fa"><b>💰 نکتهٔ تیپ:</b> ' + esc(scn.tipFa) + '</div>';
+  }
+  if (scn.quiz && scn.quiz.length) {
+    html += '<div class="section-title"><h2>✍️ Quick quiz</h2></div><div id="scn-quiz">' +
+      scn.quiz.map(function (q, qi) {
+        return '<div class="scn-q" data-q="' + qi + '"><p class="scn-q-text">' + esc(q.q) + '</p>' +
+          '<div class="scn-opts">' + q.options.map(function (opt, oi) {
+            return '<button class="scn-opt" data-q="' + qi + '" data-o="' + oi + '">' + esc(opt) + '</button>';
+          }).join('') + '</div></div>';
+      }).join('') + '<p class="scn-quiz-score" id="scn-quiz-score"></p></div>';
+  }
+  if (scn.yourTurn) {
+    html += '<div class="section-title"><h2 dir="rtl" lang="fa">نوبت توئه 🎤</h2></div>' +
+      '<div class="scn-turn"><p dir="rtl" lang="fa">' + esc(scn.yourTurn.promptFa) + '</p>' +
+      '<button class="btn btn-sm" id="scn-turn-show">نمایش جواب نمونه</button>' +
+      '<div class="scn-turn-model hidden" id="scn-turn-model">' +
+      '<p class="scn-en">' + esc(scn.yourTurn.modelEn) + ' <button class="scn-line" id="scn-turn-play" aria-label="Play the model answer">🔊</button></p>' +
+      '<p class="scn-fa" dir="rtl" lang="fa">' + esc(scn.yourTurn.modelFa) + '</p></div></div>';
+  }
+  html += '<button class="btn scn-complete" id="scn-complete">' +
+    (isDone ? '✅ Done — great job!' : '✅ Mark as done · +10 XP') + '</button>';
+  v.innerHTML = html;
+
+  document.getElementById('scn-playall').addEventListener('click', function () { scnPlayAll(track, scn, this); });
+  v.querySelectorAll('.scn-line[data-i]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const i = +btn.getAttribute('data-i');
+      scnPlayLine(track, slug, i, scn.dialogue[i].en, btn);
+    });
+  });
+  const turnShow = document.getElementById('scn-turn-show');
+  if (turnShow) turnShow.addEventListener('click', function () {
+    document.getElementById('scn-turn-model').classList.remove('hidden');
+    turnShow.classList.add('hidden');
+  });
+  const turnPlay = document.getElementById('scn-turn-play');
+  if (turnPlay) turnPlay.addEventListener('click', function () { scnSpeak(scn.yourTurn.modelEn, turnPlay); });
+  if (scn.quiz && scn.quiz.length) {
+    const answers = {};
+    v.querySelectorAll('.scn-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const qi = +btn.getAttribute('data-q'), oi = +btn.getAttribute('data-o');
+        answers[qi] = oi;
+        v.querySelectorAll('.scn-opt[data-q="' + qi + '"]').forEach(function (b) {
+          b.classList.toggle('picked', +b.getAttribute('data-o') === oi);
+        });
+        const total = scn.quiz.length;
+        const correct = scn.quiz.filter(function (q, i2) { return answers[i2] === q.answer; }).length;
+        const answered = Object.keys(answers).length;
+        const scoreEl = document.getElementById('scn-quiz-score');
+        if (scoreEl) scoreEl.textContent = answered === total
+          ? (correct === total ? '🎉 Perfect! ' + correct + ' / ' + total : 'You got ' + correct + ' / ' + total + ' — tap an answer to change it.')
+          : '';
+        v.querySelectorAll('.scn-opt').forEach(function (b) {
+          const q2 = scn.quiz[+b.getAttribute('data-q')];
+          if (answers[+b.getAttribute('data-q')] !== undefined) {
+            b.classList.toggle('right', +b.getAttribute('data-o') === q2.answer && answers[+b.getAttribute('data-q')] === q2.answer);
+          }
+        });
+      });
+    });
+  }
+  document.getElementById('scn-complete').addEventListener('click', function () {
+    scnMarkDone(track, slug);
+    try { awardPoints('scenario_done', 10, track + '/' + slug); } catch (e) {}
+    this.textContent = '✅ Done — great job!';
+    trackEvent('scenario_done', { track: track, slug: slug });
+  });
+  trackEvent('scenario_open', { track: track, slug: slug });
+}
+
+/* Home entry cards (under the word counter). */
+function scenarioCardsHTML() {
+  return '<a class="hwc scn-card" href="#/uber"><span class="hwc-ico" aria-hidden="true">🚗</span>' +
+    '<span class="hwc-txt"><b dir="rtl" lang="fa">انگلیسی برای راننده‌های اوبر</b>' +
+    '<span>100 real driver–passenger conversations · with tip secrets</span></span>' +
+    '<span class="hwc-go" aria-hidden="true">›</span></a>' +
+    '<a class="hwc scn-card" href="#/scenarios"><span class="hwc-ico" aria-hidden="true">🎭</span>' +
+    '<span class="hwc-txt"><b dir="rtl" lang="fa">انگلیسی برای زندگی واقعی</b>' +
+    '<span>Everyday conversations, step by step</span></span>' +
+    '<span class="hwc-go" aria-hidden="true">›</span></a>';
 }
 /* ---------------- word map (#/words): WordUp-style vocab study ----------------
    v2 (2026-11-07, Alireza's screenshots): dashboard (Words Uncovered /

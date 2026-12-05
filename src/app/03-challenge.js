@@ -57,6 +57,7 @@ var PTS_LABELS = {
   podcast_milestone: 'Podcast milestone',
   shadowing_speaking: 'Speaking practice',
   word_milestone: 'Word milestone',
+  scenario_done: 'Scenario complete',
   summary_complete: 'Podcast summary',
   quest_daily: 'Daily quest',
   chat_msg: 'Chat with a partner',

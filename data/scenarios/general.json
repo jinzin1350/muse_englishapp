@@ -1,0 +1,788 @@
+[
+  {
+    "slug": "introducing-yourself",
+    "level": "a1",
+    "category": "general",
+    "categoryFa": "زندگی واقعی",
+    "titleFa": "معرفی خودت و احوال‌پرسی",
+    "titleEn": "Introducing Yourself & Greetings",
+    "settingFa": "سارا روز اول کلاس زبان است و با یک زبان‌آموز دیگر آشنا می‌شود.",
+    "dialogue": [
+      {
+        "who": "b",
+        "en": "Hello! My name is Tom. What's your name?",
+        "fa": "سلام! اسم من تامه. اسم تو چیه؟"
+      },
+      {
+        "who": "a",
+        "en": "Hi, Tom. I'm Sara. Nice to meet you.",
+        "fa": "سلام تام. من سارام. از آشناییت خوشحالم."
+      },
+      {
+        "who": "b",
+        "en": "Nice to meet you too. Where are you from, Sara?",
+        "fa": "من هم از آشناییت خوشحالم. سارا، اهل کجایی؟"
+      },
+      {
+        "who": "a",
+        "en": "I'm from Iran. I live in Tehran. And you?",
+        "fa": "من اهل ایرانم. تو تهران زندگی می‌کنم. تو چی؟"
+      },
+      {
+        "who": "b",
+        "en": "I'm from Canada. I live in Toronto.",
+        "fa": "من اهل کانادام. تو تورنتو زندگی می‌کنم."
+      },
+      {
+        "who": "a",
+        "en": "What do you do, Tom?",
+        "fa": "تام، کارت چیه؟"
+      },
+      {
+        "who": "b",
+        "en": "I'm a teacher. And you? Are you a student?",
+        "fa": "من معلمم. تو چی؟ دانشجویی؟"
+      },
+      {
+        "who": "a",
+        "en": "Yes, I'm a student. I learn English here.",
+        "fa": "بله، دانشجوم. اینجا انگلیسی یاد می‌گیرم."
+      },
+      {
+        "who": "b",
+        "en": "Great! How are you today?",
+        "fa": "عالیه! امروز چطوری؟"
+      },
+      {
+        "who": "a",
+        "en": "I'm fine, thank you. See you tomorrow!",
+        "fa": "خوبم، ممنون. فردا می‌بینمت!"
+      }
+    ],
+    "keyPhrases": [
+      {
+        "en": "What's your name?",
+        "fa": "اسمت چیه؟"
+      },
+      {
+        "en": "Nice to meet you.",
+        "fa": "از آشناییت خوشحالم."
+      },
+      {
+        "en": "Where are you from?",
+        "fa": "اهل کجایی؟"
+      },
+      {
+        "en": "What do you do?",
+        "fa": "کارت چیه؟"
+      },
+      {
+        "en": "How are you today?",
+        "fa": "امروز چطوری؟"
+      }
+    ],
+    "tipFa": null,
+    "yourTurn": {
+      "promptFa": "### نوبت توئه تام از تو می‌پرسد: «Where are you from?» — بگو اهل کجایی و کجا زندگی می‌کنی.",
+      "modelEn": "I'm from Iran. I live in Tehran.",
+      "modelFa": "من اهل ایرانم. تو تهران زندگی می‌کنم."
+    },
+    "quiz": [
+      {
+        "q": "Hello! My name is Tom. ______ your name?",
+        "options": [
+          "What's",
+          "Where's",
+          "How's"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Nice to ______ you.",
+        "options": [
+          "meet",
+          "see",
+          "live"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "I'm ______ Iran.",
+        "options": [
+          "from",
+          "in",
+          "at"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "______ are you today? — I'm fine, thank you.",
+        "options": [
+          "How",
+          "What",
+          "Where"
+        ],
+        "answer": 0
+      }
+    ],
+    "speakers": {
+      "a": "Sara",
+      "b": "Tom"
+    }
+  },
+  {
+    "slug": "grocery-shopping",
+    "level": "a1",
+    "category": "general",
+    "categoryFa": "زندگی واقعی",
+    "titleFa": "خرید از سوپرمارکت",
+    "titleEn": "Grocery Shopping",
+    "settingFa": "سارا در سوپرمارکت دنبال چند قلم خوراکی می‌گردد و از فروشنده کمک می‌خواهد.",
+    "dialogue": [
+      {
+        "who": "a",
+        "en": "Excuse me. Where is the milk?",
+        "fa": "ببخشید. شیر کجاست؟"
+      },
+      {
+        "who": "b",
+        "en": "The milk is over there, next to the cheese.",
+        "fa": "شیر اون‌جاست، کنار پنیر."
+      },
+      {
+        "who": "a",
+        "en": "Thank you. And where are the eggs?",
+        "fa": "ممنون. تخم‌مرغ‌ها کجا هستن؟"
+      },
+      {
+        "who": "b",
+        "en": "They are behind the bread.",
+        "fa": "پشت نون هستن."
+      },
+      {
+        "who": "a",
+        "en": "I need rice and chicken too, please.",
+        "fa": "برنج و مرغ هم می‌خوام، لطفاً."
+      },
+      {
+        "who": "b",
+        "en": "The rice is here. The chicken is in the fridge.",
+        "fa": "برنج اینجاست. مرغ تو یخچاله."
+      },
+      {
+        "who": "a",
+        "en": "How much is the chicken?",
+        "fa": "مرغ چنده؟"
+      },
+      {
+        "who": "b",
+        "en": "It's ten dollars.",
+        "fa": "ده دلاره."
+      },
+      {
+        "who": "a",
+        "en": "OK, I take it. Here is my card.",
+        "fa": "باشه، برش می‌دارم. این کارتم."
+      },
+      {
+        "who": "b",
+        "en": "Thank you. Have a nice day!",
+        "fa": "ممنون. روز خوبی داشته باشی!"
+      }
+    ],
+    "keyPhrases": [
+      {
+        "en": "Excuse me.",
+        "fa": "ببخشید."
+      },
+      {
+        "en": "Where is the milk?",
+        "fa": "شیر کجاست؟"
+      },
+      {
+        "en": "How much is it?",
+        "fa": "قیمتش چنده؟"
+      },
+      {
+        "en": "I need rice, please.",
+        "fa": "برنج می‌خوام، لطفاً."
+      },
+      {
+        "en": "Have a nice day!",
+        "fa": "روز خوبی داشته باشی!"
+      }
+    ],
+    "tipFa": null,
+    "yourTurn": {
+      "promptFa": "### نوبت توئه از فروشنده بپرس نان کجاست و چقدر قیمت دارد.",
+      "modelEn": "Excuse me. Where is the bread? How much is it?",
+      "modelFa": "ببخشید. نون کجاست؟ قیمتش چنده؟"
+    },
+    "quiz": [
+      {
+        "q": "______ me. Where is the milk?",
+        "options": [
+          "Excuse",
+          "Sorry",
+          "Please"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "The milk is over there, next to the ______.",
+        "options": [
+          "cheese",
+          "eggs",
+          "rice"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "How ______ is the chicken? — It's ten dollars.",
+        "options": [
+          "much",
+          "many",
+          "old"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Here is my ______. (paying at the shop)",
+        "options": [
+          "card",
+          "book",
+          "key"
+        ],
+        "answer": 0
+      }
+    ],
+    "speakers": {
+      "a": "Sara",
+      "b": "Cashier"
+    }
+  },
+  {
+    "slug": "restaurant-cafe",
+    "level": "a1",
+    "category": "general",
+    "categoryFa": "زندگی واقعی",
+    "titleFa": "رستوران و کافی‌شاپ",
+    "titleEn": "At a Restaurant / Café",
+    "settingFa": "سارا در یک کافی‌شاپ نشسته و از گارسون غذا و نوشیدنی سفارش می‌دهد.",
+    "dialogue": [
+      {
+        "who": "b",
+        "en": "Hello! Welcome. A table for one?",
+        "fa": "سلام! خوش اومدی. میز برای یک نفر؟"
+      },
+      {
+        "who": "a",
+        "en": "Yes, please. Can I sit by the window?",
+        "fa": "بله، لطفاً. می‌تونم کنار پنجره بشینم؟"
+      },
+      {
+        "who": "b",
+        "en": "Of course. Here is the menu.",
+        "fa": "حتماً. این هم منو."
+      },
+      {
+        "who": "a",
+        "en": "Thank you. I'd like a coffee, please.",
+        "fa": "ممنون. یه قهوه می‌خوام، لطفاً."
+      },
+      {
+        "who": "b",
+        "en": "Small or large?",
+        "fa": "کوچیک یا بزرگ؟"
+      },
+      {
+        "who": "a",
+        "en": "A large coffee. And a chicken sandwich, please.",
+        "fa": "یه قهوهٔ بزرگ. و یه ساندویچ مرغ، لطفاً."
+      },
+      {
+        "who": "b",
+        "en": "Anything else?",
+        "fa": "چیز دیگه‌ای هم می‌خوای؟"
+      },
+      {
+        "who": "a",
+        "en": "No, that's all. How much is it?",
+        "fa": "نه، همش همینه. چقدر می‌شه؟"
+      },
+      {
+        "who": "b",
+        "en": "It's twelve dollars.",
+        "fa": "دوازده دلار می‌شه."
+      },
+      {
+        "who": "a",
+        "en": "Here you are. The coffee is delicious!",
+        "fa": "بفرمایید. قهوه‌ش خوشمزه‌ست!"
+      }
+    ],
+    "keyPhrases": [
+      {
+        "en": "A table for one, please.",
+        "fa": "یه میز برای یک نفر، لطفاً."
+      },
+      {
+        "en": "I'd like a coffee.",
+        "fa": "یه قهوه می‌خوام."
+      },
+      {
+        "en": "Anything else?",
+        "fa": "چیز دیگه‌ای هم می‌خوای؟"
+      },
+      {
+        "en": "That's all.",
+        "fa": "همش همینه."
+      },
+      {
+        "en": "Here you are.",
+        "fa": "بفرمایید."
+      }
+    ],
+    "tipFa": null,
+    "yourTurn": {
+      "promptFa": "### نوبت توئه به گارسون بگو یک چای و یک تکه کیک می‌خواهی.",
+      "modelEn": "I'd like a tea and a piece of cake, please.",
+      "modelFa": "یه چای و یه تکه کیک می‌خوام، لطفاً."
+    },
+    "quiz": [
+      {
+        "q": "A table for ______, please.",
+        "options": [
+          "one",
+          "first",
+          "once"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "I'd ______ a coffee, please.",
+        "options": [
+          "like",
+          "want to like",
+          "likes"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Small or ______?",
+        "options": [
+          "large",
+          "long",
+          "tall"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "No, that's ______. How much is it?",
+        "options": [
+          "all",
+          "every",
+          "end"
+        ],
+        "answer": 0
+      }
+    ],
+    "speakers": {
+      "a": "Sara",
+      "b": "Waiter"
+    }
+  },
+  {
+    "slug": "taxi-uber-ride",
+    "level": "a2",
+    "category": "general",
+    "categoryFa": "زندگی واقعی",
+    "titleFa": "تاکسی و اوبر",
+    "titleEn": "Taking a Taxi / Uber",
+    "settingFa": "سارا سوار تاکسی می‌شود و می‌خواهد به مرکز شهر برود.",
+    "dialogue": [
+      {
+        "who": "b",
+        "en": "Hello! Where would you like to go?",
+        "fa": "سلام! کجا می‌خوای بری؟"
+      },
+      {
+        "who": "a",
+        "en": "To the city centre, please. To Union Station.",
+        "fa": "به مرکز شهر، لطفاً. به ایستگاه یونیون."
+      },
+      {
+        "who": "b",
+        "en": "OK. It takes about twenty minutes.",
+        "fa": "باشه. حدود بیست دقیقه طول می‌کشه."
+      },
+      {
+        "who": "a",
+        "en": "How much will it cost?",
+        "fa": "چقدر می‌شه؟"
+      },
+      {
+        "who": "b",
+        "en": "About twenty-five dollars.",
+        "fa": "حدود بیست‌وپنج دلار."
+      },
+      {
+        "who": "a",
+        "en": "That's fine. Can you go a bit faster, please? I'm late.",
+        "fa": "اشکالی نداره. می‌تونی یک کم سریع‌تر بری، لطفاً؟ دیرم شده."
+      },
+      {
+        "who": "b",
+        "en": "Sure. Do you have a lot of bags?",
+        "fa": "حتماً. چمدون و ساک زیاد داری؟"
+      },
+      {
+        "who": "a",
+        "en": "Just this small bag. Can you open the window, please?",
+        "fa": "فقط همین ساک کوچیک. می‌تونی پنجره رو باز کنی، لطفاً؟"
+      },
+      {
+        "who": "b",
+        "en": "We are here. This is Union Station.",
+        "fa": "رسیدیم. این ایستگاه یونیونه."
+      },
+      {
+        "who": "a",
+        "en": "Thank you. Can I pay by card?",
+        "fa": "ممنون. می‌تونم با کارت پرداخت کنم؟"
+      }
+    ],
+    "keyPhrases": [
+      {
+        "en": "Where would you like to go?",
+        "fa": "کجا می‌خوای بری؟"
+      },
+      {
+        "en": "It takes about twenty minutes.",
+        "fa": "حدود بیست دقیقه طول می‌کشه."
+      },
+      {
+        "en": "How much will it cost?",
+        "fa": "چقدر می‌شه؟"
+      },
+      {
+        "en": "I'm late.",
+        "fa": "دیرم شده."
+      },
+      {
+        "en": "Can I pay by card?",
+        "fa": "می‌تونم با کارت پرداخت کنم؟"
+      }
+    ],
+    "tipFa": null,
+    "yourTurn": {
+      "promptFa": "### نوبت توئه به راننده بگو می‌خواهی به فرودگاه بروی و بپرس چقدر طول می‌کشد.",
+      "modelEn": "To the airport, please. How long does it take?",
+      "modelFa": "به فرودگاه، لطفاً. چقدر طول می‌کشه؟"
+    },
+    "quiz": [
+      {
+        "q": "______ would you like to go? — To the city centre, please.",
+        "options": [
+          "Where",
+          "When",
+          "Who"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "It ______ about twenty minutes.",
+        "options": [
+          "takes",
+          "makes",
+          "goes"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "How much will it ______?",
+        "options": [
+          "cost",
+          "price",
+          "pay money"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Can I pay ______ card?",
+        "options": [
+          "by",
+          "with of",
+          "from"
+        ],
+        "answer": 0
+      }
+    ],
+    "speakers": {
+      "a": "Sara",
+      "b": "Driver"
+    }
+  },
+  {
+    "slug": "at-the-airport",
+    "level": "a2",
+    "category": "general",
+    "categoryFa": "زندگی واقعی",
+    "titleFa": "فرودگاه و پرواز",
+    "titleEn": "At the Airport",
+    "settingFa": "سارا در فرودگاه پشت باجهٔ چک‌این است و کارت پروازش را می‌گیرد.",
+    "dialogue": [
+      {
+        "who": "b",
+        "en": "Good morning. Can I see your passport and ticket, please?",
+        "fa": "صبح بخیر. می‌تونم پاسپورت و بلیطت رو ببینم، لطفاً؟"
+      },
+      {
+        "who": "a",
+        "en": "Of course. Here you are.",
+        "fa": "حتماً. بفرمایید."
+      },
+      {
+        "who": "b",
+        "en": "Thank you. Are you travelling alone?",
+        "fa": "ممنون. تنها سفر می‌کنی؟"
+      },
+      {
+        "who": "a",
+        "en": "Yes, I am. I have one big suitcase.",
+        "fa": "بله. یه چمدون بزرگ دارم."
+      },
+      {
+        "who": "b",
+        "en": "Please put it here. Do you want a window seat or an aisle seat?",
+        "fa": "لطفاً بذارش اینجا. صندلی کنار پنجره می‌خوای یا کنار راهرو؟"
+      },
+      {
+        "who": "a",
+        "en": "A window seat, please.",
+        "fa": "صندلی کنار پنجره، لطفاً."
+      },
+      {
+        "who": "b",
+        "en": "Here is your boarding pass. Your flight leaves at 3:30 from gate 12.",
+        "fa": "این کارت پروازت. پروازت ساعت سه‌ونیم از گیت دوازده حرکت می‌کنه."
+      },
+      {
+        "who": "a",
+        "en": "When does boarding start?",
+        "fa": "سوار شدن کی شروع می‌شه؟"
+      },
+      {
+        "who": "b",
+        "en": "At 2:45. Please be at the gate on time.",
+        "fa": "ساعت دو و چهل‌وپنج دقیقه. لطفاً سر وقت دم گیت باش."
+      },
+      {
+        "who": "a",
+        "en": "Thank you very much!",
+        "fa": "خیلی ممنون!"
+      }
+    ],
+    "keyPhrases": [
+      {
+        "en": "Can I see your passport, please?",
+        "fa": "می‌تونم پاسپورتت رو ببینم، لطفاً؟"
+      },
+      {
+        "en": "Here you are.",
+        "fa": "بفرمایید."
+      },
+      {
+        "en": "A window seat, please.",
+        "fa": "صندلی کنار پنجره، لطفاً."
+      },
+      {
+        "en": "Here is your boarding pass.",
+        "fa": "این کارت پروازت."
+      },
+      {
+        "en": "When does boarding start?",
+        "fa": "سوار شدن کی شروع می‌شه؟"
+      }
+    ],
+    "tipFa": null,
+    "yourTurn": {
+      "promptFa": "### نوبت توئه به مأمور بگو دو تا چمدان داری و صندلی کنار راهرو می‌خواهی.",
+      "modelEn": "I have two suitcases. An aisle seat, please.",
+      "modelFa": "دو تا چمدون دارم. صندلی کنار راهرو، لطفاً."
+    },
+    "quiz": [
+      {
+        "q": "Can I see your ______ and ticket, please?",
+        "options": [
+          "passport",
+          "menu",
+          "receipt"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "I have one big ______.",
+        "options": [
+          "suitcase",
+          "pocket",
+          "wallet"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "A ______ seat, please. (next to the window)",
+        "options": [
+          "window",
+          "door",
+          "wall"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Your flight ______ at 3:30 from gate 12.",
+        "options": [
+          "leaves",
+          "arrives",
+          "lands"
+        ],
+        "answer": 0
+      }
+    ],
+    "speakers": {
+      "a": "Sara",
+      "b": "Agent"
+    }
+  },
+  {
+    "slug": "renting-a-home",
+    "level": "a2",
+    "category": "general",
+    "categoryFa": "زندگی واقعی",
+    "titleFa": "اجارهٔ خانه و حرف با صاحب‌خانه",
+    "titleEn": "Renting a Home — Talking to a Landlord",
+    "settingFa": "سارا برای دیدن یک آپارتمان آمده و با صاحب‌خانه دربارهٔ اجاره صحبت می‌کند.",
+    "dialogue": [
+      {
+        "who": "b",
+        "en": "Hello, come in. This is the apartment.",
+        "fa": "سلام، بیا تو. این آپارتمانه."
+      },
+      {
+        "who": "a",
+        "en": "Thank you. It looks nice. How many rooms are there?",
+        "fa": "ممنون. قشنگ به نظر میاد. چند تا اتاق داره؟"
+      },
+      {
+        "who": "b",
+        "en": "Two bedrooms, a living room, a kitchen and a bathroom.",
+        "fa": "دو تا اتاق‌خواب، یه هال، یه آشپزخونه و یه حموم."
+      },
+      {
+        "who": "a",
+        "en": "How much is the rent per month?",
+        "fa": "اجاره‌ش ماهی چقدره؟"
+      },
+      {
+        "who": "b",
+        "en": "It's 1,200 dollars a month. Water and heating are included.",
+        "fa": "ماهی هزار و دویست دلاره. آب و گرمایش هم جزوشه."
+      },
+      {
+        "who": "a",
+        "en": "Is there a supermarket near here?",
+        "fa": "این نزدیکی‌ها سوپرمارکت هست؟"
+      },
+      {
+        "who": "b",
+        "en": "Yes, there is one across the street, and a bus stop is two minutes away.",
+        "fa": "بله، یه دونه اون طرف خیابونه و ایستگاه اتوبوس هم دو دقیقه فاصله داره."
+      },
+      {
+        "who": "a",
+        "en": "Can I move in next week?",
+        "fa": "می‌تونم هفتهٔ آینده اسباب‌کشی کنم؟"
+      },
+      {
+        "who": "b",
+        "en": "Yes, you can. But first you need to sign the contract and pay the first month.",
+        "fa": "بله، می‌تونی. ولی اول باید قرارداد رو امضا کنی و ماه اول رو پرداخت کنی."
+      },
+      {
+        "who": "a",
+        "en": "That's fine. I will call you tomorrow.",
+        "fa": "اشکالی نداره. فردا بهت زنگ می‌زنم."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "en": "How much is the rent per month?",
+        "fa": "اجاره ماهی چقدره؟"
+      },
+      {
+        "en": "It's included.",
+        "fa": "جزوشه / شامل می‌شه."
+      },
+      {
+        "en": "Is there a supermarket near here?",
+        "fa": "این نزدیکی‌ها سوپرمارکت هست؟"
+      },
+      {
+        "en": "Can I move in next week?",
+        "fa": "می‌تونم هفتهٔ آینده اسباب‌کشی کنم؟"
+      },
+      {
+        "en": "Sign the contract",
+        "fa": "قرارداد رو امضا کردن"
+      }
+    ],
+    "tipFa": null,
+    "yourTurn": {
+      "promptFa": "### نوبت توئه از صاحب‌خانه بپرس اجاره ماهی چقدر است و آیا پارکینگ هم دارد یا نه.",
+      "modelEn": "How much is the rent per month? Is there a parking space?",
+      "modelFa": "اجاره ماهی چقدره؟ پارکینگ هم داره؟"
+    },
+    "quiz": [
+      {
+        "q": "How many ______ are there? — Two bedrooms and a living room.",
+        "options": [
+          "rooms",
+          "rents",
+          "streets"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "How much is the ______ per month? — 1,200 dollars.",
+        "options": [
+          "rent",
+          "room",
+          "key"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Water and heating are ______.",
+        "options": [
+          "included",
+          "inside of",
+          "closed"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "You need to ______ the contract first.",
+        "options": [
+          "sign",
+          "sing",
+          "draw"
+        ],
+        "answer": 0
+      }
+    ],
+    "speakers": {
+      "a": "Sara",
+      "b": "Landlord"
+    }
+  }
+]
