@@ -288,14 +288,12 @@ function scnCardHTML(track, sub) {
     '<span>' + sub + '</span></span>' +
     '<span class="hwc-go" aria-hidden="true">›</span></a>';
 }
+/* All five scenario cards live together on Home — under Today's Lesson,
+   after Previous lessons (2026-12-05, Alireza's order). */
 function scenarioCardsHTML() {
   return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
-    scnCardHTML('general', 'Everyday conversations, step by step');
-}
-/* The three job tracks sit lower on Home — under Today's Lesson, after
-   Previous lessons (2026-12-05, Alireza's order). */
-function jobCardsHTML() {
-  return scnCardHTML('nails', '100 real client conversations · with pro tips') +
+    scnCardHTML('general', 'Everyday conversations, step by step') +
+    scnCardHTML('nails', '100 real client conversations · with pro tips') +
     scnCardHTML('hair', '100 real client conversations · with pro tips') +
     scnCardHTML('makeup', '100 real client conversations · with pro tips');
 }

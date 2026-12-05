@@ -74,7 +74,6 @@ function paintHome(v, mistakes, attempts) {
       '<div class="hm-top-div"></div>' + wordCounterHTML(true) + '</div>';
     html += installBannerHTML();
   }
-  html += scenarioCardsHTML();
 
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak
   // (2026-11-09, Alireza's order: new users must get the point of the app
@@ -92,8 +91,8 @@ function paintHome(v, mistakes, attempts) {
   // 1b — Previous lessons (days before today) → archive page
   html += prevLessonsHTML(lessons);
 
-  // 1c — Job tracks (nails / hair / makeup) live here, under the lesson
-  html += jobCardsHTML();
+  // 1c — All scenario tracks live here, under the lesson (2026-12-05)
+  html += scenarioCardsHTML();
 
   // 0b2 — Grammar guides banner (smart: explore / continue / completed)
   const simple = homeSimpleMode();
@@ -549,7 +548,6 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
   html += wordCounterHTML();
-  html += scenarioCardsHTML();
   const simpleD = homeSimpleMode();
   const catalogHTMLD =
     '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>' + /* podcast & shadowing library: 18c-library.js, Claude */
@@ -568,7 +566,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
     dhPodcastHTML(today) +
     '<section class="dh-card dh-challenge">' + dhChallengeHTML() + '</section></div>';
   html += prevLessonsHTML(lessons);
-  html += jobCardsHTML();
+  html += scenarioCardsHTML();
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
   if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +

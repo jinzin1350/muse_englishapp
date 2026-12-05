@@ -9505,7 +9505,6 @@ function paintHome(v, mistakes, attempts) {
       '<div class="hm-top-div"></div>' + wordCounterHTML(true) + '</div>';
     html += installBannerHTML();
   }
-  html += scenarioCardsHTML();
 
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak
   // (2026-11-09, Alireza's order: new users must get the point of the app
@@ -9523,8 +9522,8 @@ function paintHome(v, mistakes, attempts) {
   // 1b — Previous lessons (days before today) → archive page
   html += prevLessonsHTML(lessons);
 
-  // 1c — Job tracks (nails / hair / makeup) live here, under the lesson
-  html += jobCardsHTML();
+  // 1c — All scenario tracks live here, under the lesson (2026-12-05)
+  html += scenarioCardsHTML();
 
   // 0b2 — Grammar guides banner (smart: explore / continue / completed)
   const simple = homeSimpleMode();
@@ -9980,7 +9979,6 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
   html += wordCounterHTML();
-  html += scenarioCardsHTML();
   const simpleD = homeSimpleMode();
   const catalogHTMLD =
     '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>' + /* podcast & shadowing library: 18c-library.js, Claude */
@@ -9999,7 +9997,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
     dhPodcastHTML(today) +
     '<section class="dh-card dh-challenge">' + dhChallengeHTML() + '</section></div>';
   html += prevLessonsHTML(lessons);
-  html += jobCardsHTML();
+  html += scenarioCardsHTML();
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
   if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
@@ -15972,7 +15970,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612052021';
+var APP_VERSION = '202612052054';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17598,14 +17596,12 @@ function scnCardHTML(track, sub) {
     '<span>' + sub + '</span></span>' +
     '<span class="hwc-go" aria-hidden="true">›</span></a>';
 }
+/* All five scenario cards live together on Home — under Today's Lesson,
+   after Previous lessons (2026-12-05, Alireza's order). */
 function scenarioCardsHTML() {
   return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
-    scnCardHTML('general', 'Everyday conversations, step by step');
-}
-/* The three job tracks sit lower on Home — under Today's Lesson, after
-   Previous lessons (2026-12-05, Alireza's order). */
-function jobCardsHTML() {
-  return scnCardHTML('nails', '100 real client conversations · with pro tips') +
+    scnCardHTML('general', 'Everyday conversations, step by step') +
+    scnCardHTML('nails', '100 real client conversations · with pro tips') +
     scnCardHTML('hair', '100 real client conversations · with pro tips') +
     scnCardHTML('makeup', '100 real client conversations · with pro tips');
 }
