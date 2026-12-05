@@ -15,8 +15,13 @@
    mirrored in localStorage for instant hub checkmarks. */
 
 var SCN_TRACKS = {
-  uber: { route: 'uber', file: 'uber', ico: '🚗', titleFa: 'انگلیسی برای راننده‌های اوبر', titleEn: 'English for Uber Drivers' },
-  general: { route: 'scenarios', file: 'general', ico: '🎭', titleFa: 'انگلیسی برای زندگی واقعی', titleEn: 'Real-Life English' }
+  uber: { route: 'uber', file: 'uber', ico: '🚗', titleFa: 'انگلیسی برای راننده‌های اوبر', titleEn: 'English for Uber Drivers', tipLabel: '💰 نکتهٔ تیپ' },
+  general: { route: 'scenarios', file: 'general', ico: '🎭', titleFa: 'انگلیسی برای زندگی واقعی', titleEn: 'Real-Life English' },
+  /* Job tracks (2026-12-05, Alireza): same engine as Uber, worker/client
+     roles, 100 scenarios each with 20+ dialogue lines. */
+  nails: { route: 'nails', file: 'nails', ico: '💅', titleFa: 'انگلیسی برای ناخن‌کارها', titleEn: 'English for Nail Technicians', workerLabel: 'Technician', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
+  hair: { route: 'hair', file: 'hair', ico: '💇‍♀️', titleFa: 'انگلیسی برای آرایشگرهای مو', titleEn: 'English for Hair Stylists', workerLabel: 'Stylist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
+  makeup: { route: 'makeup', file: 'makeup', ico: '💄', titleFa: 'انگلیسی برای میکاپ‌آرتیست‌ها', titleEn: 'English for Makeup Artists', workerLabel: 'Artist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' }
 };
 var _scnCache = {};
 function scnLoad(track) {
@@ -95,11 +100,19 @@ function scnPlayAll(track, scn, btn) {
 }
 
 function scnSpeakerLabel(track, scn, who) {
+  const meta = SCN_TRACKS[track];
+  if (meta && meta.workerLabel) return who === 'worker' ? meta.workerLabel : meta.clientLabel;
   if (track === 'uber') return who === 'driver' ? 'Driver' : 'Passenger';
   const sp = scn.speakers || {};
   return sp[who] || who;
 }
 function scnAvatarHTML(track, scn, who) {
+  const meta = SCN_TRACKS[track];
+  if (meta && meta.workerLabel) {
+    return who === 'worker'
+      ? '<span class="scn-avatar av-driver">' + meta.ico + '</span>'
+      : '<span class="scn-avatar av-pass">🧑</span>';
+  }
   if (track === 'uber') {
     return '<span class="scn-avatar ' + (who === 'driver' ? 'av-driver' : 'av-pass') + '">' +
       (who === 'driver' ? '🚗' : '🧑') + '</span>';
@@ -107,7 +120,11 @@ function scnAvatarHTML(track, scn, who) {
   const name = scnSpeakerLabel(track, scn, who);
   return '<span class="scn-avatar ' + (who === 'a' ? 'av-a' : 'av-b') + '">' + esc(name.charAt(0).toUpperCase()) + '</span>';
 }
-function scnIsMine(track, who) { return track === 'uber' ? who === 'driver' : who === 'a'; }
+function scnIsMine(track, who) {
+  const meta = SCN_TRACKS[track];
+  if (meta && meta.workerLabel) return who === 'worker';
+  return track === 'uber' ? who === 'driver' : who === 'a';
+}
 
 function renderScenarioTrack(v, track, arg) {
   if (arg) { renderScenarioPlayer(v, track, arg); return; }
@@ -177,7 +194,7 @@ async function renderScenarioPlayer(v, track, slug) {
       }).join('') + '</div>';
   }
   if (scn.tipFa) {
-    html += '<div class="scn-tip" dir="rtl" lang="fa"><b>💰 نکتهٔ تیپ:</b> ' + esc(scn.tipFa) + '</div>';
+    html += '<div class="scn-tip" dir="rtl" lang="fa"><b>' + esc(meta.tipLabel || '💰 نکتهٔ تیپ') + ':</b> ' + esc(scn.tipFa) + '</div>';
   }
   if (scn.quiz && scn.quiz.length) {
     html += '<div class="section-title"><h2>✍️ Quick quiz</h2></div><div id="scn-quiz">' +
@@ -264,13 +281,17 @@ async function renderScenarioPlayer(v, track, slug) {
 }
 
 /* Home entry cards (under the word counter). */
-function scenarioCardsHTML() {
-  return '<a class="hwc scn-card" href="#/uber"><span class="hwc-ico" aria-hidden="true">🚗</span>' +
-    '<span class="hwc-txt"><b dir="rtl" lang="fa">انگلیسی برای راننده‌های اوبر</b>' +
-    '<span>100 real driver–passenger conversations · with tip secrets</span></span>' +
-    '<span class="hwc-go" aria-hidden="true">›</span></a>' +
-    '<a class="hwc scn-card" href="#/scenarios"><span class="hwc-ico" aria-hidden="true">🎭</span>' +
-    '<span class="hwc-txt"><b dir="rtl" lang="fa">انگلیسی برای زندگی واقعی</b>' +
-    '<span>Everyday conversations, step by step</span></span>' +
+function scnCardHTML(track, sub) {
+  const meta = SCN_TRACKS[track];
+  return '<a class="hwc scn-card" href="#/' + meta.route + '"><span class="hwc-ico" aria-hidden="true">' + meta.ico + '</span>' +
+    '<span class="hwc-txt"><b dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b>' +
+    '<span>' + sub + '</span></span>' +
     '<span class="hwc-go" aria-hidden="true">›</span></a>';
+}
+function scenarioCardsHTML() {
+  return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
+    scnCardHTML('nails', '100 real client conversations · with pro tips') +
+    scnCardHTML('hair', '100 real client conversations · with pro tips') +
+    scnCardHTML('makeup', '100 real client conversations · with pro tips') +
+    scnCardHTML('general', 'Everyday conversations, step by step');
 }
