@@ -12,7 +12,9 @@
 // lesson file, we fall back to the static asset before giving up.
 
 const UPSTREAM = 'https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/';
-const LESSON_RE = /^(a1|a2|b1|b2|c1|c2)\/\d{4}-\d{2}-\d{2}\//;
+/* Scenario dialogue audio (media/scenarios/...) lives in the same bucket
+   (2026-12-05) — route it R2-first exactly like lesson media. */
+const LESSON_RE = /^((a1|a2|b1|b2|c1|c2)\/\d{4}-\d{2}-\d{2}\/|scenarios\/)/;
 
 export async function onRequest(context) {
   const { request, params, env } = context;
