@@ -6080,11 +6080,12 @@ function streakRowCompactHTML(st) {
   return '<a class="hm-top-streak" href="#/scores"' + (_faOn ? '' : ' dir=\'ltr\' lang=\'en\'') + ' aria-label="View your progress">' +
     '<span class="hm-top-mascot"><img src="/media/home/streak-mascot.webp" alt=""></span>' +
     '<span class="hm-top-txt">' +
-      '<span class="hm-top-line"><span class="hm-top-kicker">Your streak is</span>' +
-      '<span class="hm-top-num">' + numline + '</span></span>' +
+      '<span class="hm-top-kicker">Your streak is</span>' +
+      '<span class="hm-top-num">' + numline + '</span>' +
       '<span class="hm-top-sub">' + sub + '</span>' +
     '</span>' +
-    '<span class="hm-top-go" aria-hidden="true">›</span>' +
+    '<span class="hm-cal" aria-hidden="true"><span class="hm-cal-body">' + n + '</span>' +
+    '<span class="hm-cal-check">✓</span></span>' +
   '</a>';
 }
 
@@ -14491,6 +14492,16 @@ function wordCounterHTML(compact) {
     inner = '<span class="hwc-ico" aria-hidden="true">🏆</span>' +
       '<span class="hwc-txt"><b>' + n.toLocaleString('en-US') + ' words learned!</b>' +
       '<span>You hit every word goal — amazing!</span></span>';
+  } else if (compact) {
+    /* Mockup layout (2026-12-05): reward as its own pill, progress bar with
+       an n / next counter at its end. */
+    const pct = Math.max(2, Math.round(((n - prev) / (next - prev)) * 100));
+    inner = '<span class="hwc-top"><span class="hwc-ico" aria-hidden="true">📚</span>' +
+      '<span class="hwc-txt"><b>You\u2019ve learned ' + n.toLocaleString('en-US') + ' words so far</b>' +
+      '<span class="hwc-sub-row"><span>Next goal: ' + next + ' words</span>' +
+      '<span class="hwc-reward">🏆 +' + next + ' XP</span></span></span></span>' +
+      '<span class="hwc-bar-row"><span class="hwc-bar"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="hwc-count">' + n.toLocaleString('en-US') + ' / ' + next + '</span></span>';
   } else {
     const pct = Math.max(2, Math.round(((n - prev) / (next - prev)) * 100));
     inner = '<span class="hwc-ico" aria-hidden="true">📚</span>' +
@@ -15898,7 +15909,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612051915';
+var APP_VERSION = '202612051920';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

@@ -100,6 +100,16 @@ function wordCounterHTML(compact) {
     inner = '<span class="hwc-ico" aria-hidden="true">🏆</span>' +
       '<span class="hwc-txt"><b>' + n.toLocaleString('en-US') + ' words learned!</b>' +
       '<span>You hit every word goal — amazing!</span></span>';
+  } else if (compact) {
+    /* Mockup layout (2026-12-05): reward as its own pill, progress bar with
+       an n / next counter at its end. */
+    const pct = Math.max(2, Math.round(((n - prev) / (next - prev)) * 100));
+    inner = '<span class="hwc-top"><span class="hwc-ico" aria-hidden="true">📚</span>' +
+      '<span class="hwc-txt"><b>You\u2019ve learned ' + n.toLocaleString('en-US') + ' words so far</b>' +
+      '<span class="hwc-sub-row"><span>Next goal: ' + next + ' words</span>' +
+      '<span class="hwc-reward">🏆 +' + next + ' XP</span></span></span></span>' +
+      '<span class="hwc-bar-row"><span class="hwc-bar"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="hwc-count">' + n.toLocaleString('en-US') + ' / ' + next + '</span></span>';
   } else {
     const pct = Math.max(2, Math.round(((n - prev) / (next - prev)) * 100));
     inner = '<span class="hwc-ico" aria-hidden="true">📚</span>' +

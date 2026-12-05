@@ -107,11 +107,12 @@ function streakRowCompactHTML(st) {
   return '<a class="hm-top-streak" href="#/scores"' + (_faOn ? '' : ' dir=\'ltr\' lang=\'en\'') + ' aria-label="View your progress">' +
     '<span class="hm-top-mascot"><img src="/media/home/streak-mascot.webp" alt=""></span>' +
     '<span class="hm-top-txt">' +
-      '<span class="hm-top-line"><span class="hm-top-kicker">Your streak is</span>' +
-      '<span class="hm-top-num">' + numline + '</span></span>' +
+      '<span class="hm-top-kicker">Your streak is</span>' +
+      '<span class="hm-top-num">' + numline + '</span>' +
       '<span class="hm-top-sub">' + sub + '</span>' +
     '</span>' +
-    '<span class="hm-top-go" aria-hidden="true">›</span>' +
+    '<span class="hm-cal" aria-hidden="true"><span class="hm-cal-body">' + n + '</span>' +
+    '<span class="hm-cal-check">✓</span></span>' +
   '</a>';
 }
 
