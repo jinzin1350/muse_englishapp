@@ -2725,15 +2725,17 @@ body.duo-playing{padding-bottom:0!important;}
 /* Home course cards — Course Discovery design package (Alireza 2026-12-06):
    fixed physical layout like his reference — art panel left, Persian title
    right-aligned, English subtitle left-aligned, white arrow right. */
-.scnc{position:relative;display:flex;align-items:stretch;gap:.65rem;min-height:118px;overflow:hidden;direction:ltr;
+.scnc{position:relative;display:flex;flex-direction:column;overflow:hidden;direction:ltr;
   border-radius:22px;border:1px solid rgba(230,190,150,.65);box-shadow:0 8px 22px rgba(89,54,22,.08);
-  padding:.6rem .75rem .6rem 0;margin-top:.75rem;text-decoration:none;color:#122A57;background:#FFFEFC}
-.scnc-art{flex:none;width:38%;max-width:10.5rem;align-self:stretch;margin:-.6rem 0 -.6rem 0;overflow:hidden}
+  padding:0;margin-top:.75rem;text-decoration:none;color:#122A57;background:#FFFEFC}
+.scnc-t{display:block;text-align:right;padding:.8rem .85rem .15rem;color:#122A57;
+  font-family:"Vazirmatn","Avenir Next","Trebuchet MS",system-ui,sans-serif;font-weight:900;font-size:1.16rem;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scnc-row{display:flex;align-items:center;gap:.7rem;padding:0 .85rem 0 0;position:relative;z-index:1}
+.scnc-art{flex:none;width:7.2rem;aspect-ratio:1.25;overflow:hidden;margin:0}
 .scnc-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.03)}
-.scnc-txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.25rem;position:relative;z-index:1}
-.scnc-t{display:block;text-align:right;font-size:1.02rem;font-weight:800;line-height:1.35;color:#122A57}
-.scnc-s{display:block;text-align:left;font-size:.78rem;line-height:1.35;color:#6F7480}
-.scnc-go{flex:none;align-self:center;width:2.2rem;height:2.2rem;border-radius:50%;background:rgba(255,255,255,.94);
+.scnc-s{flex:1;min-width:0;display:block;text-align:left;font-size:.84rem;line-height:1.45;color:#6F7480}
+.scnc-go{flex:none;align-self:center;width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(255,255,255,.94);
   color:#122A57;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(0,0,0,.10);position:relative;z-index:1}
 .scnc-wave{position:absolute;right:0;bottom:0;width:42%;height:1.7rem;pointer-events:none;opacity:.9}
 .scnc-uber{background:linear-gradient(120deg,#FFF6E9,#FFE7CB)}
