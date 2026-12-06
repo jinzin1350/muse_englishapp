@@ -15970,7 +15970,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612052054';
+var APP_VERSION = '202612060728';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17361,6 +17361,52 @@ async function scnSyncDone() {
   } catch (e) {}
 }
 
+/* ---- Path gates (Alireza, 2026-12-06): Duolingo-style chain lock on the
+   scenario path. VIP: no locks, unlimited. Regular users: scenarios unlock
+   one-by-one in track order, and only ONE new scenario per day (across all
+   scenario tracks); replaying a finished scenario is always free. ---- */
+/* state.user carries no is_vip (see 12-onboarding) — the VIP page and IELTS
+   query profiles directly; do the same, cached for the session. */
+var _scnVip = null;
+function scnIsVip() { return _scnVip === true || !!(state.user && state.user.isVip); }
+async function scnLoadVip() {
+  if (_scnVip !== null) return _scnVip;
+  if (state.user && state.user.isVip) { _scnVip = true; return true; }
+  _scnVip = false;
+  try {
+    if (cloudReady() && state.user && state.user.id) {
+      const r = await sb.from('profiles').select('is_vip').eq('id', state.user.id).single();
+      if (r && r.data) { _scnVip = !!r.data.is_vip; state.user.isVip = _scnVip; }
+    }
+  } catch (e) {}
+  return _scnVip;
+}
+function scnDayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function scnDailyPick() {
+  try {
+    const p = JSON.parse(localStorage.getItem('muse_scn_day_v1') || 'null');
+    return (p && p.date === scnDayStr() && p.key) ? p.key : null;
+  } catch (e) { return null; }
+}
+function scnSetDailyPick(track, slug) {
+  try { localStorage.setItem('muse_scn_day_v1', JSON.stringify({ date: scnDayStr(), key: track + '/' + slug })); } catch (e) {}
+}
+/* Returns null when the scenario may open, else {kind:'chain'|'daily', cur}
+   where cur is the track's first unfinished scenario (for the chain sheet). */
+function scnGate(list, track, scn) {
+  if (scnIsVip() || scnIsDone(track, scn.slug)) return null;
+  const idx = list.findIndex(function (s) { return s.slug === scn.slug; });
+  for (let i = 0; i < idx; i++) {
+    if (!scnIsDone(track, list[i].slug)) return { kind: 'chain', cur: list[i] };
+  }
+  const pick = scnDailyPick();
+  if (pick && pick !== track + '/' + scn.slug) return { kind: 'daily', cur: null };
+  return null;
+}
+
 var _scnAudio = null;
 function scnStopAudio() {
   try { if (_scnAudio) { _scnAudio.pause(); _scnAudio.src = ''; _scnAudio = null; } } catch (e) {}
@@ -17439,30 +17485,74 @@ function renderScenarioTrack(v, track, arg) {
   renderScenarioHub(v, track);
 }
 
+/* Category banner gradients for the path (Duolingo-unit feel). */
+var SCN_CAT_GRADS = [['#F6AC68', '#E8833A'], ['#4FC3F7', '#1CB0F6'], ['#7ED957', '#46A302'], ['#CE82FF', '#A560E8'], ['#FF8FA3', '#FF4B4B'], ['#FFD166', '#FF9600'], ['#4FE3C1', '#12B5A5'], ['#F783AC', '#E64980'], ['#74C0FC', '#4DABF7'], ['#B197FC', '#9775FA'], ['#FFA8A8', '#FA5252'], ['#63E6BE', '#0CA678']];
+var SCN_OFFSETS = [0, 46, 78, 46, 0, -46, -78, -46];
+
 async function renderScenarioHub(v, track) {
   const meta = SCN_TRACKS[track];
   v.innerHTML = '<div class="empty">Loading…</div>';
   const list = await scnLoad(track);
   await scnSyncDone();
+  await scnLoadVip();
   if (state.view !== meta.route) return;
+  const vip = scnIsVip();
   const done = list.filter(function (s) { return scnIsDone(track, s.slug); }).length;
+  const curIdx = list.findIndex(function (s) { return !scnIsDone(track, s.slug); });
   let html = '<a class="scn-back" href="#/home">‹ Home</a>' +
     '<h1 class="scn-h1">' + meta.ico + ' ' + esc(meta.titleEn) + '</h1>' +
-    '<p class="scn-sub" dir="rtl" lang="fa">' + esc(meta.titleFa) + ' · ' + done + ' / ' + list.length + '</p>';
+    '<p class="scn-sub" dir="rtl" lang="fa">' + esc(meta.titleFa) + ' · ' + done + ' / ' + list.length + '</p>' +
+    '<p class="gp-hint" id="scnp-hint" hidden></p>';
+  if (!vip) {
+    const pick = scnDailyPick();
+    if (pick) {
+      const pt = pick.split('/')[0], ps = pick.split('/')[1];
+      const pMeta = SCN_TRACKS[pt];
+      const pList = pt === track ? list : await scnLoad(pt);
+      const pScn = pList.find(function (s) { return s.slug === ps; });
+      html += '<p class="scnp-note">📅 Today\'s scenario: <b>' + esc(pScn ? pScn.titleEn : ps) + '</b>' + (pMeta && pt !== track ? ' (' + esc(pMeta.titleEn) + ')' : '') + ' · a new one opens tomorrow — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+    } else {
+      html += '<p class="scnp-note">📅 One new scenario a day — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+    }
+  }
   const cats = [];
   list.forEach(function (s) { if (cats.indexOf(s.category) === -1) cats.push(s.category); });
-  cats.forEach(function (cat) {
+  let nodeIdx = 0;
+  cats.forEach(function (cat, ci) {
     const items = list.filter(function (s) { return s.category === cat; });
-    html += '<div class="section-title"><h2>' + esc(items[0].categoryFa || cat) + '</h2></div>';
-    html += items.map(function (s) {
+    const catDone = items.filter(function (s) { return scnIsDone(track, s.slug); }).length;
+    const grad = SCN_CAT_GRADS[ci % SCN_CAT_GRADS.length];
+    html += '<div class="gp-sec" style="background:linear-gradient(135deg,' + grad[0] + ',' + grad[1] + ')">' +
+      '<b dir="rtl" lang="fa">' + esc(items[0].categoryFa || cat) + '</b>' +
+      '<span>' + catDone + ' / ' + items.length + '</span></div>';
+    items.forEach(function (s) {
+      const gi = list.indexOf(s);
       const isDone = scnIsDone(track, s.slug);
-      return '<a class="scn-row" href="#/' + meta.route + '/' + esc(s.slug) + '">' +
-        '<span class="scn-row-main"><b dir="rtl" lang="fa">' + esc(s.titleFa) + '</b>' +
-        '<small>' + esc(s.titleEn) + ' · ' + esc(String(s.level || '').toUpperCase()) + '</small></span>' +
-        '<span class="scn-row-state">' + (isDone ? '✅' : '›') + '</span></a>';
-    }).join('');
+      const isCurrent = !vip && gi === curIdx;
+      const locked = !vip && !isDone && gi > curIdx;
+      const dx = SCN_OFFSETS[nodeIdx % SCN_OFFSETS.length]; nodeIdx++;
+      const sym = isDone ? '✓' : (locked ? '🔒' : meta.ico);
+      const node = locked
+        ? '<button class="gp-node locked" type="button" data-scnp-locked="1" aria-label="' + esc(s.titleEn) + '"><span class="gp-node-sym">' + sym + '</span></button>'
+        : '<a class="gp-node' + (isDone ? ' done' : '') + (isCurrent ? ' current' : '') + '" href="#/' + meta.route + '/' + esc(s.slug) + '" aria-label="' + esc(s.titleEn) + '"><span class="gp-node-sym">' + sym + '</span></a>';
+      html += '<div class="gp-row" style="transform:translateX(' + dx + 'px)">' +
+        (isCurrent ? '<span class="gp-start">START</span>' : '') +
+        node +
+        '<span class="gp-label" dir="rtl" lang="fa">' + esc(s.titleFa) + '</span>' +
+        '<span class="scnp-en">' + esc(s.titleEn) + ' · ' + esc(String(s.level || '').toUpperCase()) + '</span>' +
+        '</div>';
+    });
   });
   v.innerHTML = html;
+  v.querySelectorAll('[data-scnp-locked]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const hint = document.getElementById('scnp-hint');
+      if (hint) { hint.hidden = false; hint.textContent = 'Finish the scenarios before this one to unlock it 🔒 — 👑 VIP has no locks.'; hint.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    });
+  });
+  const cur = v.querySelector('.gp-node.current');
+  if (cur) setTimeout(function () { cur.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
   trackEvent('scenario_hub', { track: track, done: done });
 }
 
@@ -17475,6 +17565,33 @@ async function renderScenarioPlayer(v, track, slug) {
   const scn = list.find(function (s) { return s.slug === slug; });
   if (!scn) { v.innerHTML = '<div class="empty">Not found.</div>'; return; }
   const isDone = scnIsDone(track, slug);
+  /* Path gates (chain lock + one new scenario a day for non-VIP). */
+  await scnLoadVip();
+  const gate = scnGate(list, track, scn);
+  if (gate) {
+    let gateHtml = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>';
+    if (gate.kind === 'chain') {
+      gateHtml += '<div class="scn-gate"><div class="scn-gate-ico">🔒</div>' +
+        '<h2 class="scn-gate-h">This scenario is locked</h2>' +
+        '<p class="scn-gate-p">Scenarios unlock one by one. Finish <b>' + esc(gate.cur.titleEn) + '</b> first — it\'s your current scenario on the path.</p>' +
+        '<a class="btn scn-gate-btn" href="#/' + meta.route + '/' + esc(gate.cur.slug) + '">Go to my current scenario</a>' +
+        '<a class="btn scn-gate-vip" href="#/vip">👑 VIP — no locks</a></div>';
+    } else {
+      const pick = scnDailyPick() || '';
+      const pt = pick.split('/')[0], ps = pick.split('/')[1];
+      const pList = pt && SCN_TRACKS[pt] ? await scnLoad(pt) : [];
+      const pScn = pList.find(function (s) { return s.slug === ps; });
+      gateHtml += '<div class="scn-gate"><div class="scn-gate-ico">📅</div>' +
+        '<h2 class="scn-gate-h">One new scenario a day</h2>' +
+        '<p class="scn-gate-p">You already opened today\'s scenario' + (pScn ? ': <b>' + esc(pScn.titleEn) + '</b>' : '') + '. A new one opens tomorrow — finished scenarios can be replayed any time.</p>' +
+        '<a class="btn scn-gate-btn" href="#/' + meta.route + '">Back to the path</a>' +
+        '<a class="btn scn-gate-vip" href="#/vip">👑 VIP — unlimited scenarios</a></div>';
+    }
+    v.innerHTML = gateHtml;
+    trackEvent('scenario_gate', { track: track, kind: gate.kind });
+    return;
+  }
+  if (!isDone && !scnIsVip()) scnSetDailyPick(track, slug);
   const myIdx = list.findIndex(function (s) { return s.slug === slug; });
   const prevScn = myIdx > 0 ? list[myIdx - 1] : null;
   const nextScn = myIdx >= 0 && myIdx < list.length - 1 ? list[myIdx + 1] : null;
