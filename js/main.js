@@ -15970,7 +15970,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612061458';
+var APP_VERSION = '202612061510';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16832,11 +16832,50 @@ function chtAvatar(name) {
 }
 
 function chtLvl(level) {
-  return level ? ' <span class="cht-lvl">' + esc(String(level).toUpperCase()) + '</span>' : '';
+  if (!level) return '';
+  const t = String(level).toLowerCase().charAt(0);
+  const cls = t === 'b' ? 'lv-b' : (t === 'c' ? 'lv-c' : 'lv-a');
+  return ' <span class="cht-lvl ' + cls + '">' + esc(String(level).toUpperCase()) + '</span>';
+}
+
+/* Big pastel initial avatar for partner rows (mockup design 2026-12-06):
+   the colour comes from the learner's own name, the letter is theirs. */
+const CHT_PAV = ['pav-0', 'pav-1', 'pav-2', 'pav-3', 'pav-4'];
+function chtPav(name) {
+  const s = String(name || '?');
+  let n = 0;
+  for (let i = 0; i < s.length; i++) n += s.charCodeAt(i);
+  const ch = (s.trim().charAt(0) || '?').toUpperCase();
+  return '<div class="cht-pav ' + CHT_PAV[n % 5] + '">' + esc(ch) + '</div>';
+}
+
+/* Chat hero (Alireza's mockup, 2026-12-06): purple gradient, gold medal
+   with a chat bubble, crown + laurels, orange wave along the bottom. */
+function chtHeroHTML(fa, sub) {
+  const leaves = '<path d="M34 104 C18 86 11 54 19 14" fill="none" stroke="#e9b949" stroke-width="3" stroke-linecap="round"/>' +
+    [[27, 90, -32], [18, 74, -48], [13, 56, -58], [14, 38, -42], [20, 22, -22], [29, 11, 0]].map(function (L) {
+      return '<ellipse cx="' + L[0] + '" cy="' + L[1] + '" rx="4.6" ry="10.5" fill="#f0bd4e" transform="rotate(' + L[2] + ' ' + L[0] + ' ' + L[1] + ')"/>';
+    }).join('');
+  const laurel = '<svg class="cht-laurel" viewBox="0 0 44 110" aria-hidden="true">' + leaves + '</svg>';
+  const medal = '<div class="cht-medal"><svg viewBox="0 0 48 48" aria-hidden="true">' +
+    '<rect x="4" y="6" width="40" height="30" rx="11" fill="#fff"/>' +
+    '<path d="M15 35 L15 45 L27 35 Z" fill="#fff"/>' +
+    '<circle cx="15" cy="21" r="3.4" fill="#6d28a8"/><circle cx="24" cy="21" r="3.4" fill="#6d28a8"/><circle cx="33" cy="21" r="3.4" fill="#6d28a8"/></svg></div>';
+  return '<div class="cht-hero">' +
+    '<div class="cht-medal-wrap"><span class="cht-crown">👑</span>' + laurel + medal +
+    '<svg class="cht-laurel r" viewBox="0 0 44 110" aria-hidden="true">' + leaves + '</svg></div>' +
+    '<h1 class="cht-hero-t">' + esc(fa ? 'چت VIP' : 'VIP Chat') + '</h1>' +
+    '<p class="cht-hero-s">' + esc(sub || (fa ? 'با پارتنرهای زبان در هر روز چت کن و با هم انگلیسی تمرین کنید.' : 'Chat with language partners every day and practise English together.')) + '</p>' +
+    '<svg class="cht-hero-wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0 38 C80 12 160 60 245 36 C315 17 362 32 400 20 L400 70 L0 70 Z" fill="rgba(255,150,80,.5)"/>' +
+    '<path d="M0 52 C90 28 190 66 282 47 C342 35 376 46 400 37 L400 70 L0 70 Z" fill="#f26430" opacity=".9"/></svg></div>';
 }
 
 /* One directory row (used by the suggested-partners section and the full
-   list): request + wave buttons, or the pending state chip. */
+   list) — mockup design 2026-12-06, rendered from the learner's own data:
+   initial avatar, level pill, points + active-today meta, a wave button
+   and the round orange go button (= chat request), or the pending chip. */
+const CHT_GO_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 function chtDirRow(d, fa) {
   let action;
   if (d.req_state === 'pending_out') {
@@ -16848,24 +16887,25 @@ function chtDirRow(d, fa) {
       ? (fa ? 'بهت دست تکون داده 👋' : 'Waved at you 👋')
       : (fa ? 'بهت درخواست داده' : 'Requested you')) + '</span>';
   } else {
-    action = '<button class="btn btn-ghost btn-sm" data-waveto="' + d.user_id + '" title="' + esc(fa ? 'دست تکون بده' : 'Wave') + '">👋</button>' +
-      '<button class="btn btn-orange btn-sm" data-reqto="' + d.user_id + '">' + esc(fa ? 'درخواست چت' : 'Request chat') + '</button>';
+    action = '<div class="cht-pact">' +
+      '<button class="cht-wave" data-waveto="' + d.user_id + '" title="' + esc(fa ? 'دست تکون بده' : 'Wave') + '" aria-label="' + esc(fa ? 'دست تکون بده' : 'Wave') + '">👋</button>' +
+      '<button class="cht-go" data-reqto="' + d.user_id + '" title="' + esc(fa ? 'درخواست چت' : 'Request chat') + '" aria-label="' + esc(fa ? 'درخواست چت' : 'Request chat') + '">' + CHT_GO_SVG + '</button></div>';
   }
-  return '<div class="cht-row">' + chtAvatar(d.display_name) +
-    '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(d.display_name || '') + '</span>' + chtLvl(d.level) +
-    (d.is_vip ? ' <span class="cht-lvl" style="background:#fdf0d5;color:#a86e00">VIP 👑</span>' : '') +
-    (d.active_today ? ' <span class="cht-active">' + esc(fa ? 'فعال' : 'Active') + '</span>' : '') +
-    (typeof d.points === 'number' ? '<div class="cht-meta">💎 ' + esc(Number(d.points).toLocaleString('en-US')) + '</div>' : '') +
-    '</div>' + action + '</div>';
+  const segs = [];
+  if (typeof d.points === 'number') segs.push('💎 ' + esc(chtNum(d.points, fa)) + (fa ? ' امتیاز' : ' pts'));
+  if (d.active_today) segs.push('<span><span class="cht-dot"></span>' + esc(fa ? 'امروز فعال' : 'Active today') + '</span>');
+  if (!segs.length) segs.push('⭐ ' + esc(fa ? 'پارتنر زبان' : 'Language partner'));
+  return '<div class="cht-prow">' + chtPav(d.display_name) +
+    '<div style="flex:1;min-width:0"><div class="cht-pname">' + esc(d.display_name || '') + chtLvl(d.level) +
+    (d.is_vip ? ' <span class="cht-lvl" style="background:#fdf0d5;color:#a86e00">VIP 👑</span>' : '') + '</div>' +
+    '<div class="cht-pmeta">' + segs.join('<span class="cht-sep"></span>') + '</div></div>' + action + '</div>';
 }
 
 /* Ready-sentence ice-breakers (CHT_TOPICS, chtStartersHTML) were removed on 2026-12-05 at Alireza's request;
    they are in git history (commit 7a55b876) if they're ever wanted back. */
 
 function chtSoonHTML(fa) {
-  return '<div class="vip-hero"><div class="vip-crown">💬</div>' +
-    '<h1>' + esc(fa ? 'چت VIP' : 'VIP Chat') + '</h1>' +
-    '<p class="vip-sub">' + esc(fa ? 'پارتنر زبان به‌زودی فعال می‌شه — داریم آماده‌ش می‌کنیم!' : 'Language-partner chat is launching very soon — we are setting it up!') + '</p></div>';
+  return chtHeroHTML(fa, fa ? 'پارتنر زبان به‌زودی فعال می‌شه — داریم آماده‌ش می‌کنیم!' : 'Language-partner chat is launching very soon — we are setting it up!');
 }
 
 function renderChatRoute(v, arg) {
@@ -16961,26 +17001,27 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
   if (!chtTab) chtTab = inReqs.length ? 'in' : (convs.length ? 'chats' : 'find');
   if (['chats', 'in', 'out', 'find'].indexOf(chtTab) < 0) chtTab = 'chats';
 
-  let h = '<div class="vip-hero"><div class="vip-crown">💬</div>' +
-    '<h1>' + esc(fa ? 'چت VIP' : 'VIP Chat') + '</h1>' +
-    '<p class="vip-sub">' + esc(fa ? 'یه پارتنر زبان پیدا کن و هر روز با هم انگلیسی تمرین کنین.' : 'Find a language partner and practise English together every day.') + '</p></div>';
+  let h = chtHeroHTML(fa);
 
   h += '<div id="cht-note" class="muted" style="text-align:center;margin-top:.7rem"></div>';
 
   /* promo (Black Friday 2026): chat open to everyone — chat_my_state
-     reports chat_open while the promo runs; the server gates follow it. */
+     reports chat_open while the promo runs; the server gates follow it.
+     Card copy follows Alireza's mockup (2026-12-06). */
   const canChat = me.is_vip || me.chat_open;
   if (!me.is_vip && me.chat_open) {
-    h += '<div class="vip-price" style="margin-top:1rem"><div style="font-size:2rem">🎉</div>' +
-      '<p style="font-weight:800;margin:.4rem 0">' + esc(fa ? 'بلک فرایدی: چت پارتنر زبان برای همه رایگانه!' : 'Black Friday: partner chat is free for everyone!') + '</p>' +
-      '<p class="muted" style="margin:0 0 .8rem">' + esc(fa ? 'تا ۲۵ آذر می‌تونی درخواست چت بفرستی، درخواست‌ها رو قبول کنی و با پارتنرت پیام بدی.' : 'Until Dec 16 you can send requests, accept them and message your partner.') + '</p></div>';
+    h += '<div class="cht-promo"><div class="cht-promo-txt"><span class="cht-beta">' + esc(fa ? 'نسخه آزمایشی (بتا)' : 'Beta') + '</span>' +
+      '<p class="cht-promo-t">' + esc(fa ? 'دسترسی رایگان به چت پارتنر زبان!' : 'Free access to language-partner chat!') + '</p>' +
+      '<p class="cht-promo-b">' + esc(fa ? 'تا ۲۵ آذر می‌تونی بدون پرداخت هزینه درخواست‌ها رو قبول کنی و با پارتنر پیام بدی.' : 'Until Dec 16 you can accept requests and message your partner — no payment needed.') + '</p></div>' +
+      '<div class="cht-promo-ico">🎉</div></div>';
   }
   /* non-VIP upsell */
   if (!me.is_vip && !me.chat_open) {
-    h += '<div class="vip-price" style="margin-top:1rem"><div style="font-size:2rem">👑</div>' +
-      '<p style="font-weight:800;margin:.4rem 0">' + esc(fa ? 'چت پارتنر زبان مخصوص اعضای VIP ـه' : 'Partner chat is for VIP members') + '</p>' +
-      '<p class="muted" style="margin:0 0 .8rem">' + esc(fa ? 'با VIP می‌تونی درخواست چت بفرستی، درخواست‌ها رو قبول کنی و پیام بدی.' : 'With VIP you can send requests, accept them and exchange messages.') + '</p>' +
-      '<a class="btn btn-orange btn-block" href="#/vip">' + esc(fa ? 'دیدن VIP' : 'See VIP') + '</a></div>';
+    h += '<div class="cht-promo"><div class="cht-promo-txt">' +
+      '<p class="cht-promo-t" style="margin-top:0">' + esc(fa ? 'چت پارتنر زبان مخصوص اعضای VIP ـه' : 'Partner chat is for VIP members') + '</p>' +
+      '<p class="cht-promo-b">' + esc(fa ? 'با VIP می‌تونی درخواست چت بفرستی، درخواست‌ها رو قبول کنی و پیام بدی.' : 'With VIP you can send requests, accept them and exchange messages.') + '</p>' +
+      '<a class="btn btn-orange btn-block" style="margin-top:.6rem" href="#/vip">' + esc(fa ? 'دیدن VIP' : 'See VIP') + '</a></div>' +
+      '<div class="cht-promo-ico">👑</div></div>';
   }
 
   /* ---- tab bar ---- */

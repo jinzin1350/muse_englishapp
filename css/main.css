@@ -5562,6 +5562,47 @@ body.cht-open #askm-fab{display:none !important;}
 .cht-tab-n{background:#efe7da;color:#8a7a63;border-radius:999px;font-size:.68rem;font-weight:800;padding:.1rem .42rem;line-height:1.3}
 .cht-tab-n.red{background:#e5484d;color:#fff}
 .cht-tab.on .cht-tab-n{background:rgba(255,255,255,.28);color:#fff}
+/* ---- chat home mockup design (Alireza 2026-12-06): hero, promo card, partner rows ---- */
+.cht-hero{position:relative;overflow:hidden;border-radius:26px;padding:1.6rem 1.2rem 2.7rem;text-align:center;color:#fff;
+  background:linear-gradient(160deg,#2a0a54 0%,#4c1d95 55%,#7c3aed 115%);box-shadow:0 16px 34px rgba(59,20,112,.32)}
+.cht-hero-wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:62px;display:block;pointer-events:none}
+.cht-medal-wrap{position:relative;display:flex;align-items:flex-end;justify-content:center;margin-top:1.15rem;z-index:1}
+.cht-crown{position:absolute;top:-1.5rem;left:50%;transform:translateX(-50%) rotate(-4deg);font-size:1.9rem;z-index:2;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.cht-medal{width:5.6rem;height:5.6rem;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 28%,#ffe9a8,#f6c453 55%,#dd9412);
+  box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 2px 6px rgba(255,255,255,.65)}
+.cht-medal svg{width:3rem;height:3rem}
+.cht-laurel{width:2rem;height:5rem;flex:none;margin-bottom:.1rem}
+.cht-laurel.r{transform:scaleX(-1)}
+.cht-hero-t{font-size:2rem;font-weight:900;margin:.8rem 0 .3rem;color:#fff;position:relative;z-index:1}
+.cht-hero-s{margin:0 auto;max-width:19.5rem;color:rgba(255,255,255,.93);font-size:.95rem;line-height:1.75;position:relative;z-index:1}
+.cht-promo{display:flex;gap:.9rem;align-items:stretch;background:#fff;border:1.5px solid #f0d9a8;border-radius:22px;
+  padding:1rem 1.05rem;margin-top:1rem;box-shadow:0 8px 20px rgba(60,40,10,.06)}
+.cht-promo-txt{flex:1;min-width:0}
+.cht-beta{display:inline-block;background:#fdeeda;color:#a86e00;border-radius:999px;font-size:.7rem;font-weight:800;padding:.16rem .6rem}
+.cht-promo-t{font-weight:900;font-size:1.06rem;margin:.45rem 0 .25rem;color:#2d1c4d}
+.cht-promo-b{margin:0;color:#8a7a63;font-size:.88rem;line-height:1.75}
+.cht-promo-ico{display:flex;align-items:center;justify-content:center;font-size:2.6rem;flex:none;
+  padding-inline-start:.9rem;border-inline-start:1px solid #f3e3c2}
+.cht-prow{display:flex;gap:.8rem;align-items:center;background:#fff;border:1px solid #eee0cb;border-radius:20px;
+  padding:.85rem .95rem;margin-top:.6rem;box-shadow:0 8px 18px rgba(60,40,10,.05)}
+.cht-pav{width:3.5rem;height:3.5rem;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1.35rem}
+.cht-pav.pav-0{background:#e9e2fd;color:#5b3df0}.cht-pav.pav-1{background:#ffe7d6;color:#c75b12}
+.cht-pav.pav-2{background:#d9f2e2;color:#1e7d46}.cht-pav.pav-3{background:#dbeafe;color:#1d4ed8}
+.cht-pav.pav-4{background:#ffe0ec;color:#c2185b}
+.cht-pname{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.cht-pmeta{color:#8a7a63;font-size:.83rem;margin-top:.3rem;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.cht-sep{width:1px;height:.85em;background:#e3d5bd;display:inline-block;flex:none}
+.cht-dot{width:.5rem;height:.5rem;border-radius:50%;background:#43c465;display:inline-block;margin-inline-end:.32rem;vertical-align:baseline}
+.cht-lvl.lv-a{background:#efe7ff;color:#5b3df0}.cht-lvl.lv-b{background:#ffead9;color:#c75b12}.cht-lvl.lv-c{background:#dcf2e8;color:#177245}
+.cht-pact{display:flex;gap:.45rem;align-items:center;flex:none}
+.cht-wave{width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid #ead9c2;background:#fff;font-size:1.15rem;cursor:pointer;flex:none}
+.cht-go{width:2.75rem;height:2.75rem;border-radius:50%;border:0;background:#ffe9d9;color:#f26430;cursor:pointer;flex:none;
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px #ffd9bd}
+.cht-go:active{transform:scale(.94)}
+html[dir="rtl"] .cht-go svg{transform:scaleX(-1)}
 .cht-side{display:flex;flex-direction:column;align-items:flex-end;gap:.32rem;flex:none}
 .cht-when{color:#b3a58c;font-size:.72rem;font-weight:700;white-space:nowrap}
 /* ---- 1:1 thread, redesigned (Claude 2026-12-05) ---- */
