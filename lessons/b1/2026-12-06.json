@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-06",
+  "theme": "review day",
+  "level": "b1",
+  "cefr": "B1",
+  "review": true,
+  "review_of": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "argument [reason to think]",
+      "pos": "noun",
+      "meaning": "A reason or set of reasons to support an idea.",
+      "example": "The lawyer presented a strong argument.",
+      "example_fa": "وکیل استدلال محکمی ارائه کرد.",
+      "pronunciation": "AR-gyuh-munt",
+      "persian": "استدلال، دلیل",
+      "photo": "media/b1/2026-12-05/photos/argument-reason-to-think.jpg",
+      "word_audio": "media/b1/2026-12-05/word-audio/argument-reason-to-think.mp3"
+    },
+    {
+      "word": "artist",
+      "pos": "noun",
+      "meaning": "A person who creates art.",
+      "example": "My sister is a talented artist.",
+      "example_fa": "خواهرم هنرمند بااستعدادی است.",
+      "pronunciation": "AR-tist",
+      "persian": "هنرمند",
+      "photo": "media/b1/2026-12-05/photos/artist.jpg",
+      "word_audio": "media/b1/2026-12-05/word-audio/artist.mp3"
+    },
+    {
+      "word": "appear [seem]",
+      "pos": "verb",
+      "meaning": "To seem to be something.",
+      "example": "She appears happy today.",
+      "example_fa": "او امروز خوشحال به نظر می‌رسد.",
+      "pronunciation": "uh-PEER",
+      "persian": "به نظر رسیدن",
+      "photo": "media/b1/2026-12-05/photos/appear-seem.jpg",
+      "word_audio": "media/b1/2026-12-05/word-audio/appear-seem.mp3"
+    },
+    {
+      "word": "arrest",
+      "pos": "verb",
+      "meaning": "Police take someone to a station for a crime.",
+      "example": "The police will arrest the thief.",
+      "example_fa": "پلیس دزد را دستگیر خواهد کرد.",
+      "pronunciation": "uh-REST",
+      "persian": "دستگیر کردن",
+      "photo": "media/b1/2026-12-05/photos/arrest.jpg",
+      "word_audio": "media/b1/2026-12-05/word-audio/arrest.mp3"
+    },
+    {
+      "word": "quite",
+      "pos": "adverb",
+      "meaning": "a little or a lot, but not completely",
+      "example": "The film was quite good.",
+      "example_fa": "فیلم نسبتاً خوب بود.",
+      "pronunciation": "KWYT",
+      "persian": "نسبتاً، کاملاً",
+      "photo": "media/b1/2026-12-03/photos/quite.jpg",
+      "word_audio": "media/b1/2026-12-03/word-audio/quite.mp3"
+    },
+    {
+      "word": "prefer",
+      "pos": "verb",
+      "meaning": "Like one thing more than another.",
+      "example": "I prefer tea to coffee.",
+      "example_fa": "من چای را به قهوه ترجیح می‌دهم.",
+      "pronunciation": "pri-FUR",
+      "persian": "ترجیح دادن",
+      "photo": "media/b1/2026-12-03/photos/prefer.jpg",
+      "word_audio": "media/b1/2026-12-03/word-audio/prefer.mp3"
+    },
+    {
+      "word": "spend time spend",
+      "pos": "verb phrase",
+      "meaning": "Use time doing an activity.",
+      "example": "We spent time relaxing on the beach.",
+      "example_fa": "ما وقتمان را با استراحت کردن در ساحل گذراندیم.",
+      "pronunciation": "spend TYM spend",
+      "persian": "وقت گذراندن",
+      "photo": "media/b1/2026-12-04/photos/spend-time-spend.jpg",
+      "word_audio": "media/b1/2026-12-04/word-audio/spend-time-spend.mp3"
+    },
+    {
+      "word": "really [ to express surprise]",
+      "pos": "interjection",
+      "meaning": "used to show surprise or doubt",
+      "example": "\"I won the lottery!\" \"Really?\"",
+      "example_fa": "«من در قرعه‌کشی برنده شدم!» «واقعاً؟»",
+      "pronunciation": "REE-uh-lee",
+      "persian": "واقعاً؟ جدّی؟",
+      "photo": "media/b1/2026-12-03/photos/really-to-express-surprise.jpg",
+      "word_audio": "media/b1/2026-12-03/word-audio/really-to-express-surprise.mp3"
+    },
+    {
+      "word": "shade",
+      "pos": "noun",
+      "meaning": "an area that is dark and cool",
+      "example": "Let's sit in the shade, it's hot.",
+      "example_fa": "بیا توی سایه بشینیم، گرمه.",
+      "pronunciation": "SHAYD",
+      "persian": "سایه",
+      "photo": "media/b1/2026-12-04/photos/shade.jpg",
+      "word_audio": "media/b1/2026-12-04/word-audio/shade.mp3"
+    },
+    {
+      "word": "as [because]",
+      "pos": "conjunction",
+      "meaning": "Used to say why something happens.",
+      "example": "As it was late, we went home.",
+      "example_fa": "چون دیر شده بود، به خانه رفتیم.",
+      "pronunciation": "AZ",
+      "persian": "چون، زیرا",
+      "photo": "media/b1/2026-12-05/photos/as-because.jpg",
+      "word_audio": "media/b1/2026-12-05/word-audio/as-because.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-06/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Sunny Review by the Sea",
+    "audio": "media/b1/2026-12-06/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-06/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "A Day in the Shade",
+    "audio": "media/b1/2026-12-06/shadowing.mp3",
+    "transcript": "media/b1/2026-12-06/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-06/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-06/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-06/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'argument [reason to think]' mean?",
+      "options": [
+        "A reason or set of reasons to support an idea.",
+        "used to show surprise or doubt",
+        "A person who creates art.",
+        "Police take someone to a station for a crime."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'artist' mean?",
+      "options": [
+        "Use time doing an activity.",
+        "A person who creates art.",
+        "used to show surprise or doubt",
+        "a little or a lot, but not completely"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'appear [seem]' mean?",
+      "options": [
+        "Use time doing an activity.",
+        "Used to say why something happens.",
+        "a little or a lot, but not completely",
+        "To seem to be something."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'arrest' mean?",
+      "options": [
+        "Police take someone to a station for a crime.",
+        "Use time doing an activity.",
+        "Used to say why something happens.",
+        "Like one thing more than another."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'quite' mean?",
+      "options": [
+        "a little or a lot, but not completely",
+        "an area that is dark and cool",
+        "Like one thing more than another.",
+        "Used to say why something happens."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'prefer' mean?",
+      "options": [
+        "Like one thing more than another.",
+        "a little or a lot, but not completely",
+        "Police take someone to a station for a crime.",
+        "Used to say why something happens."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'spend time spend' mean?",
+      "options": [
+        "an area that is dark and cool",
+        "Like one thing more than another.",
+        "Used to say why something happens.",
+        "Use time doing an activity."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'really [ to express surprise]' mean?",
+      "options": [
+        "Police take someone to a station for a crime.",
+        "used to show surprise or doubt",
+        "an area that is dark and cool",
+        "Use time doing an activity."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'shade' mean?",
+      "options": [
+        "Used to say why something happens.",
+        "Use time doing an activity.",
+        "Like one thing more than another.",
+        "an area that is dark and cool"
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'as [because]' mean?",
+      "options": [
+        "A reason or set of reasons to support an idea.",
+        "To seem to be something.",
+        "Like one thing more than another.",
+        "Used to say why something happens."
+      ],
+      "answer": 3
+    }
+  ]
+}

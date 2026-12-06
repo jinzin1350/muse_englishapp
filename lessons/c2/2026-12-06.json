@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-06",
+  "theme": "review day",
+  "level": "c2",
+  "cefr": "C2",
+  "review": true,
+  "review_of": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "impede",
+      "pos": "verb",
+      "meaning": "To delay or prevent someone or something by obstructing them.",
+      "example": "Heavy snow impeded our progress up the mountain.",
+      "pronunciation": "im-PEED",
+      "persian": "مانع شدن، مختل کردن",
+      "photo": "media/c2/2026-12-05/photos/impede.jpg",
+      "word_audio": "media/c2/2026-12-05/word-audio/impede.mp3"
+    },
+    {
+      "word": "diabetic",
+      "pos": "adjective",
+      "meaning": "Relating to or suffering from diabetes.",
+      "example": "Diabetic athletes need careful dietary planning.",
+      "pronunciation": "dy-uh-BET-ik",
+      "persian": "دیابتی",
+      "photo": "media/c2/2026-12-05/photos/diabetic.jpg",
+      "word_audio": "media/c2/2026-12-05/word-audio/diabetic.mp3"
+    },
+    {
+      "word": "glucose",
+      "pos": "noun",
+      "meaning": "A simple sugar, important energy source for living things.",
+      "example": "Athletes often consume glucose for quick energy.",
+      "pronunciation": "GLOO-kohs",
+      "persian": "گلوکز",
+      "photo": "media/c2/2026-12-05/photos/glucose.jpg",
+      "word_audio": "media/c2/2026-12-05/word-audio/glucose.mp3"
+    },
+    {
+      "word": "drum your fingers",
+      "pos": "phrase",
+      "meaning": "To tap your fingers repeatedly, often showing impatience.",
+      "example": "He began to drum his fingers impatiently on the table.",
+      "pronunciation": "DRUM yor FING-gerz",
+      "persian": "با انگشتان ضرب گرفتن",
+      "photo": "media/c2/2026-12-04/photos/drum-your-fingers.jpg",
+      "word_audio": "media/c2/2026-12-04/word-audio/drum-your-fingers.mp3"
+    },
+    {
+      "word": "insulin",
+      "pos": "noun",
+      "meaning": "A hormone that controls blood sugar levels.",
+      "example": "Diabetics often need to take insulin injections.",
+      "pronunciation": "IN-syoo-lin",
+      "persian": "انسولین",
+      "photo": "media/c2/2026-12-05/photos/insulin.jpg",
+      "word_audio": "media/c2/2026-12-05/word-audio/insulin.mp3"
+    },
+    {
+      "word": "distressing",
+      "pos": "adjective",
+      "meaning": "Causing anxiety, sorrow, or pain.",
+      "example": "The news of the famine was deeply distressing.",
+      "pronunciation": "dis-TRESS-ing",
+      "persian": "ناراحت‌کننده، پریشان‌کننده",
+      "photo": "media/c2/2026-12-04/photos/distressing.jpg",
+      "word_audio": "media/c2/2026-12-04/word-audio/distressing.mp3"
+    },
+    {
+      "word": "distressed",
+      "pos": "adjective",
+      "meaning": "Suffering from anxiety, sorrow, or pain.",
+      "example": "The distressed animal needed immediate veterinary care.",
+      "pronunciation": "dis-TREST",
+      "persian": "پریشان، ناراحت",
+      "photo": "media/c2/2026-12-04/photos/distressed.jpg",
+      "word_audio": "media/c2/2026-12-04/word-audio/distressed.mp3"
+    },
+    {
+      "word": "intent (on)",
+      "pos": "adjective",
+      "meaning": "Determined to do something, especially achieving a goal.",
+      "example": "The team was intent on winning the championship this season.",
+      "pronunciation": "in-TENT on",
+      "persian": "مصمم، با اراده",
+      "photo": "media/c2/2026-12-05/photos/intent-on.jpg",
+      "word_audio": "media/c2/2026-12-05/word-audio/intent-on.mp3"
+    },
+    {
+      "word": "half-baked",
+      "pos": "adjective",
+      "meaning": "Not fully planned or thought out; incomplete.",
+      "example": "His half-baked plan was destined to fail.",
+      "pronunciation": "HAF-BAYKT",
+      "persian": "نسنجیده، ناتمام، خام",
+      "photo": "media/c2/2026-12-03/photos/half-baked.jpg",
+      "word_audio": "media/c2/2026-12-03/word-audio/half-baked.mp3"
+    },
+    {
+      "word": "ecstatic",
+      "pos": "adjective",
+      "meaning": "Feeling or expressing overwhelming happiness or joyful excitement.",
+      "example": "She was ecstatic after winning the lottery.",
+      "pronunciation": "ek-STAT-ik",
+      "persian": "سرمست، از خود بی‌خود",
+      "photo": "media/c2/2026-12-04/photos/ecstatic.jpg",
+      "word_audio": "media/c2/2026-12-04/word-audio/ecstatic.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c2/2026-12-06/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day Food Feelings and Health",
+    "audio": "media/c2/2026-12-06/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c2/2026-12-06/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Runner Who Would Not Be Stopped",
+    "audio": "media/c2/2026-12-06/shadowing.mp3",
+    "transcript": "media/c2/2026-12-06/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c2/2026-12-06/shadowing-sentences/001.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/002.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/003.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/004.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/005.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/006.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/007.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/008.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/009.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/010.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/011.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/012.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/013.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/014.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/015.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/016.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/017.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/018.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/019.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/020.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/021.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/022.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/023.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/024.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/025.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/026.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/027.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/028.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/029.mp3",
+      "media/c2/2026-12-06/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'impede' mean?",
+      "options": [
+        "Not fully planned or thought out; incomplete.",
+        "To tap your fingers repeatedly, often showing impatience.",
+        "To delay or prevent someone or something by obstructing them.",
+        "Causing anxiety, sorrow, or pain."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'diabetic' mean?",
+      "options": [
+        "To delay or prevent someone or something by obstructing them.",
+        "Relating to or suffering from diabetes.",
+        "Feeling or expressing overwhelming happiness or joyful excitement.",
+        "A simple sugar, important energy source for living things."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'glucose' mean?",
+      "options": [
+        "Feeling or expressing overwhelming happiness or joyful excitement.",
+        "Relating to or suffering from diabetes.",
+        "A hormone that controls blood sugar levels.",
+        "A simple sugar, important energy source for living things."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'drum your fingers' mean?",
+      "options": [
+        "A hormone that controls blood sugar levels.",
+        "To delay or prevent someone or something by obstructing them.",
+        "Not fully planned or thought out; incomplete.",
+        "To tap your fingers repeatedly, often showing impatience."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'insulin' mean?",
+      "options": [
+        "Suffering from anxiety, sorrow, or pain.",
+        "A hormone that controls blood sugar levels.",
+        "Causing anxiety, sorrow, or pain.",
+        "Not fully planned or thought out; incomplete."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'distressing' mean?",
+      "options": [
+        "Not fully planned or thought out; incomplete.",
+        "Determined to do something, especially achieving a goal.",
+        "Causing anxiety, sorrow, or pain.",
+        "A hormone that controls blood sugar levels."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'distressed' mean?",
+      "options": [
+        "A hormone that controls blood sugar levels.",
+        "Suffering from anxiety, sorrow, or pain.",
+        "Determined to do something, especially achieving a goal.",
+        "Feeling or expressing overwhelming happiness or joyful excitement."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'intent (on)' mean?",
+      "options": [
+        "Suffering from anxiety, sorrow, or pain.",
+        "Feeling or expressing overwhelming happiness or joyful excitement.",
+        "To tap your fingers repeatedly, often showing impatience.",
+        "Determined to do something, especially achieving a goal."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'half-baked' mean?",
+      "options": [
+        "Determined to do something, especially achieving a goal.",
+        "Relating to or suffering from diabetes.",
+        "Causing anxiety, sorrow, or pain.",
+        "Not fully planned or thought out; incomplete."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'ecstatic' mean?",
+      "options": [
+        "A simple sugar, important energy source for living things.",
+        "Not fully planned or thought out; incomplete.",
+        "Feeling or expressing overwhelming happiness or joyful excitement.",
+        "Determined to do something, especially achieving a goal."
+      ],
+      "answer": 2
+    }
+  ]
+}

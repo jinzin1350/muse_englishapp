@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-06",
+  "theme": "review day",
+  "level": "c1",
+  "cefr": "C1",
+  "review": true,
+  "review_of": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "cuts and bruises",
+      "pos": "noun phrase",
+      "meaning": "Minor injuries like small wounds and discolored skin.",
+      "example": "After the fall, he only had a few cuts and bruises.",
+      "pronunciation": "kuts and BROO-ziz",
+      "persian": "بریدگی و کبودی",
+      "photo": "media/c1/2026-12-04/photos/cuts-and-bruises.jpg",
+      "word_audio": "media/c1/2026-12-04/word-audio/cuts-and-bruises.mp3"
+    },
+    {
+      "word": "come down with",
+      "pos": "phrasal verb",
+      "meaning": "To become ill with a particular sickness.",
+      "example": "I think I'm coming down with a cold.",
+      "pronunciation": "kum DOWN with",
+      "persian": "بیمار شدن، مبتلا شدن",
+      "photo": "media/c1/2026-12-04/photos/come-down-with.jpg",
+      "word_audio": "media/c1/2026-12-04/word-audio/come-down-with.mp3"
+    },
+    {
+      "word": "smart ID card",
+      "pos": "noun phrase",
+      "meaning": "An identification card with an embedded microchip.",
+      "example": "Employees use a smart ID card to access the building.",
+      "pronunciation": "SMART eye-DEE KARD",
+      "persian": "کارت شناسایی هوشمند",
+      "photo": "media/c1/2026-12-03/photos/smart-id-card.jpg",
+      "word_audio": "media/c1/2026-12-03/word-audio/smart-id-card.mp3"
+    },
+    {
+      "word": "clinic",
+      "pos": "noun",
+      "meaning": "A place where people receive medical treatment or advice.",
+      "example": "I have an appointment at the dental clinic tomorrow.",
+      "pronunciation": "KLIN-ik",
+      "persian": "درمانگاه، کلینیک",
+      "photo": "media/c1/2026-12-04/photos/clinic.jpg",
+      "word_audio": "media/c1/2026-12-04/word-audio/clinic.mp3"
+    },
+    {
+      "word": "ease debt",
+      "pos": "phrase",
+      "meaning": "To reduce the burden or amount of money owed.",
+      "example": "The government introduced policies to ease debt for students.",
+      "pronunciation": "eez det",
+      "persian": "کاهش بدهی، سبک کردن بدهی",
+      "photo": "media/c1/2026-12-05/photos/ease-debt.jpg",
+      "word_audio": "media/c1/2026-12-05/word-audio/ease-debt.mp3"
+    },
+    {
+      "word": "technological",
+      "pos": "adjective",
+      "meaning": "Relating to or involving technology.",
+      "example": "We are living in a period of rapid technological advancement.",
+      "pronunciation": "tek-nuh-LOJ-i-kul",
+      "persian": "فناورانه، تکنولوژیکی",
+      "photo": "media/c1/2026-12-03/photos/technological.jpg",
+      "word_audio": "media/c1/2026-12-03/word-audio/technological.mp3"
+    },
+    {
+      "word": "dermatologist",
+      "pos": "noun",
+      "meaning": "A doctor specializing in skin conditions and diseases.",
+      "example": "I consulted a dermatologist about my persistent rash.",
+      "pronunciation": "dur-muh-TOL-uh-jist",
+      "persian": "متخصص پوست",
+      "photo": "media/c1/2026-12-04/photos/dermatologist.jpg",
+      "word_audio": "media/c1/2026-12-04/word-audio/dermatologist.mp3"
+    },
+    {
+      "word": "electronic transfer",
+      "pos": "noun",
+      "meaning": "Moving money from one account to another electronically.",
+      "example": "I made an electronic transfer to pay my rent.",
+      "pronunciation": "ih-lek-TRON-ik TRANS-fur",
+      "persian": "انتقال الکترونیکی (پول)",
+      "photo": "media/c1/2026-12-05/photos/electronic-transfer.jpg",
+      "word_audio": "media/c1/2026-12-05/word-audio/electronic-transfer.mp3"
+    },
+    {
+      "word": "development grant",
+      "pos": "noun phrase",
+      "meaning": "Money given to support growth or improvement projects.",
+      "example": "The startup received a development grant for its innovative project.",
+      "pronunciation": "duh-VEL-up-munt grant",
+      "persian": "کمک هزینه توسعه",
+      "photo": "media/c1/2026-12-05/photos/development-grant.jpg",
+      "word_audio": "media/c1/2026-12-05/word-audio/development-grant.mp3"
+    },
+    {
+      "word": "complementary medicine",
+      "pos": "noun phrase",
+      "meaning": "Treatments used alongside conventional medicine, not replacing it.",
+      "example": "Acupuncture is a form of complementary medicine.",
+      "pronunciation": "kom-pluh-MEN-tuh-ree MED-uh-sin",
+      "persian": "طب مکمل",
+      "photo": "media/c1/2026-12-04/photos/complementary-medicine.jpg",
+      "word_audio": "media/c1/2026-12-04/word-audio/complementary-medicine.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c1/2026-12-06/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day Health Tech and Money",
+    "audio": "media/c1/2026-12-06/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c1/2026-12-06/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Clinic on Maple Street",
+    "audio": "media/c1/2026-12-06/shadowing.mp3",
+    "transcript": "media/c1/2026-12-06/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c1/2026-12-06/shadowing-sentences/001.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/002.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/003.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/004.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/005.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/006.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/007.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/008.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/009.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/010.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/011.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/012.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/013.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/014.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/015.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/016.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/017.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/018.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/019.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/020.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/021.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/022.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/023.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/024.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/025.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/026.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/027.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/028.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/029.mp3",
+      "media/c1/2026-12-06/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'cuts and bruises' mean?",
+      "options": [
+        "Minor injuries like small wounds and discolored skin.",
+        "To reduce the burden or amount of money owed.",
+        "To become ill with a particular sickness.",
+        "Relating to or involving technology."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'come down with' mean?",
+      "options": [
+        "Relating to or involving technology.",
+        "A place where people receive medical treatment or advice.",
+        "Treatments used alongside conventional medicine, not replacing it.",
+        "To become ill with a particular sickness."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'smart ID card' mean?",
+      "options": [
+        "An identification card with an embedded microchip.",
+        "To reduce the burden or amount of money owed.",
+        "Minor injuries like small wounds and discolored skin.",
+        "Money given to support growth or improvement projects."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'clinic' mean?",
+      "options": [
+        "A place where people receive medical treatment or advice.",
+        "Moving money from one account to another electronically.",
+        "Minor injuries like small wounds and discolored skin.",
+        "Money given to support growth or improvement projects."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'ease debt' mean?",
+      "options": [
+        "A doctor specializing in skin conditions and diseases.",
+        "Treatments used alongside conventional medicine, not replacing it.",
+        "To become ill with a particular sickness.",
+        "To reduce the burden or amount of money owed."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'technological' mean?",
+      "options": [
+        "Relating to or involving technology.",
+        "Money given to support growth or improvement projects.",
+        "Moving money from one account to another electronically.",
+        "To become ill with a particular sickness."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'dermatologist' mean?",
+      "options": [
+        "Moving money from one account to another electronically.",
+        "A doctor specializing in skin conditions and diseases.",
+        "An identification card with an embedded microchip.",
+        "Treatments used alongside conventional medicine, not replacing it."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'electronic transfer' mean?",
+      "options": [
+        "Moving money from one account to another electronically.",
+        "Minor injuries like small wounds and discolored skin.",
+        "To reduce the burden or amount of money owed.",
+        "A doctor specializing in skin conditions and diseases."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'development grant' mean?",
+      "options": [
+        "To reduce the burden or amount of money owed.",
+        "To become ill with a particular sickness.",
+        "Money given to support growth or improvement projects.",
+        "Moving money from one account to another electronically."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'complementary medicine' mean?",
+      "options": [
+        "Treatments used alongside conventional medicine, not replacing it.",
+        "An identification card with an embedded microchip.",
+        "To become ill with a particular sickness.",
+        "A doctor specializing in skin conditions and diseases."
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-06",
+  "theme": "review day",
+  "level": "b2",
+  "cefr": "B2",
+  "review": true,
+  "review_of": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "fasten",
+      "pos": "verb",
+      "meaning": "To close or join something securely.",
+      "example": "Please fasten your seatbelt before we drive.",
+      "pronunciation": "FAS-un",
+      "persian": "بستن، محکم کردن",
+      "photo": "media/b2/2026-12-05/photos/fasten.jpg",
+      "word_audio": "media/b2/2026-12-05/word-audio/fasten.mp3"
+    },
+    {
+      "word": "bus service",
+      "pos": "noun",
+      "meaning": "The system of buses available in an area.",
+      "example": "The town has an excellent bus service.",
+      "pronunciation": "BUS SUR-vis",
+      "persian": "خدمات اتوبوسرانی",
+      "photo": "media/b2/2026-12-03/photos/bus service.jpg",
+      "word_audio": "media/b2/2026-12-03/word-audio/bus service.mp3"
+    },
+    {
+      "word": "fascinating",
+      "pos": "adjective",
+      "meaning": "Very interesting and attractive.",
+      "example": "The book was so fascinating, I couldn't put it down.",
+      "pronunciation": "FAS-uh-nay-ting",
+      "persian": "جذاب، دلربا",
+      "photo": "media/b2/2026-12-05/photos/fascinating.jpg",
+      "word_audio": "media/b2/2026-12-05/word-audio/fascinating.mp3"
+    },
+    {
+      "word": "fly",
+      "pos": "verb",
+      "meaning": "To travel in an aircraft.",
+      "example": "We will fly to Paris next week.",
+      "pronunciation": "FLY",
+      "persian": "پرواز کردن",
+      "photo": "media/b2/2026-12-05/photos/fly.jpg",
+      "word_audio": "media/b2/2026-12-05/word-audio/fly.mp3"
+    },
+    {
+      "word": "employee",
+      "pos": "noun",
+      "meaning": "A person who works for a company.",
+      "example": "She is a new employee at the bank.",
+      "pronunciation": "em-PLOY-ee",
+      "persian": "کارمند",
+      "photo": "media/b2/2026-12-04/photos/employee.jpg",
+      "word_audio": "media/b2/2026-12-04/word-audio/employee.mp3"
+    },
+    {
+      "word": "find work",
+      "pos": "phrase",
+      "meaning": "To get a job.",
+      "example": "It's hard to find work these days.",
+      "pronunciation": "FYND WURK",
+      "persian": "کار پیدا کردن",
+      "photo": "media/b2/2026-12-04/photos/find-work.jpg",
+      "word_audio": "media/b2/2026-12-04/word-audio/find-work.mp3"
+    },
+    {
+      "word": "executive",
+      "pos": "noun",
+      "meaning": "A person with important management duties in a company.",
+      "example": "She is a senior executive at the bank.",
+      "pronunciation": "eg-ZEK-yoo-tiv",
+      "persian": "مدیر اجرایی",
+      "photo": "media/b2/2026-12-04/photos/executive.jpg",
+      "word_audio": "media/b2/2026-12-04/word-audio/executive.mp3"
+    },
+    {
+      "word": "city",
+      "pos": "noun",
+      "meaning": "A large and important town.",
+      "example": "London is a very big city.",
+      "pronunciation": "SIT-ee",
+      "persian": "شهر بزرگ",
+      "photo": "media/b2/2026-12-03/photos/city.jpg",
+      "word_audio": "media/b2/2026-12-03/word-audio/city.mp3"
+    },
+    {
+      "word": "failing to act",
+      "pos": "phrase",
+      "meaning": "Not doing something that you should have done.",
+      "example": "Failing to act on a security warning can put the company at risk.",
+      "pronunciation": "FAY-ling too AKT",
+      "persian": "عمل نکردن، کوتاهی کردن",
+      "photo": "media/b2/2026-12-04/photos/failing-to-act.jpg",
+      "word_audio": "media/b2/2026-12-04/word-audio/failing-to-act.mp3"
+    },
+    {
+      "word": "direct",
+      "pos": "adjective",
+      "meaning": "Going straight from one place to another.",
+      "example": "Is there a direct train to the city center?",
+      "pronunciation": "dih-REKT",
+      "persian": "مستقیم",
+      "photo": "media/b2/2026-12-05/photos/direct.jpg",
+      "word_audio": "media/b2/2026-12-05/word-audio/direct.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b2/2026-12-06/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day in the City",
+    "audio": "media/b2/2026-12-06/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b2/2026-12-06/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "A New Start in the City",
+    "audio": "media/b2/2026-12-06/shadowing.mp3",
+    "transcript": "media/b2/2026-12-06/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/b2/2026-12-06/shadowing-sentences/001.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/002.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/003.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/004.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/005.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/006.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/007.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/008.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/009.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/010.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/011.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/012.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/013.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/014.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/015.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/016.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/017.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/018.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/019.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/020.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/021.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/022.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/023.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/024.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/025.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/026.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/027.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/028.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/029.mp3",
+      "media/b2/2026-12-06/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'fasten' mean?",
+      "options": [
+        "To close or join something securely.",
+        "Going straight from one place to another.",
+        "A person with important management duties in a company.",
+        "To travel in an aircraft."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'bus service' mean?",
+      "options": [
+        "Very interesting and attractive.",
+        "To travel in an aircraft.",
+        "The system of buses available in an area.",
+        "To close or join something securely."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'fascinating' mean?",
+      "options": [
+        "To close or join something securely.",
+        "To get a job.",
+        "Very interesting and attractive.",
+        "A person who works for a company."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'fly' mean?",
+      "options": [
+        "Very interesting and attractive.",
+        "The system of buses available in an area.",
+        "To travel in an aircraft.",
+        "To close or join something securely."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'employee' mean?",
+      "options": [
+        "Not doing something that you should have done.",
+        "Going straight from one place to another.",
+        "To get a job.",
+        "A person who works for a company."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'find work' mean?",
+      "options": [
+        "To get a job.",
+        "To travel in an aircraft.",
+        "A large and important town.",
+        "Going straight from one place to another."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'executive' mean?",
+      "options": [
+        "Very interesting and attractive.",
+        "Going straight from one place to another.",
+        "To get a job.",
+        "A person with important management duties in a company."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'city' mean?",
+      "options": [
+        "Not doing something that you should have done.",
+        "Going straight from one place to another.",
+        "A large and important town.",
+        "To get a job."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'failing to act' mean?",
+      "options": [
+        "Not doing something that you should have done.",
+        "To travel in an aircraft.",
+        "The system of buses available in an area.",
+        "A person with important management duties in a company."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'direct' mean?",
+      "options": [
+        "To close or join something securely.",
+        "Going straight from one place to another.",
+        "To travel in an aircraft.",
+        "To get a job."
+      ],
+      "answer": 1
+    }
+  ]
+}

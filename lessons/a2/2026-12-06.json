@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-06",
+ "theme": "review day",
+ "level": "a2",
+ "cefr": "A2",
+ "review": true,
+ "review_of": [
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "frying pan",
+   "pos": "noun",
+   "meaning": "a flat pan for frying food.",
+   "example": "Heat the oil in the frying pan.",
+   "example_fa": "روغن را در ماهیتابه گرم کن.",
+   "pronunciation": "FRY-ing PAN",
+   "persian": "ماهیتابه",
+   "photo": "media/a2/2026-12-04/photos/frying-pan.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/frying-pan.mp3"
+  },
+  {
+   "word": "ant",
+   "pos": "noun",
+   "meaning": "A small insect that lives in large groups.",
+   "example": "An ant carried a big crumb.",
+   "example_fa": "یک مورچه یک خرده نان بزرگ را حمل کرد.",
+   "pronunciation": "ANT",
+   "persian": "مورچه",
+   "photo": "media/a2/2026-12-05/photos/ant.jpg",
+   "word_audio": "media/a2/2026-12-05/word-audio/ant.mp3"
+  },
+  {
+   "word": "army",
+   "pos": "noun",
+   "meaning": "A large group of soldiers fighting for a country.",
+   "example": "My grandfather served in the army.",
+   "example_fa": "پدربزرگم در ارتش خدمت کرد.",
+   "pronunciation": "AR-mee",
+   "persian": "ارتش، سپاه",
+   "photo": "media/a2/2026-12-05/photos/army.jpg",
+   "word_audio": "media/a2/2026-12-05/word-audio/army.mp3"
+  },
+  {
+   "word": "air pollution",
+   "pos": "noun",
+   "meaning": "harmful substances in the air",
+   "example": "Air pollution is a big problem in cities.",
+   "example_fa": "آلودگی هوا مشکل بزرگی در شهرهاست.",
+   "pronunciation": "AIR puh-LOO-shun",
+   "persian": "آلودگی هوا",
+   "photo": "media/a2/2026-12-05/photos/air-pollution.jpg",
+   "word_audio": "media/a2/2026-12-05/word-audio/air-pollution.mp3"
+  },
+  {
+   "word": "euro",
+   "pos": "noun",
+   "meaning": "The currency used in many European countries.",
+   "example": "This coffee costs two euros.",
+   "example_fa": "این قهوه دو یورو قیمت دارد.",
+   "pronunciation": "YOOR-oh",
+   "persian": "یورو",
+   "photo": "media/a2/2026-12-03/photos/euro.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/euro.mp3"
+  },
+  {
+   "word": "grapes",
+   "pos": "plural noun",
+   "meaning": "small, round, sweet fruits that grow in bunches.",
+   "example": "We bought a bunch of grapes.",
+   "example_fa": "ما یک خوشه انگور خریدیم.",
+   "pronunciation": "GRAYPS",
+   "persian": "انگور",
+   "photo": "media/a2/2026-12-04/photos/grapes.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/grapes.mp3"
+  },
+  {
+   "word": "garlic",
+   "pos": "noun",
+   "meaning": "a plant with a strong smell, used in cooking.",
+   "example": "I like to add garlic to my food.",
+   "example_fa": "دوست دارم به غذایم سیر اضافه کنم.",
+   "pronunciation": "GAR-lik",
+   "persian": "سیر",
+   "photo": "media/a2/2026-12-04/photos/garlic.jpg",
+   "word_audio": "media/a2/2026-12-04/word-audio/garlic.mp3"
+  },
+  {
+   "word": "charge v",
+   "pos": "verb",
+   "meaning": "To ask for money for a service or goods.",
+   "example": "How much do you charge for a haircut?",
+   "example_fa": "برای یک اصلاح مو چقدر می‌گیری؟",
+   "pronunciation": "CHARJ",
+   "persian": "هزینه گرفتن، شارژ کردن",
+   "photo": "media/a2/2026-12-03/photos/charge-v.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/charge-v.mp3"
+  },
+  {
+   "word": "currency",
+   "pos": "noun",
+   "meaning": "The money used in a country.",
+   "example": "What is the currency in Japan?",
+   "example_fa": "واحد پول ژاپن چیست؟",
+   "pronunciation": "KUR-un-see",
+   "persian": "واحد پول، ارز",
+   "photo": "media/a2/2026-12-03/photos/currency.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/currency.mp3"
+  },
+  {
+   "word": "deposit",
+   "pos": "noun, verb",
+   "meaning": "(n) Money paid as a first part; (v) to put money in a bank.",
+   "example": "I paid a deposit for the apartment.",
+   "example_fa": "برای آپارتمان بیعانه پرداخت کردم.",
+   "pronunciation": "dee-POZ-it",
+   "persian": "(ن) ودیعه، بیعانه؛ (ف) واریز کردن",
+   "photo": "media/a2/2026-12-03/photos/deposit.jpg",
+   "word_audio": "media/a2/2026-12-03/word-audio/deposit.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-06/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Money, Food and Nature Review",
+  "audio": "media/a2/2026-12-06/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-06/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "Sara, the Ant Army, and the Euro Coins",
+  "audio": "media/a2/2026-12-06/shadowing.mp3",
+  "transcript": "media/a2/2026-12-06/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-06/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-06/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-06/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'frying pan' mean?",
+   "options": [
+    "a plant with a strong smell, used in cooking.",
+    "small, round, sweet fruits that grow in bunches.",
+    "The currency used in many European countries.",
+    "a flat pan for frying food."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'ant' mean?",
+   "options": [
+    "A large group of soldiers fighting for a country.",
+    "A small insect that lives in large groups.",
+    "small, round, sweet fruits that grow in bunches.",
+    "The money used in a country."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'army' mean?",
+   "options": [
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "small, round, sweet fruits that grow in bunches.",
+    "A large group of soldiers fighting for a country.",
+    "A small insect that lives in large groups."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'air pollution' mean?",
+   "options": [
+    "A small insect that lives in large groups.",
+    "a flat pan for frying food.",
+    "harmful substances in the air",
+    "The currency used in many European countries."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'euro' mean?",
+   "options": [
+    "A small insect that lives in large groups.",
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "The currency used in many European countries.",
+    "A large group of soldiers fighting for a country."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'grapes' mean?",
+   "options": [
+    "harmful substances in the air",
+    "small, round, sweet fruits that grow in bunches.",
+    "A large group of soldiers fighting for a country.",
+    "a flat pan for frying food."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'garlic' mean?",
+   "options": [
+    "To ask for money for a service or goods.",
+    "A small insect that lives in large groups.",
+    "a flat pan for frying food.",
+    "a plant with a strong smell, used in cooking."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'charge v' mean?",
+   "options": [
+    "To ask for money for a service or goods.",
+    "a plant with a strong smell, used in cooking.",
+    "a flat pan for frying food.",
+    "A large group of soldiers fighting for a country."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'currency' mean?",
+   "options": [
+    "A small insect that lives in large groups.",
+    "harmful substances in the air",
+    "small, round, sweet fruits that grow in bunches.",
+    "The money used in a country."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'deposit' mean?",
+   "options": [
+    "The money used in a country.",
+    "The currency used in many European countries.",
+    "(n) Money paid as a first part; (v) to put money in a bank.",
+    "a flat pan for frying food."
+   ],
+   "answer": 2
+  }
+ ]
+}

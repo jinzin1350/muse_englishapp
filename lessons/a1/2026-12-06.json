@@ -1,0 +1,248 @@
+{
+ "date": "2026-12-06",
+ "theme": "review day",
+ "level": "a1",
+ "cefr": "A1",
+ "review": true,
+ "review_of": [
+  "2026-12-03",
+  "2026-12-04",
+  "2026-12-05"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "hip",
+   "pos": "noun",
+   "meaning": "The part of your body above your leg.",
+   "example": "She put her hands on her hips.",
+   "example_fa": "او دست‌هایش را روی باسنش گذاشت.",
+   "pronunciation": "HIP",
+   "persian": "لگن، باسن",
+   "photo": "media/a1/2026-12-05/photos/hip.jpg",
+   "word_audio": "media/a1/2026-12-05/word-audio/hip.mp3"
+  },
+  {
+   "word": "How old is he?",
+   "pos": "phrase",
+   "meaning": "Used to ask about someone's age.",
+   "example": "How old is he? He is ten.",
+   "example_fa": "او چند سال دارد؟ او ده سال دارد.",
+   "pronunciation": "HOW ohld iz HEE",
+   "persian": "او چند سال دارد؟",
+   "photo": "media/a1/2026-12-05/photos/how-old-is-he.jpg",
+   "word_audio": "media/a1/2026-12-05/word-audio/how-old-is-he.mp3"
+  },
+  {
+   "word": "How are you?",
+   "pos": "phrase",
+   "meaning": "A common greeting asking about someone's health or state.",
+   "example": "Hello, how are you today?",
+   "example_fa": "سلام، امروز حالت چطور است؟",
+   "pronunciation": "HOW ar YOO",
+   "persian": "حال شما چطور است؟",
+   "photo": "media/a1/2026-12-05/photos/how-are-you.jpg",
+   "word_audio": "media/a1/2026-12-05/word-audio/how-are-you.mp3"
+  },
+  {
+   "word": "do an exam",
+   "pos": "phrase",
+   "meaning": "To take a test.",
+   "example": "I need to do an exam next week.",
+   "example_fa": "هفته آینده باید امتحان بدهم.",
+   "pronunciation": "DOO an ig-ZAM",
+   "persian": "امتحان دادن",
+   "photo": "media/a1/2026-12-04/photos/do-an-exam.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/do-an-exam.mp3"
+  },
+  {
+   "word": "relatives",
+   "pos": "noun",
+   "meaning": "People who are in your family.",
+   "example": "We visited our relatives last summer.",
+   "example_fa": "تابستان گذشته به دیدن خویشاوندانمان رفتیم.",
+   "pronunciation": "REL-uh-tivz",
+   "persian": "خویشاوندان، بستگان",
+   "photo": "media/a1/2026-12-03/photos/relatives.jpg",
+   "word_audio": "media/a1/2026-12-03/word-audio/relatives.mp3"
+  },
+  {
+   "word": "chemistry",
+   "pos": "noun",
+   "meaning": "The scientific study of substances and their reactions.",
+   "example": "I studied chemistry at school.",
+   "example_fa": "من در مدرسه شیمی خواندم.",
+   "pronunciation": "KEM-iss-tree",
+   "persian": "شیمی",
+   "photo": "media/a1/2026-12-04/photos/chemistry.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/chemistry.mp3"
+  },
+  {
+   "word": "How much do you weigh?",
+   "pos": "phrase",
+   "meaning": "Used to ask about someone's weight.",
+   "example": "The nurse asked, \"How much do you weigh?\"",
+   "example_fa": "پرستار پرسید: «وزنت چقدر است؟»",
+   "pronunciation": "HOW much doo yoo WAY",
+   "persian": "وزنت چقدر است؟",
+   "photo": "media/a1/2026-12-05/photos/how-much-do-you-weigh.jpg",
+   "word_audio": "media/a1/2026-12-05/word-audio/how-much-do-you-weigh.mp3"
+  },
+  {
+   "word": "do a course",
+   "pos": "phrase",
+   "meaning": "To study a series of lessons.",
+   "example": "I want to do a photography course.",
+   "example_fa": "می‌خواهم یک دوره عکاسی بگذرانم.",
+   "pronunciation": "DOO uh KORSS",
+   "persian": "دوره گذراندن",
+   "photo": "media/a1/2026-12-04/photos/do-a-course.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/do-a-course.mp3"
+  },
+  {
+   "word": "cello",
+   "pos": "noun",
+   "meaning": "A large wooden musical instrument, like a big violin.",
+   "example": "She learned to play the cello.",
+   "example_fa": "او یاد گرفت ویولنسل بنوازد.",
+   "pronunciation": "CHEL-oh",
+   "persian": "ویولنسل",
+   "photo": "media/a1/2026-12-04/photos/cello.jpg",
+   "word_audio": "media/a1/2026-12-04/word-audio/cello.mp3"
+  },
+  {
+   "word": "relations",
+   "pos": "noun",
+   "meaning": "People in your family.",
+   "example": "All my relations came to the party.",
+   "example_fa": "همه خویشاوندانم به مهمانی آمدند.",
+   "pronunciation": "rih-LAY-shunz",
+   "persian": "خویشاوندان، بستگان",
+   "photo": "media/a1/2026-12-03/photos/relations.jpg",
+   "word_audio": "media/a1/2026-12-03/word-audio/relations.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-06/pronunciation.mp3",
+ "podcast": null,
+ "shadowing": {
+  "title": "Family, School and the Doctor",
+  "audio": "media/a1/2026-12-06/shadowing.mp3",
+  "transcript": "media/a1/2026-12-06/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-06/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-06/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-06/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'hip' mean?",
+   "options": [
+    "To take a test.",
+    "People in your family.",
+    "The part of your body above your leg.",
+    "A large wooden musical instrument, like a big violin."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'How old is he?' mean?",
+   "options": [
+    "People who are in your family.",
+    "A common greeting asking about someone's health or state.",
+    "Used to ask about someone's weight.",
+    "Used to ask about someone's age."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'How are you?' mean?",
+   "options": [
+    "A common greeting asking about someone's health or state.",
+    "People in your family.",
+    "Used to ask about someone's age.",
+    "People who are in your family."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'do an exam' mean?",
+   "options": [
+    "People in your family.",
+    "Used to ask about someone's age.",
+    "To take a test.",
+    "A large wooden musical instrument, like a big violin."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'relatives' mean?",
+   "options": [
+    "A common greeting asking about someone's health or state.",
+    "The scientific study of substances and their reactions.",
+    "People who are in your family.",
+    "Used to ask about someone's age."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'chemistry' mean?",
+   "options": [
+    "The scientific study of substances and their reactions.",
+    "The part of your body above your leg.",
+    "A common greeting asking about someone's health or state.",
+    "Used to ask about someone's weight."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'How much do you weigh?' mean?",
+   "options": [
+    "A large wooden musical instrument, like a big violin.",
+    "A common greeting asking about someone's health or state.",
+    "The scientific study of substances and their reactions.",
+    "Used to ask about someone's weight."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'do a course' mean?",
+   "options": [
+    "The part of your body above your leg.",
+    "To study a series of lessons.",
+    "To take a test.",
+    "Used to ask about someone's weight."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'cello' mean?",
+   "options": [
+    "A common greeting asking about someone's health or state.",
+    "The part of your body above your leg.",
+    "The scientific study of substances and their reactions.",
+    "A large wooden musical instrument, like a big violin."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'relations' mean?",
+   "options": [
+    "People in your family.",
+    "People who are in your family.",
+    "To study a series of lessons.",
+    "To take a test."
+   ],
+   "answer": 0
+  }
+ ]
+}
