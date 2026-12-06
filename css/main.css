@@ -2766,6 +2766,8 @@ body #askm-fab{bottom:calc(118px + env(safe-area-inset-bottom))}
 .scnc-uber .scnc-wave{color:#F68B1F}
 .scnc-general{background:linear-gradient(120deg,#F2F8FF,#DCEBFF)}
 .scnc-general .scnc-wave{color:#4A96FF}
+.scnc-canada{background:linear-gradient(120deg,#FFF6F1,#FFDFCE)}
+.scnc-canada .scnc-wave{color:#E4572E}
 .scnc-nails{background:linear-gradient(120deg,#FAF5FF,#EBDCFC)}
 .scnc-nails .scnc-wave{color:#A96AF7}
 .scnc-hair{background:linear-gradient(120deg,#F0FCFA,#D2F1EA)}

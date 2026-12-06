@@ -17,6 +17,9 @@
 var SCN_TRACKS = {
   uber: { route: 'uber', file: 'uber', ico: '🚗', titleFa: 'انگلیسی برای راننده‌های اوبر', titleEn: 'English for Uber Drivers', tipLabel: '💰 نکتهٔ تیپ' },
   general: { route: 'scenarios', file: 'general', ico: '🎭', titleFa: 'انگلیسی برای زندگی واقعی', titleEn: 'Real-Life English' },
+  /* Canada life track (2026-12-06, Alireza): 200 newcomer scenarios in 14
+     categories; per-scenario speakers (Newcomer + the other party). */
+  canada: { route: 'canada', file: 'canada', ico: '🍁', titleFa: 'انگلیسی برای زندگی واقعی در کانادا', titleEn: 'Real-Life English in Canada', tipLabel: '🍁 نکتهٔ کانادا' },
   /* Job tracks (2026-12-05, Alireza): same engine as Uber, worker/client
      roles, 100 scenarios each with 20+ dialogue lines. */
   nails: { route: 'nails', file: 'nails', ico: '💅', titleFa: 'انگلیسی برای ناخن‌کارها', titleEn: 'English for Nail Technicians', workerLabel: 'Technician', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
@@ -460,6 +463,7 @@ function scnCardHTML(track, sub) {
 function scenarioCardsHTML() {
   return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
     scnCardHTML('general', 'Everyday conversations, step by step') +
+    scnCardHTML('canada', '200 real conversations for life in Canada') +
     scnCardHTML('nails', '100 real client conversations · with pro tips') +
     scnCardHTML('hair', '100 real client conversations · with pro tips') +
     scnCardHTML('makeup', '100 real client conversations · with pro tips');

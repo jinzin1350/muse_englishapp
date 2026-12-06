@@ -3354,13 +3354,13 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
    signup page, and after sign-up/sign-in + onboarding lands back on the route.
    localStorage (not sessionStorage) so it survives an email-confirm tab; 24h TTL. */
-const RETURN_VIEWS = ['ielts', 'grammar-test', 'uber', 'scenarios', 'nails', 'hair', 'makeup'];
+const RETURN_VIEWS = ['ielts', 'grammar-test', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada'];
 const RETURN_KEY = 'muse_return_v1';
 function saveReturnRoute(view) {
   try { localStorage.setItem(RETURN_KEY, JSON.stringify({ h: '#/' + view, t: Date.now() })); } catch (e) {}
@@ -3566,6 +3566,7 @@ function show(view, arg) {
   else if (view === 'nails') renderScenarioTrack(v, 'nails', arg);
   else if (view === 'hair') renderScenarioTrack(v, 'hair', arg);
   else if (view === 'makeup') renderScenarioTrack(v, 'makeup', arg);
+  else if (view === 'canada') renderScenarioTrack(v, 'canada', arg);
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
 }
@@ -16010,7 +16011,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612061629';
+var APP_VERSION = '202612061710';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17506,6 +17507,9 @@ async function chtLoadMsgs(partnerId, forceScroll) {
 var SCN_TRACKS = {
   uber: { route: 'uber', file: 'uber', ico: '🚗', titleFa: 'انگلیسی برای راننده‌های اوبر', titleEn: 'English for Uber Drivers', tipLabel: '💰 نکتهٔ تیپ' },
   general: { route: 'scenarios', file: 'general', ico: '🎭', titleFa: 'انگلیسی برای زندگی واقعی', titleEn: 'Real-Life English' },
+  /* Canada life track (2026-12-06, Alireza): 200 newcomer scenarios in 14
+     categories; per-scenario speakers (Newcomer + the other party). */
+  canada: { route: 'canada', file: 'canada', ico: '🍁', titleFa: 'انگلیسی برای زندگی واقعی در کانادا', titleEn: 'Real-Life English in Canada', tipLabel: '🍁 نکتهٔ کانادا' },
   /* Job tracks (2026-12-05, Alireza): same engine as Uber, worker/client
      roles, 100 scenarios each with 20+ dialogue lines. */
   nails: { route: 'nails', file: 'nails', ico: '💅', titleFa: 'انگلیسی برای ناخن‌کارها', titleEn: 'English for Nail Technicians', workerLabel: 'Technician', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
@@ -17949,6 +17953,7 @@ function scnCardHTML(track, sub) {
 function scenarioCardsHTML() {
   return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
     scnCardHTML('general', 'Everyday conversations, step by step') +
+    scnCardHTML('canada', '200 real conversations for life in Canada') +
     scnCardHTML('nails', '100 real client conversations · with pro tips') +
     scnCardHTML('hair', '100 real client conversations · with pro tips') +
     scnCardHTML('makeup', '100 real client conversations · with pro tips');
