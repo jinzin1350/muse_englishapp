@@ -537,12 +537,13 @@ async function renderScenarioPlayer(v, track, slug) {
    Text stays app-rendered (per the package style guide). */
 const SCNC_WAVE = '<svg class="scnc-wave" viewBox="0 0 130 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C35 16 78 5 130 12 L130 48 Z" fill="currentColor"/></svg>';
 const SCNC_GO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-function scnCardHTML(track, sub) {
+function scnCardHTML(track) {
   const meta = SCN_TRACKS[track];
+  /* Headline only — no English subtitle line under the title
+     (2026-12-06, Alireza's order: the title alone is enough). */
   return '<a class="scnc scnc-' + track + '" href="#/' + meta.route + '">' +
     '<span class="scnc-art"><img src="media/scn-cards/' + track + '.webp" alt="" loading="lazy"></span>' +
-    '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b>' +
-    '<span class="scnc-s" dir="ltr">' + esc(sub) + '</span></span>' +
+    '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b></span>' +
     '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
 /* All scenario cards live together on Home — under Today's Lesson,
@@ -550,9 +551,9 @@ function scnCardHTML(track, sub) {
    Canada card: its 200 scenarios live inside the Real-Life page
    (2026-12-06, Alireza's order). */
 function scenarioCardsHTML() {
-  return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
-    scnCardHTML('general', 'Everyday conversations, plus 200 for life in Canada') +
-    scnCardHTML('nails', '100 real client conversations · with pro tips') +
-    scnCardHTML('hair', '100 real client conversations · with pro tips') +
-    scnCardHTML('makeup', '100 real client conversations · with pro tips');
+  return scnCardHTML('uber') +
+    scnCardHTML('general') +
+    scnCardHTML('nails') +
+    scnCardHTML('hair') +
+    scnCardHTML('makeup');
 }
