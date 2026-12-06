@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "honeywell-hwm845bc-warm-mist-humidifier",
+      "name_fa": "رطوبت‌ساز بخار گرم هانی‌ول HWM845BC مشکی",
+      "name_en": "Honeywell HWM845BC Soothing Comfort Warm Mist Humidifier, Black",
+      "price_cad": 39.98,
+      "regular_cad": 54.99,
+      "discount_pct": 27,
+      "added_fa": "یکشنبه، ۶ دسامبر ۲۰۲۶",
+      "image": "img/honeywell-hwm845bc-warm-mist-humidifier.jpg",
+      "url": "https://www.amazon.ca/dp/B07GQ2CF4T?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "بخار گرم بدون فیلتر، مخزن ۳٫۸ لیتری تا ۲۴ ساعت کار و خاموشی خودکار؛ برای هوای خشک زمستان"
+    },
+    {
+      "id": "delonghi-capsule-heater-hfx30c15-grey",
+      "name_fa": "بخاری سرامیکی جمع‌وجور دلونگی Capsule خاکستری",
+      "name_en": "De'Longhi Capsule Compact Ceramic Fan Heater HFX30C15GCA, Grey",
+      "price_cad": 45.0,
+      "regular_cad": 59.99,
+      "discount_pct": 25,
+      "added_fa": "یکشنبه، ۶ دسامبر ۲۰۲۶",
+      "image": "img/delonghi-capsule-heater-hfx30c15-grey.jpg",
+      "url": "https://www.amazon.ca/dp/B074MJ2TDW?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "گرمایش سریع ۱۵۰۰ وات با ترموستات و خاموشی خودکار ایمنی؛ جمع‌وجور برای اتاق و دفتر در زمستان کانادا"
+    },
+    {
       "id": "ugreen-uno-rg-65w-gan-charger-black",
       "name_fa": "شارژر سریع یوگرین Uno ‏۶۵ وات مشکی",
       "name_en": "UGREEN RG 65W USB C Charger, Nexode Robot GaN Fast Charger, 3-Port, Black",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "حذف نویز فعال، باتری ۴۰ ساعته و صدای بیس جی‌بی‌ال"
-    },
-    {
-      "id": "samsung-galaxy-watch8-44mm-silver",
-      "name_fa": "ساعت هوشمند سامسونگ Galaxy Watch8 نقره‌ای ۴۴ میلی‌متری",
-      "name_en": "Samsung Galaxy Watch8 Smartwatch, 44mm, Silver, Bluetooth (CAD Version)",
-      "price_cad": 321.98,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "جمعه، ۴ دسامبر ۲۰۲۶",
-      "image": "img/samsung-galaxy-watch8-44mm-silver.jpg",
-      "url": "https://www.amazon.ca/dp/B0FC3XN1Q3?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "دستیار هوش مصنوعی، مربی خواب و ردیابی کامل سلامت و ورزش"
-    },
-    {
-      "id": "garmin-forerunner-965-black",
-      "name_fa": "ساعت دویدن گارمین Forerunner 965 مشکی",
-      "name_en": "Garmin Forerunner 965 Running Smartwatch, AMOLED, Black and Powder Gray",
-      "price_cad": 629.98,
-      "regular_cad": 869.99,
-      "discount_pct": 28,
-      "added_fa": "جمعه، ۴ دسامبر ۲۰۲۶",
-      "image": "img/garmin-forerunner-965-black.jpg",
-      "url": "https://www.amazon.ca/dp/B0BS1XZY7T?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "نمایشگر AMOLED، قاب تیتانیومی و باتری تا ۲۳ روز"
     }
   ],
-  "updated_fa": "شنبه ۱۴ آذر"
+  "updated_fa": "یکشنبه ۱۵ آذر"
 }
