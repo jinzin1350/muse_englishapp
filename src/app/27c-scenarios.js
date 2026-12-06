@@ -204,6 +204,9 @@ function scnIsMine(track, who) {
 
 function renderScenarioTrack(v, track, arg) {
   if (arg) { renderScenarioPlayer(v, track, arg); return; }
+  /* Real-Life + Canada share ONE hub page (2026-12-06, Alireza's order:
+     the 200 Canada scenarios live inside the Real-Life English page). */
+  if (track === 'general' || track === 'canada') { renderScenarioHubMerged(v); return; }
   renderScenarioHub(v, track);
 }
 
@@ -276,6 +279,90 @@ async function renderScenarioHub(v, track) {
   const cur = v.querySelector('.gp-node.current');
   if (cur) setTimeout(function () { cur.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
   trackEvent('scenario_hub', { track: track, done: done });
+}
+
+/* Merged Real-Life hub: the 6 everyday scenarios first, then Canada's
+   200 in their 14 categories — one path on one page. Data, audio paths,
+   done-state and the chain locks stay per-track underneath (canada nodes
+   still open the canada player at #/canada/<slug>); only the hub is
+   combined. #/canada with no slug lands here too. */
+async function renderScenarioHubMerged(v) {
+  const meta = SCN_TRACKS.general;
+  v.innerHTML = '<div class="empty">Loading…</div>';
+  const sections = [];
+  for (const t of ['general', 'canada']) {
+    sections.push({ track: t, meta: SCN_TRACKS[t], list: await scnLoad(t) });
+  }
+  await scnSyncDone();
+  await scnLoadVip();
+  if (state.view !== 'scenarios' && state.view !== 'canada') return;
+  const vip = scnIsVip();
+  let totalAll = 0, doneAll = 0;
+  sections.forEach(function (sec) {
+    totalAll += sec.list.length;
+    sec.done = sec.list.filter(function (s) { return scnIsDone(sec.track, s.slug); }).length;
+    doneAll += sec.done;
+    sec.curIdx = sec.list.findIndex(function (s) { return !scnIsDone(sec.track, s.slug); });
+  });
+  let html = '<a class="scn-back" href="#/home">‹ Home</a>' +
+    '<h1 class="scn-h1">' + meta.ico + ' ' + esc(meta.titleEn) + '</h1>' +
+    '<p class="scn-sub" dir="rtl" lang="fa">' + esc(meta.titleFa) + ' · ' + doneAll + ' / ' + totalAll + '</p>' +
+    '<p class="gp-hint" id="scnp-hint" hidden></p>';
+  if (!vip) {
+    const pick = scnDailyPick();
+    if (pick) {
+      const pt = pick.split('/')[0], ps = pick.split('/')[1];
+      const pMeta = SCN_TRACKS[pt];
+      const inPage = pt === 'general' || pt === 'canada';
+      const pSec = sections.find(function (sec) { return sec.track === pt; });
+      const pList = pSec ? pSec.list : (pt && SCN_TRACKS[pt] ? await scnLoad(pt) : []);
+      const pScn = pList.find(function (s) { return s.slug === ps; });
+      html += '<p class="scnp-note">📅 Today\'s scenario: <b>' + esc(pScn ? pScn.titleEn : ps) + '</b>' + (pMeta && !inPage ? ' (' + esc(pMeta.titleEn) + ')' : '') + ' · a new one opens tomorrow — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+    } else {
+      html += '<p class="scnp-note">📅 One new scenario a day — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+    }
+  }
+  let nodeIdx = 0, ci = 0;
+  sections.forEach(function (sec) {
+    const cats = [];
+    sec.list.forEach(function (s) { if (cats.indexOf(s.category) === -1) cats.push(s.category); });
+    cats.forEach(function (cat) {
+      const items = sec.list.filter(function (s) { return s.category === cat; });
+      const catDone = items.filter(function (s) { return scnIsDone(sec.track, s.slug); }).length;
+      const grad = SCN_CAT_GRADS[ci % SCN_CAT_GRADS.length]; ci++;
+      html += '<div class="gp-sec" style="background:linear-gradient(135deg,' + grad[0] + ',' + grad[1] + ')">' +
+        '<b dir="rtl" lang="fa">' + esc(items[0].categoryFa || cat) + '</b>' +
+        '<span>' + catDone + ' / ' + items.length + '</span></div>';
+      items.forEach(function (s) {
+        const gi = sec.list.indexOf(s);
+        const isDone = scnIsDone(sec.track, s.slug);
+        const isCurrent = !vip && gi === sec.curIdx;
+        const locked = !vip && !isDone && gi > sec.curIdx;
+        const dx = SCN_OFFSETS[nodeIdx % SCN_OFFSETS.length]; nodeIdx++;
+        const sym = isDone ? '✓' : (locked ? '🔒' : sec.meta.ico);
+        const node = locked
+          ? '<button class="gp-node locked" type="button" data-scnp-locked="1" aria-label="' + esc(s.titleEn) + '"><span class="gp-node-sym">' + sym + '</span></button>'
+          : '<a class="gp-node' + (isDone ? ' done' : '') + (isCurrent ? ' current' : '') + '" href="#/' + sec.meta.route + '/' + esc(s.slug) + '" aria-label="' + esc(s.titleEn) + '"><span class="gp-node-sym">' + sym + '</span></a>';
+        html += '<div class="gp-row" style="transform:translateX(' + dx + 'px)">' +
+          (isCurrent ? '<span class="gp-start">START</span>' : '') +
+          node +
+          '<span class="gp-label" dir="rtl" lang="fa">' + esc(s.titleFa) + '</span>' +
+          '<span class="scnp-en">' + esc(s.titleEn) + ' · ' + esc(String(s.level || '').toUpperCase()) + '</span>' +
+          '</div>';
+      });
+    });
+  });
+  v.innerHTML = html;
+  v.querySelectorAll('[data-scnp-locked]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const hint = document.getElementById('scnp-hint');
+      if (hint) { hint.hidden = false; hint.textContent = 'Finish the scenarios before this one to unlock it 🔒 — 👑 VIP has no locks.'; hint.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake');
+    });
+  });
+  const cur = v.querySelector('.gp-node.current');
+  if (cur) setTimeout(function () { cur.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 350);
+  trackEvent('scenario_hub', { track: 'general+canada', done: doneAll });
 }
 
 async function renderScenarioPlayer(v, track, slug) {
@@ -458,12 +545,13 @@ function scnCardHTML(track, sub) {
     '<span class="scnc-s" dir="ltr">' + esc(sub) + '</span></span>' +
     '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
-/* All five scenario cards live together on Home — under Today's Lesson,
-   after Previous lessons (2026-12-05, Alireza's order). */
+/* All scenario cards live together on Home — under Today's Lesson,
+   after Previous lessons (2026-12-05, Alireza's order). No separate
+   Canada card: its 200 scenarios live inside the Real-Life page
+   (2026-12-06, Alireza's order). */
 function scenarioCardsHTML() {
   return scnCardHTML('uber', '100 real driver–passenger conversations · with tip secrets') +
-    scnCardHTML('general', 'Everyday conversations, step by step') +
-    scnCardHTML('canada', '200 real conversations for life in Canada') +
+    scnCardHTML('general', 'Everyday conversations, plus 200 for life in Canada') +
     scnCardHTML('nails', '100 real client conversations · with pro tips') +
     scnCardHTML('hair', '100 real client conversations · with pro tips') +
     scnCardHTML('makeup', '100 real client conversations · with pro tips');
