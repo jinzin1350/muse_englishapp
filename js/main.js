@@ -15970,7 +15970,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612060728';
+var APP_VERSION = '202612061458';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16876,7 +16876,61 @@ function renderChatRoute(v, arg) {
   else renderChat(v);
 }
 
-/* ---------------- partner list / requests ---------------- */
+/* ---------------- chat home: tabs (redesign 2026-12-06, Alireza) -------
+   Four tabs — Chats / Received / Sent / Find a partner — with counts.
+   Received carries in-place accept/decline; Sent shows what was sent,
+   when, and a Cancel button (chat_cancel_request RPC); Chats rows show
+   the last-message time next to the preview and the unread badge. */
+
+let chtTab = null;   /* null = pick the default on first paint */
+
+function chtNum(n, fa) { return fa ? Number(n).toLocaleString('fa-IR') : String(n); }
+
+/* Relative time, short enough to sit on a row: «۲ ساعت پیش» / "2h ago". */
+function chtWhen(iso) {
+  if (!iso) return '';
+  const fa = chtFa();
+  const t = new Date(iso).getTime();
+  if (isNaN(t)) return '';
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 90) return fa ? 'همین الان' : 'just now';
+  const m = Math.floor(s / 60);
+  if (m < 60) return fa ? chtNum(m, fa) + ' دقیقه پیش' : m + 'm ago';
+  const h = Math.floor(m / 60);
+  if (h < 24) return fa ? chtNum(h, fa) + ' ساعت پیش' : h + 'h ago';
+  const d = Math.floor(h / 24);
+  if (d === 1) return fa ? 'دیروز' : 'yesterday';
+  if (d < 7) return fa ? chtNum(d, fa) + ' روز پیش' : d + 'd ago';
+  return new Date(iso).toLocaleDateString(fa ? 'fa-IR' : 'en-US', { month: 'short', day: 'numeric' });
+}
+
+/* Red count pill on the bottom-nav Chat tab: unanswered incoming
+   requests/waves. Refreshed on route changes (throttled), after every
+   chat-home paint, and once shortly after boot. */
+let chtBadgeAt = 0;
+function chtSetNavBadge(n) {
+  const b = document.getElementById('cht-nav-badge');
+  if (!b) return;
+  if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; }
+  else { b.hidden = true; }
+}
+async function chtRefreshNavBadge(force) {
+  const now = Date.now();
+  if (!force && now - chtBadgeAt < 30000) return;
+  chtBadgeAt = now;
+  try {
+    if (typeof sb === 'undefined' || !state.user) return;
+    const r = await chtRpc('chat_list_requests');
+    if (r.ok && Array.isArray(r.data)) {
+      chtSetNavBadge(r.data.filter(function (x) { return x.direction === 'in'; }).length);
+    }
+  } catch (e) {}
+}
+if (!window.__chtBadgeHook) {
+  window.__chtBadgeHook = true;
+  window.addEventListener('hashchange', function () { chtRefreshNavBadge(false); });
+  setTimeout(function () { chtRefreshNavBadge(true); }, 5000);
+}
 
 async function renderChat(v) {
   chtStopPoll();
@@ -16901,6 +16955,11 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
   const fa = chtFa();
   const inReqs = reqs.filter(function (r) { return r.direction === 'in'; });
   const outReqs = reqs.filter(function (r) { return r.direction === 'out'; });
+  chtSetNavBadge(inReqs.length);
+
+  /* default tab: unanswered requests first, then chats, else discovery */
+  if (!chtTab) chtTab = inReqs.length ? 'in' : (convs.length ? 'chats' : 'find');
+  if (['chats', 'in', 'out', 'find'].indexOf(chtTab) < 0) chtTab = 'chats';
 
   let h = '<div class="vip-hero"><div class="vip-crown">💬</div>' +
     '<h1>' + esc(fa ? 'چت VIP' : 'VIP Chat') + '</h1>' +
@@ -16924,54 +16983,75 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
       '<a class="btn btn-orange btn-block" href="#/vip">' + esc(fa ? 'دیدن VIP' : 'See VIP') + '</a></div>';
   }
 
-  /* incoming requests */
-  if (inReqs.length) {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'درخواست‌های جدید' : 'New requests') + '</h2>';
-    h += inReqs.map(function (r) {
-      const isWave = r.kind === 'wave';
-      return '<div class="cht-row">' + chtAvatar(r.other_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
-        '<div class="cht-meta">' + esc(isWave
-          ? (fa ? 'بهت دست تکون داده 👋 — برگردونی چت‌تون باز می‌شه' : 'Waved at you 👋 — wave back to open the chat')
-          : (fa ? 'می‌خواد باهات چت کنه' : 'Wants to chat with you')) + '</div></div>' +
-        (canChat
-          ? '<button class="btn btn-orange btn-sm" data-resp="' + r.request_id + '" data-acc="1">' + esc(isWave ? (fa ? '👋 برگردوندن' : '👋 Wave back') : (fa ? 'قبول' : 'Accept')) + '</button>' +
-            '<button class="btn btn-ghost btn-sm" data-resp="' + r.request_id + '" data-acc="0">' + esc(fa ? 'رد' : 'Decline') + '</button>'
-          : '<a class="btn btn-orange btn-sm" href="#/vip">' + esc(fa ? 'قبول با VIP' : 'Accept with VIP') + '</a>') +
-      '</div>';
-    }).join('');
+  /* ---- tab bar ---- */
+  const tabBtn = function (key, label, count, red) {
+    return '<button class="cht-tab' + (chtTab === key ? ' on' : '') + '" data-cht-tab="' + key + '">' + esc(label) +
+      (count ? '<span class="cht-tab-n' + (red ? ' red' : '') + '">' + esc(chtNum(count, fa)) + '</span>' : '') + '</button>';
+  };
+  h += '<div class="cht-tabs" role="tablist">' +
+    tabBtn('chats', fa ? 'گفتگوها' : 'Chats', convs.length, false) +
+    tabBtn('in', fa ? 'رسیده‌ها' : 'Received', inReqs.length, true) +
+    tabBtn('out', fa ? 'فرستاده‌ها' : 'Sent', outReqs.length, false) +
+    tabBtn('find', fa ? 'پارتنر جدید' : 'Find', 0, false) +
+    '</div>';
+
+  /* ---- tab: conversations ---- */
+  if (chtTab === 'chats') {
+    if (convs.length) {
+      h += convs.map(function (c) {
+        return '<a class="cht-row" href="#/chat/' + c.partner_id + '" style="text-decoration:none;color:inherit">' + chtAvatar(c.partner_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(c.partner_name || '') + '</span>' + chtLvl(c.partner_level) +
+          '<div class="cht-meta cht-snippet">' + esc(c.last_body || (fa ? 'هنوز پیامی نیست — سلام کن!' : 'No messages yet — say hi!')) + '</div></div>' +
+          '<span class="cht-side">' + (c.last_at ? '<span class="cht-when">' + esc(chtWhen(c.last_at)) + '</span>' : '') +
+          (c.unread > 0 ? '<span class="cht-badge">' + esc(chtNum(c.unread, fa)) + '</span>' : '') + '</span>' +
+        '</a>';
+      }).join('');
+    } else {
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'هنوز گفتگویی نداری. از تب «پارتنر جدید» یه نفر رو پیدا کن و درخواست بده.' : 'No chats yet. Open the Find tab, pick a partner and send a request.') + '</p>';
+    }
   }
 
-  /* outgoing pending */
-  if (outReqs.length) {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'درخواست‌های فرستاده‌شده' : 'Sent requests') + '</h2>';
-    h += outReqs.map(function (r) {
-      return '<div class="cht-row">' + chtAvatar(r.other_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
-        '<div class="cht-meta">' + esc(r.kind === 'wave'
-          ? (fa ? 'دست تکون دادی — منتظر برگردوندنش…' : 'You waved — waiting for a wave back…')
-          : (fa ? 'در انتظار جواب…' : 'Waiting for a reply…')) + '</div></div>' +
-        '<span class="cht-chip">' + esc(fa ? 'ارسال شد' : 'Sent') + '</span></div>';
-    }).join('');
+  /* ---- tab: received ---- */
+  if (chtTab === 'in') {
+    if (inReqs.length) {
+      h += inReqs.map(function (r) {
+        const isWave = r.kind === 'wave';
+        return '<div class="cht-row">' + chtAvatar(r.other_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
+          '<div class="cht-meta">' + esc(isWave
+            ? (fa ? 'بهت دست تکون داده 👋 — برگردونی چت‌تون باز می‌شه' : 'Waved at you 👋 — wave back to open the chat')
+            : (fa ? 'می‌خواد باهات چت کنه' : 'Wants to chat with you')) +
+          (r.created_at ? ' · ' + esc(chtWhen(r.created_at)) : '') + '</div></div>' +
+          (canChat
+            ? '<button class="btn btn-orange btn-sm" data-resp="' + r.request_id + '" data-acc="1">' + esc(isWave ? (fa ? '👋 برگردوندن' : '👋 Wave back') : (fa ? 'قبول' : 'Accept')) + '</button>' +
+              '<button class="btn btn-ghost btn-sm" data-resp="' + r.request_id + '" data-acc="0">' + esc(fa ? 'رد' : 'Decline') + '</button>'
+            : '<a class="btn btn-orange btn-sm" href="#/vip">' + esc(fa ? 'قبول با VIP' : 'Accept with VIP') + '</a>') +
+        '</div>';
+      }).join('');
+    } else {
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'درخواست تازه‌ای نداری. وقتی کسی بهت درخواست یا موج بده، همین‌جا می‌بینیش.' : 'No new requests. When someone requests or waves at you, it shows up here.') + '</p>';
+    }
   }
 
-  /* conversations */
-  h += '<h2 class="vip-sec-title">' + esc(fa ? 'گفتگوها' : 'Chats') + '</h2>';
-  if (convs.length) {
-    h += convs.map(function (c) {
-      return '<a class="cht-row" href="#/chat/' + c.partner_id + '" style="text-decoration:none;color:inherit">' + chtAvatar(c.partner_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(c.partner_name || '') + '</span>' + chtLvl(c.partner_level) +
-        '<div class="cht-meta cht-snippet">' + esc(c.last_body || (fa ? 'هنوز پیامی نیست — سلام کن!' : 'No messages yet — say hi!')) + '</div></div>' +
-        (c.unread > 0 ? '<span class="cht-badge">' + c.unread + '</span>' : '') +
-      '</a>';
-    }).join('');
-  } else {
-    h += '<p class="muted" style="text-align:center">' + esc(fa ? 'هنوز گفتگویی نداری. از لیست پایین یه پارتنر پیدا کن.' : 'No chats yet. Find a partner in the list below.') + '</p>';
+  /* ---- tab: sent ---- */
+  if (chtTab === 'out') {
+    if (outReqs.length) {
+      h += outReqs.map(function (r) {
+        const isWave = r.kind === 'wave';
+        return '<div class="cht-row">' + chtAvatar(r.other_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
+          '<div class="cht-meta">' + esc(isWave ? (fa ? '👋 موج فرستادی' : 'You waved 👋') : (fa ? 'درخواست چت فرستادی' : 'Chat request sent')) +
+          (r.created_at ? ' · ' + esc(chtWhen(r.created_at)) : '') + '</div>' +
+          '<div class="cht-meta">' + esc(fa ? 'هنوز جواب نداده' : 'No reply yet') + '</div></div>' +
+          '<button class="btn btn-ghost btn-sm" data-cancel="' + r.request_id + '">' + esc(fa ? 'لغو' : 'Cancel') + '</button></div>';
+      }).join('');
+    } else {
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'هنوز درخواستی نفرستادی. از تب «پارتنر جدید» شروع کن.' : 'You have not sent any requests yet. Start from the Find tab.') + '</p>';
+    }
   }
 
-  /* directory — everyone can look; sending a request needs VIP (or an open promo) */
-  {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'پیدا کردن پارتنر' : 'Find a partner') + '</h2>';
+  /* ---- tab: find a partner (directory + suggested + blocked) ---- */
+  if (chtTab === 'find') {
     if (dir.length) {
       /* suggested partners: same level first, then active today, then points */
       const sugg = dir.filter(function (d) { return d.req_state === 'none' || !d.req_state; }).slice().sort(function (x, y) {
@@ -16987,24 +17067,31 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
       }
       h += dir.map(function (d) { return chtDirRow(d, fa); }).join('');
     } else {
-      h += '<p class="muted" style="text-align:center">' + esc(fa ? 'فعلاً زبان‌آموز دیگه‌ای توی لیست نیست. بعداً دوباره سر بزن.' : 'No other learners are in the list yet. Check back soon.') + '</p>';
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'فعلاً زبان‌آموز دیگه‌ای توی لیست نیست. بعداً دوباره سر بزن.' : 'No other learners are in the list yet. Check back soon.') + '</p>';
     }
-  }
 
-  /* blocked */
-  if (blocked.length) {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'بلاک‌شده‌ها' : 'Blocked') + '</h2>';
-    h += blocked.map(function (b) {
-      return '<div class="cht-row">' + chtAvatar(b.display_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(b.display_name || '') + '</span>' + chtLvl(b.level) + '</div>' +
-        '<button class="btn btn-ghost btn-sm" data-unblock="' + b.user_id + '">' + esc(fa ? 'آنبلاک' : 'Unblock') + '</button></div>';
-    }).join('');
+    /* blocked */
+    if (blocked.length) {
+      h += '<h2 class="vip-sec-title">' + esc(fa ? 'بلاک‌شده‌ها' : 'Blocked') + '</h2>';
+      h += blocked.map(function (b) {
+        return '<div class="cht-row">' + chtAvatar(b.display_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(b.display_name || '') + '</span>' + chtLvl(b.level) + '</div>' +
+          '<button class="btn btn-ghost btn-sm" data-unblock="' + b.user_id + '">' + esc(fa ? 'آنبلاک' : 'Unblock') + '</button></div>';
+      }).join('');
+    }
   }
 
   v.innerHTML = h;
 
   const note = function (msg) { const n = document.getElementById('cht-note'); if (n) n.textContent = msg; };
   const repaint = function () { renderChat(v); };
+
+  v.querySelectorAll('[data-cht-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chtTab = btn.getAttribute('data-cht-tab');
+      paintChat(v, me, reqs, convs, dir, blocked, myLevel);
+    });
+  });
 
   v.querySelectorAll('[data-reqto]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
@@ -17034,9 +17121,22 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
 
   v.querySelectorAll('[data-resp]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
-      const r = await chtRpc('chat_respond', { p_request: btn.getAttribute('data-resp'), p_accept: btn.getAttribute('data-acc') === '1' });
-      if (r.ok && String(r.data) === 'ok') repaint();
+      const acc = btn.getAttribute('data-acc') === '1';
+      const r = await chtRpc('chat_respond', { p_request: btn.getAttribute('data-resp'), p_accept: acc });
+      if (r.ok && String(r.data) === 'ok') {
+        if (acc) chtTab = 'chats';   /* land on the new conversation */
+        repaint();
+      }
       else note(fa ? 'خطا پیش اومد، دوباره تلاش کن.' : 'Something went wrong, try again.');
+    });
+  });
+
+  v.querySelectorAll('[data-cancel]').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      btn.disabled = true;
+      const r = await chtRpc('chat_cancel_request', { p_request: btn.getAttribute('data-cancel') });
+      if (r.ok && String(r.data) === 'ok') { note(fa ? 'درخواست لغو شد.' : 'Request cancelled.'); repaint(); }
+      else { note(fa ? 'خطا پیش اومد، دوباره تلاش کن.' : 'Something went wrong, try again.'); btn.disabled = false; }
     });
   });
 
@@ -17408,9 +17508,29 @@ function scnGate(list, track, scn) {
 }
 
 var _scnAudio = null;
+var _scnAll = null;   /* active Play-all session {btn}; its steps token-check it */
 function scnStopAudio() {
   try { if (_scnAudio) { _scnAudio.pause(); _scnAudio.src = ''; _scnAudio = null; } } catch (e) {}
-  document.querySelectorAll('.scn-line.playing, .scn-playall.playing').forEach(function (b) { b.classList.remove('playing'); });
+  document.querySelectorAll('.scn-line.playing').forEach(function (b) { b.classList.remove('playing'); });
+  if (!_scnAll) document.querySelectorAll('.scn-playall.playing').forEach(function (b) { b.classList.remove('playing'); });
+  document.querySelectorAll('.scn-msg.on').forEach(function (m) { m.classList.remove('on'); });
+}
+/* Highlight the bubble whose line is playing and keep it in view; the
+   play bar counts «n / total» while anything plays. */
+function scnSetLineActive(i) {
+  document.querySelectorAll('.scn-msg.on').forEach(function (m) { m.classList.remove('on'); });
+  const msg = document.querySelector('.scn-msg[data-mi="' + i + '"]');
+  if (!msg) return;
+  msg.classList.add('on');
+  try { msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  const c = document.getElementById('scn-play-count');
+  if (c) c.textContent = (i + 1) + ' / ' + document.querySelectorAll('.scn-msg').length;
+}
+function scnEndAll() {
+  const sess = _scnAll; _scnAll = null;
+  if (sess && sess.btn) { sess.btn.classList.remove('playing'); sess.btn.innerHTML = '▶ Play all'; }
+  const c = document.getElementById('scn-play-count');
+  if (c) { const n = document.querySelectorAll('.scn-msg').length; if (n) c.textContent = n + (n === 1 ? ' line' : ' lines'); }
 }
 /* Studio clips ONLY (Alireza, 2026-12-05): no device-TTS fallback anywhere
    in scenarios — it double-played alongside the clip (the play() promise
@@ -17435,20 +17555,27 @@ function scnPlayClip(src, btn, onDone) {
   } catch (e) { if (onDone) onDone(); }
 }
 function scnPlayLine(track, slug, idx, en, btn) {
+  if (_scnAll) scnEndAll();
   scnPlayClip('media/scenarios/' + track + '/' + slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3', btn);
+  scnSetLineActive(idx);
 }
 function scnPlayAll(track, scn, btn) {
+  if (_scnAll) { scnStopAudio(); scnEndAll(); return; }   /* tapping again stops */
   scnStopAudio();
+  const sess = { btn: btn };
+  _scnAll = sess;
+  if (btn) { btn.classList.add('playing'); btn.innerHTML = '⏸ Stop'; }
   let i = 0;
-  if (btn) btn.classList.add('playing');
   const step = function () {
-    if (state.view !== SCN_TRACKS[track].route) { if (btn) btn.classList.remove('playing'); return; }
-    if (i >= scn.dialogue.length) { if (btn) btn.classList.remove('playing'); return; }
-    const rowBtn = document.querySelector('.scn-line[data-i="' + i + '"]');
+    if (_scnAll !== sess) return;
+    if (state.view !== SCN_TRACKS[track].route) { scnEndAll(); return; }
+    if (i >= scn.dialogue.length) { scnEndAll(); return; }
     const idx = i;
     i++;
+    const rowBtn = document.querySelector('.scn-line[data-i="' + idx + '"]');
     scnPlayClip('media/scenarios/' + track + '/' + scn.slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3', rowBtn,
       function () { setTimeout(step, 350); });
+    scnSetLineActive(idx);
   };
   step();
 }
@@ -17595,22 +17722,29 @@ async function renderScenarioPlayer(v, track, slug) {
   const myIdx = list.findIndex(function (s) { return s.slug === slug; });
   const prevScn = myIdx > 0 ? list[myIdx - 1] : null;
   const nextScn = myIdx >= 0 && myIdx < list.length - 1 ? list[myIdx + 1] : null;
+  /* Dialogue with speaker runs grouped: avatar + name only on the first
+     bubble of a run, the rest tuck in under it (chat-thread rhythm). */
+  let prevWho = null;
+  const dlgHTML = scn.dialogue.map(function (line, i) {
+    const mine = scnIsMine(track, line.who);
+    const first = line.who !== prevWho; prevWho = line.who;
+    return '<div class="scn-msg' + (mine ? ' mine' : '') + (first ? '' : ' cont') + '" data-mi="' + i + '">' +
+      (first ? '<div class="scn-who-row">' + scnAvatarHTML(track, scn, line.who) +
+        '<span class="scn-who">' + esc(scnSpeakerLabel(track, scn, line.who)) + '</span></div>' : '') +
+      '<div class="scn-bubble"><div class="scn-en-row"><span class="scn-en">' + esc(line.en) + '</span>' +
+      '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button></div>' +
+      '<div class="scn-fa" dir="rtl" lang="fa">' + esc(line.fa) + '</div></div></div>';
+  }).join('');
   let html = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>' +
+    '<div class="scn-head">' +
     '<h1 class="scn-h1" dir="rtl" lang="fa">' + esc(scn.titleFa) + '</h1>' +
     '<p class="scn-sub">' + esc(scn.titleEn) + ' · <span class="badge-level">' + esc(String(scn.level || '').toUpperCase()) + '</span>' +
     (myIdx >= 0 ? ' · <span class="scn-prog">' + (myIdx + 1) + ' / ' + list.length + '</span>' : '') + '</p>' +
-    (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">' + esc(scn.settingFa) + '</p>' : '') +
-    '<button class="btn scn-playall" id="scn-playall">▶ Play all</button>' +
-    '<div class="scn-dialogue">' +
-    scn.dialogue.map(function (line, i) {
-      const mine = scnIsMine(track, line.who);
-      return '<div class="scn-msg' + (mine ? ' mine' : '') + '">' +
-        '<div class="scn-who-row">' + scnAvatarHTML(track, scn, line.who) +
-        '<span class="scn-who">' + esc(scnSpeakerLabel(track, scn, line.who)) + '</span></div>' +
-        '<div class="scn-bubble"><div class="scn-en-row"><span class="scn-en">' + esc(line.en) + '</span>' +
-        '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button></div>' +
-        '<div class="scn-fa" dir="rtl" lang="fa">' + esc(line.fa) + '</div></div></div>';
-    }).join('') + '</div>';
+    (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">🎬 ' + esc(scn.settingFa) + '</p>' : '') +
+    '</div>' +
+    '<div class="scn-playbar"><button class="scn-playall" id="scn-playall">▶ Play all</button>' +
+    '<span class="scn-play-count" id="scn-play-count">' + scn.dialogue.length + ' lines</span></div>' +
+    '<div class="scn-dialogue">' + dlgHTML + '</div>';
 
   if (scn.keyPhrases && scn.keyPhrases.length) {
     html += '<div class="section-title"><h2 dir="rtl" lang="fa">عبارت‌های کلیدی</h2></div><div class="scn-phrases-card">' +
@@ -17651,7 +17785,7 @@ async function renderScenarioPlayer(v, track, slug) {
   v.innerHTML = html;
 
   v.querySelectorAll('.scn-nav a, .scn-back').forEach(function (a) {
-    a.addEventListener('click', function () { scnStopAudio(); });
+    a.addEventListener('click', function () { scnStopAudio(); scnEndAll(); });
   });
 
   document.getElementById('scn-playall').addEventListener('click', function () { scnPlayAll(track, scn, this); });
@@ -17659,6 +17793,14 @@ async function renderScenarioPlayer(v, track, slug) {
     btn.addEventListener('click', function () {
       const i = +btn.getAttribute('data-i');
       scnPlayLine(track, slug, i, scn.dialogue[i].en, btn);
+    });
+  });
+  /* tapping anywhere on a bubble plays its line too */
+  v.querySelectorAll('.scn-bubble').forEach(function (bub) {
+    bub.addEventListener('click', function (e) {
+      if (e.target.closest('.scn-line')) return;
+      const b = bub.querySelector('.scn-line');
+      if (b) b.click();
     });
   });
   const turnShow = document.getElementById('scn-turn-show');

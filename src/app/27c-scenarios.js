@@ -100,9 +100,29 @@ function scnGate(list, track, scn) {
 }
 
 var _scnAudio = null;
+var _scnAll = null;   /* active Play-all session {btn}; its steps token-check it */
 function scnStopAudio() {
   try { if (_scnAudio) { _scnAudio.pause(); _scnAudio.src = ''; _scnAudio = null; } } catch (e) {}
-  document.querySelectorAll('.scn-line.playing, .scn-playall.playing').forEach(function (b) { b.classList.remove('playing'); });
+  document.querySelectorAll('.scn-line.playing').forEach(function (b) { b.classList.remove('playing'); });
+  if (!_scnAll) document.querySelectorAll('.scn-playall.playing').forEach(function (b) { b.classList.remove('playing'); });
+  document.querySelectorAll('.scn-msg.on').forEach(function (m) { m.classList.remove('on'); });
+}
+/* Highlight the bubble whose line is playing and keep it in view; the
+   play bar counts «n / total» while anything plays. */
+function scnSetLineActive(i) {
+  document.querySelectorAll('.scn-msg.on').forEach(function (m) { m.classList.remove('on'); });
+  const msg = document.querySelector('.scn-msg[data-mi="' + i + '"]');
+  if (!msg) return;
+  msg.classList.add('on');
+  try { msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  const c = document.getElementById('scn-play-count');
+  if (c) c.textContent = (i + 1) + ' / ' + document.querySelectorAll('.scn-msg').length;
+}
+function scnEndAll() {
+  const sess = _scnAll; _scnAll = null;
+  if (sess && sess.btn) { sess.btn.classList.remove('playing'); sess.btn.innerHTML = '▶ Play all'; }
+  const c = document.getElementById('scn-play-count');
+  if (c) { const n = document.querySelectorAll('.scn-msg').length; if (n) c.textContent = n + (n === 1 ? ' line' : ' lines'); }
 }
 /* Studio clips ONLY (Alireza, 2026-12-05): no device-TTS fallback anywhere
    in scenarios — it double-played alongside the clip (the play() promise
@@ -127,20 +147,27 @@ function scnPlayClip(src, btn, onDone) {
   } catch (e) { if (onDone) onDone(); }
 }
 function scnPlayLine(track, slug, idx, en, btn) {
+  if (_scnAll) scnEndAll();
   scnPlayClip('media/scenarios/' + track + '/' + slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3', btn);
+  scnSetLineActive(idx);
 }
 function scnPlayAll(track, scn, btn) {
+  if (_scnAll) { scnStopAudio(); scnEndAll(); return; }   /* tapping again stops */
   scnStopAudio();
+  const sess = { btn: btn };
+  _scnAll = sess;
+  if (btn) { btn.classList.add('playing'); btn.innerHTML = '⏸ Stop'; }
   let i = 0;
-  if (btn) btn.classList.add('playing');
   const step = function () {
-    if (state.view !== SCN_TRACKS[track].route) { if (btn) btn.classList.remove('playing'); return; }
-    if (i >= scn.dialogue.length) { if (btn) btn.classList.remove('playing'); return; }
-    const rowBtn = document.querySelector('.scn-line[data-i="' + i + '"]');
+    if (_scnAll !== sess) return;
+    if (state.view !== SCN_TRACKS[track].route) { scnEndAll(); return; }
+    if (i >= scn.dialogue.length) { scnEndAll(); return; }
     const idx = i;
     i++;
+    const rowBtn = document.querySelector('.scn-line[data-i="' + idx + '"]');
     scnPlayClip('media/scenarios/' + track + '/' + scn.slug + '/l' + String(idx + 1).padStart(2, '0') + '.mp3', rowBtn,
       function () { setTimeout(step, 350); });
+    scnSetLineActive(idx);
   };
   step();
 }
@@ -287,22 +314,29 @@ async function renderScenarioPlayer(v, track, slug) {
   const myIdx = list.findIndex(function (s) { return s.slug === slug; });
   const prevScn = myIdx > 0 ? list[myIdx - 1] : null;
   const nextScn = myIdx >= 0 && myIdx < list.length - 1 ? list[myIdx + 1] : null;
+  /* Dialogue with speaker runs grouped: avatar + name only on the first
+     bubble of a run, the rest tuck in under it (chat-thread rhythm). */
+  let prevWho = null;
+  const dlgHTML = scn.dialogue.map(function (line, i) {
+    const mine = scnIsMine(track, line.who);
+    const first = line.who !== prevWho; prevWho = line.who;
+    return '<div class="scn-msg' + (mine ? ' mine' : '') + (first ? '' : ' cont') + '" data-mi="' + i + '">' +
+      (first ? '<div class="scn-who-row">' + scnAvatarHTML(track, scn, line.who) +
+        '<span class="scn-who">' + esc(scnSpeakerLabel(track, scn, line.who)) + '</span></div>' : '') +
+      '<div class="scn-bubble"><div class="scn-en-row"><span class="scn-en">' + esc(line.en) + '</span>' +
+      '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button></div>' +
+      '<div class="scn-fa" dir="rtl" lang="fa">' + esc(line.fa) + '</div></div></div>';
+  }).join('');
   let html = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>' +
+    '<div class="scn-head">' +
     '<h1 class="scn-h1" dir="rtl" lang="fa">' + esc(scn.titleFa) + '</h1>' +
     '<p class="scn-sub">' + esc(scn.titleEn) + ' · <span class="badge-level">' + esc(String(scn.level || '').toUpperCase()) + '</span>' +
     (myIdx >= 0 ? ' · <span class="scn-prog">' + (myIdx + 1) + ' / ' + list.length + '</span>' : '') + '</p>' +
-    (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">' + esc(scn.settingFa) + '</p>' : '') +
-    '<button class="btn scn-playall" id="scn-playall">▶ Play all</button>' +
-    '<div class="scn-dialogue">' +
-    scn.dialogue.map(function (line, i) {
-      const mine = scnIsMine(track, line.who);
-      return '<div class="scn-msg' + (mine ? ' mine' : '') + '">' +
-        '<div class="scn-who-row">' + scnAvatarHTML(track, scn, line.who) +
-        '<span class="scn-who">' + esc(scnSpeakerLabel(track, scn, line.who)) + '</span></div>' +
-        '<div class="scn-bubble"><div class="scn-en-row"><span class="scn-en">' + esc(line.en) + '</span>' +
-        '<button class="scn-line" data-i="' + i + '" aria-label="Play line ' + (i + 1) + '">🔊</button></div>' +
-        '<div class="scn-fa" dir="rtl" lang="fa">' + esc(line.fa) + '</div></div></div>';
-    }).join('') + '</div>';
+    (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">🎬 ' + esc(scn.settingFa) + '</p>' : '') +
+    '</div>' +
+    '<div class="scn-playbar"><button class="scn-playall" id="scn-playall">▶ Play all</button>' +
+    '<span class="scn-play-count" id="scn-play-count">' + scn.dialogue.length + ' lines</span></div>' +
+    '<div class="scn-dialogue">' + dlgHTML + '</div>';
 
   if (scn.keyPhrases && scn.keyPhrases.length) {
     html += '<div class="section-title"><h2 dir="rtl" lang="fa">عبارت‌های کلیدی</h2></div><div class="scn-phrases-card">' +
@@ -343,7 +377,7 @@ async function renderScenarioPlayer(v, track, slug) {
   v.innerHTML = html;
 
   v.querySelectorAll('.scn-nav a, .scn-back').forEach(function (a) {
-    a.addEventListener('click', function () { scnStopAudio(); });
+    a.addEventListener('click', function () { scnStopAudio(); scnEndAll(); });
   });
 
   document.getElementById('scn-playall').addEventListener('click', function () { scnPlayAll(track, scn, this); });
@@ -351,6 +385,14 @@ async function renderScenarioPlayer(v, track, slug) {
     btn.addEventListener('click', function () {
       const i = +btn.getAttribute('data-i');
       scnPlayLine(track, slug, i, scn.dialogue[i].en, btn);
+    });
+  });
+  /* tapping anywhere on a bubble plays its line too */
+  v.querySelectorAll('.scn-bubble').forEach(function (bub) {
+    bub.addEventListener('click', function (e) {
+      if (e.target.closest('.scn-line')) return;
+      const b = bub.querySelector('.scn-line');
+      if (b) b.click();
     });
   });
   const turnShow = document.getElementById('scn-turn-show');

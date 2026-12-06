@@ -83,7 +83,61 @@ function renderChatRoute(v, arg) {
   else renderChat(v);
 }
 
-/* ---------------- partner list / requests ---------------- */
+/* ---------------- chat home: tabs (redesign 2026-12-06, Alireza) -------
+   Four tabs — Chats / Received / Sent / Find a partner — with counts.
+   Received carries in-place accept/decline; Sent shows what was sent,
+   when, and a Cancel button (chat_cancel_request RPC); Chats rows show
+   the last-message time next to the preview and the unread badge. */
+
+let chtTab = null;   /* null = pick the default on first paint */
+
+function chtNum(n, fa) { return fa ? Number(n).toLocaleString('fa-IR') : String(n); }
+
+/* Relative time, short enough to sit on a row: «۲ ساعت پیش» / "2h ago". */
+function chtWhen(iso) {
+  if (!iso) return '';
+  const fa = chtFa();
+  const t = new Date(iso).getTime();
+  if (isNaN(t)) return '';
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 90) return fa ? 'همین الان' : 'just now';
+  const m = Math.floor(s / 60);
+  if (m < 60) return fa ? chtNum(m, fa) + ' دقیقه پیش' : m + 'm ago';
+  const h = Math.floor(m / 60);
+  if (h < 24) return fa ? chtNum(h, fa) + ' ساعت پیش' : h + 'h ago';
+  const d = Math.floor(h / 24);
+  if (d === 1) return fa ? 'دیروز' : 'yesterday';
+  if (d < 7) return fa ? chtNum(d, fa) + ' روز پیش' : d + 'd ago';
+  return new Date(iso).toLocaleDateString(fa ? 'fa-IR' : 'en-US', { month: 'short', day: 'numeric' });
+}
+
+/* Red count pill on the bottom-nav Chat tab: unanswered incoming
+   requests/waves. Refreshed on route changes (throttled), after every
+   chat-home paint, and once shortly after boot. */
+let chtBadgeAt = 0;
+function chtSetNavBadge(n) {
+  const b = document.getElementById('cht-nav-badge');
+  if (!b) return;
+  if (n > 0) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = false; }
+  else { b.hidden = true; }
+}
+async function chtRefreshNavBadge(force) {
+  const now = Date.now();
+  if (!force && now - chtBadgeAt < 30000) return;
+  chtBadgeAt = now;
+  try {
+    if (typeof sb === 'undefined' || !state.user) return;
+    const r = await chtRpc('chat_list_requests');
+    if (r.ok && Array.isArray(r.data)) {
+      chtSetNavBadge(r.data.filter(function (x) { return x.direction === 'in'; }).length);
+    }
+  } catch (e) {}
+}
+if (!window.__chtBadgeHook) {
+  window.__chtBadgeHook = true;
+  window.addEventListener('hashchange', function () { chtRefreshNavBadge(false); });
+  setTimeout(function () { chtRefreshNavBadge(true); }, 5000);
+}
 
 async function renderChat(v) {
   chtStopPoll();
@@ -108,6 +162,11 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
   const fa = chtFa();
   const inReqs = reqs.filter(function (r) { return r.direction === 'in'; });
   const outReqs = reqs.filter(function (r) { return r.direction === 'out'; });
+  chtSetNavBadge(inReqs.length);
+
+  /* default tab: unanswered requests first, then chats, else discovery */
+  if (!chtTab) chtTab = inReqs.length ? 'in' : (convs.length ? 'chats' : 'find');
+  if (['chats', 'in', 'out', 'find'].indexOf(chtTab) < 0) chtTab = 'chats';
 
   let h = '<div class="vip-hero"><div class="vip-crown">💬</div>' +
     '<h1>' + esc(fa ? 'چت VIP' : 'VIP Chat') + '</h1>' +
@@ -131,54 +190,75 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
       '<a class="btn btn-orange btn-block" href="#/vip">' + esc(fa ? 'دیدن VIP' : 'See VIP') + '</a></div>';
   }
 
-  /* incoming requests */
-  if (inReqs.length) {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'درخواست‌های جدید' : 'New requests') + '</h2>';
-    h += inReqs.map(function (r) {
-      const isWave = r.kind === 'wave';
-      return '<div class="cht-row">' + chtAvatar(r.other_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
-        '<div class="cht-meta">' + esc(isWave
-          ? (fa ? 'بهت دست تکون داده 👋 — برگردونی چت‌تون باز می‌شه' : 'Waved at you 👋 — wave back to open the chat')
-          : (fa ? 'می‌خواد باهات چت کنه' : 'Wants to chat with you')) + '</div></div>' +
-        (canChat
-          ? '<button class="btn btn-orange btn-sm" data-resp="' + r.request_id + '" data-acc="1">' + esc(isWave ? (fa ? '👋 برگردوندن' : '👋 Wave back') : (fa ? 'قبول' : 'Accept')) + '</button>' +
-            '<button class="btn btn-ghost btn-sm" data-resp="' + r.request_id + '" data-acc="0">' + esc(fa ? 'رد' : 'Decline') + '</button>'
-          : '<a class="btn btn-orange btn-sm" href="#/vip">' + esc(fa ? 'قبول با VIP' : 'Accept with VIP') + '</a>') +
-      '</div>';
-    }).join('');
+  /* ---- tab bar ---- */
+  const tabBtn = function (key, label, count, red) {
+    return '<button class="cht-tab' + (chtTab === key ? ' on' : '') + '" data-cht-tab="' + key + '">' + esc(label) +
+      (count ? '<span class="cht-tab-n' + (red ? ' red' : '') + '">' + esc(chtNum(count, fa)) + '</span>' : '') + '</button>';
+  };
+  h += '<div class="cht-tabs" role="tablist">' +
+    tabBtn('chats', fa ? 'گفتگوها' : 'Chats', convs.length, false) +
+    tabBtn('in', fa ? 'رسیده‌ها' : 'Received', inReqs.length, true) +
+    tabBtn('out', fa ? 'فرستاده‌ها' : 'Sent', outReqs.length, false) +
+    tabBtn('find', fa ? 'پارتنر جدید' : 'Find', 0, false) +
+    '</div>';
+
+  /* ---- tab: conversations ---- */
+  if (chtTab === 'chats') {
+    if (convs.length) {
+      h += convs.map(function (c) {
+        return '<a class="cht-row" href="#/chat/' + c.partner_id + '" style="text-decoration:none;color:inherit">' + chtAvatar(c.partner_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(c.partner_name || '') + '</span>' + chtLvl(c.partner_level) +
+          '<div class="cht-meta cht-snippet">' + esc(c.last_body || (fa ? 'هنوز پیامی نیست — سلام کن!' : 'No messages yet — say hi!')) + '</div></div>' +
+          '<span class="cht-side">' + (c.last_at ? '<span class="cht-when">' + esc(chtWhen(c.last_at)) + '</span>' : '') +
+          (c.unread > 0 ? '<span class="cht-badge">' + esc(chtNum(c.unread, fa)) + '</span>' : '') + '</span>' +
+        '</a>';
+      }).join('');
+    } else {
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'هنوز گفتگویی نداری. از تب «پارتنر جدید» یه نفر رو پیدا کن و درخواست بده.' : 'No chats yet. Open the Find tab, pick a partner and send a request.') + '</p>';
+    }
   }
 
-  /* outgoing pending */
-  if (outReqs.length) {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'درخواست‌های فرستاده‌شده' : 'Sent requests') + '</h2>';
-    h += outReqs.map(function (r) {
-      return '<div class="cht-row">' + chtAvatar(r.other_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
-        '<div class="cht-meta">' + esc(r.kind === 'wave'
-          ? (fa ? 'دست تکون دادی — منتظر برگردوندنش…' : 'You waved — waiting for a wave back…')
-          : (fa ? 'در انتظار جواب…' : 'Waiting for a reply…')) + '</div></div>' +
-        '<span class="cht-chip">' + esc(fa ? 'ارسال شد' : 'Sent') + '</span></div>';
-    }).join('');
+  /* ---- tab: received ---- */
+  if (chtTab === 'in') {
+    if (inReqs.length) {
+      h += inReqs.map(function (r) {
+        const isWave = r.kind === 'wave';
+        return '<div class="cht-row">' + chtAvatar(r.other_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
+          '<div class="cht-meta">' + esc(isWave
+            ? (fa ? 'بهت دست تکون داده 👋 — برگردونی چت‌تون باز می‌شه' : 'Waved at you 👋 — wave back to open the chat')
+            : (fa ? 'می‌خواد باهات چت کنه' : 'Wants to chat with you')) +
+          (r.created_at ? ' · ' + esc(chtWhen(r.created_at)) : '') + '</div></div>' +
+          (canChat
+            ? '<button class="btn btn-orange btn-sm" data-resp="' + r.request_id + '" data-acc="1">' + esc(isWave ? (fa ? '👋 برگردوندن' : '👋 Wave back') : (fa ? 'قبول' : 'Accept')) + '</button>' +
+              '<button class="btn btn-ghost btn-sm" data-resp="' + r.request_id + '" data-acc="0">' + esc(fa ? 'رد' : 'Decline') + '</button>'
+            : '<a class="btn btn-orange btn-sm" href="#/vip">' + esc(fa ? 'قبول با VIP' : 'Accept with VIP') + '</a>') +
+        '</div>';
+      }).join('');
+    } else {
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'درخواست تازه‌ای نداری. وقتی کسی بهت درخواست یا موج بده، همین‌جا می‌بینیش.' : 'No new requests. When someone requests or waves at you, it shows up here.') + '</p>';
+    }
   }
 
-  /* conversations */
-  h += '<h2 class="vip-sec-title">' + esc(fa ? 'گفتگوها' : 'Chats') + '</h2>';
-  if (convs.length) {
-    h += convs.map(function (c) {
-      return '<a class="cht-row" href="#/chat/' + c.partner_id + '" style="text-decoration:none;color:inherit">' + chtAvatar(c.partner_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(c.partner_name || '') + '</span>' + chtLvl(c.partner_level) +
-        '<div class="cht-meta cht-snippet">' + esc(c.last_body || (fa ? 'هنوز پیامی نیست — سلام کن!' : 'No messages yet — say hi!')) + '</div></div>' +
-        (c.unread > 0 ? '<span class="cht-badge">' + c.unread + '</span>' : '') +
-      '</a>';
-    }).join('');
-  } else {
-    h += '<p class="muted" style="text-align:center">' + esc(fa ? 'هنوز گفتگویی نداری. از لیست پایین یه پارتنر پیدا کن.' : 'No chats yet. Find a partner in the list below.') + '</p>';
+  /* ---- tab: sent ---- */
+  if (chtTab === 'out') {
+    if (outReqs.length) {
+      h += outReqs.map(function (r) {
+        const isWave = r.kind === 'wave';
+        return '<div class="cht-row">' + chtAvatar(r.other_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(r.other_name || '') + '</span>' + chtLvl(r.other_level) +
+          '<div class="cht-meta">' + esc(isWave ? (fa ? '👋 موج فرستادی' : 'You waved 👋') : (fa ? 'درخواست چت فرستادی' : 'Chat request sent')) +
+          (r.created_at ? ' · ' + esc(chtWhen(r.created_at)) : '') + '</div>' +
+          '<div class="cht-meta">' + esc(fa ? 'هنوز جواب نداده' : 'No reply yet') + '</div></div>' +
+          '<button class="btn btn-ghost btn-sm" data-cancel="' + r.request_id + '">' + esc(fa ? 'لغو' : 'Cancel') + '</button></div>';
+      }).join('');
+    } else {
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'هنوز درخواستی نفرستادی. از تب «پارتنر جدید» شروع کن.' : 'You have not sent any requests yet. Start from the Find tab.') + '</p>';
+    }
   }
 
-  /* directory — everyone can look; sending a request needs VIP (or an open promo) */
-  {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'پیدا کردن پارتنر' : 'Find a partner') + '</h2>';
+  /* ---- tab: find a partner (directory + suggested + blocked) ---- */
+  if (chtTab === 'find') {
     if (dir.length) {
       /* suggested partners: same level first, then active today, then points */
       const sugg = dir.filter(function (d) { return d.req_state === 'none' || !d.req_state; }).slice().sort(function (x, y) {
@@ -194,24 +274,31 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
       }
       h += dir.map(function (d) { return chtDirRow(d, fa); }).join('');
     } else {
-      h += '<p class="muted" style="text-align:center">' + esc(fa ? 'فعلاً زبان‌آموز دیگه‌ای توی لیست نیست. بعداً دوباره سر بزن.' : 'No other learners are in the list yet. Check back soon.') + '</p>';
+      h += '<p class="muted" style="text-align:center;margin-top:1.2rem">' + esc(fa ? 'فعلاً زبان‌آموز دیگه‌ای توی لیست نیست. بعداً دوباره سر بزن.' : 'No other learners are in the list yet. Check back soon.') + '</p>';
     }
-  }
 
-  /* blocked */
-  if (blocked.length) {
-    h += '<h2 class="vip-sec-title">' + esc(fa ? 'بلاک‌شده‌ها' : 'Blocked') + '</h2>';
-    h += blocked.map(function (b) {
-      return '<div class="cht-row">' + chtAvatar(b.display_name) +
-        '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(b.display_name || '') + '</span>' + chtLvl(b.level) + '</div>' +
-        '<button class="btn btn-ghost btn-sm" data-unblock="' + b.user_id + '">' + esc(fa ? 'آنبلاک' : 'Unblock') + '</button></div>';
-    }).join('');
+    /* blocked */
+    if (blocked.length) {
+      h += '<h2 class="vip-sec-title">' + esc(fa ? 'بلاک‌شده‌ها' : 'Blocked') + '</h2>';
+      h += blocked.map(function (b) {
+        return '<div class="cht-row">' + chtAvatar(b.display_name) +
+          '<div style="flex:1;min-width:0"><span class="cht-name">' + esc(b.display_name || '') + '</span>' + chtLvl(b.level) + '</div>' +
+          '<button class="btn btn-ghost btn-sm" data-unblock="' + b.user_id + '">' + esc(fa ? 'آنبلاک' : 'Unblock') + '</button></div>';
+      }).join('');
+    }
   }
 
   v.innerHTML = h;
 
   const note = function (msg) { const n = document.getElementById('cht-note'); if (n) n.textContent = msg; };
   const repaint = function () { renderChat(v); };
+
+  v.querySelectorAll('[data-cht-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chtTab = btn.getAttribute('data-cht-tab');
+      paintChat(v, me, reqs, convs, dir, blocked, myLevel);
+    });
+  });
 
   v.querySelectorAll('[data-reqto]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
@@ -241,9 +328,22 @@ function paintChat(v, me, reqs, convs, dir, blocked, myLevel) {
 
   v.querySelectorAll('[data-resp]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
-      const r = await chtRpc('chat_respond', { p_request: btn.getAttribute('data-resp'), p_accept: btn.getAttribute('data-acc') === '1' });
-      if (r.ok && String(r.data) === 'ok') repaint();
+      const acc = btn.getAttribute('data-acc') === '1';
+      const r = await chtRpc('chat_respond', { p_request: btn.getAttribute('data-resp'), p_accept: acc });
+      if (r.ok && String(r.data) === 'ok') {
+        if (acc) chtTab = 'chats';   /* land on the new conversation */
+        repaint();
+      }
       else note(fa ? 'خطا پیش اومد، دوباره تلاش کن.' : 'Something went wrong, try again.');
+    });
+  });
+
+  v.querySelectorAll('[data-cancel]').forEach(function (btn) {
+    btn.addEventListener('click', async function () {
+      btn.disabled = true;
+      const r = await chtRpc('chat_cancel_request', { p_request: btn.getAttribute('data-cancel') });
+      if (r.ok && String(r.data) === 'ok') { note(fa ? 'درخواست لغو شد.' : 'Request cancelled.'); repaint(); }
+      else { note(fa ? 'خطا پیش اومد، دوباره تلاش کن.' : 'Something went wrong, try again.'); btn.disabled = false; }
     });
   });
 
