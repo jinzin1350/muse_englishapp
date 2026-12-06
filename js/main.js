@@ -15970,7 +15970,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612061609';
+var APP_VERSION = '202612061617';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17899,11 +17899,10 @@ const SCNC_GO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" str
 function scnCardHTML(track, sub) {
   const meta = SCN_TRACKS[track];
   return '<a class="scnc scnc-' + track + '" href="#/' + meta.route + '">' +
-    '<b class="scnc-t" dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b>' +
-    '<span class="scnc-row">' +
     '<span class="scnc-art"><img src="media/scn-cards/' + track + '.webp" alt="" loading="lazy"></span>' +
-    '<span class="scnc-s" dir="ltr">' + esc(sub) + '</span>' +
-    '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span></span>' + SCNC_WAVE + '</a>';
+    '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b>' +
+    '<span class="scnc-s" dir="ltr">' + esc(sub) + '</span></span>' +
+    '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
 /* All five scenario cards live together on Home — under Today's Lesson,
    after Previous lessons (2026-12-05, Alireza's order). */

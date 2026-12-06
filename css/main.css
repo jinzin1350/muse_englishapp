@@ -39,8 +39,10 @@ body {
   min-height: 100vh;
   padding-bottom: env(safe-area-inset-bottom);
 }
-/* Bottom clearance only when the fixed tab bar is actually shown (logged in). */
-body.logged-in { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+/* Bottom clearance only when the fixed tab bar is actually shown (logged in).
+   128px since Alireza's lesson-card spec 2026-12-06 (rule 11: page content
+   must end fully above the fixed bottom navigation). */
+body.logged-in { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
 
 h1, h2, h3, h4, .serif {
   font-family: Georgia, "Times New Roman", serif;
@@ -2725,19 +2727,28 @@ body.duo-playing{padding-bottom:0!important;}
 /* Home course cards — Course Discovery design package (Alireza 2026-12-06):
    fixed physical layout like his reference — art panel left, Persian title
    right-aligned, English subtitle left-aligned, white arrow right. */
-.scnc{position:relative;display:flex;flex-direction:column;overflow:hidden;direction:ltr;
-  border-radius:22px;border:1px solid rgba(230,190,150,.65);box-shadow:0 8px 22px rgba(89,54,22,.08);
-  padding:0;margin-top:.75rem;text-decoration:none;color:#122A57;background:#FFFEFC}
-.scnc-t{display:block;text-align:right;padding:.8rem .85rem .15rem;color:#122A57;
-  font-family:"Vazirmatn","Avenir Next","Trebuchet MS",system-ui,sans-serif;font-weight:900;font-size:1.16rem;line-height:1.3;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.scnc-row{display:flex;align-items:center;gap:.7rem;padding:0 .85rem 0 0;position:relative;z-index:1}
-.scnc-art{flex:none;width:7.2rem;aspect-ratio:1.25;overflow:hidden;margin:0}
-.scnc-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.03)}
-.scnc-s{flex:1;min-width:0;display:block;text-align:left;font-size:.84rem;line-height:1.45;color:#6F7480}
-.scnc-go{flex:none;align-self:center;width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(255,255,255,.94);
+/* Lesson cards — Alireza's layout spec 2026-12-06: strict 3-column grid
+   (110px art / 1fr text / 46px arrow), uniform 128px height, contain-fit
+   illustration, 2-line clamps, subtle corner wave. */
+.scnc{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) 46px;align-items:center;gap:12px;
+  height:128px;padding:14px 16px;overflow:hidden;direction:ltr;
+  border-radius:24px;border:1px solid rgba(230,190,150,.65);box-shadow:0 8px 22px rgba(89,54,22,.08);
+  margin-top:12px;text-decoration:none;color:#122A57;background:#FFFEFC}
+.scnc-art{width:110px;height:96px;display:flex;align-items:center;justify-content:center}
+.scnc-art img{width:110px;height:96px;object-fit:contain;border-radius:12px;display:block}
+.scnc-txt{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;z-index:1}
+.scnc-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  text-align:right;color:#122A57;line-height:1.25;
+  font-family:"Vazirmatn","Avenir Next","Trebuchet MS",system-ui,sans-serif;font-size:21px;font-weight:800}
+.scnc-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  text-align:left;font-size:15px;line-height:1.3;color:#6F7480}
+.scnc-go{width:44px;height:44px;flex:0 0 44px;justify-self:center;border-radius:50%;background:rgba(255,255,255,.94);
   color:#122A57;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(0,0,0,.10);position:relative;z-index:1}
-.scnc-wave{position:absolute;right:0;bottom:0;width:42%;height:1.7rem;pointer-events:none;opacity:.9}
+.scnc-wave{position:absolute;right:0;bottom:0;width:30%;height:1.1rem;pointer-events:none;opacity:.5;z-index:0}
+/* Alireza's spec rule 12 (2026-12-06): raise the Ask Muse mascot FAB so it
+   clears the bottom navigation and never covers card arrows/titles.
+   Overrides Claude's #askm-fab bottom:86px — relay to Claude. */
+body #askm-fab{bottom:calc(118px + env(safe-area-inset-bottom))}
 .scnc-uber{background:linear-gradient(120deg,#FFF6E9,#FFE7CB)}
 .scnc-uber .scnc-wave{color:#F68B1F}
 .scnc-general{background:linear-gradient(120deg,#F2F8FF,#DCEBFF)}
