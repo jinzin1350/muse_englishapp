@@ -15970,7 +15970,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612061542';
+var APP_VERSION = '202612061603';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17895,7 +17895,7 @@ async function renderScenarioPlayer(v, track, slug) {
    title, muted English subtitle, accent wave, white round arrow.
    Text stays app-rendered (per the package style guide). */
 const SCNC_WAVE = '<svg class="scnc-wave" viewBox="0 0 130 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C35 16 78 5 130 12 L130 48 Z" fill="currentColor"/></svg>';
-const SCNC_GO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const SCNC_GO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function scnCardHTML(track, sub) {
   const meta = SCN_TRACKS[track];
   return '<a class="scnc scnc-' + track + '" href="#/' + meta.route + '">' +
