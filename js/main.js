@@ -11684,22 +11684,25 @@ function splitSentences(text, audioCount) {
     ? sentItems : lineItems;
 }
 
-/* Per-sentence speaking practice: the learner records each sentence once
-   (MediaRecorder -> /api/transcribe -> Whisper), the transcript is scored
-   word-by-word against the sentence, and the SAME clip stays playable so
-   the learner can compare their own voice with the studio original. */
+/* Per-sentence speaking practice: live transcription (Web Speech API) +
+   word-level analysis vs that sentence.
+   NOTE: transcription runs ALONE on the mic — no simultaneous MediaRecorder.
+   On Android Chrome, two concurrent mic consumers fight and the recognizer
+   gets silence (observed: zero words transcribed). */
 async function wireShadowingPractice(body, m) {
   const list = body.querySelector('#sp-sentences');
   if (!list) return;
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  /* Every platform records now (2026-12-05, Alireza's order): one take of
-     the mic must serve BOTH the score and the learner's own-voice playback,
-     and the live Web Speech recognizer captures no audio to play back.
-     So the mic path is MediaRecorder -> /api/transcribe -> Whisper -> the
-     SAME analysis/scoring, on all browsers that can record. Web Speech
-     recognition remains only as a fallback where MediaRecorder or
-     getUserMedia is missing (very old browsers). */
-  const useServerSTT = typeof window.MediaRecorder !== 'undefined' &&
+  /* iOS routing: on iPhone/iPad every browser is WebKit, and its speech
+     recognizer is a dead stub (exists but never returns words). iOS goes the
+     record-and-transcribe route (MediaRecorder -> /api/transcribe -> Whisper);
+     Android/desktop keep the instant live-recognition path. (The all-platform
+     record-and-upload rollout of 2026-12-05 was reverted 2026-12-06 on
+     Alireza's order: uploads are too slow on Iranian connections.) */
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1); /* iPadOS desktop mode */
+  const useServerSTT = isIOS && typeof window.MediaRecorder !== 'undefined' &&
     !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 
   let targetText = '';
@@ -11796,41 +11799,6 @@ async function wireShadowingPractice(body, m) {
     u.onend = u.onerror = function () { if (speakingI === i) stopSpeaking(); };
     try { speechSynthesis.speak(u); }
     catch (e) { stopSpeaking(); }
-  }
-
-  /* Own-voice playback (2026-12-05): the scored recording itself — the
-     MediaRecorder clip that gets transcribed — is kept in memory so the
-     learner can play their own take next to the studio original. One
-     recording, no second read. The audio never leaves the device; only
-     the transcript goes to the scoring service. */
-  const myVoice = {}; /* sentence index -> object URL */
-  let cmpPlayEl = null;
-  function stopCmpPlay() {
-    try { if (cmpPlayEl) { cmpPlayEl.pause(); cmpPlayEl.src = ''; cmpPlayEl = null; } } catch (e) {}
-    list.querySelectorAll('.sp-cmp-mine.playing').forEach(function (b) { b.classList.remove('playing'); });
-  }
-  function setVoiceUrl(i, url) {
-    if (myVoice[i]) { try { URL.revokeObjectURL(myVoice[i]); } catch (e) {} }
-    myVoice[i] = url;
-  }
-  function cmpBarHTML(i) {
-    if (!myVoice[i]) return '';
-    return '<div class="sp-cmp-bar"><span class="sp-cmp-label">\u{1F399}\u{FE0F} Your voice:</span>' +
-      '<button class="sp-cmp-mine" data-i="' + i + '">\u25B6 Play mine</button>' +
-      '<button class="sp-cmp-orig" data-i="' + i + '">\u{1F50A} Original</button></div>';
-  }
-  function playMine(i) {
-    if (!myVoice[i]) return;
-    stopSpeaking(); stopCmpPlay();
-    const btn = list.querySelector('.sp-sent[data-i="' + i + '"] .sp-cmp-mine');
-    try {
-      cmpPlayEl = new Audio(myVoice[i]);
-      if (btn) btn.classList.add('playing');
-      cmpPlayEl.onended = cmpPlayEl.onerror = function () { stopCmpPlay(); };
-      const pr = cmpPlayEl.play();
-      if (pr && pr.catch) pr.catch(function () { stopCmpPlay(); });
-    } catch (e) { stopCmpPlay(); }
-    trackEvent('voice_compare_play', { sentence: i + 1, date: m.date || null });
   }
 
   function speakWord(w) {
@@ -11976,7 +11944,6 @@ async function wireShadowingPractice(body, m) {
     if (a.timerId) clearInterval(a.timerId);
     try { if (a.stream) a.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
     const blob = new Blob(a.chunks, { type: (a.rec && a.rec.mimeType) || 'audio/mp4' });
-    setVoiceUrl(a.i, URL.createObjectURL(blob));
     a.resBox.innerHTML = '<div class="sp-analyzing"><span class="sp-pulse"></span> 🔍 Transcribing…</div>';
     let text = '', err = '';
     try {
@@ -11996,7 +11963,7 @@ async function wireShadowingPractice(body, m) {
       return;
     }
     /* Same pipeline as the live path: collapse repeats, analyze, score, persist. */
-    await finishAttempt(a.i, spCollapseRepeats(text.trim()), a.resBox, '', true);
+    await finishAttempt(a.i, spCollapseRepeats(text.trim()), a.resBox, '');
   }
 
   async function stopActive(silent) {
@@ -12036,7 +12003,7 @@ async function wireShadowingPractice(body, m) {
     await finishAttempt(a.i, spCollapseRepeats(said), a.resBox, a.lastError);
   }
 
-  async function finishAttempt(i, said, resBox, lastError, hasVoice) {
+  async function finishAttempt(i, said, resBox, lastError) {
     try {
       if (!said) {
         resBox.innerHTML = '<div class="empty">🎤 We didn\'t catch any words' +
@@ -12076,7 +12043,6 @@ async function wireShadowingPractice(body, m) {
         }
       }
       resBox.innerHTML = spSentResultHTML(a, said, awarded ? pts : 0);
-      if (hasVoice) resBox.insertAdjacentHTML('beforeend', cmpBarHTML(i));
       resBox.querySelectorAll('.sp-hear').forEach(function (b) {
         b.addEventListener('click', function () { speakWord(b.getAttribute('data-w')); });
       });
@@ -12112,11 +12078,7 @@ async function wireShadowingPractice(body, m) {
     const spSave = ev.target.closest('.sp-save');
     if (spSave) { toggleSaveSpSentence(m, sentences, +spSave.getAttribute('data-i')); return; }
     const play = ev.target.closest('.sp-play');
-    if (play && !play.disabled) { stopCmpPlay(); playSentence(+play.getAttribute('data-i')); return; }
-    const cMine = ev.target.closest('.sp-cmp-mine');
-    if (cMine) { playMine(+cMine.getAttribute('data-i')); return; }
-    const cOrig = ev.target.closest('.sp-cmp-orig');
-    if (cOrig && !active) { stopCmpPlay(); playSentence(+cOrig.getAttribute('data-i')); return; }
+    if (play && !play.disabled) { playSentence(+play.getAttribute('data-i')); return; }
     const mic = ev.target.closest('.sp-mic');
     if (!mic || mic.disabled) return;
     const i = +mic.getAttribute('data-i');
@@ -16011,7 +15973,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612061710';
+var APP_VERSION = '202612061908';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

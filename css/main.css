@@ -2681,14 +2681,6 @@ body.duo-playing{padding-bottom:0!important;}
 .sp-mic.recording{animation:sp-blink 1s infinite}
 .sp-play:disabled,.sp-mic:disabled{opacity:.45;cursor:default}
 .sp-play.speaking{box-shadow:0 0 0 3px rgba(242,109,13,.55)}
-.sp-cmp-bar{margin-top:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
-  border:2px solid #f26430;background:#fff3e4;border-radius:14px;padding:.55rem .7rem;
-  box-shadow:0 0 0 3px rgba(242,100,48,.18);animation:sp-cmp-pop .45s ease-out}
-@keyframes sp-cmp-pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
-.sp-cmp-label{font-weight:700;font-size:.9rem}
-.sp-cmp-mine,.sp-cmp-orig{border:1px solid rgba(217,123,43,.45);background:#fff8ec;color:#7a4d16;
-  border-radius:999px;padding:.32rem .75rem;font:inherit;font-size:.88rem;cursor:pointer}
-.sp-cmp-mine.playing{box-shadow:0 0 0 3px rgba(242,109,13,.55)}
 /* Word counter card on Home + word-milestone certificates (2026-12-05) */
 .hwc{display:flex;align-items:center;gap:.7rem;margin:.6rem 0;padding:.7rem .85rem;
   background:#fff8ec;border:1.5px solid rgba(217,123,43,.4);border-radius:16px;
