@@ -542,6 +542,19 @@ p { margin: 0 0 0.75em; }
 }
 .transcript-panel p { margin: 0 0 0.7rem; }
 .transcript-panel p:last-child { margin-bottom: 0; }
+/* Persian podcast transcript (a1/a2, Alireza 2026-12-06): card under the
+   podcast player, panel mirrors .transcript-panel in warm tones. */
+.pod-fa-card { margin-top: 0.8rem; }
+.pod-fa-panel {
+  margin-top: 0.7rem; padding: 0.9rem 1rem; border-radius: 12px;
+  background: #FFF7EA; border: 1px solid #F3E3C2;
+  font-family: "Vazirmatn", "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  font-size: 0.95rem; line-height: 1.9; max-height: 320px; overflow-y: auto;
+}
+.pod-fa-panel.hidden { display: none; }
+.pod-fa-line { margin: 0 0 0.55rem; }
+.pod-fa-line:last-child { margin-bottom: 0; }
+.pod-fa-line b { font-weight: 800; color: #B4551F; }
 .tx-hint { font-size: 0.78rem; color: #8A93A6; margin-bottom: 0.6rem; }
 .tx-line { margin: 0 0 0.55rem; }
 .tx-sp { font-weight: 800; }

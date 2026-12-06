@@ -73,7 +73,7 @@ function renderLessonTab(body) {
      shadowing = all sentences practiced, grammar = grammar quiz finished.
      Opening a tab no longer marks anything. */
   if (tab === 'words') { body.innerHTML = wordsTabHTML(m); observeWordsEnd(body, m); qzNudgeWatch(body, m); refreshSavedWordButtons(body); }
-  else if (tab === 'podcast') { body.innerHTML = podcastTabHTML(m) + libraryTabLinkHTML('podcast'); wireAudioCards(body); warmPodcast(m); wireSummaryChallenge(body, m); }
+  else if (tab === 'podcast') { body.innerHTML = podcastTabHTML(m) + libraryTabLinkHTML('podcast'); wireAudioCards(body); warmPodcast(m); wireSummaryChallenge(body, m); wirePodcastFa(body, m); }
   else if (tab === 'shadowing') { body.innerHTML = shadowingTabHTML(m) + libraryTabLinkHTML('shadowing'); wireAudioCards(body); wireShadowingPractice(body, m); }
   else if (tab === 'quiz') body.innerHTML = quizTabHTML(m);
   else if (tab === 'lessonpath') renderLessonPath(body);
@@ -139,6 +139,15 @@ function podcastTabHTML(m) {
       sub: 'Podcast episode', cover: m.podcast.cover,
       speeds: false, download: true, transcript: m.podcast.transcript || null
     });
+    /* Persian translation of the podcast transcript (a1/a2 lessons carry
+       podcast.transcript_fa — Alireza's order 2026-12-06: the Podcast tab
+       has three parts — audio + Download, the English transcript, and its
+       Persian translation right under it). */
+    if (m.podcast.transcript_fa) {
+      html += '<div class="card pod-fa-card">' +
+        '<button class="btn btn-ghost btn-sm ap-chip" data-action="pod-fa-toggle" aria-expanded="false">🌍 ترجمهٔ فارسی پادکست</button>' +
+        '<div class="pod-fa-panel hidden" dir="rtl" lang="fa"></div></div>';
+    }
   }
   if (!html) html = '<div class="empty">No audio in this lesson yet.</div>';
   /* Podcast summary challenge: record a spoken summary (up to 2 min), get AI transcription + grammar scoring. */
@@ -160,6 +169,37 @@ function podcastTabHTML(m) {
       '<div id="sum-result"></div>' +
     '</div></div>';
   return html;
+}
+
+/* Persian podcast-transcript panel: lazy-loads podcast-transcript-fa.txt on
+   first open and renders it line by line (speaker name bold), mirroring the
+   English transcript's shape. */
+function wirePodcastFa(body, m) {
+  const btn = body.querySelector('[data-action="pod-fa-toggle"]');
+  if (!btn || !m.podcast || !m.podcast.transcript_fa) return;
+  const panel = body.querySelector('.pod-fa-panel');
+  btn.addEventListener('click', function () {
+    const open = !panel.classList.contains('hidden');
+    if (open) { panel.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); return; }
+    panel.classList.remove('hidden');
+    btn.setAttribute('aria-expanded', 'true');
+    if (panel.dataset.loaded) return;
+    panel.textContent = '…در حال بارگذاری';
+    fetch(m.podcast.transcript_fa).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      panel.dataset.loaded = '1';
+      panel.innerHTML = t.split(/\r?\n/).map(function (line) {
+        const s = line.trim();
+        if (!s) return '';
+        const mm = s.match(/^([^:：]{1,24})[:：]\s*(.*)$/);
+        if (mm) return '<p class="pod-fa-line"><b>' + esc(mm[1]) + ':</b> ' + esc(mm[2]) + '</p>';
+        return '<p class="pod-fa-line">' + esc(s) + '</p>';
+      }).join('');
+      if (!panel.innerHTML) panel.textContent = 'ترجمه‌ای برای این قسمت نیست.';
+    }).catch(function () { panel.textContent = 'ترجمه بارگذاری نشد.'; });
+  });
 }
 
 /* Global English TTS for tap-to-hear (used by summary pronunciation section). */
