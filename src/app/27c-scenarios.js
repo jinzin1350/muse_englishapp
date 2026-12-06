@@ -440,12 +440,20 @@ async function renderScenarioPlayer(v, track, slug) {
 }
 
 /* Home entry cards (under the word counter). */
+/* Home course cards — Course Discovery design package (Alireza,
+   2026-12-06): pastel gradient per track, glossy art panel (media/
+   scn-cards/<track>.webp, cropped from his reference), navy Persian
+   title, muted English subtitle, accent wave, white round arrow.
+   Text stays app-rendered (per the package style guide). */
+const SCNC_WAVE = '<svg class="scnc-wave" viewBox="0 0 130 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C35 16 78 5 130 12 L130 48 Z" fill="currentColor"/></svg>';
+const SCNC_GO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 function scnCardHTML(track, sub) {
   const meta = SCN_TRACKS[track];
-  return '<a class="hwc scn-card" href="#/' + meta.route + '"><span class="hwc-ico" aria-hidden="true">' + meta.ico + '</span>' +
-    '<span class="hwc-txt"><b dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b>' +
-    '<span>' + sub + '</span></span>' +
-    '<span class="hwc-go" aria-hidden="true">›</span></a>';
+  return '<a class="scnc scnc-' + track + '" href="#/' + meta.route + '">' +
+    '<span class="scnc-art"><img src="media/scn-cards/' + track + '.webp" alt="" loading="lazy"></span>' +
+    '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">' + esc(meta.titleFa) + '</b>' +
+    '<span class="scnc-s" dir="ltr">' + esc(sub) + '</span></span>' +
+    '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
 /* All five scenario cards live together on Home — under Today's Lesson,
    after Previous lessons (2026-12-05, Alireza's order). */

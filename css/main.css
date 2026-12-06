@@ -2722,7 +2722,30 @@ body.duo-playing{padding-bottom:0!important;}
 .hwc-bar-row{display:flex;align-items:center;gap:.6rem}
 .hwc-bar-row .hwc-bar{flex:1;margin-top:0;height:9px}
 .hwc-count{font-weight:800;color:#5a4a33;font-size:.86rem;font-variant-numeric:tabular-nums;flex:none}
-.scn-card .hwc-ico{font-size:38px}
+/* Home course cards — Course Discovery design package (Alireza 2026-12-06):
+   fixed physical layout like his reference — art panel left, Persian title
+   right-aligned, English subtitle left-aligned, white arrow right. */
+.scnc{position:relative;display:flex;align-items:stretch;gap:.85rem;min-height:148px;overflow:hidden;direction:ltr;
+  border-radius:28px;border:1px solid rgba(230,190,150,.65);box-shadow:0 8px 22px rgba(89,54,22,.08);
+  padding:.95rem .95rem .95rem 0;margin-top:.85rem;text-decoration:none;color:#122A57;background:#FFFEFC}
+.scnc-art{flex:none;width:34%;max-width:10.5rem;align-self:stretch;margin:-.95rem 0 -.95rem 0;overflow:hidden}
+.scnc-art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.04)}
+.scnc-txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:.35rem;position:relative;z-index:1}
+.scnc-t{display:block;text-align:right;font-size:1.3rem;font-weight:800;line-height:1.35;color:#122A57}
+.scnc-s{display:block;text-align:left;font-size:.92rem;line-height:1.45;color:#6F7480}
+.scnc-go{flex:none;align-self:center;width:2.75rem;height:2.75rem;border-radius:50%;background:rgba(255,255,255,.94);
+  color:#122A57;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(0,0,0,.10);position:relative;z-index:1}
+.scnc-wave{position:absolute;right:0;bottom:0;width:46%;height:2.6rem;pointer-events:none;opacity:.9}
+.scnc-uber{background:linear-gradient(120deg,#FFF6E9,#FFE7CB)}
+.scnc-uber .scnc-wave{color:#F68B1F}
+.scnc-general{background:linear-gradient(120deg,#F2F8FF,#DCEBFF)}
+.scnc-general .scnc-wave{color:#4A96FF}
+.scnc-nails{background:linear-gradient(120deg,#FAF5FF,#EBDCFC)}
+.scnc-nails .scnc-wave{color:#A96AF7}
+.scnc-hair{background:linear-gradient(120deg,#F0FCFA,#D2F1EA)}
+.scnc-hair .scnc-wave{color:#37C8BE}
+.scnc-makeup{background:linear-gradient(120deg,#FFF7FA,#FFE1EC)}
+.scnc-makeup .scnc-wave{color:#FF6FAE}
 /* Simple Home (A1/A2): «More» expander + today's-words review card */
 .hm-more-btn{width:100%;margin:.7rem 0 0;padding:.8rem;border-radius:14px;cursor:pointer;
   border:1.5px dashed rgba(217,123,43,.5);background:#fff8ec;color:#b35c1e;
