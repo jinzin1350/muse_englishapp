@@ -184,9 +184,12 @@ function renderSeriesFull(v, s, ep) {
     '<h1 class="scn-h1">🎬 <span dir="rtl" lang="fa">' + esc(ep.titleFa) + '</span></h1>' +
     '<p class="scn-sub">' + esc(s.titleEn) + ' · ' + esc(ep.titleEn) + ' · ' + esc(ep.level) + '</p>' +
     '<p class="sr-sit" dir="rtl" lang="fa">' + esc(ep.situationFa) + '</p>' +
-    '<div class="srf-player"><button class="srf-play" id="srf-play" aria-label="Play">▶</button>' +
+    '<div class="srf-player"><button class="srf-skip" id="srf-back" aria-label="Back 10 seconds">⟲ 10</button>' +
+    '<button class="srf-play" id="srf-play" aria-label="Play">▶</button>' +
+    '<button class="srf-skip" id="srf-fwd" aria-label="Forward 10 seconds">10 ⟳</button>' +
     '<div class="srf-mid"><div class="srf-bar" id="srf-bar"><span class="srf-fill" id="srf-fill"></span></div>' +
-    '<div class="srf-times"><span id="srf-cur">0:00</span><span id="srf-dur">' + srFmtT(ep.full.dur) + '</span></div></div></div>' +
+    '<div class="srf-times"><span id="srf-cur">0:00</span><span id="srf-dur">' + srFmtT(ep.full.dur) + '</span></div></div>' +
+    '<button class="srf-speed" id="srf-speed" aria-label="Playback speed">1×</button></div>' +
     '<div class="sr-lines" id="srf-lines"><div class="empty">Loading…</div></div>' +
     srSectionsHTML(ep);
   srWireQuiz(v, s.id, ep);
@@ -227,6 +230,20 @@ function renderSeriesFull(v, s, ep) {
   const bar = document.getElementById('srf-bar');
   playBtn.addEventListener('click', function () {
     if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+  });
+  document.getElementById('srf-back').addEventListener('click', function () {
+    audio.currentTime = Math.max(0, audio.currentTime - 10);
+  });
+  document.getElementById('srf-fwd').addEventListener('click', function () {
+    if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+  });
+  const srSpeeds = [1, 1.25, 1.5, 0.75];
+  let srSpeedIdx = 0;
+  const speedBtn = document.getElementById('srf-speed');
+  speedBtn.addEventListener('click', function () {
+    srSpeedIdx = (srSpeedIdx + 1) % srSpeeds.length;
+    audio.playbackRate = srSpeeds[srSpeedIdx];
+    speedBtn.textContent = srSpeeds[srSpeedIdx] + '×';
   });
   audio.addEventListener('play', function () { playBtn.textContent = '⏸'; });
   audio.addEventListener('pause', function () { playBtn.textContent = '▶'; });
