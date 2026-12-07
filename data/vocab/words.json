@@ -248159,5 +248159,257 @@
   "word": "business opportunities",
   "photo": "",
   "audio": ""
+ },
+ {
+  "word": "Foreign Secretary",
+  "phonetic": "ˈfɒrən ˈsekrətəri",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics",
+   "uk-culture"
+  ],
+  "pos": "noun",
+  "meaning_en": "The British government minister in charge of foreign affairs.",
+  "meaning_fa": "وزیر امور خارجه بریتانیا",
+  "example_en": "The Foreign Secretary met the ambassador in London.",
+  "photo": "media/vocab/foreign-secretary.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/foreign-secretary.mp3",
+  "synonyms": [
+   "foreign minister"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "The Foreign Secretary gave a statement to Parliament."
+  ],
+  "family": {},
+  "note_fa": "وزیر امور خارجه بریتانیا."
+ },
+ {
+  "word": "Aircraft Carrier",
+  "phonetic": "ˈeəkrɑːft ˈkæriə",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "A large warship that carries aircraft and has a long flat deck for take-off and landing.",
+  "meaning_fa": "ناو هواپیمابر",
+  "example_en": "The aircraft carrier sailed into the Persian Gulf.",
+  "photo": "media/vocab/aircraft-carrier.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/aircraft-carrier.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Fighter jets took off from the aircraft carrier."
+  ],
+  "family": {},
+  "note_fa": "ناو هواپیمابر."
+ },
+ {
+  "word": "retaliation",
+  "phonetic": "rɪˌtæliˈeɪʃən",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "Action taken against someone who has harmed you, in return for the harm.",
+  "meaning_fa": "اقدام تلافی‌جویانه",
+  "example_en": "The attack was carried out in retaliation for the bombing.",
+  "photo": "media/vocab/retaliation.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/retaliation.mp3",
+  "synonyms": [
+   "revenge",
+   "reprisal"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "They feared retaliation after the strike."
+  ],
+  "family": {
+   "verb": "retaliate"
+  },
+  "note_fa": "اقدام تلافی‌جویانه."
+ },
+ {
+  "word": "intelligence",
+  "phonetic": "ɪnˈtelɪdʒəns",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "Secret information about an enemy or another country, collected by a government.",
+  "meaning_fa": "اطلاعات امنیتی و جاسوسی",
+  "example_en": "The report was based on secret intelligence.",
+  "photo": "media/vocab/intelligence.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/intelligence.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Intelligence suggested the attack was planned abroad."
+  ],
+  "family": {
+   "adjective": "intelligent"
+  },
+  "note_fa": "اطلاعات امنیتی و جاسوسی."
+ },
+ {
+  "word": "escalation",
+  "phonetic": "ˌeskəˈleɪʃən",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "A rapid increase in the intensity or seriousness of a conflict or problem.",
+  "meaning_fa": "تشدید تنش",
+  "example_en": "Both sides called for calm to prevent further escalation.",
+  "photo": "media/vocab/escalation.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/escalation.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The escalation of the conflict worried world leaders."
+  ],
+  "family": {
+   "verb": "escalate"
+  },
+  "note_fa": "تشدید تنش."
+ },
+ {
+  "word": "Military Strike",
+  "phonetic": "ˈmɪlɪtəri straɪk",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "An attack by a country's armed forces on a particular target.",
+  "meaning_fa": "حمله نظامی",
+  "example_en": "The president ordered a military strike on the base.",
+  "photo": "media/vocab/military-strike.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/military-strike.mp3",
+  "synonyms": [
+   "air strike"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "The military strike destroyed the weapons factory."
+  ],
+  "family": {},
+  "note_fa": "حمله نظامی."
+ },
+ {
+  "word": "Diplomatic Relations",
+  "phonetic": "ˌdɪpləˈmætɪk rɪˈleɪʃənz",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "Official relations between the governments of two countries.",
+  "meaning_fa": "روابط دیپلماتیک",
+  "example_en": "The two countries restored diplomatic relations after ten years.",
+  "photo": "media/vocab/diplomatic-relations.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/diplomatic-relations.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "They broke off diplomatic relations in protest."
+  ],
+  "family": {},
+  "note_fa": "روابط دیپلماتیک."
+ },
+ {
+  "word": "classified",
+  "phonetic": "ˈklæsɪfaɪd",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "adjective",
+  "meaning_en": "Kept secret by the government and available only to certain people.",
+  "meaning_fa": "محرمانه",
+  "example_en": "The documents were marked as classified.",
+  "photo": "media/vocab/classified.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/classified.mp3",
+  "synonyms": [
+   "secret",
+   "confidential"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "He was arrested for leaking classified information."
+  ],
+  "family": {},
+  "note_fa": "محرمانه."
+ },
+ {
+  "word": "Knock it off",
+  "phonetic": "nɒk ɪt ɒf",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "conversations-speaking"
+  ],
+  "pos": "phrase",
+  "meaning_en": "Used to tell someone to stop doing something annoying (informal).",
+  "meaning_fa": "بس کن، دست بردار",
+  "example_en": "Knock it off, you two — I'm trying to work.",
+  "photo": "media/vocab/knock-it-off.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/knock-it-off.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Knock it off! That's enough noise."
+  ],
+  "family": {},
+  "note_fa": "بس کن، دست بردار."
+ },
+ {
+  "word": "Piss someone off",
+  "phonetic": "pɪs ˈsʌmwʌn ɒf",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "conversations-speaking"
+  ],
+  "pos": "phrase",
+  "meaning_en": "To make someone very angry (informal, rather rude).",
+  "meaning_fa": "کسی را عصبانی کردن",
+  "example_en": "His attitude really pisses me off.",
+  "photo": "media/vocab/piss-someone-off.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/piss-someone-off.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Don't piss off the boss today."
+  ],
+  "family": {},
+  "note_fa": "کسی را عصبانی کردن."
  }
 ]
