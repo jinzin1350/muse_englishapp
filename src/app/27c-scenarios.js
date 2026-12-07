@@ -378,23 +378,41 @@ async function renderScenarioPlayer(v, track, slug) {
   await scnLoadVip();
   const gate = scnGate(list, track, scn);
   if (gate) {
+    /* Gate card design (2026-12-06, Alireza's mockup): soft card with
+       corner waves, a CSS calendar showing TODAY's date, an orange
+       underline swoosh, the scenario name in a peach pill, a big orange
+       gradient main button and a black/gold VIP pill. */
+    const gateU = '<svg class="scn-gate-u" viewBox="0 0 120 12" fill="none" aria-hidden="true"><path d="M4 8.5 C 38 2.5, 84 2.5, 116 7.5" stroke="#F68B1F" stroke-width="5" stroke-linecap="round"/></svg>';
+    const gateVip = function (label) {
+      return '<a class="btn scn-gate-vip" href="#/vip"><span class="scn-gate-crown">👑</span><span class="scn-gate-vip-sep"></span>' + label + '</a>';
+    };
     let gateHtml = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>';
     if (gate.kind === 'chain') {
-      gateHtml += '<div class="scn-gate"><div class="scn-gate-ico">🔒</div>' +
-        '<h2 class="scn-gate-h">This scenario is locked</h2>' +
-        '<p class="scn-gate-p">Scenarios unlock one by one. Finish <b>' + esc(gate.cur.titleEn) + '</b> first — it\'s your current scenario on the path.</p>' +
-        '<a class="btn scn-gate-btn" href="#/' + meta.route + '/' + esc(gate.cur.slug) + '">Go to my current scenario</a>' +
-        '<a class="btn scn-gate-vip" href="#/vip">👑 VIP — no locks</a></div>';
+      gateHtml += '<div class="scn-gate"><div class="scn-gate-lock" aria-hidden="true">🔒</div>' +
+        '<h2 class="scn-gate-h">This scenario is locked</h2>' + gateU +
+        '<p class="scn-gate-p">Scenarios unlock one by one. Finish this one first — it\'s your current scenario on the path:</p>' +
+        '<div class="scn-gate-pill"><span class="scn-gate-pic">' + meta.ico + '</span><b>' + esc(gate.cur.titleEn) + '</b></div>' +
+        '<a class="btn scn-gate-btn" href="#/' + meta.route + '/' + esc(gate.cur.slug) + '"><span class="scn-gate-play">▶</span>Go to my current scenario</a>' +
+        gateVip('VIP — no locks') + '</div>';
     } else {
       const pick = scnDailyPick() || '';
       const pt = pick.split('/')[0], ps = pick.split('/')[1];
       const pList = pt && SCN_TRACKS[pt] ? await scnLoad(pt) : [];
       const pScn = pList.find(function (s) { return s.slug === ps; });
-      gateHtml += '<div class="scn-gate"><div class="scn-gate-ico">📅</div>' +
-        '<h2 class="scn-gate-h">One new scenario a day</h2>' +
-        '<p class="scn-gate-p">You already opened today\'s scenario' + (pScn ? ': <b>' + esc(pScn.titleEn) + '</b>' : '') + '. A new one opens tomorrow — finished scenarios can be replayed any time.</p>' +
-        '<a class="btn scn-gate-btn" href="#/' + meta.route + '">Back to the path</a>' +
-        '<a class="btn scn-gate-vip" href="#/vip">👑 VIP — unlimited scenarios</a></div>';
+      const nowD = new Date();
+      const mon = nowD.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+      gateHtml += '<div class="scn-gate"><div class="scn-gate-art"><div class="scn-cal" aria-hidden="true">' +
+        '<span class="scn-cal-ring r1"></span><span class="scn-cal-ring r2"></span>' +
+        '<span class="scn-cal-top">' + esc(mon) + '</span><span class="scn-cal-day">' + nowD.getDate() + '</span></div>' +
+        '<svg class="scn-gate-spark" viewBox="0 0 44 30" fill="none" aria-hidden="true"><path d="M33 3v11M42 7L34 13M24 5l6 9" stroke="#F68B1F" stroke-width="4.5" stroke-linecap="round"/></svg></div>' +
+        '<h2 class="scn-gate-h">One new scenario a day</h2>' + gateU +
+        (pScn
+          ? '<p class="scn-gate-p">You already opened today\'s scenario:</p>' +
+            '<div class="scn-gate-pill"><span class="scn-gate-pic">' + (SCN_TRACKS[pt] ? SCN_TRACKS[pt].ico : '🎭') + '</span><b>' + esc(pScn.titleEn) + '</b></div>' +
+            '<p class="scn-gate-p">A new one opens tomorrow — finished scenarios can be replayed any time.</p>'
+          : '<p class="scn-gate-p">You already opened today\'s scenario. A new one opens tomorrow — finished scenarios can be replayed any time.</p>') +
+        '<a class="btn scn-gate-btn" href="#/' + meta.route + '"><span class="scn-gate-play">▶</span>Back to the path</a>' +
+        gateVip('VIP — unlimited scenarios') + '</div>';
     }
     v.innerHTML = gateHtml;
     trackEvent('scenario_gate', { track: track, kind: gate.kind });
