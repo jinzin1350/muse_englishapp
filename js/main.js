@@ -15975,7 +15975,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612070258';
+var APP_VERSION = '202612070336';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17559,6 +17559,11 @@ function scnGate(list, track, scn) {
   return null;
 }
 
+/* Scenario UI chrome follows the app language rule (A1–B1 = Persian) directly:
+   these labels are not in the fa-ui dictionary, so pick by uiLang() here. */
+function scnFa() { return typeof uiLang === 'function' && uiLang() === 'fa'; }
+function scnT(en, fa) { return scnFa() ? fa : en; }
+
 var _scnAudio = null;
 var _scnAll = null;   /* active Play-all session {btn}; its steps token-check it */
 function scnStopAudio() {
@@ -17580,9 +17585,9 @@ function scnSetLineActive(i) {
 }
 function scnEndAll() {
   const sess = _scnAll; _scnAll = null;
-  if (sess && sess.btn) { sess.btn.classList.remove('playing'); sess.btn.innerHTML = '▶ Play all'; }
+  if (sess && sess.btn) { sess.btn.classList.remove('playing'); sess.btn.innerHTML = '▶ ' + scnT('Play all', 'پخش همه'); }
   const c = document.getElementById('scn-play-count');
-  if (c) { const n = document.querySelectorAll('.scn-msg').length; if (n) c.textContent = n + (n === 1 ? ' line' : ' lines'); }
+  if (c) { const n = document.querySelectorAll('.scn-msg').length; if (n) c.textContent = scnFa() ? faNum(n) + ' خط' : (n + (n === 1 ? ' line' : ' lines')); }
 }
 /* Studio clips ONLY (Alireza, 2026-12-05): no device-TTS fallback anywhere
    in scenarios — it double-played alongside the clip (the play() promise
@@ -17616,7 +17621,7 @@ function scnPlayAll(track, scn, btn) {
   scnStopAudio();
   const sess = { btn: btn };
   _scnAll = sess;
-  if (btn) { btn.classList.add('playing'); btn.innerHTML = '⏸ Stop'; }
+  if (btn) { btn.classList.add('playing'); btn.innerHTML = '⏸ ' + scnT('Stop', 'توقف'); }
   let i = 0;
   const step = function () {
     if (_scnAll !== sess) return;
@@ -17692,9 +17697,9 @@ async function renderScenarioHub(v, track) {
       const pMeta = SCN_TRACKS[pt];
       const pList = pt === track ? list : await scnLoad(pt);
       const pScn = pList.find(function (s) { return s.slug === ps; });
-      html += '<p class="scnp-note">📅 Today\'s scenario: <b>' + esc(pScn ? pScn.titleEn : ps) + '</b>' + (pMeta && pt !== track ? ' (' + esc(pMeta.titleEn) + ')' : '') + ' · a new one opens tomorrow — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+      html += '<p class="scnp-note">📅 ' + scnT('Today\'s scenario: ', 'سناریوی امروز: ') + '<b>' + esc(pScn ? pScn.titleEn : ps) + '</b>' + (pMeta && pt !== track ? ' (' + esc(pMeta.titleEn) + ')' : '') + scnT(' · a new one opens tomorrow — ', ' · یه سناریوی جدید فردا باز می‌شه — ') + '<a href="#/vip">👑 VIP: ' + scnT('no locks, unlimited', 'بدون قفل، نامحدود') + '</a></p>';
     } else {
-      html += '<p class="scnp-note">📅 One new scenario a day — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+      html += '<p class="scnp-note">📅 ' + scnT('One new scenario a day', 'روزی یک سناریوی جدید') + ' — <a href="#/vip">👑 VIP: ' + scnT('no locks, unlimited', 'بدون قفل، نامحدود') + '</a></p>';
     }
   }
   const cats = [];
@@ -17774,9 +17779,9 @@ async function renderScenarioHubMerged(v) {
       const pSec = sections.find(function (sec) { return sec.track === pt; });
       const pList = pSec ? pSec.list : (pt && SCN_TRACKS[pt] ? await scnLoad(pt) : []);
       const pScn = pList.find(function (s) { return s.slug === ps; });
-      html += '<p class="scnp-note">📅 Today\'s scenario: <b>' + esc(pScn ? pScn.titleEn : ps) + '</b>' + (pMeta && !inPage ? ' (' + esc(pMeta.titleEn) + ')' : '') + ' · a new one opens tomorrow — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+      html += '<p class="scnp-note">📅 ' + scnT('Today\'s scenario: ', 'سناریوی امروز: ') + '<b>' + esc(pScn ? pScn.titleEn : ps) + '</b>' + (pMeta && !inPage ? ' (' + esc(pMeta.titleEn) + ')' : '') + scnT(' · a new one opens tomorrow — ', ' · یه سناریوی جدید فردا باز می‌شه — ') + '<a href="#/vip">👑 VIP: ' + scnT('no locks, unlimited', 'بدون قفل، نامحدود') + '</a></p>';
     } else {
-      html += '<p class="scnp-note">📅 One new scenario a day — <a href="#/vip">👑 VIP: no locks, unlimited</a></p>';
+      html += '<p class="scnp-note">📅 ' + scnT('One new scenario a day', 'روزی یک سناریوی جدید') + ' — <a href="#/vip">👑 VIP: ' + scnT('no locks, unlimited', 'بدون قفل، نامحدود') + '</a></p>';
     }
   }
   let nodeIdx = 0, ci = 0;
@@ -17846,30 +17851,35 @@ async function renderScenarioPlayer(v, track, slug) {
     let gateHtml = '<a class="scn-back" href="#/' + meta.route + '">‹ ' + esc(meta.titleEn) + '</a>';
     if (gate.kind === 'chain') {
       gateHtml += '<div class="scn-gate"><div class="scn-gate-lock" aria-hidden="true">🔒</div>' +
-        '<h2 class="scn-gate-h">This scenario is locked</h2>' + gateU +
-        '<p class="scn-gate-p">Scenarios unlock one by one. Finish this one first — it\'s your current scenario on the path:</p>' +
+        '<h2 class="scn-gate-h">' + scnT('This scenario is locked', 'این سناریو قفله') + '</h2>' + gateU +
+        '<p class="scn-gate-p">' + scnT('Scenarios unlock one by one. Finish this one first — it\'s your current scenario on the path:', 'سناریوها یکی‌یکی باز می‌شن. اول این یکی رو تموم کن — سناریوی فعلی توی مسیرته:') + '</p>' +
         '<div class="scn-gate-pill"><span class="scn-gate-pic">' + meta.ico + '</span><b>' + esc(gate.cur.titleEn) + '</b></div>' +
-        '<a class="btn scn-gate-btn" href="#/' + meta.route + '/' + esc(gate.cur.slug) + '"><span class="scn-gate-play">▶</span>Go to my current scenario</a>' +
-        gateVip('VIP — no locks') + '</div>';
+        '<a class="btn scn-gate-btn" href="#/' + meta.route + '/' + esc(gate.cur.slug) + '"><span class="scn-gate-play">▶</span>' + scnT('Go to my current scenario', 'رفتن به سناریوی فعلی من') + '</a>' +
+        gateVip(scnT('VIP — no locks', 'VIP — بدون قفل')) + '</div>';
     } else {
       const pick = scnDailyPick() || '';
       const pt = pick.split('/')[0], ps = pick.split('/')[1];
       const pList = pt && SCN_TRACKS[pt] ? await scnLoad(pt) : [];
       const pScn = pList.find(function (s) { return s.slug === ps; });
       const nowD = new Date();
-      const mon = nowD.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+      const mon = scnFa()
+        ? new Intl.DateTimeFormat('fa-IR', { month: 'short' }).format(nowD)
+        : nowD.toLocaleString('en-US', { month: 'short' }).toUpperCase();
+      const dayN = scnFa()
+        ? faNum(new Intl.DateTimeFormat('fa-IR', { day: 'numeric' }).format(nowD))
+        : String(nowD.getDate());
       gateHtml += '<div class="scn-gate"><div class="scn-gate-art"><div class="scn-cal" aria-hidden="true">' +
         '<span class="scn-cal-ring r1"></span><span class="scn-cal-ring r2"></span>' +
-        '<span class="scn-cal-top">' + esc(mon) + '</span><span class="scn-cal-day">' + nowD.getDate() + '</span></div>' +
+        '<span class="scn-cal-top">' + esc(mon) + '</span><span class="scn-cal-day">' + dayN + '</span></div>' +
         '<svg class="scn-gate-spark" viewBox="0 0 44 30" fill="none" aria-hidden="true"><path d="M33 3v11M42 7L34 13M24 5l6 9" stroke="#F68B1F" stroke-width="4.5" stroke-linecap="round"/></svg></div>' +
-        '<h2 class="scn-gate-h">One new scenario a day</h2>' + gateU +
+        '<h2 class="scn-gate-h">' + scnT('One new scenario a day', 'روزی یک سناریوی جدید') + '</h2>' + gateU +
         (pScn
-          ? '<p class="scn-gate-p">You already opened today\'s scenario:</p>' +
+          ? '<p class="scn-gate-p">' + scnT('You already opened today\'s scenario:', 'سناریوی امروزت رو باز کردی:') + '</p>' +
             '<div class="scn-gate-pill"><span class="scn-gate-pic">' + (SCN_TRACKS[pt] ? SCN_TRACKS[pt].ico : '🎭') + '</span><b>' + esc(pScn.titleEn) + '</b></div>' +
-            '<p class="scn-gate-p">A new one opens tomorrow — finished scenarios can be replayed any time.</p>'
-          : '<p class="scn-gate-p">You already opened today\'s scenario. A new one opens tomorrow — finished scenarios can be replayed any time.</p>') +
-        '<a class="btn scn-gate-btn" href="#/' + meta.route + '"><span class="scn-gate-play">▶</span>Back to the path</a>' +
-        gateVip('VIP — unlimited scenarios') + '</div>';
+            '<p class="scn-gate-p">' + scnT('A new one opens tomorrow — finished scenarios can be replayed any time.', 'یه سناریوی جدید فردا باز می‌شه — سناریوهای تموم‌شده رو هر وقت خواستی می‌تونی دوباره بازی کنی.') + '</p>'
+          : '<p class="scn-gate-p">' + scnT('You already opened today\'s scenario. A new one opens tomorrow — finished scenarios can be replayed any time.', 'سناریوی امروزت رو باز کردی. یه سناریوی جدید فردا باز می‌شه — سناریوهای تموم‌شده رو هر وقت خواستی می‌تونی دوباره بازی کنی.') + '</p>') +
+        '<a class="btn scn-gate-btn" href="#/' + meta.route + '"><span class="scn-gate-play">▶</span>' + scnT('Back to the path', 'برگشت به مسیر') + '</a>' +
+        gateVip(scnT('VIP — unlimited scenarios', 'VIP — سناریوی نامحدود')) + '</div>';
     }
     v.innerHTML = gateHtml;
     trackEvent('scenario_gate', { track: track, kind: gate.kind });
@@ -17899,8 +17909,8 @@ async function renderScenarioPlayer(v, track, slug) {
     (myIdx >= 0 ? ' · <span class="scn-prog">' + (myIdx + 1) + ' / ' + list.length + '</span>' : '') + '</p>' +
     (scn.settingFa ? '<p class="scn-setting" dir="rtl" lang="fa">🎬 ' + esc(scn.settingFa) + '</p>' : '') +
     '</div>' +
-    '<div class="scn-playbar"><button class="scn-playall" id="scn-playall">▶ Play all</button>' +
-    '<span class="scn-play-count" id="scn-play-count">' + scn.dialogue.length + ' lines</span></div>' +
+    '<div class="scn-playbar"><button class="scn-playall" id="scn-playall">▶ ' + scnT('Play all', 'پخش همه') + '</button>' +
+    '<span class="scn-play-count" id="scn-play-count">' + (scnFa() ? faNum(scn.dialogue.length) + ' خط' : scn.dialogue.length + ' lines') + '</span></div>' +
     '<div class="scn-dialogue">' + dlgHTML + '</div>';
 
   if (scn.keyPhrases && scn.keyPhrases.length) {
