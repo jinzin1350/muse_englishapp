@@ -188,6 +188,9 @@ p { margin: 0 0 0.75em; }
 .pw-reset .pw-done { text-align: center; line-height: 1.8; padding: .4rem 0; }
 .pw-reset .pw-done-ico { font-size: 2.4rem; }
 .pw-reset .form-error, .pw-reset .form-note { min-height: 1.2em; }
+.pw-reset .vc-code { font-size: 1.5rem; letter-spacing: .5em; text-align: center; font-weight: 700; }
+.pw-reset .vc-resend { border: 0; background: none; padding: 0; font: inherit; color: #F59E0B; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.pw-reset .vc-resend:disabled { opacity: .5; cursor: default; }
 
 .link { color: var(--tomato); cursor: pointer; font-weight: 600; text-decoration: underline; }
 .muted { color: var(--muted); font-size: 0.9rem; }

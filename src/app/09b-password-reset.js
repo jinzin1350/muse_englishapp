@@ -104,3 +104,101 @@ function renderNewPassword(v) {
     }
   });
 }
+
+/* ---------------- sign-up with a 6-digit email code (Claude, 2026-12-07, Alireza) ----------------
+   "Confirm email" had been switched off because the confirmation emails (Gmail SMTP) landed in spam.
+   With Resend sending, Alireza wants new email sign-ups to confirm with a 6-digit code typed in
+   the app (no link to click, so no lost session when the mail app opens another browser).
+   - doSignup (12-onboarding.js): no session back from signUp = confirmation is on -> #/verify.
+   - #/verify: code -> sb.auth.verifyOtp({ email, token, type: 'email' }) -> session -> enterApp()
+     (which applies the stashed level / phone, as for the old link confirmation).
+   - "Send it again": sb.auth.resend({ type: 'signup', email }), 60 s apart.
+   - Sign-in with an unconfirmed email (doLogin) sends a fresh code and opens #/verify.
+   Supabase side (Alireza): custom SMTP = Resend, Email OTP length 6, "Confirm signup" template
+   showing {{ .Token }}, then "Confirm email" on. With "Confirm email" off nothing here runs.
+   Events after sign-in: signup_verified {via: signup|signin}. */
+var VERIFY_KEY = 'muse_verify_email';
+function verifyEmailGet() { try { return state.verifyEmail || sessionStorage.getItem(VERIFY_KEY) || ''; } catch (e) { return state.verifyEmail || ''; } }
+function verifyEmailSet(email, via) {
+  state.verifyEmail = email;
+  state.verifyVia = via || 'signup';
+  try { sessionStorage.setItem(VERIFY_KEY, email); } catch (e) {}
+}
+
+function renderVerify(v) {
+  var email = verifyEmailGet();
+  if (!email) { go('signup'); return; }
+  var note = state.verifyNote || '';
+  state.verifyNote = '';
+  v.innerHTML = authShell(pwWrap(
+    '<h1>' + pwT('کد تأیید رو بنویس', 'Enter your code') + '</h1>' +
+    '<p class="muted">' + pwT('یه کد ۶ رقمی به این ایمیل فرستادیم:', 'We sent a 6-digit code to:') + '<br><b dir="ltr">' + esc(email) + '</b></p>' +
+    (note ? '<p class="pw-alert">' + esc(note) + '</p>' : '') +
+    '<form id="form-verify" novalidate>' +
+      '<div class="field"><label for="vc-code">' + pwT('کد تأیید', 'Code') + '</label>' +
+      '<input id="vc-code" class="vc-code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="10" placeholder="••••••" required></div>' +
+      '<div class="form-note" id="vc-msg" role="status"></div>' +
+      '<button class="btn btn-block" type="submit" id="vc-submit">' + pwT('تأیید و ورود', 'Confirm and continue') + '</button>' +
+    '</form>' +
+    '<p class="pw-small">' + pwT('کد نیومد؟ پوشهٔ Spam رو هم نگاه کن، یا ', 'No code? Check your Spam folder too, or ') +
+      '<button type="button" class="vc-resend" id="vc-resend">' + pwT('دوباره بفرست', 'send it again') + '</button></p>' +
+    '<p class="auth-switch"><a class="link" href="#/signup">' + pwT('ایمیل رو اشتباه نوشتی؟ دوباره ثبت‌نام کن', 'Wrong email? Sign up again') + '</a></p>'));
+  var input = document.getElementById('vc-code');
+  try { input.focus(); } catch (e) {}
+  input.addEventListener('input', function () {
+    var d = input.value.replace(/[^0-9۰-۹٠-٩]/g, '').replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); })
+      .replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    if (d !== input.value) input.value = d;
+  });
+  document.getElementById('form-verify').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var code = input.value.trim();
+    if (code.length < 6) { pwMsg('vc-msg', pwT('کد ۶ رقمی رو کامل بنویس.', 'Enter the full 6-digit code.'), true); return; }
+    if (!sb) { pwMsg('vc-msg', pwT('سرویس ورود باز نشد. اینترنتت رو چک کن.', 'The sign-in service didn’t load. Check your connection.'), true); return; }
+    var btn = document.getElementById('vc-submit');
+    btn.disabled = true;
+    pwMsg('vc-msg', pwT('در حال بررسی…', 'Checking…'));
+    try {
+      var r = await sb.auth.verifyOtp({ email: email, token: code, type: 'email' });
+      if (r.error) throw r.error;
+      if (!r.data || !r.data.session) throw new Error('no session');
+      try { sessionStorage.removeItem(VERIFY_KEY); } catch (err) {}
+      var via = state.verifyVia || 'signup';
+      state.verifyEmail = null;
+      state.justSignedUp = via === 'signup';
+      pwMsg('vc-msg', pwT('✓ ایمیلت تأیید شد. داری وارد می‌شی…', '✓ Email confirmed. Signing you in…'));
+      await enterApp();
+      try { trackEvent('signup_verified', { via: via }); } catch (err) {}
+    } catch (err) {
+      btn.disabled = false;
+      var m = String((err && err.message) || '').toLowerCase();
+      pwMsg('vc-msg', (err && err.status === 429) || m.indexOf('rate') >= 0
+        ? pwT('چند دقیقه صبر کن و دوباره امتحان کن.', 'Please wait a few minutes and try again.')
+        : pwT('این کد درست نیست یا وقتش گذشته. دوباره نگاه کن، یا یه کد تازه بگیر.', 'That code is wrong or expired. Check it again, or get a new one.'), true);
+    }
+  });
+  var rs = document.getElementById('vc-resend');
+  rs.addEventListener('click', async function () {
+    if (rs.disabled) return;
+    rs.disabled = true;
+    try {
+      var r = await sb.auth.resend({ type: 'signup', email: email });
+      if (r.error) throw r.error;
+      pwMsg('vc-msg', pwT('یه کد تازه فرستادیم. فقط آخرین کد کار می‌کنه.', 'A new code is on its way. Only the latest code works.'));
+    } catch (err) {
+      pwMsg('vc-msg', pwT('الان نمی‌شه دوباره فرستاد. یه دقیقه صبر کن و دوباره بزن.', 'Can’t send another one yet. Wait a minute and try again.'), true);
+    }
+    setTimeout(function () { rs.disabled = false; }, 60000);
+  });
+}
+
+/* Sign-in with an email that was never confirmed: send a fresh code and go to #/verify. */
+async function verifyFromSignin(email) {
+  verifyEmailSet(email, 'signin');
+  try {
+    var r = await sb.auth.resend({ type: 'signup', email: email });
+    state.verifyNote = r && r.error ? pwT('ایمیلت هنوز تأیید نشده. اگه کد قبلی رو داری بنویسش، یا یه دقیقه بعد «دوباره بفرست» رو بزن.', 'Your email isn’t confirmed yet. Enter the earlier code, or tap "send it again" in a minute.')
+      : pwT('ایمیلت هنوز تأیید نشده. یه کد تازه برات فرستادیم.', 'Your email isn’t confirmed yet. We sent you a new code.');
+  } catch (e) { state.verifyNote = ''; }
+  go('verify');
+}

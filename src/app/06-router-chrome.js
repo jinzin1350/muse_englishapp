@@ -40,7 +40,7 @@ function shouldEnterAppMode() {
   return false;
 }
 
-const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot'];
+const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
 const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
@@ -218,6 +218,7 @@ function show(view, arg) {
   else if (view === 'signin') renderSignin(v);
   else if (view === 'signup') renderSignup(v);
   else if (view === 'forgot') renderForgot(v);   /* 09b-password-reset.js, Claude */
+  else if (view === 'verify') renderVerify(v);   /* sign-up code, same file */
   else if (view === 'preview') renderPreview(v);
   else if (view === 'waiting') renderWaiting(v);
   else if (view === 'home') renderHome(v);
@@ -272,7 +273,7 @@ function setChrome() {
   /* Phase 2.8: the static landing in index.html replaces #landing-header.
      The landing is shown/hidden by the app-mode class on <html>. */
   var lh = $('#landing-header');
-  if (lh) lh.classList.toggle('hidden', logged || state.view === 'landing' || state.view === 'signin' || state.view === 'signup' || state.view === 'forgot');
+  if (lh) lh.classList.toggle('hidden', logged || state.view === 'landing' || state.view === 'signin' || state.view === 'signup' || state.view === 'forgot' || state.view === 'verify');
   $('#app-header').classList.toggle('hidden', !logged || gating);
   $('#tabbar').classList.toggle('hidden', !logged || gating);
   if (logged) {

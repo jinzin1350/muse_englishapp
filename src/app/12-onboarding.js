@@ -246,6 +246,11 @@ async function doLogin() {
   setAuthBusy('si', true, 'Signing in…');
   try {
     const { error } = await sb.auth.signInWithPassword({ email: email, password: pass });
+    if (error && (error.code === 'email_not_confirmed' || /not confirmed/i.test(error.message || ''))) {
+      setAuthBusy('si', false, 'Sign in');
+      await verifyFromSignin(email);   /* 09b-password-reset.js: fresh code -> #/verify */
+      return;
+    }
     if (error) throw error;
     authNote('si', '✓ Signed in — loading your lessons…');
     await enterApp();
@@ -314,9 +319,9 @@ async function doSignup() {
     // Confirmation required: stash the level, applied on first sign-in.
     try { localStorage.setItem('el_pending_level', JSON.stringify({ email: email, level: chosenLevel, ref: getRefCode() || null })); } catch (e) {}
     stashPendingPhone(phone);
-    state.afterSignup = email;
-    state.showConfirmPopup = email;
-    go('signin');
+    /* 2026-12-07 (Claude): confirmation is a 6-digit code typed in the app (09b-password-reset.js). */
+    verifyEmailSet(email, 'signup');
+    go('verify');
   } catch (e) {
     authError('su', (e && e.message) || 'Sign up failed.');
     setAuthBusy('su', false, 'Create account');

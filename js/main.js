@@ -3353,7 +3353,7 @@ function shouldEnterAppMode() {
   return false;
 }
 
-const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot'];
+const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
 const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
@@ -3531,6 +3531,7 @@ function show(view, arg) {
   else if (view === 'signin') renderSignin(v);
   else if (view === 'signup') renderSignup(v);
   else if (view === 'forgot') renderForgot(v);   /* 09b-password-reset.js, Claude */
+  else if (view === 'verify') renderVerify(v);   /* sign-up code, same file */
   else if (view === 'preview') renderPreview(v);
   else if (view === 'waiting') renderWaiting(v);
   else if (view === 'home') renderHome(v);
@@ -3585,7 +3586,7 @@ function setChrome() {
   /* Phase 2.8: the static landing in index.html replaces #landing-header.
      The landing is shown/hidden by the app-mode class on <html>. */
   var lh = $('#landing-header');
-  if (lh) lh.classList.toggle('hidden', logged || state.view === 'landing' || state.view === 'signin' || state.view === 'signup' || state.view === 'forgot');
+  if (lh) lh.classList.toggle('hidden', logged || state.view === 'landing' || state.view === 'signin' || state.view === 'signup' || state.view === 'forgot' || state.view === 'verify');
   $('#app-header').classList.toggle('hidden', !logged || gating);
   $('#tabbar').classList.toggle('hidden', !logged || gating);
   if (logged) {
@@ -4258,6 +4259,104 @@ function renderNewPassword(v) {
         : pwT('ذخیره نشد. دوباره امتحان کن.', 'That didn’t save. Try again.'), true);
     }
   });
+}
+
+/* ---------------- sign-up with a 6-digit email code (Claude, 2026-12-07, Alireza) ----------------
+   "Confirm email" had been switched off because the confirmation emails (Gmail SMTP) landed in spam.
+   With Resend sending, Alireza wants new email sign-ups to confirm with a 6-digit code typed in
+   the app (no link to click, so no lost session when the mail app opens another browser).
+   - doSignup (12-onboarding.js): no session back from signUp = confirmation is on -> #/verify.
+   - #/verify: code -> sb.auth.verifyOtp({ email, token, type: 'email' }) -> session -> enterApp()
+     (which applies the stashed level / phone, as for the old link confirmation).
+   - "Send it again": sb.auth.resend({ type: 'signup', email }), 60 s apart.
+   - Sign-in with an unconfirmed email (doLogin) sends a fresh code and opens #/verify.
+   Supabase side (Alireza): custom SMTP = Resend, Email OTP length 6, "Confirm signup" template
+   showing {{ .Token }}, then "Confirm email" on. With "Confirm email" off nothing here runs.
+   Events after sign-in: signup_verified {via: signup|signin}. */
+var VERIFY_KEY = 'muse_verify_email';
+function verifyEmailGet() { try { return state.verifyEmail || sessionStorage.getItem(VERIFY_KEY) || ''; } catch (e) { return state.verifyEmail || ''; } }
+function verifyEmailSet(email, via) {
+  state.verifyEmail = email;
+  state.verifyVia = via || 'signup';
+  try { sessionStorage.setItem(VERIFY_KEY, email); } catch (e) {}
+}
+
+function renderVerify(v) {
+  var email = verifyEmailGet();
+  if (!email) { go('signup'); return; }
+  var note = state.verifyNote || '';
+  state.verifyNote = '';
+  v.innerHTML = authShell(pwWrap(
+    '<h1>' + pwT('کد تأیید رو بنویس', 'Enter your code') + '</h1>' +
+    '<p class="muted">' + pwT('یه کد ۶ رقمی به این ایمیل فرستادیم:', 'We sent a 6-digit code to:') + '<br><b dir="ltr">' + esc(email) + '</b></p>' +
+    (note ? '<p class="pw-alert">' + esc(note) + '</p>' : '') +
+    '<form id="form-verify" novalidate>' +
+      '<div class="field"><label for="vc-code">' + pwT('کد تأیید', 'Code') + '</label>' +
+      '<input id="vc-code" class="vc-code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="10" placeholder="••••••" required></div>' +
+      '<div class="form-note" id="vc-msg" role="status"></div>' +
+      '<button class="btn btn-block" type="submit" id="vc-submit">' + pwT('تأیید و ورود', 'Confirm and continue') + '</button>' +
+    '</form>' +
+    '<p class="pw-small">' + pwT('کد نیومد؟ پوشهٔ Spam رو هم نگاه کن، یا ', 'No code? Check your Spam folder too, or ') +
+      '<button type="button" class="vc-resend" id="vc-resend">' + pwT('دوباره بفرست', 'send it again') + '</button></p>' +
+    '<p class="auth-switch"><a class="link" href="#/signup">' + pwT('ایمیل رو اشتباه نوشتی؟ دوباره ثبت‌نام کن', 'Wrong email? Sign up again') + '</a></p>'));
+  var input = document.getElementById('vc-code');
+  try { input.focus(); } catch (e) {}
+  input.addEventListener('input', function () {
+    var d = input.value.replace(/[^0-9۰-۹٠-٩]/g, '').replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); })
+      .replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+    if (d !== input.value) input.value = d;
+  });
+  document.getElementById('form-verify').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var code = input.value.trim();
+    if (code.length < 6) { pwMsg('vc-msg', pwT('کد ۶ رقمی رو کامل بنویس.', 'Enter the full 6-digit code.'), true); return; }
+    if (!sb) { pwMsg('vc-msg', pwT('سرویس ورود باز نشد. اینترنتت رو چک کن.', 'The sign-in service didn’t load. Check your connection.'), true); return; }
+    var btn = document.getElementById('vc-submit');
+    btn.disabled = true;
+    pwMsg('vc-msg', pwT('در حال بررسی…', 'Checking…'));
+    try {
+      var r = await sb.auth.verifyOtp({ email: email, token: code, type: 'email' });
+      if (r.error) throw r.error;
+      if (!r.data || !r.data.session) throw new Error('no session');
+      try { sessionStorage.removeItem(VERIFY_KEY); } catch (err) {}
+      var via = state.verifyVia || 'signup';
+      state.verifyEmail = null;
+      state.justSignedUp = via === 'signup';
+      pwMsg('vc-msg', pwT('✓ ایمیلت تأیید شد. داری وارد می‌شی…', '✓ Email confirmed. Signing you in…'));
+      await enterApp();
+      try { trackEvent('signup_verified', { via: via }); } catch (err) {}
+    } catch (err) {
+      btn.disabled = false;
+      var m = String((err && err.message) || '').toLowerCase();
+      pwMsg('vc-msg', (err && err.status === 429) || m.indexOf('rate') >= 0
+        ? pwT('چند دقیقه صبر کن و دوباره امتحان کن.', 'Please wait a few minutes and try again.')
+        : pwT('این کد درست نیست یا وقتش گذشته. دوباره نگاه کن، یا یه کد تازه بگیر.', 'That code is wrong or expired. Check it again, or get a new one.'), true);
+    }
+  });
+  var rs = document.getElementById('vc-resend');
+  rs.addEventListener('click', async function () {
+    if (rs.disabled) return;
+    rs.disabled = true;
+    try {
+      var r = await sb.auth.resend({ type: 'signup', email: email });
+      if (r.error) throw r.error;
+      pwMsg('vc-msg', pwT('یه کد تازه فرستادیم. فقط آخرین کد کار می‌کنه.', 'A new code is on its way. Only the latest code works.'));
+    } catch (err) {
+      pwMsg('vc-msg', pwT('الان نمی‌شه دوباره فرستاد. یه دقیقه صبر کن و دوباره بزن.', 'Can’t send another one yet. Wait a minute and try again.'), true);
+    }
+    setTimeout(function () { rs.disabled = false; }, 60000);
+  });
+}
+
+/* Sign-in with an email that was never confirmed: send a fresh code and go to #/verify. */
+async function verifyFromSignin(email) {
+  verifyEmailSet(email, 'signin');
+  try {
+    var r = await sb.auth.resend({ type: 'signup', email: email });
+    state.verifyNote = r && r.error ? pwT('ایمیلت هنوز تأیید نشده. اگه کد قبلی رو داری بنویسش، یا یه دقیقه بعد «دوباره بفرست» رو بزن.', 'Your email isn’t confirmed yet. Enter the earlier code, or tap "send it again" in a minute.')
+      : pwT('ایمیلت هنوز تأیید نشده. یه کد تازه برات فرستادیم.', 'Your email isn’t confirmed yet. We sent you a new code.');
+  } catch (e) { state.verifyNote = ''; }
+  go('verify');
 }
 /* ---------------- Become a teacher ---------------- */
 function renderBecomeTeacher(v) {
@@ -5210,6 +5309,11 @@ async function doLogin() {
   setAuthBusy('si', true, 'Signing in…');
   try {
     const { error } = await sb.auth.signInWithPassword({ email: email, password: pass });
+    if (error && (error.code === 'email_not_confirmed' || /not confirmed/i.test(error.message || ''))) {
+      setAuthBusy('si', false, 'Sign in');
+      await verifyFromSignin(email);   /* 09b-password-reset.js: fresh code -> #/verify */
+      return;
+    }
     if (error) throw error;
     authNote('si', '✓ Signed in — loading your lessons…');
     await enterApp();
@@ -5278,9 +5382,9 @@ async function doSignup() {
     // Confirmation required: stash the level, applied on first sign-in.
     try { localStorage.setItem('el_pending_level', JSON.stringify({ email: email, level: chosenLevel, ref: getRefCode() || null })); } catch (e) {}
     stashPendingPhone(phone);
-    state.afterSignup = email;
-    state.showConfirmPopup = email;
-    go('signin');
+    /* 2026-12-07 (Claude): confirmation is a 6-digit code typed in the app (09b-password-reset.js). */
+    verifyEmailSet(email, 'signup');
+    go('verify');
   } catch (e) {
     authError('su', (e && e.message) || 'Sign up failed.');
     setAuthBusy('su', false, 'Create account');
@@ -16085,7 +16189,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612071737';
+var APP_VERSION = '202612071744';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
