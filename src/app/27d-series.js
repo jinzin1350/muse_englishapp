@@ -191,8 +191,32 @@ function renderSeriesFull(v, s, ep) {
     srSectionsHTML(ep);
   srWireQuiz(v, s.id, ep);
   const audio = new Audio(playableSrc(ep.full.audio));
-  audio.preload = 'metadata';
+  /* 'auto', not 'metadata': with 'metadata' the browser only sips the
+     stream at playback pace and any network burst empties the buffer
+     (10-20 s stalls). 'auto' pulls the whole episode up front. */
+  audio.preload = 'auto';
   _srFullAudio = audio;
+  /* Stall watchdog: if the stream sits in 'waiting' for 4 s while it
+     should be playing, reconnect at the live position — a 1-2 s blip
+     instead of a long freeze. Gives up after 6 nudges per stall run. */
+  let srStallT = null, srNudges = 0;
+  audio.addEventListener('waiting', function () {
+    if (srStallT) return;
+    srStallT = setTimeout(function () {
+      srStallT = null;
+      if (!audio.paused && audio.readyState < 3 && srNudges < 6) {
+        srNudges++;
+        const t = audio.currentTime;
+        audio.src = playableSrc(ep.full.audio);
+        try { audio.currentTime = t; } catch (e) {}
+        audio.play().catch(function () {});
+      }
+    }, 4000);
+  });
+  audio.addEventListener('playing', function () {
+    if (srStallT) { clearTimeout(srStallT); srStallT = null; }
+    srNudges = 0;
+  });
   const playBtn = document.getElementById('srf-play');
   const fill = document.getElementById('srf-fill');
   const cur = document.getElementById('srf-cur');
