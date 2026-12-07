@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import grammar_fa as GF
 
 REPO = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
-CSS_HREF = "/fa/assets/blog-fa.css?v=3"
+CSS_HREF = "/fa/assets/blog-fa.css?v=4"
 MARK = '<meta name="muse-lang" content="fa">'
 UNKNOWN = set()
 
@@ -120,7 +120,10 @@ def lesson_json(level, date):
         return {}
 
 # ---------------------------------------------------------------- shared pieces
-NAV_LINKS = [("/fa/", "خانه"), ("/blog/", "درس‌ها"), ("/blog/vocabulary/", "لغت‌ها"), ("/blog/grammar/", "گرامر"), ("/fa/ielts/", "آیلتس")]
+# 2026-12-07 (Alireza): the series / jobs / Canada sections, same short labels as the /fa/ header menu
+# (seo/fa-pages/render.py SECTION_LINKS), so every lesson, vocabulary and grammar page links to them.
+SECTION_LINKS = [("/fa/serial/", "انگلیسی با سریال"), ("/fa/jobs/", "انگلیسی برای کار"), ("/fa/canada-life/", "زندگی در کانادا")]
+NAV_LINKS = [("/fa/", "خانه"), ("/blog/", "درس‌ها"), ("/blog/vocabulary/", "لغت‌ها"), ("/blog/grammar/", "گرامر"), ("/fa/ielts/", "آیلتس")] + SECTION_LINKS
 
 def links_html(active, cls_on='class="on"'):
     return "".join('<a href="%s"%s>%s</a>' % (h, (" " + cls_on) if h == active else "", l) for h, l in NAV_LINKS)
@@ -131,7 +134,7 @@ def lnav(active):
 
 FOOT_LINE = ('<a href="/fa/">خانه</a> · <a href="/blog/">درس‌ها</a> · <a href="/blog/vocabulary/">لغت‌ها</a> · '
              '<a href="/blog/grammar/">گرامر</a> · <a href="/fa/ielts/">آیلتس</a> · <a href="/about/">دربارهٔ ما</a>'
-             '<br>© ۲۰۲۶ <bdi>Muse English</bdi> · <a href="mailto:info@museenglishapp.com"><bdi>info@museenglishapp.com</bdi></a>')
+             '<br>' + " · ".join('<a href="%s">%s</a>' % x for x in SECTION_LINKS) + '<br>© ۲۰۲۶ <bdi>Muse English</bdi> · <a href="mailto:info@museenglishapp.com"><bdi>info@museenglishapp.com</bdi></a>')
 
 def lfoot():
     return '<footer class="lfoot">%s</footer>' % FOOT_LINE
@@ -392,7 +395,7 @@ def do_blog_index(path):
     t = S(t, 'alt="Muse English mascot"', 'alt=""')
     t = re.sub(r'(<img src="/blog/img/level-([a-c][12])\.webp" )alt="[^"]*English lessons"', lambda m: m.group(1) + 'alt="درس‌های انگلیسی سطح %s"' % LV_FA[m.group(2)], t)
     t = S(t, '<img src="/media/landing/icon-flame.webp" alt="">', '<img src="/icons/icon-192.png" alt="">')
-    t = re.sub(r'(<footer class="bfoot"><div class="wrap"><a class="blogo" href=")/("[^>]*>.*?</a>\s*<span>).*?(</span>)',
+    t = re.sub(r'(<footer class="bfoot"><div class="wrap"><a class="blogo" href=")/(?:fa/)?("[^>]*>.*?</a>\s*<span>).*?(</span>)',
                lambda m: m.group(1) + "/fa/" + m.group(2) + FOOT_LINE + m.group(3), t, count=1, flags=re.S)
     return t, t != o
 
@@ -432,12 +435,29 @@ GFOOT = ('<footer class="gfoot"><div class="gfoot-grid">\n'
          '<div class="gfoot-col"><h4>Muse English</h4><ul><li><a href="/fa/">خانه</a></li><li><a href="/about/">دربارهٔ ما</a></li>'
          '<li><a href="mailto:info@museenglishapp.com">تماس با ما</a></li></ul></div>\n'
          '<div class="gfoot-col"><h4>یادگیری</h4><ul><li><a href="/blog/">درس‌های روزانه</a></li><li><a href="/blog/vocabulary/">لغت‌ها</a></li>'
-         '<li><a href="/blog/grammar/">گرامر</a></li><li><a href="/fa/ielts/">آیلتس</a></li></ul></div>\n'
+         '<li><a href="/blog/grammar/">گرامر</a></li><li><a href="/fa/ielts/">آیلتس</a></li>'
+         + "".join('<li><a href="%s">%s</a></li>' % x for x in SECTION_LINKS) + '</ul></div>\n'
          '<div class="gfoot-col"><h4>سطح‌ها</h4><ul>' + LEVEL_LIS + '</ul></div>\n'
          '</div>\n<div class="gfoot-base">© ۲۰۲۶ <bdi>Muse English</bdi> · <a href="mailto:info@museenglishapp.com"><bdi>info@museenglishapp.com</bdi></a></div>\n</footer>')
 
 def gfoot_fa(t):
     return re.sub(r'<footer class="gfoot">.*?</footer>', lambda m: GFOOT, t, count=1, flags=re.S)
+
+def refresh_menus(t, active):
+    """Pages converted on an earlier run are otherwise skipped (MARK): keep just their menu and
+    footer current, so a change to NAV_LINKS / FOOT_LINE / GFOOT reaches every page."""
+    t = re.sub(r'href="/fa/assets/blog-fa\.css\?v=[^"]*"', 'href="%s"' % CSS_HREF, t)
+    t = re.sub(r'(<nav class="gnav-links" aria-label="منوی اصلی">).*?(</nav>)', lambda m: m.group(1) + links_html(active) + m.group(2), t, count=1, flags=re.S)
+    t = re.sub(r'<nav class="lnav">.*?</nav>', lambda m: lnav(active), t, count=1, flags=re.S)
+    t = re.sub(r'(<header class="fa-top">.*?<nav aria-label="منوی اصلی">).*?(</nav>)', lambda m: m.group(1) + links_html(active) + m.group(2), t, count=1, flags=re.S)
+    t = re.sub(r'<footer class="gfoot">.*?</footer>', lambda m: GFOOT, t, count=1, flags=re.S)
+    t = re.sub(r'<footer class="lfoot">.*?</footer>', lambda m: lfoot(), t, count=1, flags=re.S)
+    t = re.sub(r'<footer class="fa-foot">.*?</footer>', lambda m: '<footer class="fa-foot">%s</footer>' % FOOT_LINE, t, count=1, flags=re.S)
+    return t
+
+def converted(t, active):
+    u = refresh_menus(t, active)
+    return u, u != t
 
 # ---------------------------------------------------------------- vocabulary
 # slug: (Persian name, what the topic covers)
@@ -551,7 +571,7 @@ def meaning(word):
 def do_vocab_hub(path):
     t = open(path, encoding="utf-8").read()
     if MARK in t:
-        return t, False
+        return converted(t, "/blog/vocabulary/")
     o = t
     n = len(re.findall(r'<a class="gcard vcard"', t))
     title = "لغات انگلیسی موضوعی با معنی فارسی و عکس | Muse English"
@@ -628,7 +648,7 @@ def do_vocab_hub(path):
 def do_vocab_topic(path, slug):
     t = open(path, encoding="utf-8").read()
     if MARK in t:
-        return t, False
+        return converted(t, "/blog/vocabulary/")
     v = vt(slug)
     if not v:
         return t, False
@@ -857,7 +877,7 @@ def short_fa(s):
 def do_grammar_index(path):
     t = open(path, encoding="utf-8").read()
     if MARK in t:
-        return t, False
+        return converted(t, "/blog/grammar/")
     o = t
     n = len(re.findall(r'<a class="gcard"', t))
     title = "گرامر انگلیسی از A1 تا C2: قاعده، مثال و تمرین | Muse English"
@@ -938,6 +958,7 @@ def do_grammar_page(path, slug):
     T = GF.topics(REPO).get(slug)
     if T:
         t = grammar_phase2(t, slug, T)
+    t = refresh_menus(t, "/blog/grammar/")
     return t, t != o
 
 def grammar_phase2(t, slug, T):
@@ -1066,7 +1087,7 @@ ABOUT_BODY = """<div class="wrap"><div class="lhero"><div class="crumbs"><a href
 def do_about(path):
     t = open(path, encoding="utf-8").read()
     if MARK in t:
-        return t, False
+        return converted(t, "")
     o = t
     title = "دربارهٔ Muse English؛ درس روزانهٔ رایگان انگلیسی از A1 تا C2"
     desc = ("Muse English اپلیکیشن رایگان آموزش زبان انگلیسی است با درس روزانه برای هر شش سطح CEFR: لغت با معنی فارسی، "

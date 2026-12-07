@@ -35,6 +35,29 @@ html[dir="rtl"] .bherom{right:auto;left:0}
   html[dir="rtl"] .leshero .in{padding-left:96px}
 }
 
+/* 2026-12-07: eight menu links (series / jobs / Canada added). A link never breaks inside; where one
+   row can't hold the menu, the links move to a swipeable second row (as on phones), or behind ☰ on /blog/. */
+html[dir="rtl"] .lnav .links a,html[dir="rtl"] .bnav .links a,html[dir="rtl"] .gnav-links a,html[dir="rtl"] .fa-top nav a,
+html[dir="rtl"] .llogo,html[dir="rtl"] .blogo,html[dir="rtl"] .gbrand{white-space:nowrap}
+@media(max-width:1000px){
+  html[dir="rtl"] .lnav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}
+  html[dir="rtl"] .lnav .links{order:3;width:100%;overflow-x:auto;gap:16px;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}
+  html[dir="rtl"] .lnav .links::-webkit-scrollbar{display:none}
+  html[dir="rtl"] .lnav .obtn{width:auto!important;margin:0!important}
+}
+@media(max-width:1080px){
+  html[dir="rtl"] .gnav-in{flex-wrap:wrap;row-gap:4px;padding-top:10px;padding-bottom:8px}
+  html[dir="rtl"] .gnav-links{display:flex;order:3;width:100%;margin:0;overflow-x:auto;gap:18px;white-space:nowrap;scrollbar-width:none;padding-bottom:4px}
+  html[dir="rtl"] .gnav-links::-webkit-scrollbar{display:none}
+  html[dir="rtl"] .gsearch-ico,html[dir="rtl"] .gnav-cta{margin-right:auto}
+  html[dir="rtl"] .gsearch-ico + .gnav-cta{margin-right:0}
+}
+@media(max-width:1040px){
+  html[dir="rtl"] .bnav .links > a:not(.bstart){display:none}
+  html[dir="rtl"] .bnav .links{margin-right:auto;margin-left:10px}
+  html[dir="rtl"] .mobbtn{display:block}
+}
+
 /* level pages: Persian card label, English words underneath */
 .ltheme .lwl{display:block;direction:ltr;text-align:right;font-size:.86em;font-weight:600;opacity:.82;margin-top:2px}
 html[dir="rtl"] .bfoot span{line-height:2}
@@ -71,7 +94,7 @@ html[dir="rtl"] .transcript[dir="ltr"]{text-align:left}
 .fa-top nav a{color:#4a5568;text-decoration:none;font-weight:600;font-size:15px}
 .fa-top nav a.on{color:#E8590C}
 .fa-go{margin-right:auto;background:#FF9600;color:#fff!important;padding:8px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-@media(max-width:700px){.fa-top nav{order:3;width:100%}}
+.fa-top nav{order:3;width:100%}   /* the menu has its own row: eight links don't fit beside the brand and the button */
 h1 .h1en{display:block;font-size:.56em;color:#777;font-weight:600;margin-top:6px;text-align:right}
 .gram-en{text-align:left}
 .gram-en .fa-l{text-align:right}
