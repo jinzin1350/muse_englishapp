@@ -3181,5 +3181,482 @@
   ],
   "family": {},
   "note_fa": "محرمانه."
+ },
+ {
+  "word": "embassy",
+  "phonetic": "ˈembəsi",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "The official building where an ambassador and their staff work in a foreign country.",
+  "meaning_fa": "سفارت",
+  "example_en": "The protesters gathered outside the American embassy.",
+  "photo": "media/vocab/embassy.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/embassy.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She works at the French embassy in Tehran."
+  ],
+  "family": {},
+  "note_fa": "سفارت."
+ },
+ {
+  "word": "Vice President",
+  "phonetic": "vaɪs ˈprezɪdənt",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "The person who is second in command to a president and takes over if the president cannot serve.",
+  "meaning_fa": "معاون رئیس‌جمهور",
+  "example_en": "The Vice President met the prime minister in London.",
+  "photo": "media/vocab/vice-president.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/vice-president.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She may become the next Vice President."
+  ],
+  "family": {},
+  "note_fa": "معاون رئیس‌جمهور."
+ },
+ {
+  "word": "Backchannel diplomacy",
+  "phonetic": "ˈbæktʃænl dɪˈpləʊməsi",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "Secret, unofficial communication between governments, away from public view.",
+  "meaning_fa": "دیپلماسی پشت پرده، مذاکره از کانال‌های غیررسمی و محرمانه",
+  "example_en": "The two countries used backchannel diplomacy to avoid a war.",
+  "photo": "media/vocab/backchannel-diplomacy.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/backchannel-diplomacy.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Backchannel diplomacy often succeeds where public talks fail."
+  ],
+  "family": {},
+  "note_fa": "دیپلماسی پشت پرده، مذاکره از کانال‌های غیررسمی و محرمانه."
+ },
+ {
+  "word": "assassination",
+  "phonetic": "əˌsæsɪˈneɪʃən",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "The murder of an important or famous person, especially for political reasons.",
+  "meaning_fa": "ترور",
+  "example_en": "The assassination of the general raised tensions in the region.",
+  "photo": "media/vocab/assassination.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/assassination.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "They planned the assassination for months."
+  ],
+  "family": {
+   "verb": "assassinate"
+  },
+  "note_fa": "ترور."
+ },
+ {
+  "word": "unprovoked",
+  "phonetic": "ˌʌnprəˈvəʊkt",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "adjective",
+  "meaning_en": "Done without any reason or provocation; not caused by anything the victim did.",
+  "meaning_fa": "بدون تحریک قبلی",
+  "example_en": "It was an unprovoked attack on a British warship.",
+  "photo": "media/vocab/unprovoked.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/unprovoked.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The violence was completely unprovoked."
+  ],
+  "family": {},
+  "note_fa": "بدون تحریک قبلی."
+ },
+ {
+  "word": "operative",
+  "phonetic": "ˈɒpərətɪv",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "A person who works secretly for a government or organization, especially a spy.",
+  "meaning_fa": "مأمور اطلاعاتی",
+  "example_en": "An intelligence operative passed the message to the embassy.",
+  "photo": "media/vocab/operative.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/operative.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The operative worked under a false name."
+  ],
+  "family": {},
+  "note_fa": "مأمور اطلاعاتی."
+ },
+ {
+  "word": "confidential",
+  "phonetic": "ˌkɒnfɪˈdenʃl",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics",
+   "work-business"
+  ],
+  "pos": "adjective",
+  "meaning_en": "Secret; intended to be kept private and not shared.",
+  "meaning_fa": "محرمانه",
+  "example_en": "The message was highly confidential.",
+  "photo": "media/vocab/confidential.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/confidential.mp3",
+  "synonyms": [
+   "secret",
+   "classified"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "Please keep this information confidential."
+  ],
+  "family": {},
+  "note_fa": "محرمانه."
+ },
+ {
+  "word": "meddle",
+  "phonetic": "ˈmedl",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "verb",
+  "meaning_en": "To interfere in something that is not your business or responsibility.",
+  "meaning_fa": "دخالت کردن",
+  "example_en": "Britain warned other countries not to meddle in the crisis.",
+  "photo": "media/vocab/meddle.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/meddle.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Don't meddle in their private affairs."
+  ],
+  "family": {},
+  "note_fa": "دخالت کردن."
+ },
+ {
+  "word": "debrief",
+  "phonetic": "ˌdiːˈbriːf",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "verb",
+  "meaning_en": "To question someone in detail about a mission or task they have just completed.",
+  "meaning_fa": "گرفتن گزارش پس از مأموریت",
+  "example_en": "The CIA debriefed Hal when he returned.",
+  "photo": "media/vocab/debrief.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/debrief.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Officers debriefed the pilot after the mission."
+  ],
+  "family": {},
+  "note_fa": "گرفتن گزارش پس از مأموریت."
+ },
+ {
+  "word": "endorsement",
+  "phonetic": "ɪnˈdɔːsmənt",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "Official approval or support for someone or something.",
+  "meaning_fa": "تأیید و حمایت رسمی",
+  "example_en": "The president's endorsement changed the race.",
+  "photo": "media/vocab/endorsement.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/endorsement.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She received the party's endorsement."
+  ],
+  "family": {
+   "verb": "endorse"
+  },
+  "note_fa": "تأیید و حمایت رسمی."
+ },
+ {
+  "word": "influence",
+  "phonetic": "ˈɪnfluəns",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "The power to affect how someone thinks or how events develop.",
+  "meaning_fa": "نفوذ، تأثیر",
+  "example_en": "Hal had a strong influence on the president's decision.",
+  "photo": "media/vocab/influence.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/influence.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She used her influence to prevent the deployment."
+  ],
+  "family": {
+   "verb": "influence"
+  },
+  "note_fa": "نفوذ، تأثیر."
+ },
+ {
+  "word": "isolationist",
+  "phonetic": "ˌaɪsəˈleɪʃənɪst",
+  "levels": [
+   "c1",
+   "c2"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "adjective",
+  "meaning_en": "Supporting a policy of staying apart from other countries' political affairs.",
+  "meaning_fa": "طرفدار انزواگرایی سیاسی",
+  "example_en": "His isolationist views worried America's allies.",
+  "photo": "media/vocab/isolationist.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/isolationist.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The senator took an isolationist position."
+  ],
+  "family": {},
+  "note_fa": "طرفدار انزواگرایی سیاسی."
+ },
+ {
+  "word": "legislator",
+  "phonetic": "ˈledʒɪsleɪtə",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "A member of a group that makes laws; a lawmaker.",
+  "meaning_fa": "قانون‌گذار",
+  "example_en": "Legislators debated the scandal in parliament.",
+  "photo": "media/vocab/legislator.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/legislator.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The legislator voted against the bill."
+  ],
+  "family": {},
+  "note_fa": "قانون‌گذار."
+ },
+ {
+  "word": "perception",
+  "phonetic": "pəˈsepʃən",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "The way people think about or understand something.",
+  "meaning_fa": "برداشت، طرز تلقی",
+  "example_en": "The visit created a perception of American support.",
+  "photo": "media/vocab/perception.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/perception.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Public perception of the crisis was changing."
+  ],
+  "family": {},
+  "note_fa": "برداشت، طرز تلقی."
+ },
+ {
+  "word": "mediator",
+  "phonetic": "ˈmiːdieɪtə",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "A person who tries to help two sides reach an agreement.",
+  "meaning_fa": "میانجی",
+  "example_en": "A mediator helped the two countries talk in secret.",
+  "photo": "media/vocab/mediator.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/mediator.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The mediator listened to both sides."
+  ],
+  "family": {
+   "verb": "mediate"
+  },
+  "note_fa": "میانجی."
+ },
+ {
+  "word": "impending",
+  "phonetic": "ɪmˈpendɪŋ",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "adjective",
+  "meaning_en": "About to happen very soon, usually something bad.",
+  "meaning_fa": "قریب‌الوقوع",
+  "example_en": "They feared an impending war with Iran.",
+  "photo": "media/vocab/impending.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/impending.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "News of the impending attack spread quickly."
+  ],
+  "family": {},
+  "note_fa": "قریب‌الوقوع."
+ },
+ {
+  "word": "manipulate",
+  "phonetic": "məˈnɪpjuleɪt",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "verb",
+  "meaning_en": "To control or influence someone or something in a clever or dishonest way.",
+  "meaning_fa": "کنترل و بازی دادن دیگران",
+  "example_en": "The prime minister tried to manipulate the president.",
+  "photo": "media/vocab/manipulate.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/manipulate.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "He manipulated the media with misleading information."
+  ],
+  "family": {},
+  "note_fa": "کنترل و بازی دادن دیگران."
+ },
+ {
+  "word": "deployment",
+  "phonetic": "dɪˈplɔɪmənt",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "noun",
+  "meaning_en": "The movement of soldiers or ships to a place where they are needed for action.",
+  "meaning_fa": "اعزام، استقرار",
+  "example_en": "Kate prevented the deployment of American warships.",
+  "photo": "media/vocab/deployment.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/deployment.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The deployment to the Gulf took two weeks."
+  ],
+  "family": {
+   "verb": "deploy"
+  },
+  "note_fa": "اعزام، استقرار."
+ },
+ {
+  "word": "avert",
+  "phonetic": "əˈvɜːt",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "verb",
+  "meaning_en": "To prevent something bad from happening.",
+  "meaning_fa": "جلوگیری کردن",
+  "example_en": "Her quick action averted a diplomatic crisis.",
+  "photo": "media/vocab/avert.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/avert.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "They acted fast to avert a war."
+  ],
+  "family": {},
+  "note_fa": "جلوگیری کردن."
+ },
+ {
+  "word": "Walk back",
+  "phonetic": "wɔːk bæk",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "politics"
+  ],
+  "pos": "phrasal verb",
+  "meaning_en": "To withdraw or soften something you said before.",
+  "meaning_fa": "از موضع یا حرف قبلی عقب‌نشینی کردن",
+  "example_en": "He had to walk back his previous statement.",
+  "photo": "media/vocab/walk-back.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/walk-back.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The minister walked back her comments the next day."
+  ],
+  "family": {},
+  "note_fa": "از موضع یا حرف قبلی عقب‌نشینی کردن."
  }
 ]

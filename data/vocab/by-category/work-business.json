@@ -11578,5 +11578,218 @@
   "word": "business opportunities",
   "photo": "",
   "audio": ""
+ },
+ {
+  "word": "confidential",
+  "phonetic": "ˌkɒnfɪˈdenʃl",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "politics",
+   "work-business"
+  ],
+  "pos": "adjective",
+  "meaning_en": "Secret; intended to be kept private and not shared.",
+  "meaning_fa": "محرمانه",
+  "example_en": "The message was highly confidential.",
+  "photo": "media/vocab/confidential.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/confidential.mp3",
+  "synonyms": [
+   "secret",
+   "classified"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "Please keep this information confidential."
+  ],
+  "family": {},
+  "note_fa": "محرمانه."
+ },
+ {
+  "word": "impromptu",
+  "phonetic": "ɪmˈprɒmptjuː",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "adjective",
+  "meaning_en": "Done without any previous planning or preparation.",
+  "meaning_fa": "بدون برنامه قبلی",
+  "example_en": "The president made an impromptu visit to London.",
+  "photo": "media/vocab/impromptu.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/impromptu.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She gave an impromptu speech at the ceremony."
+  ],
+  "family": {},
+  "note_fa": "بدون برنامه قبلی."
+ },
+ {
+  "word": "verify",
+  "phonetic": "ˈverɪfaɪ",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "verb",
+  "meaning_en": "To check that something is true or correct.",
+  "meaning_fa": "صحت‌سنجی کردن",
+  "example_en": "They tried to verify the information before acting.",
+  "photo": "media/vocab/verify.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/verify.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Please verify your email address."
+  ],
+  "family": {},
+  "note_fa": "صحت‌سنجی کردن."
+ },
+ {
+  "word": "overstep",
+  "phonetic": "ˌəʊvəˈstep",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "verb",
+  "meaning_en": "To go beyond what is allowed or acceptable, especially your authority.",
+  "meaning_fa": "از حدود اختیارات خود فراتر رفتن",
+  "example_en": "I think you're overstepping your authority.",
+  "photo": "media/vocab/overstep.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/overstep.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The ambassador overstepped his role."
+  ],
+  "family": {},
+  "note_fa": "از حدود اختیارات خود فراتر رفتن."
+ },
+ {
+  "word": "Be groomed for",
+  "phonetic": "bi ɡruːmd fə",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "phrase",
+  "meaning_en": "To be prepared over time for an important position.",
+  "meaning_fa": "برای تصدی یک سمت آماده شدن",
+  "example_en": "She is being groomed for the position of vice president.",
+  "photo": "media/vocab/be-groomed-for.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/be-groomed-for.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "He was groomed for leadership from a young age."
+  ],
+  "family": {},
+  "note_fa": "برای تصدی یک سمت آماده شدن."
+ },
+ {
+  "word": "shortlist",
+  "phonetic": "ˈʃɔːtlɪst",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "noun",
+  "meaning_en": "A list of the final candidates chosen from a larger group.",
+  "meaning_fa": "فهرست نامزدهای نهایی",
+  "example_en": "Kate was on the shortlist for vice president.",
+  "photo": "media/vocab/shortlist.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/shortlist.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Only three names were on the shortlist."
+  ],
+  "family": {},
+  "note_fa": "فهرست نامزدهای نهایی."
+ },
+ {
+  "word": "reprimand",
+  "phonetic": "ˈreprɪmɑːnd",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "verb",
+  "meaning_en": "To tell someone officially that they have done something wrong.",
+  "meaning_fa": "توبیخ کردن",
+  "example_en": "The officer was reprimanded for sharing the file.",
+  "photo": "media/vocab/reprimand.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/reprimand.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She reprimanded him in front of the team."
+  ],
+  "family": {},
+  "note_fa": "توبیخ کردن."
+ },
+ {
+  "word": "Hinge on",
+  "phonetic": "hɪndʒ ɒn",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "phrasal verb",
+  "meaning_en": "To depend entirely on something.",
+  "meaning_fa": "به چیزی بستگی داشتن",
+  "example_en": "The success of this project hinges on your decision.",
+  "photo": "media/vocab/hinge-on.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/hinge-on.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Everything hinges on the president's answer."
+  ],
+  "family": {},
+  "note_fa": "به چیزی بستگی داشتن."
+ },
+ {
+  "word": "Move the needle",
+  "phonetic": "muːv ðə ˈniːdl",
+  "levels": [
+   "b2",
+   "c1"
+  ],
+  "categories": [
+   "work-business"
+  ],
+  "pos": "phrase",
+  "meaning_en": "To make a noticeable difference or real progress.",
+  "meaning_fa": "تغییر محسوس ایجاد کردن",
+  "example_en": "This solution won't move the needle.",
+  "photo": "media/vocab/move-the-needle.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/move-the-needle.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Small changes can move the needle over time."
+  ],
+  "family": {},
+  "note_fa": "تغییر محسوس ایجاد کردن."
  }
 ]

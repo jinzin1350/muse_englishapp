@@ -4835,5 +4835,172 @@
   "word": "criminal prosecution",
   "photo": "",
   "audio": ""
+ },
+ {
+  "word": "kidnapping",
+  "phonetic": "ˈkɪdnæpɪŋ",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "noun",
+  "meaning_en": "The crime of taking someone away by force and keeping them prisoner.",
+  "meaning_fa": "آدم‌ربایی",
+  "example_en": "The kidnapping of the diplomat shocked the country.",
+  "photo": "media/vocab/kidnapping.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/kidnapping.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "He was arrested for kidnapping."
+  ],
+  "family": {
+   "verb": "kidnap"
+  },
+  "note_fa": "آدم‌ربایی."
+ },
+ {
+  "word": "hostage",
+  "phonetic": "ˈhɒstɪdʒ",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "noun",
+  "meaning_en": "A person who is captured and kept prisoner until certain demands are met.",
+  "meaning_fa": "گروگان",
+  "example_en": "The gunmen took two diplomats hostage.",
+  "photo": "media/vocab/hostage.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/hostage.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The hostages were released after long negotiations."
+  ],
+  "family": {},
+  "note_fa": "گروگان."
+ },
+ {
+  "word": "corroborate",
+  "phonetic": "kəˈrɒbəreɪt",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "verb",
+  "meaning_en": "To provide evidence or information that supports a claim or story.",
+  "meaning_fa": "تأیید با شواهد دیگر",
+  "example_en": "The CIA could not corroborate his story.",
+  "photo": "media/vocab/corroborate.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/corroborate.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Two witnesses corroborated her account."
+  ],
+  "family": {},
+  "note_fa": "تأیید با شواهد دیگر."
+ },
+ {
+  "word": "offense",
+  "phonetic": "əˈfens",
+  "levels": [
+   "b2"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "noun",
+  "meaning_en": "An illegal act; a crime.",
+  "meaning_fa": "جرم یا تخلف",
+  "example_en": "Kidnapping is a serious offense.",
+  "photo": "media/vocab/offense.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/offense.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "It was his first offense."
+  ],
+  "family": {},
+  "note_fa": "جرم یا تخلف."
+ },
+ {
+  "word": "Person of interest",
+  "phonetic": "ˈpɜːsn əv ˈɪntrəst",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "noun",
+  "meaning_en": "Someone the police or security services want to question about a crime, though they are not officially a suspect.",
+  "meaning_fa": "فرد مورد توجه تحقیقات امنیتی یا پلیسی",
+  "example_en": "He became a person of interest in the investigation.",
+  "photo": "media/vocab/person-of-interest.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/person-of-interest.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "Police named him a person of interest."
+  ],
+  "family": {},
+  "note_fa": "فرد مورد توجه تحقیقات امنیتی یا پلیسی."
+ },
+ {
+  "word": "culprit",
+  "phonetic": "ˈkʌlprɪt",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "noun",
+  "meaning_en": "The person who is responsible for a crime or a problem.",
+  "meaning_fa": "مقصر",
+  "example_en": "No one knew who the real culprit was.",
+  "photo": "media/vocab/culprit.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/culprit.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "The culprit left no evidence behind."
+  ],
+  "family": {},
+  "note_fa": "مقصر."
+ },
+ {
+  "word": "abduction",
+  "phonetic": "əbˈdʌkʃən",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "crime"
+  ],
+  "pos": "noun",
+  "meaning_en": "The act of taking someone away by force; kidnapping.",
+  "meaning_fa": "آدم‌ربایی",
+  "example_en": "The abduction was arranged through a backchannel.",
+  "photo": "media/vocab/abduction.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/abduction.mp3",
+  "synonyms": [
+   "kidnapping"
+  ],
+  "antonyms": [],
+  "examples_extra": [
+   "Police are investigating the abduction."
+  ],
+  "family": {
+   "verb": "abduct"
+  },
+  "note_fa": "آدم‌ربایی."
  }
 ]

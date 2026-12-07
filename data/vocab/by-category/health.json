@@ -6601,5 +6601,28 @@
   "word": "deficiency",
   "photo": "https://pub-5aaa53ee00ca494d8f187772bc99ec9d.r2.dev/deficiency.jpg",
   "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/deficiency.mp3"
+ },
+ {
+  "word": "sedative",
+  "phonetic": "ˈsedətɪv",
+  "levels": [
+   "c1"
+  ],
+  "categories": [
+   "health"
+  ],
+  "pos": "noun",
+  "meaning_en": "A drug that makes someone calm or helps them sleep.",
+  "meaning_fa": "داروی آرام‌بخش",
+  "example_en": "The doctor gave him a mild sedative.",
+  "photo": "media/vocab/sedative.jpg",
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/sedative.mp3",
+  "synonyms": [],
+  "antonyms": [],
+  "examples_extra": [
+   "She was given a sedative before the operation."
+  ],
+  "family": {},
+  "note_fa": "داروی آرام‌بخش."
  }
 ]
