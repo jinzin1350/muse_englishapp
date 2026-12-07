@@ -588,5 +588,6 @@ function scenarioCardsHTML() {
     scnCardHTML('hair') +
     scnCardHTML('makeup') +
     scnCardHTML('cashier') +
-    scnCardHTML('restaurant');
+    scnCardHTML('restaurant') +
+    seriesCardHTML();
 }
