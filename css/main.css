@@ -2964,6 +2964,16 @@ body #askm-fab{bottom:calc(118px + env(safe-area-inset-bottom))}
 .sr-ava.a-monica{background:#A61E4D}.sr-ava.a-rachel{background:#F08C00}.sr-ava.a-phoebe{background:#9775FA}
 .sr-ava.a-ross{background:#1971C2}.sr-ava.a-chandler{background:#0CA678}.sr-ava.a-joey{background:#E67700}
 .sr-gap{height:1.4rem}
+/* Full-episode player (Friends S1E1, 2026-12-06) */
+.srf-player{position:sticky;top:60px;z-index:6;display:flex;align-items:center;gap:.8rem;background:#1B2A4A;border-radius:18px;padding:.7rem .9rem;margin:.6rem 0 .8rem;box-shadow:0 8px 20px rgba(27,42,74,.28)}
+.srf-play{flex:none;width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(135deg,#F68B1F,#E8590C);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 12px rgba(232,89,12,.45)}
+.srf-mid{flex:1;min-width:0}
+.srf-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden}
+.srf-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#F68B1F,#FFB25E);border-radius:99px}
+.srf-times{display:flex;justify-content:space-between;color:#D8C9AE;font-size:.78rem;margin-top:.35rem;font-variant-numeric:tabular-nums}
+.srf-line{cursor:pointer}
+.srf-line.on{border-color:#F68B1F;background:#FFF3E2}
+.srf-ts{flex:none;font-size:.74rem;font-weight:700;color:#B08954;background:#FFF6EC;border-radius:8px;padding:.18rem .45rem;font-variant-numeric:tabular-nums;margin-top:.1rem}
 .sr-line-txt{flex:1;display:flex;flex-direction:column;gap:.12rem;min-width:0}
 .sr-who{font-size:.74rem;font-weight:800;color:#B08954;letter-spacing:.04em;text-transform:uppercase}
 .sr-en{font-size:1rem;line-height:1.45;color:#1B2A4A}

@@ -15976,7 +15976,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612070352';
+var APP_VERSION = '202612070413';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18116,7 +18116,7 @@ function seriesBlockHTML(s, done) {
     const key = s.id + '/' + ep.slug;
     return '<a class="sr-ep" href="#/series/' + s.id + '-' + ep.slug + '">' +
       '<span class="sr-ep-n">' + ep.n + '</span>' +
-      '<span class="sr-ep-txt"><b dir="rtl" lang="fa">' + esc(ep.titleFa) + '</b><i>' + esc(ep.titleEn) + ' · ' + esc(ep.level) + ' · ' + ep.lines.length + ' ' + scnT('lines', 'خط') + '</i></span>' +
+      '<span class="sr-ep-txt"><b dir="rtl" lang="fa">' + esc(ep.titleFa) + '</b><i>' + esc(ep.titleEn) + ' · ' + esc(ep.level) + ' · ' + (ep.full ? '⏱ ' + srFmtT(ep.full.dur) : ep.lines.length + ' ' + scnT('lines', 'خط')) + '</i></span>' +
       (done[key] ? '<span class="sr-ep-done">✓</span>' : '<span class="sr-ep-go">›</span>') + '</a>';
   }).join('');
   return '<div class="sr-hero"><img src="' + esc(s.art) + '" alt="">' +
@@ -18137,12 +18137,139 @@ function renderSeriesHub(v) {
     trackEvent('series_hub', {});
   }).catch(function () { v.innerHTML = '<div class="empty">Not found.</div>'; });
 }
+function srSectionsHTML(ep) {
+  const vocab = ep.vocab.map(function (w) {
+    return '<div class="sr-vocab"><b>' + esc(w.en) + '</b><span dir="rtl" lang="fa">' + esc(w.fa) + '</span><i>' + esc(w.ex) + '</i></div>';
+  }).join('');
+  const idioms = ep.idioms.map(function (d) {
+    return '<div class="sr-idiom"><b>' + esc(d.en) + '</b><span class="sr-idiom-fa" dir="rtl" lang="fa">' + esc(d.fa) + '</span>' +
+      '<p dir="rtl" lang="fa">' + esc(d.note) + '</p><i>' + esc(d.ex) + '</i></div>';
+  }).join('');
+  const quiz = ep.quiz.map(function (q, qi) {
+    return '<div class="sr-q" data-q="' + qi + '"><p class="sr-q-t" dir="rtl" lang="fa">' + esc(q.q) + '</p>' +
+      q.options.map(function (o, oi) {
+        return '<button class="sr-opt" data-q="' + qi + '" data-o="' + oi + '" dir="rtl" lang="fa">' + esc(o) + '</button>';
+      }).join('') + '</div>';
+  }).join('');
+  return '<div class="section-title"><h2 dir="rtl" lang="fa">📚 کلمات این قسمت</h2></div><div class="sr-vocabs">' + vocab + '</div>' +
+    '<div class="section-title"><h2 dir="rtl" lang="fa">🗣️ اصطلاح‌های این قسمت</h2></div><div class="sr-idioms">' + idioms + '</div>' +
+    '<div class="section-title"><h2 dir="rtl" lang="fa">❓ کوییز قسمت</h2></div><div class="sr-quiz">' + quiz + '</div>' +
+    '<div class="sr-result" id="sr-result" hidden></div>';
+}
+function srWireQuiz(v, sid, ep) {
+  const answered = {};
+  const doneKey = sid + '/' + ep.slug;
+  v.querySelectorAll('.sr-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const qi = +btn.dataset.q, oi = +btn.dataset.o;
+      if (answered[qi] !== undefined) return;
+      answered[qi] = oi;
+      const q = ep.quiz[qi];
+      v.querySelectorAll('.sr-opt[data-q="' + qi + '"]').forEach(function (b) {
+        const bo = +b.dataset.o;
+        if (bo === q.answer) b.classList.add('ok');
+        else if (bo === oi) b.classList.add('bad');
+        b.disabled = true;
+      });
+      if (Object.keys(answered).length === ep.quiz.length) {
+        const score = ep.quiz.filter(function (qq, i2) { return answered[i2] === qq.answer; }).length;
+        const res = document.getElementById('sr-result');
+        if (res) {
+          res.hidden = false;
+          res.innerHTML = '<b dir="rtl" lang="fa">نتیجه: ' + faNum(score) + ' از ' + faNum(ep.quiz.length) + '</b>' +
+            (score === ep.quiz.length ? '<span dir="rtl" lang="fa">آفرین! این قسمت رو کامل یاد گرفتی 🎉</span>' : '<span dir="rtl" lang="fa">می‌تونی دوباره به قسمت گوش بدی و برگردی 🎧</span>');
+        }
+        if (!seriesDoneMap()[doneKey]) {
+          seriesMarkDone(doneKey);
+          try { awardPoints('series_ep', 10, doneKey); } catch (e) {}
+        }
+        trackEvent('series_ep_done', { series: sid, ep: ep.slug, score: score });
+      }
+    });
+  });
+}
+var _srFullAudio = null;
+function srStopFull() {
+  try { if (_srFullAudio) { _srFullAudio.pause(); _srFullAudio = null; } } catch (e) {}
+}
+function srFmtT(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+/* Full-episode mode: ONE real audio file + timed transcript (tap a line to
+   seek; the current line highlights and follows along while playing). */
+function renderSeriesFull(v, s, ep) {
+  srStop(); srStopFull();
+  v.innerHTML = '<a class="scn-back" href="#/series">‹ ' + esc(s.titleEn) + '</a>' +
+    '<h1 class="scn-h1">🎬 <span dir="rtl" lang="fa">' + esc(ep.titleFa) + '</span></h1>' +
+    '<p class="scn-sub">' + esc(s.titleEn) + ' · ' + esc(ep.titleEn) + ' · ' + esc(ep.level) + '</p>' +
+    '<p class="sr-sit" dir="rtl" lang="fa">' + esc(ep.situationFa) + '</p>' +
+    '<div class="srf-player"><button class="srf-play" id="srf-play" aria-label="Play">▶</button>' +
+    '<div class="srf-mid"><div class="srf-bar" id="srf-bar"><span class="srf-fill" id="srf-fill"></span></div>' +
+    '<div class="srf-times"><span id="srf-cur">0:00</span><span id="srf-dur">' + srFmtT(ep.full.dur) + '</span></div></div></div>' +
+    '<div class="sr-lines" id="srf-lines"><div class="empty">Loading…</div></div>' +
+    srSectionsHTML(ep);
+  srWireQuiz(v, s.id, ep);
+  const audio = new Audio(playableSrc(ep.full.audio));
+  audio.preload = 'metadata';
+  _srFullAudio = audio;
+  const playBtn = document.getElementById('srf-play');
+  const fill = document.getElementById('srf-fill');
+  const cur = document.getElementById('srf-cur');
+  const bar = document.getElementById('srf-bar');
+  playBtn.addEventListener('click', function () {
+    if (audio.paused) audio.play().catch(function () {}); else audio.pause();
+  });
+  audio.addEventListener('play', function () { playBtn.textContent = '⏸'; });
+  audio.addEventListener('pause', function () { playBtn.textContent = '▶'; });
+  bar.addEventListener('click', function (e) {
+    const r = bar.getBoundingClientRect();
+    if (r.width && audio.duration) audio.currentTime = audio.duration * ((e.clientX - r.left) / r.width);
+  });
+  fetch(ep.full.transcript, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (lines) {
+    const box = document.getElementById('srf-lines');
+    if (!box) return;
+    box.innerHTML = lines.map(function (ln, i) {
+      return '<div class="sr-line srf-line" data-i="' + i + '" data-t="' + ln.t + '"><span class="srf-ts">' + srFmtT(ln.t) + '</span>' +
+        '<span class="sr-line-txt"><span class="sr-en">' + esc(ln.en) + '</span>' +
+        '<span class="sr-fa" dir="rtl" lang="fa">' + esc(ln.fa || '') + '</span></span></div>';
+    }).join('');
+    const rows = box.querySelectorAll('.srf-line');
+    rows.forEach(function (row) {
+      row.addEventListener('click', function () {
+        audio.currentTime = +row.dataset.t;
+        audio.play().catch(function () {});
+      });
+    });
+    let curIdx = -1;
+    audio.addEventListener('timeupdate', function () {
+      const t = audio.currentTime;
+      if (cur) cur.textContent = srFmtT(t);
+      if (fill && audio.duration) fill.style.width = (100 * t / audio.duration) + '%';
+      let idx = -1;
+      for (let i = 0; i < lines.length; i++) { if (lines[i].t <= t + 0.05) idx = i; else break; }
+      if (idx !== curIdx && idx >= 0) {
+        if (curIdx >= 0 && rows[curIdx]) rows[curIdx].classList.remove('on');
+        curIdx = idx;
+        if (rows[curIdx]) {
+          rows[curIdx].classList.add('on');
+          rows[curIdx].scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }
+    });
+  }).catch(function () {
+    const box = document.getElementById('srf-lines');
+    if (box) box.innerHTML = '<div class="empty">Not found.</div>';
+  });
+  trackEvent('series_full_open', { series: s.id, ep: ep.slug });
+}
 function renderSeriesEpisode(v, sid, slug) {
   v.innerHTML = '<div class="empty">Loading…</div>';
   seriesLoad(sid).then(function (s) {
     if (!document.body.contains(v)) return;
     const ep = s.episodes.find(function (e) { return e.slug === slug; });
     if (!ep) { v.innerHTML = '<div class="empty">Not found.</div>'; return; }
+    if (ep.full) { renderSeriesFull(v, s, ep); return; }
     srStop();
     const lines = ep.lines.map(function (line, i) {
       const c = s.characters[line.who] || {};
