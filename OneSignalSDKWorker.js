@@ -39,18 +39,40 @@ self.addEventListener('activate', function (e) {
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) { return k !== CACHE; })
         .map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(dropSeriesCopies).then(function () { return self.clients.claim(); })
   );
 });
+
+/* Episodes an older version of this worker may have stored: they belong to the
+   page's own copy now, not to the offline cache. */
+function dropSeriesCopies() {
+  return caches.open(CACHE).then(function (c) {
+    return c.keys().then(function (reqs) {
+      return Promise.all(reqs.filter(function (r) {
+        return new URL(r.url).pathname.indexOf('/media/series/') === 0;
+      }).map(function (r) { return c.delete(r); }));
+    });
+  }).catch(function () {});
+}
 
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return; // leave CDN / Supabase / OneSignal alone
+  /* 2026-12-07: full TV episodes (~11 MB, ~25 min) go straight to the network.
+     Piping a long audio stream through this worker (clone + cache copy) ties
+     playback to the worker's lifetime: when the browser stops the idle worker,
+     the stream hangs until the player gives up and reconnects (10-20 s
+     silences in Friends episodes). The page keeps its own copy of the file. */
+  if (url.pathname.indexOf('/media/series/') === 0) return;
   e.respondWith(
     fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      /* Only whole responses are cacheable: a 206 (audio range) makes
+         cache.put throw and leaves the copy stream hanging in memory. */
+      if (res.status === 200) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { return c.put(e.request, copy); }).catch(function () {});
+      }
       return res;
     }).catch(function () {
       return caches.match(e.request).then(function (hit) {

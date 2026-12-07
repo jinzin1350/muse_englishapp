@@ -16,7 +16,10 @@ var FA_OFF_VIEWS = ['admin', 'admin-teacher', 'teacher', 'planner', 'certificate
 var FA_SKIP = ['#landing', '.pv', 'script', 'style', 'textarea', 'code', 'body [dir="ltr"]', 'body [lang="en"]', '[data-no-fa]',
   '.word-title', '.word-meaning', '.word-example', '.word-pron', '.transcript-panel', '.rule-card', '.example-card',
   'details.practice', '.gt3-sec:not(.gt3-fa)', '.gt-q', '.gt-opt', '.gt-opts', '.gt-sheet-explain:not([lang="fa"])',
-  '[data-fa-skip]'].join(',');
+  '[data-fa-skip]',
+  /* 2026-12-07 (Muse's catch): the daily word quiz's English chips and options
+     (assist tokens, duo options, legacy options) are learning content too. */
+  '.duo-tok', '.duo-opt', '.opt2'].join(',');
 var _faOn = false, _faObs = null, _faThemes = false, _faLog = [];
 /* Undo log, so the English UI comes back when Persian turns off (e.g. a B2 learner signs in). */
 function faRestore() {

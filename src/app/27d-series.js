@@ -171,6 +171,58 @@ function srWireQuiz(v, sid, ep) {
 var _srFullAudio = null;
 function srStopFull() {
   try { if (_srFullAudio) { _srFullAudio.pause(); _srFullAudio = null; } } catch (e) {}
+  srFullCopyDrop();
+}
+/* 2026-12-07 (Claude): whole-file copy of a full episode, like the daily
+   podcast's warm copy (the podcast never stalls; the episode did, 10-20 s at a
+   time). The player starts on the stream as before; once the whole file is on
+   the phone it switches to that copy (silently while paused, at the next line
+   change while playing, or at once if the stream stalls), so the rest of the
+   episode no longer depends on the connection. */
+var _srFullCopy = null;   // { url, ctrl, ready, used }
+function srFullCopyDrop() {
+  const c = _srFullCopy;
+  _srFullCopy = null;
+  if (!c) return;
+  try { if (c.ctrl) c.ctrl.abort(); } catch (e) {}
+  if (c.url) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
+}
+function srFullCopyFetch(audio, src) {
+  srFullCopyDrop();
+  let saver = false;
+  try { const cn = navigator.connection || navigator.webkitConnection; saver = !!(cn && cn.saveData); } catch (e) {}
+  if (saver || !window.fetch || !window.URL || !URL.createObjectURL) { audio.preload = 'auto'; return null; }
+  const c = { url: null, ctrl: window.AbortController ? new AbortController() : null, ready: false, used: false };
+  _srFullCopy = c;
+  fetch(src, c.ctrl ? { signal: c.ctrl.signal } : {}).then(function (r) {
+    if (!r.ok) throw new Error('status ' + r.status);
+    return r.blob();
+  }).then(function (blob) {
+    if (_srFullCopy !== c) return;
+    c.ctrl = null;
+    if (!blob || !blob.size) throw new Error('empty');
+    c.url = URL.createObjectURL(blob);
+    c.ready = true;
+    if (audio.paused || audio.readyState < 3) srFullCopyUse(audio);   // paused, or stuck waiting on the stream
+  }).catch(function () {
+    if (_srFullCopy !== c) return;
+    c.ctrl = null;
+    audio.preload = 'auto';   // no copy: keep streaming, with the stall watchdog
+  });
+  return c;
+}
+/* Switch the player to the local copy at the same spot. Returns true if it switched. */
+function srFullCopyUse(audio) {
+  const c = _srFullCopy;
+  if (!c || !c.ready || c.used || _srFullAudio !== audio) return false;
+  c.used = true;
+  const t = audio.currentTime || 0, wasPlaying = !audio.paused, rate = audio.playbackRate || 1;
+  audio.src = c.url;
+  audio.playbackRate = rate;   // a new src resets the speed to 1×; keep the learner's choice
+  if (t > 0) { try { audio.currentTime = t; } catch (e) {} }
+  if (wasPlaying) audio.play().catch(function () {});
+  trackEvent('series_full_local', { at: Math.round(t), playing: wasPlaying ? 1 : 0 });
+  return true;
 }
 function srFmtT(sec) {
   sec = Math.max(0, Math.floor(sec || 0));
@@ -198,23 +250,29 @@ function renderSeriesFull(v, s, ep) {
      a separate files.* subdomain could be filtered there. */
   const fullSrc = playableSrc(ep.full.audio);
   const audio = new Audio(fullSrc);
-  /* 'auto', not 'metadata': with 'metadata' the browser only sips the
-     stream at playback pace and any network burst empties the buffer
-     (10-20 s stalls). 'auto' pulls the whole episode up front. */
-  audio.preload = 'auto';
+  /* The whole file comes down separately (srFullCopyFetch), so the stream
+     only needs the start; 'auto' again if there's no copy (data saver,
+     failed download). */
+  audio.preload = 'metadata';
   _srFullAudio = audio;
+  srFullCopyFetch(audio, fullSrc);
   /* Stall watchdog: if the stream sits in 'waiting' for 4 s while it
      should be playing, reconnect at the live position — a 1-2 s blip
-     instead of a long freeze. Gives up after 6 nudges per stall run. */
+     instead of a long freeze. Gives up after 6 nudges per stall run.
+     If the local copy is already in, switch to it at once instead. */
   let srStallT = null, srNudges = 0;
   audio.addEventListener('waiting', function () {
+    if (srFullCopyUse(audio)) return;
     if (srStallT) return;
+    if (_srFullCopy && _srFullCopy.used) return;   // playing the local copy: not a network stall
     srStallT = setTimeout(function () {
       srStallT = null;
+      if (srFullCopyUse(audio)) return;
       if (!audio.paused && audio.readyState < 3 && srNudges < 6) {
         srNudges++;
-        const t = audio.currentTime;
+        const t = audio.currentTime, rate = audio.playbackRate || 1;
         audio.src = fullSrc;
+        audio.playbackRate = rate;
         try { audio.currentTime = t; } catch (e) {}
         audio.play().catch(function () {});
       }
@@ -232,9 +290,11 @@ function renderSeriesFull(v, s, ep) {
     if (audio.paused) audio.play().catch(function () {}); else audio.pause();
   });
   document.getElementById('srf-back').addEventListener('click', function () {
+    srFullCopyUse(audio);
     audio.currentTime = Math.max(0, audio.currentTime - 10);
   });
   document.getElementById('srf-fwd').addEventListener('click', function () {
+    srFullCopyUse(audio);
     if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
   });
   const srSpeeds = [1, 1.25, 1.5, 0.75];
@@ -245,11 +305,27 @@ function renderSeriesFull(v, s, ep) {
     audio.playbackRate = srSpeeds[srSpeedIdx];
     speedBtn.textContent = srSpeeds[srSpeedIdx] + '×';
   });
+  /* Left the episode without playing: stop pulling the file (saves data). */
+  function srFullLeave() {
+    setTimeout(function () {
+      if (_srFullAudio !== audio || !document.body.contains(playBtn)) window.removeEventListener('hashchange', srFullLeave);
+      if (_srFullAudio !== audio || document.body.contains(playBtn)) return;
+      if (audio.paused && _srFullCopy && !_srFullCopy.ready) srFullCopyDrop();
+    }, 0);
+  }
+  window.addEventListener('hashchange', srFullLeave);
   audio.addEventListener('play', function () { playBtn.textContent = '⏸'; });
-  audio.addEventListener('pause', function () { playBtn.textContent = '▶'; });
+  audio.addEventListener('pause', function () {
+    playBtn.textContent = '▶';
+    if (!audio.ended) srFullCopyUse(audio);
+  });
   bar.addEventListener('click', function (e) {
     const r = bar.getBoundingClientRect();
-    if (r.width && audio.duration) audio.currentTime = audio.duration * ((e.clientX - r.left) / r.width);
+    if (r.width && audio.duration) {
+      const to = audio.duration * ((e.clientX - r.left) / r.width);
+      srFullCopyUse(audio);
+      audio.currentTime = to;
+    }
   });
   fetch(ep.full.transcript, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (lines) {
     const box = document.getElementById('srf-lines');
@@ -262,18 +338,21 @@ function renderSeriesFull(v, s, ep) {
     const rows = box.querySelectorAll('.srf-line');
     rows.forEach(function (row) {
       row.addEventListener('click', function () {
+        srFullCopyUse(audio);
         audio.currentTime = +row.dataset.t;
         audio.play().catch(function () {});
       });
     });
     let curIdx = -1;
     audio.addEventListener('timeupdate', function () {
+      if (audio.readyState < 1) return;   // mid-switch to the local copy: position not known yet
       const t = audio.currentTime;
       if (cur) cur.textContent = srFmtT(t);
       if (fill && audio.duration) fill.style.width = (100 * t / audio.duration) + '%';
       let idx = -1;
       for (let i = 0; i < lines.length; i++) { if (lines[i].t <= t + 0.05) idx = i; else break; }
       if (idx !== curIdx && idx >= 0) {
+        if (!audio.paused) srFullCopyUse(audio);   // line change = least noticeable moment to switch
         if (curIdx >= 0 && rows[curIdx]) rows[curIdx].classList.remove('on');
         curIdx = idx;
         if (rows[curIdx]) {
