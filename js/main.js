@@ -16171,7 +16171,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612071837';
+var APP_VERSION = '202612071839';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18634,9 +18634,13 @@ function renderSeries(v, arg) {
 }
 /* Home banner card — appended after the scenario track cards. */
 function seriesCardHTML() {
-  return '<a class="sr-card" href="#/series"><span class="sr-card-art"><img src="media/series/friends.webp" alt="" loading="lazy"></span>' +
-    '<span class="sr-card-txt"><b dir="rtl" lang="fa">🎬 انگلیسی با سریال</b><i dir="rtl" lang="fa">فرندز · قسمت کامل ۱ آماده‌ست</i></span>' +
-    '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span></a>';
+  /* Same Course Discovery card as the scenario tracks (2026-12-07,
+     Alireza's order): headline only — no «قسمت کامل ۱ آماده‌ست» line —
+     and the REAL cast photo as the art. */
+  return '<a class="scnc scnc-series" href="#/series">' +
+    '<span class="scnc-art"><img src="media/series/friends-hero.webp?v=2" alt="" loading="lazy"></span>' +
+    '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">🎬 انگلیسی با سریال</b></span>' +
+    '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
 /* ---------------- word map (#/words): WordUp-style vocab study ----------------
    v2 (2026-11-07, Alireza's screenshots): dashboard (Words Uncovered /

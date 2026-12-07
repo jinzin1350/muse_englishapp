@@ -2780,6 +2780,9 @@ body #askm-fab{bottom:calc(118px + env(safe-area-inset-bottom))}
 .scnc-cashier .scnc-wave{color:#2FBF8F}
 .scnc-restaurant{background:linear-gradient(120deg,#FFF8F0,#FFE4CC)}
 .scnc-restaurant .scnc-wave{color:#F08A3C}
+.scnc-series{background:linear-gradient(120deg,#FFF3EC,#FFDCC8)}
+.scnc-series .scnc-wave{color:#E8590C}
+.scnc-series .scnc-art img{object-fit:cover}
 /* Simple Home (A1/A2): «More» expander + today's-words review card */
 .hm-more-btn{width:100%;margin:.7rem 0 0;padding:.8rem;border-radius:14px;cursor:pointer;
   border:1.5px dashed rgba(217,123,43,.5);background:#fff8ec;color:#b35c1e;
