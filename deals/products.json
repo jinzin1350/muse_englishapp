@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "philips-sonicare-4100-black",
+      "name_fa": "مسواک برقی فیلیپس سونیکر ۴۱۰۰ مشکی",
+      "name_en": "Philips Sonicare 4100 Electric Toothbrush, Black, HX3681/24",
+      "price_cad": 49.95,
+      "regular_cad": 84.99,
+      "discount_pct": 41,
+      "added_fa": "دوشنبه، ۷ دسامبر ۲۰۲۶",
+      "image": "img/philips-sonicare-4100-black.jpg",
+      "url": "https://www.amazon.ca/dp/B09LD7WRVS?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "حسگر فشار، تایمر دو دقیقه‌ای و تا ۷ برابر پلاک کمتر"
+    },
+    {
+      "id": "tp-link-tapo-c210",
+      "name_fa": "دوربین امنیتی تاپو C210 با وضوح 2K",
+      "name_en": "TP-Link Tapo 2K Pan/Tilt Indoor Security WiFi Camera (Tapo C210)",
+      "price_cad": 29.99,
+      "regular_cad": 49.99,
+      "discount_pct": 40,
+      "added_fa": "دوشنبه، ۷ دسامبر ۲۰۲۶",
+      "image": "img/tp-link-tapo-c210.jpg",
+      "url": "https://www.amazon.ca/dp/B09Y8TLP25?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "چرخش ۳۶۰ درجه، دید در شب و صدای دوطرفه بدون اشتراک ماهانه"
+    },
+    {
       "id": "dyson-v8-origin",
       "name_fa": "جاروشارژی دایسون V8 Origin",
       "name_en": "Dyson V8 Origin Cordless Vacuum",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "گرمایش سریع ۱۵۰۰ وات با ترموستات و خاموشی خودکار ایمنی؛ جمع‌وجور برای اتاق و دفتر در زمستان کانادا"
-    },
-    {
-      "id": "ugreen-uno-rg-65w-gan-charger-black",
-      "name_fa": "شارژر سریع یوگرین Uno ‏۶۵ وات مشکی",
-      "name_en": "UGREEN RG 65W USB C Charger, Nexode Robot GaN Fast Charger, 3-Port, Black",
-      "price_cad": 33.99,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "شنبه، ۵ دسامبر ۲۰۲۶",
-      "image": "img/ugreen-uno-rg-65w-gan-charger-black.jpg",
-      "url": "https://www.amazon.ca/dp/B0C6DX66TN?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "شارژ سریع ۶۵ وات GaN، سه درگاه و طراحی ربات جمع‌وجور"
-    },
-    {
-      "id": "roborock-q7-l5-plus",
-      "name_fa": "جاروبرقی و تی‌کش رباتیک روبوراک Q7 L5+",
-      "name_en": "Roborock Q7 L5+ Robot Vacuum and Mop, Self-Emptying, 8,000 Pa",
-      "price_cad": 249.99,
-      "regular_cad": 429.99,
-      "discount_pct": 42,
-      "added_fa": "شنبه، ۵ دسامبر ۲۰۲۶",
-      "image": "img/roborock-q7-l5-plus.jpg",
-      "url": "https://www.amazon.ca/dp/B0DX1PT8X6?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "مکش ۸۰۰۰ پاسکال، تخلیه خودکار تا ۷ هفته و نقشه‌برداری لیزری"
     }
   ],
-  "updated_fa": "یکشنبه ۱۵ آذر"
+  "updated_fa": "دوشنبه ۱۶ آذر"
 }
