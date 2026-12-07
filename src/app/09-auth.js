@@ -95,14 +95,9 @@ function renderSignup(v) {
         '<div class="field"><label for="su-pass">Password</label>' +
         '<div class="pw-wrap"><input id="su-pass" name="signup-password" type="password" autocomplete="new-password" placeholder="Choose a password (min 6 characters)" required minlength="6">' +
         '<button type="button" class="pw-toggle" data-action="pw-toggle" aria-label="Show password">👁️</button></div></div>' +
-        '<div class="field"><label for="su-nick">Nickname</label>' +
-        '<input id="su-nick" name="signup-nickname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. word_warrior" maxlength="20" required>' +
-        '<p class="muted" style="margin:0.3rem 0 0;font-size:0.8rem">Shown on the Challenge leaderboard · 3–20 characters: A–Z, 0–9, _ or -</p></div>' +
-        '<div class="field"><label for="su-phone">Mobile number</label>' +
-        '<input id="su-phone" name="signup-phone" type="tel" autocomplete="tel" placeholder="e.g. +98 912 345 6789" required>' +
-        '<p class="muted" style="margin:0.3rem 0 0;font-size:0.8rem">So your teacher can reach you — international format is fine.</p></div>' +
-        '<div class="field"><label>Your English level</label>' + levelPickerHTML('su-level') +
-        '<p class="muted" style="margin-top:0.4rem">Pick the closest one — your lessons start right away.</p></div>' +
+        /* 2026-12-07 (Claude, Alireza): nickname, mobile number and level are no longer asked here.
+           Email sign-ups get the same in-app steps as Google sign-ups after they're in:
+           nickname + mobile modal (ensureNickname), then the level picker (#/waiting). */
         '<div class="form-error" id="su-error" role="alert"></div>' +
         '<div class="form-note" id="su-note" role="status"></div>' +
         '<button class="btn btn-block" type="submit" id="su-submit">Create account</button>' +

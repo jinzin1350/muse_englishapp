@@ -4134,14 +4134,9 @@ function renderSignup(v) {
         '<div class="field"><label for="su-pass">Password</label>' +
         '<div class="pw-wrap"><input id="su-pass" name="signup-password" type="password" autocomplete="new-password" placeholder="Choose a password (min 6 characters)" required minlength="6">' +
         '<button type="button" class="pw-toggle" data-action="pw-toggle" aria-label="Show password">👁️</button></div></div>' +
-        '<div class="field"><label for="su-nick">Nickname</label>' +
-        '<input id="su-nick" name="signup-nickname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. word_warrior" maxlength="20" required>' +
-        '<p class="muted" style="margin:0.3rem 0 0;font-size:0.8rem">Shown on the Challenge leaderboard · 3–20 characters: A–Z, 0–9, _ or -</p></div>' +
-        '<div class="field"><label for="su-phone">Mobile number</label>' +
-        '<input id="su-phone" name="signup-phone" type="tel" autocomplete="tel" placeholder="e.g. +98 912 345 6789" required>' +
-        '<p class="muted" style="margin:0.3rem 0 0;font-size:0.8rem">So your teacher can reach you — international format is fine.</p></div>' +
-        '<div class="field"><label>Your English level</label>' + levelPickerHTML('su-level') +
-        '<p class="muted" style="margin-top:0.4rem">Pick the closest one — your lessons start right away.</p></div>' +
+        /* 2026-12-07 (Claude, Alireza): nickname, mobile number and level are no longer asked here.
+           Email sign-ups get the same in-app steps as Google sign-ups after they're in:
+           nickname + mobile modal (ensureNickname), then the level picker (#/waiting). */
         '<div class="form-error" id="su-error" role="alert"></div>' +
         '<div class="form-note" id="su-note" role="status"></div>' +
         '<button class="btn btn-block" type="submit" id="su-submit">Create account</button>' +
@@ -5331,27 +5326,18 @@ async function doSignup() {
   const pass = passEl.value;
   if (!email || !pass) { authError('su', 'Enter your email and password.'); return; }
   if (pass.length < 6) { authError('su', 'Password must be at least 6 characters.'); return; }
-  const lvlEl = document.querySelector('input[name="su-level"]:checked');
-  if (!lvlEl) { authError('su', 'Please pick your English level.'); return; }
-  const chosenLevel = lvlEl.value;
-  const nickEl = document.getElementById('su-nick');
-  const nickname = nickEl ? nickEl.value.trim() : '';
-  if (!validNickname(nickname)) { authError('su', 'Pick a nickname: 3–20 characters, letters, numbers, _ or -.'); return; }
-  const phoneEl = document.getElementById('su-phone');
-  const phone = normalizePhone(phoneEl ? phoneEl.value : '');
-  if (!validPhone(phone)) { authError('su', 'Enter a valid mobile number (7–15 digits, + is fine).'); return; }
+  /* 2026-12-07 (Claude, Alireza): only email + password here; nickname, mobile and level are
+     asked in the app, as for Google sign-ups (enterApp -> ensureNickname -> ensurePhone -> #/waiting). */
   authError('su', '');
   if (!sb) { authError('su', 'Signup service couldn’t load. Check your connection and try again.'); return; }
-  const taken = await nicknameTaken(nickname);
-  if (taken) { authError('su', 'This nickname is taken, try another.'); return; }
   setAuthBusy('su', true, 'Creating your account…');
   try {
     // After clicking the email link, Supabase returns the user to the app
     // they signed up from (production -> production, localhost -> localhost).
     const signupOpts = { emailRedirectTo: window.location.origin + '/' };
-    // Server-side persistence: the handle_new_user trigger saves level (+ref) on the
-    // profile at signup, so email confirmation on another device/browser keeps them.
-    const signupMeta = { level: chosenLevel, display_name: nickname, phone: phone };
+    // Server-side persistence: the handle_new_user trigger saves the referral code on the
+    // profile at signup, so confirmation on another device/browser keeps it.
+    const signupMeta = {};
     const signupRef = getRefCode();
     if (signupRef) signupMeta.referred_by = signupRef;
     signupOpts.data = signupMeta;
@@ -5369,20 +5355,16 @@ async function doSignup() {
       return;
     }
     if (data.session) {
-      // Email confirmation disabled -> already signed in: save level now.
-      // Server-side writes: profiles has no user UPDATE/INSERT policy.
-      try { await sb.rpc('set_level', { p_level: chosenLevel }); } catch (e) {}
-      try { const rp = await sb.rpc('set_phone', { p_phone: phone }); if (!rp || rp.error || rp.data !== true) stashPendingPhone(phone); } catch (e) { stashPendingPhone(phone); }
+      // Email confirmation disabled -> already signed in. Server-side writes: profiles has
+      // no user UPDATE/INSERT policy. Nickname, mobile and level come next, in the app.
       try { const r = getRefCode(); if (r) await sb.rpc('set_referred_by', { p_code: r }); } catch (e) {}
       state.justSignedUp = true;
       authNote('su', '✓ Account created — loading your lessons…');
       await enterApp();
       return;
     }
-    // Confirmation required: stash the level, applied on first sign-in.
-    try { localStorage.setItem('el_pending_level', JSON.stringify({ email: email, level: chosenLevel, ref: getRefCode() || null })); } catch (e) {}
-    stashPendingPhone(phone);
-    /* 2026-12-07 (Claude): confirmation is a 6-digit code typed in the app (09b-password-reset.js). */
+    /* Confirmation required (2026-12-07, Claude): a 6-digit code typed in the app (09b-password-reset.js).
+       The referral code rides in the sign-up metadata; nickname, mobile and level come after, in the app. */
     verifyEmailSet(email, 'signup');
     go('verify');
   } catch (e) {
@@ -16189,7 +16171,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612071744';
+var APP_VERSION = '202612071752';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

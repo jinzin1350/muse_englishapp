@@ -36,7 +36,7 @@ var t = {
   'Create account': 'ساخت حساب', 'Already have an account?': 'قبلاً ثبت‌نام کرده‌اید؟',
   'Elementary': 'مقدماتی', "I'm starting out": 'تازه شروع کرده‌ام', 'Intermediate': 'متوسط',
   'I can hold a conversation': 'می‌توانم گفت‌وگو کنم', 'Advanced': 'پیشرفته', "I'm fluent, I want depth": 'روان صحبت می‌کنم و عمق بیشتری می‌خواهم',
-  'Choose a password (min 6 characters)': 'یک رمز عبور انتخاب کنید (حداقل ۶ نویسه)',
+  'Choose a password (min 6 characters)': 'حداقل ۶ حرف',
   'Show password': 'نمایش رمز عبور', 'Hide password': 'پنهان کردن رمز عبور',
   'Enter your email and password.': 'ایمیل و رمز عبورتان را وارد کنید.',
   'Login service couldn’t load. Check your connection and try again.': 'سرویس ورود بارگذاری نشد. اینترنتتان را بررسی کنید و دوباره امتحان کنید.',

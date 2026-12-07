@@ -1917,6 +1917,7 @@ a.lesson-tab{text-decoration:none;}
 .auth-card .field input::placeholder { color: rgba(255,255,255,0.35); }
 .auth-card .field input:focus { outline: none; border-color: #ff9500; box-shadow: 0 0 0 3px rgba(255,149,0,0.25); }
 .auth-card .pw-toggle { color: rgba(255,255,255,0.6); }
+.auth-card .field .pw-wrap input, .auth-card .pw-wrap input { padding-right: 2.9rem; }   /* the card's input padding was hiding the text under the 👁️ button (Claude 2026-12-07) */
 .auth-card .btn {
   display: block; width: 100%; box-sizing: border-box; border: none; cursor: pointer;
   background: linear-gradient(180deg, #ffa726, #ff8a00); color: #3a2200;
