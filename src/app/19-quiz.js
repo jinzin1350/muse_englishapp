@@ -146,7 +146,7 @@ function renderQuizView() {
         else if (i === q.picked) { cls += ' wrong'; tick = '<span class="opt-tick">✗</span>'; }
         else cls += ' dim';
       }
-      return '<button class="' + cls + '" data-action="quiz-opt" data-idx="' + i + '"' +
+      return '<button data-no-fa class="' + cls + '" data-action="quiz-opt" data-idx="' + i + '"' +
         (q.answered ? ' disabled' : '') + '><span class="opt-key">' + letters[i] + '</span>' +
         '<span class="opt-text">' + esc(opt) + '</span>' + tick + '</button>';
     }).join('') + '</div></div>';
@@ -390,14 +390,14 @@ function duoAssistHTML(q, cur) {
   if (cur.hint) html += '<div class="duo-hint-wrap"><span class="duo-hint">💡 ' + esc(cur.hint) + '</span></div>';
   html += '<div class="duo-slots">' + (cur.placed.length
     ? cur.placed.map(function (bi) {
-      return '<button class="duo-tok' + (cur.hinted && cur.hinted[bi] ? ' hinted' : '') + '" data-action="duo-unpick" data-bi="' + bi + '"' +
+      return '<button data-no-fa class="duo-tok' + (cur.hinted && cur.hinted[bi] ? ' hinted' : '') + '" data-action="duo-unpick" data-bi="' + bi + '"' +
         (q.answered ? ' disabled' : '') + '>' + esc(cur.bank[bi].t) + '</button>';
     }).join('')
     : '<span class="duo-slots-empty">Tap the words below…</span>') + '</div>';
   const used = {};
   cur.placed.forEach(function (bi) { used[bi] = true; });
   html += '<div class="duo-bank">' + cur.bank.map(function (b, bi) {
-    return '<button class="duo-tok' + (used[bi] ? ' used' : '') + '" data-action="duo-pick" data-bi="' + bi + '"' +
+    return '<button data-no-fa class="duo-tok' + (used[bi] ? ' used' : '') + '" data-action="duo-pick" data-bi="' + bi + '"' +
       (used[bi] || q.answered ? ' disabled' : '') + '>' + esc(b.t) + '</button>';
   }).join('') + '</div>';
   if (!q.answered) {
@@ -490,7 +490,7 @@ function renderDuoQuizView() {
         else if (i === q.picked) { cls += ' bad'; badge = '<span class="opt-badge">✕</span>'; }
         else cls += ' dim';
       }
-      const optBtn = '<button class="' + cls + '" data-action="duo-opt" data-idx="' + i + '"' +
+      const optBtn = '<button data-no-fa class="' + cls + '" data-action="duo-opt" data-idx="' + i + '"' +
         (q.answered ? ' disabled' : '') + '><span class="opt-key">' + letters[i] + '</span>' +
         '<span class="opt-text">' + esc(opt) + '</span>' + badge + '</button>';
       /* Word answers get a 🔊 next to them (Alireza 2026-11-26): hear the word before picking. */
