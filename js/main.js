@@ -15976,7 +15976,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612070413';
+var APP_VERSION = '202612070421';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18053,7 +18053,7 @@ function scenarioCardsHTML() {
      voices (Alireza accepted the copyright call himself, 2026-12-06).
    Each episode = per-line studio clips on R2 (media/series/<id>/<ep>/lNN.mp3)
    + transcript EN/FA + episode vocab + idioms + a short quiz. */
-var SERIES_IDS = ['roomies', 'friends'];
+var SERIES_IDS = ['friends'];
 var _seriesCache = {};
 function seriesLoad(id) {
   if (_seriesCache[id]) return Promise.resolve(_seriesCache[id]);
@@ -18345,13 +18345,14 @@ function renderSeriesEpisode(v, sid, slug) {
 function renderSeries(v, arg) {
   if (!arg) { renderSeriesHub(v); return; }
   const dash = arg.indexOf('-');
-  if (dash > 0) renderSeriesEpisode(v, arg.slice(0, dash), arg.slice(dash + 1));
-  else renderSeriesEpisode(v, 'roomies', arg);
+  const sid = dash > 0 ? arg.slice(0, dash) : '';
+  if (SERIES_IDS.indexOf(sid) === -1) { renderSeriesHub(v); return; }
+  renderSeriesEpisode(v, sid, arg.slice(dash + 1));
 }
 /* Home banner card — appended after the scenario track cards. */
 function seriesCardHTML() {
-  return '<a class="sr-card" href="#/series"><span class="sr-card-art"><img src="media/series/roomies.webp" alt="" loading="lazy"></span>' +
-    '<span class="sr-card-txt"><b dir="rtl" lang="fa">🎬 انگلیسی با سریال</b><i dir="rtl" lang="fa">هم‌خونه‌ها و فرندز · قسمت‌های اول آماده‌ست</i></span>' +
+  return '<a class="sr-card" href="#/series"><span class="sr-card-art"><img src="media/series/friends.webp" alt="" loading="lazy"></span>' +
+    '<span class="sr-card-txt"><b dir="rtl" lang="fa">🎬 انگلیسی با سریال</b><i dir="rtl" lang="fa">فرندز · قسمت کامل ۱ آماده‌ست</i></span>' +
     '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span></a>';
 }
 /* ---------------- word map (#/words): WordUp-style vocab study ----------------
