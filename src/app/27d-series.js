@@ -68,14 +68,14 @@ var SR_CHAR_TRAITS = {
   rachel: 'شیک‌پوش، مستقل و جاه‌طلب', ross: 'باهوش، علاقه‌مند به علم و جدی'
 };
 function srBannerHTML(label) {
-  return '<div class="sr2-banner"><img src="media/series/friends-hero.webp" alt="">' +
+  return '<div class="sr2-banner"><img src="media/series/friends-hero.webp?v=2" alt="">' +
     '<span class="sr2-banner-t">' + esc(label) + '<i></i></span></div>';
 }
 function seriesBlockHTML(s, done) {
   const chars = SR_CHAR_ORDER.filter(function (k) { return s.characters[k]; }).map(function (k) {
     const c = s.characters[k];
     return '<a class="sr2-char" href="#/series/' + s.id + '">' +
-      '<img src="media/series/chars/' + k + '.webp" alt="" loading="lazy">' +
+      '<img src="media/series/chars/' + k + '.webp?v=2" alt="" loading="lazy">' +
       '<b>' + esc(c.name) + '</b>' +
       '<span class="sr2-char-fa" dir="rtl" lang="fa">' + esc(c.fa) + ' · ' + esc(SR_CHAR_TRAITS[k] || c.who) + '</span>' +
       '<span class="sr2-chev">›</span></a>';
@@ -190,10 +190,10 @@ function renderSeriesFull(v, s, ep) {
     '<div class="sr-lines" id="srf-lines"><div class="empty">Loading…</div></div>' +
     srSectionsHTML(ep);
   srWireQuiz(v, s.id, ep);
-  /* Stream straight from the bucket's custom domain — no Worker proxy
-     hop in the middle (the extra fetch layer could underrun on flaky
-     connections even with a fast upstream). */
-  const fullSrc = 'https://files.museenglishapp.com/' + ep.full.audio;
+  /* Audio stays on the app origin (media function → custom-domain
+     upstream): the app domain is the one known to open in Iran, while
+     a separate files.* subdomain could be filtered there. */
+  const fullSrc = playableSrc(ep.full.audio);
   const audio = new Audio(fullSrc);
   /* 'auto', not 'metadata': with 'metadata' the browser only sips the
      stream at playback pace and any network burst empties the buffer
