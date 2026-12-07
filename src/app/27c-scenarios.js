@@ -92,9 +92,14 @@ function scnDailyPick() {
 function scnSetDailyPick(track, slug) {
   try { localStorage.setItem('muse_scn_day_v1', JSON.stringify({ date: scnDayStr(), key: track + '/' + slug })); } catch (e) {}
 }
+/* GATES SUSPENDED (Alireza's order, 2026-12-07): the chain lock and the
+   one-new-scenario-a-day rule are OFF for everyone until he says otherwise —
+   every user can open any scenario. Flip this one flag to bring them back. */
+var SCN_GATES_OFF = true;
 /* Returns null when the scenario may open, else {kind:'chain'|'daily', cur}
    where cur is the track's first unfinished scenario (for the chain sheet). */
 function scnGate(list, track, scn) {
+  if (SCN_GATES_OFF) return null;
   if (scnIsVip() || scnIsDone(track, scn.slug)) return null;
   const idx = list.findIndex(function (s) { return s.slug === scn.slug; });
   for (let i = 0; i < idx; i++) {
@@ -262,7 +267,7 @@ async function renderScenarioHub(v, track) {
       const gi = list.indexOf(s);
       const isDone = scnIsDone(track, s.slug);
       const isCurrent = !vip && gi === curIdx;
-      const locked = !vip && !isDone && gi > curIdx;
+      const locked = !SCN_GATES_OFF && !vip && !isDone && gi > curIdx;
       const dx = SCN_OFFSETS[nodeIdx % SCN_OFFSETS.length]; nodeIdx++;
       const sym = isDone ? '✓' : (locked ? '🔒' : meta.ico);
       const node = locked
@@ -345,7 +350,7 @@ async function renderScenarioHubMerged(v) {
         const gi = sec.list.indexOf(s);
         const isDone = scnIsDone(sec.track, s.slug);
         const isCurrent = !vip && gi === sec.curIdx;
-        const locked = !vip && !isDone && gi > sec.curIdx;
+        const locked = !SCN_GATES_OFF && !vip && !isDone && gi > sec.curIdx;
         const dx = SCN_OFFSETS[nodeIdx % SCN_OFFSETS.length]; nodeIdx++;
         const sym = isDone ? '✓' : (locked ? '🔒' : sec.meta.ico);
         const node = locked
