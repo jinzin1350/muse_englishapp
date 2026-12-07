@@ -162,12 +162,14 @@
   .ltoday-grid{grid-template-columns:repeat(2,1fr)}
   .lsteps{grid-template-columns:repeat(2,1fr)}
   .llevel-grid{grid-template-columns:repeat(2,1fr)}
-  .ltopic-grid{grid-template-columns:repeat(2,1fr)}
+  .ltopic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ltopic-card{min-width:0}
+  .ltopic-card b{overflow-wrap:anywhere}
   .lgram-grid{grid-template-columns:1fr}
   .lsec-head{flex-direction:column;align-items:flex-start;gap:4px}
 }
 
-/* ===== Persian / RTL layer (Claude, 2026-11-10) ===== */
+/* ===== Persian / RTL layer ===== */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff}
@@ -178,7 +180,9 @@ img{max-width:100%}
 #landing .lsec h2{line-height:1.5}
 bdi{unicode-bidi:isolate}
 .lnav-in{gap:18px}
-.lnav-links{margin-left:0;margin-inline-start:auto;gap:16px}
+.lnav-links{margin-left:0;margin-inline-start:auto;gap:10px}
+.lnav-links a,.lbrand{white-space:nowrap}
+.lnav-links a{font-size:14.5px}
 .lnav-links a[aria-current="page"]{color:#E8590C;font-weight:700}
 .lfa-burger{display:none;background:none;border:0;font-size:23px;line-height:1;cursor:pointer;color:#232838;padding:6px 8px;border-radius:10px}
 .lfa-acts{display:flex;align-items:center;gap:6px}
@@ -233,13 +237,27 @@ bdi{unicode-bidi:isolate}
 .lcta-sec .lctas{margin:0}
 .lfa-bandsec{padding-top:24px}
 .lfa-foot-mail a{font-size:14px}
+.lfa-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lfa-sec{display:flex;flex-direction:column;background:#fff;border:1px solid #f3e9d8;border-radius:20px;overflow:hidden;text-decoration:none!important;color:#1c2430!important;transition:border-color .15s,transform .15s}
+.lfa-sec:hover{border-color:#FF9600;transform:translateY(-3px)}
+.lfa-sec:focus-visible{outline:3px solid #FF9600;outline-offset:3px}
+.lfa-sec-art{display:flex;align-items:center;justify-content:center;background:#FFF3E2;height:190px;padding:14px}
+.lfa-sec-art img{max-height:100%;width:auto;border-radius:14px;object-fit:contain}
+.lfa-sec-txt{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
+.lfa-sec-txt b{font-family:"Fredoka","Vazirmatn",system-ui,sans-serif;font-size:19px;color:#1c2430}
+.lfa-sec-txt span{color:#5b6472;font-size:14.5px;line-height:1.75}
 @media(max-width:1020px){.lfa-feats,.lfa-feats.lfa-five,.lfa-feats.lfa-six{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){
+/* Ten menu links fit one row only on wide screens; below that the menu sits behind the ☰ button. */
+@media(max-width:1180px){
   .lnav-in{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}
   .lfa-burger{display:block}
   .lnav-links{display:none}
   .lnav.open .lnav-links{display:flex;flex-direction:column;order:3;width:100%;margin:6px 0 2px;gap:2px;background:#fff;border:1px solid #f3e9d8;border-radius:14px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
   .lnav-links a{white-space:normal;padding:10px 12px;font-size:15px;border-radius:10px}
+  .lfa-acts{margin-inline-start:auto}
+}
+@media(max-width:860px){.lfa-secs{grid-template-columns:1fr}.lfa-sec{flex-direction:row;align-items:stretch}.lfa-sec-art{width:132px;height:auto;flex:none;padding:10px}.lfa-sec-txt{padding:14px 16px}}
+@media(max-width:760px){
   .lfa-acts{margin-inline-start:auto}
   .lstats{justify-content:center}
   .lfa-hnote,.lfa-checked{margin-top:-14px}

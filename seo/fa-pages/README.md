@@ -7,8 +7,10 @@
   Run: `python3 seo/fa-pages/render.py .`
 - `/en/` (the English home) was removed on 2026-11-12 and 301s to `/fa/` (`_redirects`). Don't recreate it.
   `blog_fa.py` drops `/en/` from the sitemaps and deletes `en/` if something rebuilds it.
-- NOTE: the live `fa/**/index.html` have the GTM snippet and the mobile hamburger menu, which `render.py` does
-  not produce yet. Don't run `render.py` until it is synced, or those two are lost.
+- `render.py` produces the GTM snippet (copied from the root `<head>`) and the ☰ menu (shown below 1180 px).
+  `HEAD_NAV` (header menu) and `FA_PAGES` (footer list) are shared by EVERY /fa/ page: hand-built pages
+  (`/fa/app-zaban-rayegan/`, `/fa/serial/`, `/fa/jobs/**`, `/fa/canada-life/`) get their menu, footer list and
+  `fa-site.css?v=` rewritten by `sync_chrome()`; nothing else in them is touched.
 
 Home routing (index.html head script, "PERSIAN HOME"): a bare `/` with no app signal opens `/fa/`. Sitemap: `sitemap-fa.xml` (in robots.txt).
 

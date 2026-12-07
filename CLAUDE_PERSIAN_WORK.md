@@ -83,8 +83,11 @@ CSS in `css/main.css`: the Persian grammar block (Vazirmatn `@font-face` …), t
 - the bare-`/` redirect going only to `/fa/` (no `muse_home_lang`);
 - `?v=` hashes that match the files.
 
-Don't run `seo/fa-pages/render.py` yet. The live `fa/**/index.html` have GTM and the mobile hamburger
-menu, which `render.py` does not produce, so running it would remove both.
+`seo/fa-pages/render.py` is in sync with the live pages (GTM + ☰ menu, 2026-12-07) and is the one source of
+the /fa/ header menu and footer list (`HEAD_NAV`, `FA_PAGES`). It renders the `content.py` pages and then
+rewrites only the menu, the footer's Persian-pages list and the `fa-site.css?v=` on every hand-built
+`fa/**/index.html`. Run `python3 seo/fa-pages/render.py .` after adding a /fa/ page or changing the menu;
+a second run prints no "synced" lines.
 
 ## What to report to Alireza (Claude adds the Persian)
 

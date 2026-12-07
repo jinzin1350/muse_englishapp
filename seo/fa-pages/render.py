@@ -11,11 +11,18 @@ REPO = sys.argv[1]
 ROOT = open(os.path.join(REPO, "index.html"), encoding="utf-8").read()
 LANDING = ROOT.split("<!-- LANDING:START -->", 1)[1].split("<!-- LANDING:END -->", 1)[0]
 HOTJAR = "<!-- Hotjar Tracking Code" + ROOT.split("<!-- Hotjar Tracking Code", 1)[1].split("</script>", 1)[0] + "</script>"
+# Google Tag Manager: the same head snippet as the root page (it sits right after <head>).
+GTM = ROOT.split("<head>\n", 1)[1].split("<meta charset", 1)[0].rstrip(" \t")
+assert "googletagmanager" in GTM and len(GTM) < 600, "GTM snippet not found at the top of the root <head>"
 
+# Header menu and the footer's "Persian pages" list: shared by EVERY /fa/ page. The pages rendered
+# here get them directly; the hand-built /fa/ pages get them from sync_chrome() below.
+SECTION_LINKS = [("/fa/serial/", "انگلیسی با سریال"), ("/fa/jobs/", "انگلیسی برای کار"), ("/fa/canada-life/", "زندگی در کانادا")]
 HEAD_NAV = [("/fa/", "خانه"), ("/blog/", "درس‌ها"), ("/blog/vocabulary/", "لغت‌ها"), ("/blog/grammar/", "گرامر"),
-            ("/fa/ielts/", "آیلتس"), ("/fa/mohajerat/", "مهاجرت به کانادا"), ("/fa/az-sefr/", "شروع از صفر")]
+            ("/fa/ielts/", "آیلتس"), ("/fa/mohajerat/", "مهاجرت به کانادا"), ("/fa/az-sefr/", "شروع از صفر")] + SECTION_LINKS
 FA_PAGES = [("/fa/", "صفحهٔ اصلی"), ("/fa/ielts/", "آزمون آزمایشی آیلتس"),
-            ("/fa/mohajerat/", "مهاجرت به کانادا"), ("/fa/az-sefr/", "شروع از صفر")]
+            ("/fa/mohajerat/", "مهاجرت به کانادا"), ("/fa/az-sefr/", "شروع از صفر"),
+            ("/fa/app-zaban-rayegan/", "اپ‌های رایگان یادگیری انگلیسی")] + SECTION_LINKS
 LEVELS = [("/blog/a1/", "A1، مبتدی"), ("/blog/a2/", "A2، مقدماتی"), ("/blog/b1/", "B1، متوسط"),
           ("/blog/b2/", "B2، بالاتر از متوسط"), ("/blog/c1/", "C1، پیشرفته"), ("/blog/c2/", "C2، تسلط کامل")]
 CRUMB = {"/fa/": "صفحهٔ اصلی", "/fa/ielts/": "آزمون آزمایشی آیلتس",
@@ -119,6 +126,11 @@ def block(b):
         return '<div class="lgram-grid">%s</div>' % "".join(
             '<a class="lgram-card" href="%s"><img class="lfa-gico" src="/media/landing/icon-grammar.webp" alt="" loading="lazy">'
             '<span><b>%s</b><span>%s</span></span></a>' % (esc(i["href"]), inline(i["title"]), inline(i["desc"])) for i in b["items"])
+    if t == "cards":
+        return '<div class="lfa-secs">%s</div>' % "".join(
+            '<a class="lfa-sec" href="%s"><span class="lfa-sec-art"><img src="%s" alt="" loading="lazy" width="274" height="206"></span>'
+            '<span class="lfa-sec-txt"><b>%s</b><span>%s</span></span></a>' % (esc(i["href"]), esc(i["img"]), inline(i["title"]), inline(i["desc"]))
+            for i in b["items"])
     if t == "chips":
         return '<div class="ltopic-grid">%s</div>' % "".join(
             '<a class="ltopic-card" href="%s"><img src="/media/landing/topics/topic-%s.webp" alt="" '
@@ -181,9 +193,17 @@ REFRESH = """
   } catch (e) {}
 })();"""
 
+def nav_html(path):
+    return ('<button class="lfa-burger" type="button" aria-label="منو" aria-expanded="false" aria-controls="lfa-nav">☰</button>\n'
+            '<nav class="lnav-links" id="lfa-nav" aria-label="منوی اصلی">%s</nav>') % "".join(
+        '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == path else "", l) for h, l in HEAD_NAV)
+
+def fa_pages_html(path):
+    return "".join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == path else "", l) for h, l in FA_PAGES)
+
 def page(p, css_v):
     path = p["path"]; url = SITE + path; home = path == "/fa/"
-    nav = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == path else "", l) for h, l in HEAD_NAV)
+    nav = nav_html(path)
     hreflang = ""
     if home:
         hreflang = ('<link rel="alternate" hreflang="fa" href="%s/fa/">\n'
@@ -247,15 +267,15 @@ def page(p, css_v):
             '<li><a href="/about/">دربارهٔ ما</a></li><li><a href="/#/signin">ورود</a></li><li><a href="/#/signup">ثبت‌نام رایگان</a></li></ul></div>'
             '</div><div class="lfoot-base">© ۲۰۲۶ <bdi>Muse English</bdi></div></footer>') % (
         "".join('<li><a href="%s">%s</a></li>' % (h, inline(l)) for h, l in LEVELS),
-        "".join('<li><a href="%s">%s</a></li>' % (h, l) for h, l in FA_PAGES))
+        fa_pages_html(path))
     refresh = REFRESH if home else ""
     return f"""<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
+{GTM}<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF9600">
-<!-- Text: written by Claude (seo/fa-pages/content.py). Layout: the English landing's design system. Regenerate with seo/fa-pages/render.py; don't hand-edit. -->
+<!-- Text: seo/fa-pages/content.py. Layout: the English landing's design system. Regenerate with seo/fa-pages/render.py; don't hand-edit. -->
 <title>{esc(p["title"])}</title>
 <meta name="description" content="{esc(p["meta_description"])}">
 <link rel="canonical" href="{url}">
@@ -279,7 +299,7 @@ def page(p, css_v):
 <div id="landing">
 <header class="lnav"><div class="lnav-in">
 <a class="lbrand" href="/fa/"><img src="/icons/icon-192.png" alt="" width="34" height="34"><bdi>Muse English</bdi></a>
-<nav class="lnav-links" aria-label="منوی اصلی">{nav}</nav>
+{nav}
 <div class="lfa-acts"><a class="lfa-alink" href="/#/signin">ورود</a><a class="lnav-cta" href="/#/signup">شروع رایگان</a></div>
 </div></header>
 <main>
@@ -291,6 +311,8 @@ def page(p, css_v):
 <script>
 /* Language choice: remember it so a bare museenglishapp.com opens that home next time. */
 document.addEventListener('click', function (e) {{
+  var b = e.target.closest && e.target.closest('.lfa-burger');
+  if (b) {{ var h = b.closest('.lnav'); if (h) {{ var open = h.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }} return; }}
   var a = e.target.closest && e.target.closest('[data-home-lang]');
   if (a) {{ try {{ localStorage.setItem('muse_home_lang', a.getAttribute('data-home-lang')); }} catch (err) {{}} }}
 }});{refresh}
@@ -301,7 +323,7 @@ document.addEventListener('click', function (e) {{
 
 # ---------------------------------------------------------------- stylesheet
 RTL_CSS = """
-/* ===== Persian / RTL layer (Claude, 2026-11-10) ===== */
+/* ===== Persian / RTL layer ===== */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff}
@@ -312,8 +334,11 @@ img{max-width:100%}
 #landing .lsec h2{line-height:1.5}
 bdi{unicode-bidi:isolate}
 .lnav-in{gap:18px}
-.lnav-links{margin-left:0;margin-inline-start:auto;gap:16px}
+.lnav-links{margin-left:0;margin-inline-start:auto;gap:10px}
+.lnav-links a,.lbrand{white-space:nowrap}
+.lnav-links a{font-size:14.5px}
 .lnav-links a[aria-current="page"]{color:#E8590C;font-weight:700}
+.lfa-burger{display:none;background:none;border:0;font-size:23px;line-height:1;cursor:pointer;color:#232838;padding:6px 8px;border-radius:10px}
 .lfa-acts{display:flex;align-items:center;gap:6px}
 .lfa-alink{color:#4a5568!important;text-decoration:none;font-weight:700;font-size:14.5px;padding:6px 8px;border-radius:10px}
 .lfa-alink:hover{background:#FFF3E2;color:#E8590C!important}
@@ -366,12 +391,27 @@ bdi{unicode-bidi:isolate}
 .lcta-sec .lctas{margin:0}
 .lfa-bandsec{padding-top:24px}
 .lfa-foot-mail a{font-size:14px}
+.lfa-secs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lfa-sec{display:flex;flex-direction:column;background:#fff;border:1px solid #f3e9d8;border-radius:20px;overflow:hidden;text-decoration:none!important;color:#1c2430!important;transition:border-color .15s,transform .15s}
+.lfa-sec:hover{border-color:#FF9600;transform:translateY(-3px)}
+.lfa-sec:focus-visible{outline:3px solid #FF9600;outline-offset:3px}
+.lfa-sec-art{display:flex;align-items:center;justify-content:center;background:#FFF3E2;height:190px;padding:14px}
+.lfa-sec-art img{max-height:100%;width:auto;border-radius:14px;object-fit:contain}
+.lfa-sec-txt{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
+.lfa-sec-txt b{font-family:"Fredoka","Vazirmatn",system-ui,sans-serif;font-size:19px;color:#1c2430}
+.lfa-sec-txt span{color:#5b6472;font-size:14.5px;line-height:1.75}
 @media(max-width:1020px){.lfa-feats,.lfa-feats.lfa-five,.lfa-feats.lfa-six{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){
+/* Ten menu links fit one row only on wide screens; below that the menu sits behind the ☰ button. */
+@media(max-width:1180px){
   .lnav-in{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}
-  .lnav-links{display:flex;order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap;gap:4px;scrollbar-width:none}
-  .lnav-links::-webkit-scrollbar{display:none}
-  .lnav-links a{white-space:nowrap;padding:5px 9px;font-size:14px}
+  .lfa-burger{display:block}
+  .lnav-links{display:none}
+  .lnav.open .lnav-links{display:flex;flex-direction:column;order:3;width:100%;margin:6px 0 2px;gap:2px;background:#fff;border:1px solid #f3e9d8;border-radius:14px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+  .lnav-links a{white-space:normal;padding:10px 12px;font-size:15px;border-radius:10px}
+  .lfa-acts{margin-inline-start:auto}
+}
+@media(max-width:860px){.lfa-secs{grid-template-columns:1fr}.lfa-sec{flex-direction:row;align-items:stretch}.lfa-sec-art{width:132px;height:auto;flex:none;padding:10px}.lfa-sec-txt{padding:14px 16px}}
+@media(max-width:760px){
   .lfa-acts{margin-inline-start:auto}
   .lstats{justify-content:center}
   .lfa-hnote,.lfa-checked{margin-top:-14px}
@@ -392,6 +432,30 @@ def build_css():
     fonts += '@font-face{font-family:"Fredoka";src:url("/fonts/fredoka-700.woff2") format("woff2");font-weight:500 700;font-display:swap}\n'
     return "/* Generated by seo/fa-pages/render.py from the root landing CSS + an RTL layer. Don't hand-edit. */\n" + fonts + st + RTL_CSS
 
+NAV_RE = re.compile(r'(?:<button class="lfa-burger"[^>]*>☰</button>\n?)?<nav class="lnav-links"[^>]*aria-label="منوی اصلی">.*?</nav>', re.S)
+FOOT_RE = re.compile(r'(<div class="lfoot-col"><h4>صفحه‌های فارسی</h4><ul>).*?(</ul></div>)', re.S)
+CSS_RE = re.compile(r'/fa/assets/fa-site\.css\?v=[0-9a-f]+')
+
+def sync_chrome(css_v, rendered):
+    """Hand-built /fa/ pages (not in content.py) share the same header menu, footer list and
+    stylesheet version; rewrite just those three parts so every /fa/ page agrees."""
+    changed = []
+    for dirpath, _, files in os.walk(os.path.join(REPO, "fa")):
+        if "index.html" not in files:
+            continue
+        out = os.path.join(dirpath, "index.html")
+        path = "/" + os.path.relpath(dirpath, REPO).replace(os.sep, "/") + "/"
+        if path in rendered:
+            continue
+        src = open(out, encoding="utf-8").read()
+        new = NAV_RE.sub(lambda m: nav_html(path), src, count=1)
+        new = FOOT_RE.sub(lambda m: m.group(1) + fa_pages_html(path) + m.group(2), new, count=1)
+        new = CSS_RE.sub("/fa/assets/fa-site.css?v=" + css_v, new)
+        if new != src:
+            open(out, "w", encoding="utf-8").write(new)
+            changed.append(path)
+    return changed
+
 if __name__ == "__main__":
     css = build_css()
     css_v = hashlib.sha1(css.encode()).hexdigest()[:8]
@@ -401,4 +465,6 @@ if __name__ == "__main__":
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(page(p, css_v))
         print("wrote", out)
+    for path in sync_chrome(css_v, {p["path"] for p in PAGES}):
+        print("synced menu/footer", path)
     print("css", css_v, len(css))

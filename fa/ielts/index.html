@@ -26,18 +26,32 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fa/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fa/assets/fa-site.css?v=a61d2617">
+<link rel="stylesheet" href="/fa/assets/fa-site.css?v=ae590ef2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://museenglishapp.com/fa/ielts/#webpage", "url": "https://museenglishapp.com/fa/ielts/", "name": "آزمون آزمایشی آیلتس آکادمیک، آنلاین و رایگان | Muse English", "description": "یک ماک کامل آیلتس آکادمیک، آنلاین و رایگان: لیسنینگ، ریدینگ، رایتینگ و اسپیکینگ با زمان‌بندی واقعی و نمرهٔ باند فوری برای لیسنینگ و ریدینگ.", "inLanguage": "fa", "isPartOf": {"@type": "WebSite", "@id": "https://museenglishapp.com/#website", "name": "Muse English", "url": "https://museenglishapp.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "صفحهٔ اصلی", "item": "https://museenglishapp.com/fa/"}, {"@type": "ListItem", "position": 2, "name": "آزمون آزمایشی آیلتس", "item": "https://museenglishapp.com/fa/ielts/"}]}]}</script>
 <!-- Hotjar Tracking Code for https://muse-englishapp.pages.dev/ -->
+  <!-- HOTJAR_AUTH_GATE (2026-11-24): after Google sign-in the page opens with the login tokens in the
+       address (#access_token=...&refresh_token=...). Hotjar saved those addresses in its recordings, so
+       Hotjar now loads only once the address has no login tokens (the sign-in code removes them within
+       a second). Keep this gate; tools/check_app.py checks for it. -->
   <script>
-      (function(h,o,t,j,a,r){
-          h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-          h._hjSettings={hjid:6788856,hjsv:6};
-          a=o.getElementsByTagName('head')[0];
-          r=o.createElement('script');r.async=1;
-          r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-          a.appendChild(r);
-      })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    (function () {
+      var AUTH = /(access_token|refresh_token|provider_token|token_hash)=|[?&]code=/;
+      function hotjar() {
+        (function(h,o,t,j,a,r){
+            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+            h._hjSettings={hjid:6788856,hjsv:6};
+            a=o.getElementsByTagName('head')[0];
+            r=o.createElement('script');r.async=1;
+            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+      }
+      if (!AUTH.test(location.href)) { hotjar(); return; }
+      var tries = 0, timer = setInterval(function () {
+        if (!AUTH.test(location.href)) { clearInterval(timer); hotjar(); }
+        else if (++tries > 60) clearInterval(timer);   /* still there after 30 s: don't record this visit */
+      }, 500);
+    })();
   </script>
 </head>
 <body>
@@ -45,7 +59,7 @@
 <header class="lnav"><div class="lnav-in">
 <a class="lbrand" href="/fa/"><img src="/icons/icon-192.png" alt="" width="34" height="34"><bdi>Muse English</bdi></a>
 <button class="lfa-burger" type="button" aria-label="منو" aria-expanded="false" aria-controls="lfa-nav">☰</button>
-<nav class="lnav-links" id="lfa-nav" aria-label="منوی اصلی"><a href="/fa/">خانه</a><a href="/blog/">درس‌ها</a><a href="/blog/vocabulary/">لغت‌ها</a><a href="/blog/grammar/">گرامر</a><a href="/fa/ielts/" aria-current="page">آیلتس</a><a href="/fa/mohajerat/">مهاجرت به کانادا</a><a href="/fa/az-sefr/">شروع از صفر</a></nav>
+<nav class="lnav-links" id="lfa-nav" aria-label="منوی اصلی"><a href="/fa/">خانه</a><a href="/blog/">درس‌ها</a><a href="/blog/vocabulary/">لغت‌ها</a><a href="/blog/grammar/">گرامر</a><a href="/fa/ielts/" aria-current="page">آیلتس</a><a href="/fa/mohajerat/">مهاجرت به کانادا</a><a href="/fa/az-sefr/">شروع از صفر</a><a href="/fa/serial/">انگلیسی با سریال</a><a href="/fa/jobs/">انگلیسی برای کار</a><a href="/fa/canada-life/">زندگی در کانادا</a></nav>
 <div class="lfa-acts"><a class="lfa-alink" href="/#/signin">ورود</a><a class="lnav-cta" href="/#/signup">شروع رایگان</a></div>
 </div></header>
 <main>
@@ -58,7 +72,7 @@
 <section class="lsec lfa-src"><div class="lwrap"><div class="lsec-head"><div><h2>منابع</h2></div></div><ul class="lfa-list" dir="ltr"><li><a href="https://ielts.org/take-a-test/test-types" target="_blank" rel="noopener">IELTS: Test types (Academic and General Training)</a></li><li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html" target="_blank" rel="noopener">IRCC: Express Entry, language test results</a></li></ul></div></section>
 <section class="lsec lfa-bandsec"><div class="lwrap"><div class="lcta-sec"><div class="lcta-in"><img class="lcta-mascot" src="/media/landing/mascot-cta.webp" alt=""><div><h2>آماده‌اید خودتان را بسنجید؟</h2><p>ثبت‌نام کنید و آزمون آزمایشی آیلتس آکادمیک را رایگان شروع کنید.</p><div class="lctas lfa-bandctas"><a class="lcta-primary" href="/#/ielts">شروع آزمون آزمایشی ←</a></div></div></div></div></div></section>
 </main>
-<footer class="lfoot"><div class="lfoot-grid"><div class="lfoot-col"><div class="lfoot-brand"><img src="/icons/icon-192.png" alt=""><bdi>Muse English</bdi></div><p class="lfa-foot-mail"><a href="mailto:info@museenglishapp.com"><bdi>info@museenglishapp.com</bdi></a></p></div><div class="lfoot-col"><h4>یادگیری</h4><ul><li><a href="/blog/">درس‌های روزانه</a></li><li><a href="/blog/vocabulary/">لغت‌ها بر اساس موضوع</a></li><li><a href="/blog/grammar/">راهنماهای گرامر</a></li></ul></div><div class="lfoot-col"><h4>سطح‌ها</h4><ul><li><a href="/blog/a1/"><bdi>A1</bdi>، مبتدی</a></li><li><a href="/blog/a2/"><bdi>A2</bdi>، مقدماتی</a></li><li><a href="/blog/b1/"><bdi>B1</bdi>، متوسط</a></li><li><a href="/blog/b2/"><bdi>B2</bdi>، بالاتر از متوسط</a></li><li><a href="/blog/c1/"><bdi>C1</bdi>، پیشرفته</a></li><li><a href="/blog/c2/"><bdi>C2</bdi>، تسلط کامل</a></li></ul></div><div class="lfoot-col"><h4>صفحه‌های فارسی</h4><ul><li><a href="/fa/">صفحهٔ اصلی</a></li><li><a href="/fa/ielts/">آزمون آزمایشی آیلتس</a></li><li><a href="/fa/mohajerat/">مهاجرت به کانادا</a></li><li><a href="/fa/az-sefr/">شروع از صفر</a></li><li><a href="/fa/app-zaban-rayegan/">اپ‌های رایگان یادگیری انگلیسی</a></li></ul></div><div class="lfoot-col"><h4><bdi>Muse English</bdi></h4><ul><li><a href="/about/">دربارهٔ ما</a></li><li><a href="/#/signin">ورود</a></li><li><a href="/#/signup">ثبت‌نام رایگان</a></li></ul></div></div><div class="lfoot-base">© ۲۰۲۶ <bdi>Muse English</bdi></div></footer>
+<footer class="lfoot"><div class="lfoot-grid"><div class="lfoot-col"><div class="lfoot-brand"><img src="/icons/icon-192.png" alt=""><bdi>Muse English</bdi></div><p class="lfa-foot-mail"><a href="mailto:info@museenglishapp.com"><bdi>info@museenglishapp.com</bdi></a></p></div><div class="lfoot-col"><h4>یادگیری</h4><ul><li><a href="/blog/">درس‌های روزانه</a></li><li><a href="/blog/vocabulary/">لغت‌ها بر اساس موضوع</a></li><li><a href="/blog/grammar/">راهنماهای گرامر</a></li></ul></div><div class="lfoot-col"><h4>سطح‌ها</h4><ul><li><a href="/blog/a1/"><bdi>A1</bdi>، مبتدی</a></li><li><a href="/blog/a2/"><bdi>A2</bdi>، مقدماتی</a></li><li><a href="/blog/b1/"><bdi>B1</bdi>، متوسط</a></li><li><a href="/blog/b2/"><bdi>B2</bdi>، بالاتر از متوسط</a></li><li><a href="/blog/c1/"><bdi>C1</bdi>، پیشرفته</a></li><li><a href="/blog/c2/"><bdi>C2</bdi>، تسلط کامل</a></li></ul></div><div class="lfoot-col"><h4>صفحه‌های فارسی</h4><ul><li><a href="/fa/">صفحهٔ اصلی</a></li><li><a href="/fa/ielts/" aria-current="page">آزمون آزمایشی آیلتس</a></li><li><a href="/fa/mohajerat/">مهاجرت به کانادا</a></li><li><a href="/fa/az-sefr/">شروع از صفر</a></li><li><a href="/fa/app-zaban-rayegan/">اپ‌های رایگان یادگیری انگلیسی</a></li><li><a href="/fa/serial/">انگلیسی با سریال</a></li><li><a href="/fa/jobs/">انگلیسی برای کار</a></li><li><a href="/fa/canada-life/">زندگی در کانادا</a></li></ul></div><div class="lfoot-col"><h4><bdi>Muse English</bdi></h4><ul><li><a href="/about/">دربارهٔ ما</a></li><li><a href="/#/signin">ورود</a></li><li><a href="/#/signup">ثبت‌نام رایگان</a></li></ul></div></div><div class="lfoot-base">© ۲۰۲۶ <bdi>Muse English</bdi></div></footer>
 </div>
 <script>
 /* Language choice: remember it so a bare museenglishapp.com opens that home next time. */
