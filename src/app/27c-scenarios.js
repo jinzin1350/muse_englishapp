@@ -24,7 +24,10 @@ var SCN_TRACKS = {
      roles, 100 scenarios each with 20+ dialogue lines. */
   nails: { route: 'nails', file: 'nails', ico: '💅', titleFa: 'انگلیسی برای ناخن‌کارها', titleEn: 'English for Nail Technicians', workerLabel: 'Technician', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
   hair: { route: 'hair', file: 'hair', ico: '💇‍♀️', titleFa: 'انگلیسی برای آرایشگرهای مو', titleEn: 'English for Hair Stylists', workerLabel: 'Stylist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
-  makeup: { route: 'makeup', file: 'makeup', ico: '💄', titleFa: 'انگلیسی برای میکاپ‌آرتیست‌ها', titleEn: 'English for Makeup Artists', workerLabel: 'Artist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' }
+  makeup: { route: 'makeup', file: 'makeup', ico: '💄', titleFa: 'انگلیسی برای میکاپ‌آرتیست‌ها', titleEn: 'English for Makeup Artists', workerLabel: 'Artist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
+  /* Job tracks round 2 (2026-12-06, Alireza): cashiers + restaurant staff. */
+  cashier: { route: 'cashier', file: 'cashier', ico: '🧾', titleFa: 'انگلیسی برای صندوقدارها', titleEn: 'English for Cashiers', workerLabel: 'Cashier', clientLabel: 'Customer', tipLabel: '💡 نکتهٔ حرفه‌ای' },
+  restaurant: { route: 'restaurant', file: 'restaurant', ico: '🍽️', titleFa: 'انگلیسی برای باریستاها و گارسون‌ها', titleEn: 'English for Baristas & Servers', workerLabel: 'Server', clientLabel: 'Guest', tipLabel: '💡 نکتهٔ حرفه‌ای' }
 };
 var _scnCache = {};
 function scnLoad(track) {
@@ -573,5 +576,7 @@ function scenarioCardsHTML() {
     scnCardHTML('general') +
     scnCardHTML('nails') +
     scnCardHTML('hair') +
-    scnCardHTML('makeup');
+    scnCardHTML('makeup') +
+    scnCardHTML('cashier') +
+    scnCardHTML('restaurant');
 }

@@ -3354,13 +3354,13 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
    signup page, and after sign-up/sign-in + onboarding lands back on the route.
    localStorage (not sessionStorage) so it survives an email-confirm tab; 24h TTL. */
-const RETURN_VIEWS = ['ielts', 'grammar-test', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada'];
+const RETURN_VIEWS = ['ielts', 'grammar-test', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant'];
 const RETURN_KEY = 'muse_return_v1';
 function saveReturnRoute(view) {
   try { localStorage.setItem(RETURN_KEY, JSON.stringify({ h: '#/' + view, t: Date.now() })); } catch (e) {}
@@ -3567,6 +3567,8 @@ function show(view, arg) {
   else if (view === 'hair') renderScenarioTrack(v, 'hair', arg);
   else if (view === 'makeup') renderScenarioTrack(v, 'makeup', arg);
   else if (view === 'canada') renderScenarioTrack(v, 'canada', arg);
+  else if (view === 'cashier') renderScenarioTrack(v, 'cashier', arg);
+  else if (view === 'restaurant') renderScenarioTrack(v, 'restaurant', arg);
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
 }
@@ -15973,7 +15975,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612070058';
+var APP_VERSION = '202612070258';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -17476,7 +17478,10 @@ var SCN_TRACKS = {
      roles, 100 scenarios each with 20+ dialogue lines. */
   nails: { route: 'nails', file: 'nails', ico: '💅', titleFa: 'انگلیسی برای ناخن‌کارها', titleEn: 'English for Nail Technicians', workerLabel: 'Technician', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
   hair: { route: 'hair', file: 'hair', ico: '💇‍♀️', titleFa: 'انگلیسی برای آرایشگرهای مو', titleEn: 'English for Hair Stylists', workerLabel: 'Stylist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
-  makeup: { route: 'makeup', file: 'makeup', ico: '💄', titleFa: 'انگلیسی برای میکاپ‌آرتیست‌ها', titleEn: 'English for Makeup Artists', workerLabel: 'Artist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' }
+  makeup: { route: 'makeup', file: 'makeup', ico: '💄', titleFa: 'انگلیسی برای میکاپ‌آرتیست‌ها', titleEn: 'English for Makeup Artists', workerLabel: 'Artist', clientLabel: 'Client', tipLabel: '💡 نکتهٔ حرفه‌ای' },
+  /* Job tracks round 2 (2026-12-06, Alireza): cashiers + restaurant staff. */
+  cashier: { route: 'cashier', file: 'cashier', ico: '🧾', titleFa: 'انگلیسی برای صندوقدارها', titleEn: 'English for Cashiers', workerLabel: 'Cashier', clientLabel: 'Customer', tipLabel: '💡 نکتهٔ حرفه‌ای' },
+  restaurant: { route: 'restaurant', file: 'restaurant', ico: '🍽️', titleFa: 'انگلیسی برای باریستاها و گارسون‌ها', titleEn: 'English for Baristas & Servers', workerLabel: 'Server', clientLabel: 'Guest', tipLabel: '💡 نکتهٔ حرفه‌ای' }
 };
 var _scnCache = {};
 function scnLoad(track) {
@@ -18025,7 +18030,9 @@ function scenarioCardsHTML() {
     scnCardHTML('general') +
     scnCardHTML('nails') +
     scnCardHTML('hair') +
-    scnCardHTML('makeup');
+    scnCardHTML('makeup') +
+    scnCardHTML('cashier') +
+    scnCardHTML('restaurant');
 }
 /* ---------------- word map (#/words): WordUp-style vocab study ----------------
    v2 (2026-11-07, Alireza's screenshots): dashboard (Words Uncovered /
