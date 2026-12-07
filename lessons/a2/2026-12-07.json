@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-07",
+ "theme": "travel & transport",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "castle",
+   "pos": "noun",
+   "meaning": "A large, strong building from the past.",
+   "example": "We visited an old castle on our trip.",
+   "example_fa": "ما در سفرمان از یک قلعهٔ قدیمی دیدن کردیم.",
+   "pronunciation": "KAH-sul",
+   "persian": "قلعه",
+   "photo": "media/a2/2026-12-07/photos/castle.jpg",
+   "word_audio": "media/a2/2026-12-07/word-audio/castle.mp3"
+  },
+  {
+   "word": "catch (a bus/train)",
+   "pos": "verb",
+   "meaning": "To get on a bus or train.",
+   "example": "I need to catch the next bus.",
+   "example_fa": "باید سوار اتوبوس بعدی شوم.",
+   "pronunciation": "KACH",
+   "persian": "سوار شدن (اتوبوس/قطار)",
+   "photo": "media/a2/2026-12-07/photos/catch-a-bus-train.jpg",
+   "word_audio": "media/a2/2026-12-07/word-audio/catch-a-bus-train.mp3"
+  },
+  {
+   "word": "cathedral",
+   "pos": "noun",
+   "meaning": "A very large and important church.",
+   "example": "We visited a beautiful old cathedral.",
+   "example_fa": "ما از یک کلیسای جامع قدیمی و زیبا دیدن کردیم.",
+   "pronunciation": "kuh-THEE-drul",
+   "persian": "کلیسای جامع",
+   "photo": "media/a2/2026-12-07/photos/cathedral.jpg",
+   "word_audio": "media/a2/2026-12-07/word-audio/cathedral.mp3"
+  },
+  {
+   "word": "celebrate",
+   "pos": "verb",
+   "meaning": "To do something special for an important event.",
+   "example": "We will celebrate my birthday tomorrow.",
+   "example_fa": "ما فردا تولدم را جشن خواهیم گرفت.",
+   "pronunciation": "SEL-uh-brayt",
+   "persian": "جشن گرفتن",
+   "photo": "media/a2/2026-12-07/photos/celebrate.jpg",
+   "word_audio": "media/a2/2026-12-07/word-audio/celebrate.mp3"
+  },
+  {
+   "word": "change trains",
+   "pos": "phrase",
+   "meaning": "To get off one train and onto another.",
+   "example": "We need to change trains at the next station.",
+   "example_fa": "باید در ایستگاه بعدی قطار عوض کنیم.",
+   "pronunciation": "CHAYNJ TRAYNZ",
+   "persian": "قطار عوض کردن",
+   "photo": "media/a2/2026-12-07/photos/change-trains.jpg",
+   "word_audio": "media/a2/2026-12-07/word-audio/change-trains.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-07/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: A Trip to the Old Town",
+  "audio": "media/a2/2026-12-07/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-07/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-07/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Trip to the Old Castle",
+  "audio": "media/a2/2026-12-07/shadowing.mp3",
+  "transcript": "media/a2/2026-12-07/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-07/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-07/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-07/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'castle' mean?",
+   "options": [
+    "To get off one train and onto another.",
+    "A large, strong building from the past.",
+    "To get on a bus or train.",
+    "A very large and important church."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'catch (a bus/train)' mean?",
+   "options": [
+    "A large, strong building from the past.",
+    "To get off one train and onto another.",
+    "To get on a bus or train.",
+    "To do something special for an important event."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'cathedral' mean?",
+   "options": [
+    "A very large and important church.",
+    "A large, strong building from the past.",
+    "To get on a bus or train.",
+    "To do something special for an important event."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'celebrate' mean?",
+   "options": [
+    "To get off one train and onto another.",
+    "A large, strong building from the past.",
+    "To do something special for an important event.",
+    "To get on a bus or train."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'change trains' mean?",
+   "options": [
+    "To get on a bus or train.",
+    "A large, strong building from the past.",
+    "To do something special for an important event.",
+    "To get off one train and onto another."
+   ],
+   "answer": 3
+  }
+ ]
+}

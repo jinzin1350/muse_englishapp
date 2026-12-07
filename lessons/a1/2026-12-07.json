@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-07",
+ "theme": "food & cooking",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "strawberry (-ies)",
+   "pos": "noun",
+   "meaning": "A small, red, sweet fruit.",
+   "example": "My favorite fruit is strawberry.",
+   "example_fa": "میوهٔ مورد علاقهٔ من توت‌فرنگی است.",
+   "pronunciation": "STRAW-buh-ree",
+   "persian": "توت‌فرنگی",
+   "photo": "media/a1/2026-12-07/photos/strawberries.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/strawberries.mp3"
+  },
+  {
+   "word": "tomato(es)",
+   "pos": "noun",
+   "meaning": "A soft red fruit used as a vegetable.",
+   "example": "Do you want tomatoes in your sandwich?",
+   "example_fa": "آیا در ساندویچت گوجه‌فرنگی می‌خواهی؟",
+   "pronunciation": "tuh-MAH-toh",
+   "persian": "گوجه فرنگی",
+   "photo": "media/a1/2026-12-07/photos/tomatoes.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/tomatoes.mp3"
+  },
+  {
+   "word": "vegetable(s)",
+   "pos": "noun",
+   "meaning": "a plant or part of a plant used as food",
+   "example": "Carrots and potatoes are vegetables.",
+   "example_fa": "هویج و سیب‌زمینی سبزیجات هستند.",
+   "pronunciation": "VEJ-tuh-bul",
+   "persian": "سبزیجات",
+   "photo": "media/a1/2026-12-07/photos/vegetables.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/vegetables.mp3"
+  },
+  {
+   "word": "vegetarian",
+   "pos": "noun",
+   "meaning": "a person who does not eat meat",
+   "example": "My friend is a vegetarian.",
+   "example_fa": "دوست من گیاه‌خوار است.",
+   "pronunciation": "vej-ih-TAIR-ee-un",
+   "persian": "گیاه‌خوار",
+   "photo": "media/a1/2026-12-07/photos/vegetarian.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/vegetarian.mp3"
+  },
+  {
+   "word": "wine",
+   "pos": "noun",
+   "meaning": "An alcoholic drink made from grapes.",
+   "example": "Do you like red wine?",
+   "example_fa": "آیا شراب قرمز دوست داری؟",
+   "pronunciation": "WINE",
+   "persian": "شراب",
+   "photo": "media/a1/2026-12-07/photos/wine.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/wine.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-07/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Food and Cooking",
+  "audio": "media/a1/2026-12-07/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-07/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-07/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Anna at the Market",
+  "audio": "media/a1/2026-12-07/shadowing.mp3",
+  "transcript": "media/a1/2026-12-07/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-07/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-07/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-07/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'strawberry (-ies)' mean?",
+   "options": [
+    "A soft red fruit used as a vegetable.",
+    "A small, red, sweet fruit.",
+    "a plant or part of a plant used as food",
+    "An alcoholic drink made from grapes."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'tomato(es)' mean?",
+   "options": [
+    "A soft red fruit used as a vegetable.",
+    "A small, red, sweet fruit.",
+    "An alcoholic drink made from grapes.",
+    "a person who does not eat meat"
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'vegetable(s)' mean?",
+   "options": [
+    "A small, red, sweet fruit.",
+    "a person who does not eat meat",
+    "An alcoholic drink made from grapes.",
+    "a plant or part of a plant used as food"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'vegetarian' mean?",
+   "options": [
+    "A small, red, sweet fruit.",
+    "A soft red fruit used as a vegetable.",
+    "a plant or part of a plant used as food",
+    "a person who does not eat meat"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'wine' mean?",
+   "options": [
+    "a person who does not eat meat",
+    "A small, red, sweet fruit.",
+    "An alcoholic drink made from grapes.",
+    "a plant or part of a plant used as food"
+   ],
+   "answer": 2
+  }
+ ]
+}
