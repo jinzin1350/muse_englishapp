@@ -16174,7 +16174,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612071927';
+var APP_VERSION = '202612072006';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18325,7 +18325,7 @@ var SR_CHAR_TRAITS = {
   rachel: 'شیک‌پوش، مستقل و جاه‌طلب', ross: 'باهوش، علاقه‌مند به علم و جدی'
 };
 function srBannerHTML(label) {
-  return '<div class="sr2-banner"><img src="media/series/friends-hero.webp?v=2" alt="">' +
+  return '<div class="sr2-banner"><img src="media/series/friends-hero.webp?v=3" alt="">' +
     '<span class="sr2-banner-t">' + esc(label) + '<i></i></span></div>';
 }
 function seriesBlockHTML(s, done) {
@@ -18642,7 +18642,7 @@ function seriesCardHTML() {
      Alireza's order): headline only — no «قسمت کامل ۱ آماده‌ست» line —
      and the REAL cast photo as the art. */
   return '<a class="scnc scnc-series" href="#/series">' +
-    '<span class="scnc-art"><img src="media/series/friends-hero.webp?v=2" alt="" loading="lazy"></span>' +
+    '<span class="scnc-art"><img src="media/series/friends-hero.webp?v=3" alt="" loading="lazy"></span>' +
     '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">🎬 انگلیسی با سریال</b></span>' +
     '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
