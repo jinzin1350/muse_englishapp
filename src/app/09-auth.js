@@ -27,6 +27,8 @@ function renderSignin(v) {
         '<div class="form-note" id="si-note" role="status"></div>' +
         '<button class="btn btn-block" type="submit" id="si-submit">Sign in</button>' +
       '</form>' +
+      /* forgot password (Claude 2026-12-07, src/app/09b-password-reset.js) */
+      '<p class="pw-forgot" data-fa-skip><a class="link" href="#/forgot">' + pwT('رمزت رو فراموش کردی؟', 'Forgot your password?') + '</a></p>' +
       '<p class="auth-switch">New here? <a class="link" href="#/signup">Create an account</a></p>'
     :
       '<div class="coming-soon">🔑 Real login is not connected yet — add your Supabase keys in <b>js/config.js</b> to enable it.</div>' +

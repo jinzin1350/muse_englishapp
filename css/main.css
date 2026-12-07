@@ -182,6 +182,12 @@ p { margin: 0 0 0.75em; }
 .form-error { color: var(--red); font-size: 0.9rem; margin: 0.5rem 0; min-height: 1.2em; }
 .form-note { color: var(--herb-dark); font-size: 0.9rem; margin: 0.5rem 0; min-height: 1.2em; }
 .auth-switch { text-align: center; margin-top: 1rem; font-size: 0.92rem; }
+.pw-forgot { text-align: center; margin: .7rem 0 0; font-size: .92rem; }   /* password reset, Claude 2026-12-07 */
+.pw-reset .pw-small { font-size: .85rem; color: var(--muted, #6B7280); line-height: 1.7; margin-top: .9rem; }
+.pw-reset .pw-alert { background: #FFF4E6; border: 1px solid #F3D3A8; color: #8A5A12; border-radius: 12px; padding: .6rem .8rem; font-size: .9rem; line-height: 1.7; }
+.pw-reset .pw-done { text-align: center; line-height: 1.8; padding: .4rem 0; }
+.pw-reset .pw-done-ico { font-size: 2.4rem; }
+.pw-reset .form-error, .pw-reset .form-note { min-height: 1.2em; }
 
 .link { color: var(--tomato); cursor: pointer; font-weight: 600; text-decoration: underline; }
 .muted { color: var(--muted); font-size: 0.9rem; }

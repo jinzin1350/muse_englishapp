@@ -44,6 +44,12 @@ async function init() {
   if (sb) {
     try {
       const { data } = await sb.auth.getSession();
+      /* Opened from the password-reset email (09b-password-reset.js): new password first. */
+      if (PW_RESET_FLAG) {
+        if (data.session && data.session.user) { renderNewPassword(document.getElementById('view')); hideSplashSoon(); return; }
+        state.pwResetExpired = true;
+        try { history.replaceState(null, '', '/#/forgot'); } catch (e) {}
+      }
       if (data.session && data.session.user) {
         /* Panel path skips the heavy learner boot — it has its own gate. */
         if (isPanelPath()) { renderAdminPanel(); hideSplashSoon(); return; }
