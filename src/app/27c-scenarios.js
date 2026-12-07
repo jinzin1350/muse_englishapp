@@ -587,12 +587,14 @@ function scnCardHTML(track) {
    Canada card: its 200 scenarios live inside the Real-Life page
    (2026-12-06, Alireza's order). */
 function scenarioCardsHTML() {
-  return scnCardHTML('uber') +
+  /* Series card FIRST, above Uber (2026-12-07, Alireza's order — the
+     Friends launch announcement). */
+  return seriesCardHTML() +
+    scnCardHTML('uber') +
     scnCardHTML('general') +
     scnCardHTML('nails') +
     scnCardHTML('hair') +
     scnCardHTML('makeup') +
     scnCardHTML('cashier') +
-    scnCardHTML('restaurant') +
-    seriesCardHTML();
+    scnCardHTML('restaurant');
 }

@@ -16174,7 +16174,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612072006';
+var APP_VERSION = '202612072016';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18246,14 +18246,16 @@ function scnCardHTML(track) {
    Canada card: its 200 scenarios live inside the Real-Life page
    (2026-12-06, Alireza's order). */
 function scenarioCardsHTML() {
-  return scnCardHTML('uber') +
+  /* Series card FIRST, above Uber (2026-12-07, Alireza's order — the
+     Friends launch announcement). */
+  return seriesCardHTML() +
+    scnCardHTML('uber') +
     scnCardHTML('general') +
     scnCardHTML('nails') +
     scnCardHTML('hair') +
     scnCardHTML('makeup') +
     scnCardHTML('cashier') +
-    scnCardHTML('restaurant') +
-    seriesCardHTML();
+    scnCardHTML('restaurant');
 }
 /* Series — «انگلیسی با سریال» (2026-12-06, Alireza's order): learn English
    with shows. Two series at pilot stage:
