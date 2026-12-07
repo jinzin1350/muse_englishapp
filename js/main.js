@@ -16171,7 +16171,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612071805';
+var APP_VERSION = '202612071816';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18444,7 +18444,11 @@ function renderSeriesFull(v, s, ep) {
     '<div class="sr-lines" id="srf-lines"><div class="empty">Loading…</div></div>' +
     srSectionsHTML(ep);
   srWireQuiz(v, s.id, ep);
-  const audio = new Audio(playableSrc(ep.full.audio));
+  /* Stream straight from the bucket's custom domain — no Worker proxy
+     hop in the middle (the extra fetch layer could underrun on flaky
+     connections even with a fast upstream). */
+  const fullSrc = 'https://files.museenglishapp.com/' + ep.full.audio;
+  const audio = new Audio(fullSrc);
   /* 'auto', not 'metadata': with 'metadata' the browser only sips the
      stream at playback pace and any network burst empties the buffer
      (10-20 s stalls). 'auto' pulls the whole episode up front. */
@@ -18461,7 +18465,7 @@ function renderSeriesFull(v, s, ep) {
       if (!audio.paused && audio.readyState < 3 && srNudges < 6) {
         srNudges++;
         const t = audio.currentTime;
-        audio.src = playableSrc(ep.full.audio);
+        audio.src = fullSrc;
         try { audio.currentTime = t; } catch (e) {}
         audio.play().catch(function () {});
       }
