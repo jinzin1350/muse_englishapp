@@ -95,28 +95,174 @@
    ],
    "idioms": [
     {
-     "en": "there's gotta be…",
-     "fa": "حتماً باید… باشد",
-     "note": "شکل محاوره‌ای «there has got to be» برای حدس قوی؛ مثل «حتماً یه ایرادی داره».",
-     "ex": "There's gotta be something wrong with him."
+     "text": "there's gotta be …",
+     "fa": "حتماً باید … باشه",
+     "note": "gotta شکل محاوره‌ای have got to ـه: «There's gotta be something wrong with him» یعنی حتماً یه ایرادی داره."
     },
     {
-     "en": "sounds like … to me",
-     "fa": "به نظر من که شبیه … است",
-     "note": "برای گفتن برداشت شخصی از یک موقعیت، معمولاً با کمی شوخی.",
-     "ex": "Sounds like a date to me."
+     "text": "go through something",
+     "fa": "یه تجربهٔ سخت رو از سر گذروندن",
+     "note": "برای تجربه‌های تلخ: «what I went through with Carl» = چیزی که با کارل کشیدم."
     },
     {
-     "en": "cut someone off",
-     "fa": "حمایت یا پول کسی را قطع کردن",
-     "note": "در این قسمت، پدر ریچل تهدید می‌کند که دیگر پولش را نمی‌دهد.",
-     "ex": "Her father will cut her off."
+     "text": "sounds like … to me",
+     "fa": "به نظر من این …ـه",
+     "note": "نظر شخصی رو نرم می‌گه: «Sounds like a date to me» = به نظر من که قراره."
     },
     {
-     "en": "walk all over someone",
-     "fa": "از کسی سوءاستفاده کردن؛ روی کسی پا گذاشتن",
-     "note": "ریچل می‌گوید همه عمرش مثل یک «کفش» بوده؛ یعنی بقیه برایش تصمیم گرفته‌اند.",
-     "ex": "Don't let them walk all over you."
+     "text": "all of a sudden",
+     "fa": "یهو، ناگهان",
+     "note": "هم‌معنی suddenly ولی محاوره‌ای‌تر."
+    },
+    {
+     "text": "it turns out (that) …",
+     "fa": "معلوم می‌شه که …",
+     "note": "وقتی حقیقتی آشکار می‌شه: «it turns out it's my mother»."
+    },
+    {
+     "text": "to hell with her!",
+     "fa": "گور باباش! به جهنم!",
+     "note": "وقتی از کسی بریدی و دیگه برات مهم نیست."
+    },
+    {
+     "text": "fixate on something",
+     "fa": "روی یه چیز گیر کردن",
+     "note": "«Why does everyone keep fixating on that?» = چرا همه روی اون گیر دادن؟"
+    },
+    {
+     "text": "say something out loud",
+     "fa": "یه چیز رو با صدای بلند گفتن",
+     "note": "معمولاً ناخواسته: «Did I say that out loud?» = بلند گفتم؟!"
+    },
+    {
+     "text": "come on",
+     "fa": "بی‌خیال! / بجنب!",
+     "note": "هم برای تشویق، هم برای اعتراض دوستانه: «Come on, Daddy, listen to me»."
+    },
+    {
+     "text": "be turned on by something",
+     "fa": "با چیزی جذب/روشن شدن",
+     "note": "ریچل به شوخی می‌گه از سس‌خوری بیشتر از بری «turn on» شده بود."
+    },
+    {
+     "text": "freak out",
+     "fa": "بدجور ترسیدن / از کوره در رفتن",
+     "note": "«I got really freaked out» = حسابی ترسیدم."
+    },
+    {
+     "text": "it hit me",
+     "fa": "یهو فهمیدم / به ذهنم زد",
+     "note": "«that's when it hit me» = اون موقع بود که فهمیدم."
+    },
+    {
+     "text": "drift apart",
+     "fa": "کم‌کم از هم دور شدن",
+     "note": "برای رابطه‌هایی که آروم‌آروم سرد می‌شن."
+    },
+    {
+     "text": "cut someone off",
+     "fa": "حرف کسی رو قطع کردن",
+     "note": "پاول به مونیکا: «you cut me off again» = باز حرفم رو قطع کردی."
+    },
+    {
+     "text": "get screwed",
+     "fa": "بدجور گند خوردن به کارش (عامیانه)",
+     "note": "راس دربارهٔ طلاقش: «You got screwed» = سرت کلاه رفت."
+    },
+    {
+     "text": "be such a mess",
+     "fa": "خیلی درب‌وداغون و به‌هم‌ریخته بودن",
+     "note": "هم برای آدم، هم برای اوضاع."
+    },
+    {
+     "text": "catch on",
+     "fa": "بالاخره فهمیدن (دیر)",
+     "note": "«I should have caught on» = باید زودتر می‌فهمیدم."
+    },
+    {
+     "text": "walk out on someone",
+     "fa": "ول کردن و رفتن (ترک کردن رابطه)",
+     "note": "«ever since she walked out on me» = از وقتی ولم کرد و رفت."
+    },
+    {
+     "text": "spell something out",
+     "fa": "یه چیز رو واضح و هجی‌وار توضیح دادن",
+     "note": "راس به فیبی: لازم نیست با نودل هجیش کنی!"
+    },
+    {
+     "text": "be on a roll",
+     "fa": "روی دورِ موفقیت بودن",
+     "note": "«while you're on a roll» = حالا که دستت راه افتاده…"
+    },
+    {
+     "text": "make a difference",
+     "fa": "فرق داشتن / تأثیر داشتن",
+     "note": "«doesn't make much of a difference» = چندان فرقی نمی‌کنه."
+    },
+    {
+     "text": "sleep with a hanger in your mouth",
+     "fa": "(شوخی) انقدر پهن خندیدن که انگار چوب‌لباسی تو دهنته",
+     "note": "چندلر به مونیکای عاشق می‌گه؛ برای لبخندهای خیلی پهن."
+    },
+    {
+     "text": "give someone a break",
+     "fa": "به کسی سخت نگیر / راحتش بذار",
+     "note": "«Give her a break» = ولش کن، بهش گیر نده."
+    },
+    {
+     "text": "live off someone",
+     "fa": "از جیب کسی زندگی کردن / سربار کسی بودن",
+     "note": "«You can't live off your parents your whole life»."
+    },
+    {
+     "text": "have a crush on someone",
+     "fa": "روی کسی کراش داشتن",
+     "note": "راس اعتراف می‌کنه تو دبیرستان روی ریچل کراش داشته."
+    },
+    {
+     "text": "ask someone out",
+     "fa": "کسی رو به قرار (دیت) دعوت کردن",
+     "note": "«if I asked you out sometime» = اگه یه بار دعوتت کنم بیرون…"
+    },
+    {
+     "text": "what's with you?",
+     "fa": "چته؟ چی شده؟",
+     "note": "وقتی رفتار کسی عجیبه: «Hey, what's with you?»."
+    },
+    {
+     "text": "hang out",
+     "fa": "وقت گذروندن / دور هم بودن",
+     "note": "«I'm just gonna hang out here tonight»."
+    },
+    {
+     "text": "put something together",
+     "fa": "سرهم کردن / مونتاژ کردن",
+     "note": "برای وسایل و مبلمان: «put together my new furniture»."
+    },
+    {
+     "text": "get it together",
+     "fa": "خودش رو جمع‌وجور کردن",
+     "note": "«even if I could get it together enough to ask a woman out…»."
+    },
+    {
+     "text": "take credit for something",
+     "fa": "اعتبار یه کار رو به نام خودش زدن",
+     "note": "فیبی: «I take credit for Paul» = پل رو من درست کردم!"
+    },
+    {
+     "text": "for the best",
+     "fa": "به صلاح بودن",
+     "note": "«this is probably for the best» = احتمالاً خیر در همینه."
+    },
+    {
+     "text": "Thank God",
+     "fa": "خدا رو شکر",
+     "note": "برای relief بعد از نگرانی: ریچل وقتی مونیکا رو پیدا می‌کنه."
+    },
+    {
+     "text": "have no idea",
+     "fa": "هیچ نظری نداشتن / اصلاً نمی‌دونم",
+     "note": "«I have no idea» از پرکاربردترین جواب‌های روزمره‌ست."
     }
    ],
    "quiz": [
