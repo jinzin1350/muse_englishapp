@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-08",
+ "theme": "cities & daily life",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "change money",
+   "pos": "phrase",
+   "meaning": "To exchange one currency for another.",
+   "example": "I need to change money for my trip.",
+   "example_fa": "برای سفرم باید پول تبدیل کنم.",
+   "pronunciation": "CHAYNJ MUN-ee",
+   "persian": "پول چنج کردن، ارز تبدیل کردن",
+   "photo": "media/a1/2026-12-08/photos/change-money.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/change-money.mp3"
+  },
+  {
+   "word": "chest of drawers",
+   "pos": "noun",
+   "meaning": "A piece of furniture with drawers for clothes.",
+   "example": "I put my socks in the chest of drawers.",
+   "example_fa": "جوراب‌هایم را در کمد کشودار گذاشتم.",
+   "pronunciation": "CHEST uv DRORZ",
+   "persian": "کمد کشودار",
+   "photo": "media/a1/2026-12-08/photos/chest-of-drawers.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/chest-of-drawers.mp3"
+  },
+  {
+   "word": "chopsticks",
+   "pos": "noun",
+   "meaning": "Two small sticks used to eat Asian food.",
+   "example": "I can't eat with chopsticks very well.",
+   "example_fa": "نمی‌توانم خیلی خوب با چوب غذاخوری غذا بخورم.",
+   "pronunciation": "CHOP-stiks",
+   "persian": "چوب غذاخوری",
+   "photo": "media/a1/2026-12-08/photos/chopsticks.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/chopsticks.mp3"
+  },
+  {
+   "word": "clean your teeth",
+   "pos": "phrase",
+   "meaning": "To brush your teeth.",
+   "example": "Remember to clean your teeth every morning.",
+   "example_fa": "یادت باشد هر صبح دندان‌هایت را مسواک بزنی.",
+   "pronunciation": "KLEEN yor TEETH",
+   "persian": "مسواک زدن",
+   "photo": "media/a1/2026-12-08/photos/clean-your-teeth.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/clean-your-teeth.mp3"
+  },
+  {
+   "word": "close the curtains",
+   "pos": "phrase",
+   "meaning": "To pull curtains together to cover a window.",
+   "example": "Please close the curtains, it's getting dark.",
+   "example_fa": "لطفاً پرده‌ها را بکش، دارد تاریک می‌شود.",
+   "pronunciation": "KLOHS thuh KUR-tunz",
+   "persian": "پرده‌ها را کشیدن",
+   "photo": "media/a1/2026-12-08/photos/close-the-curtains.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/close-the-curtains.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-08/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Home and a Small Trip",
+  "audio": "media/a1/2026-12-08/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-08/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-08/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "My Morning at Home",
+  "audio": "media/a1/2026-12-08/shadowing.mp3",
+  "transcript": "media/a1/2026-12-08/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-08/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-08/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-08/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'change money' mean?",
+   "options": [
+    "Two small sticks used to eat Asian food.",
+    "To brush your teeth.",
+    "A piece of furniture with drawers for clothes.",
+    "To exchange one currency for another."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'chest of drawers' mean?",
+   "options": [
+    "To exchange one currency for another.",
+    "Two small sticks used to eat Asian food.",
+    "A piece of furniture with drawers for clothes.",
+    "To brush your teeth."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'chopsticks' mean?",
+   "options": [
+    "Two small sticks used to eat Asian food.",
+    "To brush your teeth.",
+    "A piece of furniture with drawers for clothes.",
+    "To exchange one currency for another."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'clean your teeth' mean?",
+   "options": [
+    "Two small sticks used to eat Asian food.",
+    "To exchange one currency for another.",
+    "To brush your teeth.",
+    "A piece of furniture with drawers for clothes."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'close the curtains' mean?",
+   "options": [
+    "To exchange one currency for another.",
+    "A piece of furniture with drawers for clothes.",
+    "Two small sticks used to eat Asian food.",
+    "To pull curtains together to cover a window."
+   ],
+   "answer": 3
+  }
+ ]
+}

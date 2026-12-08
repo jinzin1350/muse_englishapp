@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-08",
+  "theme": "money & shopping",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "assistance",
+      "pos": "noun",
+      "meaning": "Help or support given to someone.",
+      "example": "Please ask for assistance if you need help.",
+      "example_fa": "اگر به کمک نیاز دارید، لطفاً درخواست کمک کنید.",
+      "pronunciation": "uh-SIS-tuns",
+      "persian": "کمک، یاری",
+      "photo": "media/b1/2026-12-08/photos/assistance.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/assistance.mp3"
+    },
+    {
+      "word": "at [place]",
+      "pos": "preposition",
+      "meaning": "In a specific place or location.",
+      "example": "We met at the park yesterday.",
+      "example_fa": "ما دیروز در پارک همدیگر را دیدیم.",
+      "pronunciation": "AT",
+      "persian": "در (مکان)",
+      "photo": "media/b1/2026-12-08/photos/at-place.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-place.mp3"
+    },
+    {
+      "word": "at all",
+      "pos": "phrase",
+      "meaning": "Used to emphasize a negative statement.",
+      "example": "I don't like coffee at all.",
+      "example_fa": "من اصلاً قهوه دوست ندارم.",
+      "pronunciation": "at AWL",
+      "persian": "اصلا، به هیچ وجه",
+      "photo": "media/b1/2026-12-08/photos/at-all.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-all.mp3"
+    },
+    {
+      "word": "at first",
+      "pos": "phrase",
+      "meaning": "In the beginning; initially.",
+      "example": "At first, I found the game difficult.",
+      "example_fa": "اولش بازی برایم سخت بود.",
+      "pronunciation": "at FURST",
+      "persian": "در ابتدا، اولش",
+      "photo": "media/b1/2026-12-08/photos/at-first.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-first.mp3"
+    },
+    {
+      "word": "at once",
+      "pos": "phrase",
+      "meaning": "Immediately; at the same time.",
+      "example": "Please come here at once!",
+      "example_fa": "لطفاً فوراً بیا اینجا!",
+      "pronunciation": "at WUNS",
+      "persian": "فورا، یکباره",
+      "photo": "media/b1/2026-12-08/photos/at-once.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-once.mp3"
+    },
+    {
+      "word": "at the end",
+      "pos": "phrase",
+      "meaning": "The final part or conclusion of something.",
+      "example": "We will meet at the end of the street.",
+      "example_fa": "ما در انتهای خیابان همدیگر را می‌بینیم.",
+      "pronunciation": "at thee END",
+      "persian": "در پایان، آخرش",
+      "photo": "media/b1/2026-12-08/photos/at-the-end.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-the-end.mp3"
+    },
+    {
+      "word": "at the moment",
+      "pos": "phrase",
+      "meaning": "Now; right now.",
+      "example": "I am busy at the moment.",
+      "example_fa": "در حال حاضر سرم شلوغ است.",
+      "pronunciation": "at thuh MOH-munt",
+      "persian": "در حال حاضر",
+      "photo": "media/b1/2026-12-08/photos/at-the-moment.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-the-moment.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-08/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Smart Shopping Day",
+    "audio": "media/b1/2026-12-08/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-08/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "A Busy Day at the Market",
+    "audio": "media/b1/2026-12-08/shadowing.mp3",
+    "transcript": "media/b1/2026-12-08/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-08/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-08/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-08/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'assistance' mean?",
+      "options": [
+        "Immediately; at the same time.",
+        "Help or support given to someone.",
+        "The final part or conclusion of something.",
+        "In a specific place or location."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'at [place]' mean?",
+      "options": [
+        "In a specific place or location.",
+        "Immediately; at the same time.",
+        "In the beginning; initially.",
+        "Now; right now."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'at all' mean?",
+      "options": [
+        "Now; right now.",
+        "In a specific place or location.",
+        "The final part or conclusion of something.",
+        "Used to emphasize a negative statement."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'at first' mean?",
+      "options": [
+        "The final part or conclusion of something.",
+        "In a specific place or location.",
+        "Used to emphasize a negative statement.",
+        "In the beginning; initially."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'at once' mean?",
+      "options": [
+        "The final part or conclusion of something.",
+        "In a specific place or location.",
+        "Immediately; at the same time.",
+        "In the beginning; initially."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'at the end' mean?",
+      "options": [
+        "Help or support given to someone.",
+        "Used to emphasize a negative statement.",
+        "Immediately; at the same time.",
+        "The final part or conclusion of something."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'at the moment' mean?",
+      "options": [
+        "In a specific place or location.",
+        "Immediately; at the same time.",
+        "The final part or conclusion of something.",
+        "Now; right now."
+      ],
+      "answer": 3
+    }
+  ]
+}

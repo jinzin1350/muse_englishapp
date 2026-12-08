@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-08",
+ "theme": "health & body",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "feel sick",
+   "pos": "phrase",
+   "meaning": "To feel unwell, like you might vomit.",
+   "example": "I ate too much and now I feel sick.",
+   "example_fa": "زیاد خوردم و حالا حالم بد است.",
+   "pronunciation": "FEEL SIK",
+   "persian": "حالت تهوع داشتن",
+   "photo": "media/a2/2026-12-08/photos/feel-sick.jpg",
+   "word_audio": "media/a2/2026-12-08/word-audio/feel-sick.mp3"
+  },
+  {
+   "word": "fine",
+   "pos": "adjective",
+   "meaning": "Good or acceptable.",
+   "example": "I feel fine today, thank you.",
+   "example_fa": "امروز حالم خوب است، ممنون.",
+   "pronunciation": "FYN",
+   "persian": "خوب، عالی",
+   "photo": "media/a2/2026-12-08/photos/fine.jpg",
+   "word_audio": "media/a2/2026-12-08/word-audio/fine.mp3"
+  },
+  {
+   "word": "flu",
+   "pos": "noun",
+   "meaning": "A common illness like a bad cold.",
+   "example": "I have the flu and feel very tired.",
+   "example_fa": "آنفولانزا گرفتم و خیلی خسته‌ام.",
+   "pronunciation": "FLOO",
+   "persian": "آنفولانزا، سرماخوردگی شدید",
+   "photo": "media/a2/2026-12-08/photos/flu.jpg",
+   "word_audio": "media/a2/2026-12-08/word-audio/flu.mp3"
+  },
+  {
+   "word": "fold your arms",
+   "pos": "phrase",
+   "meaning": "To cross your arms over your chest.",
+   "example": "He stood there with his arms folded.",
+   "example_fa": "او آنجا ایستاده بود و دست به سینه بود.",
+   "pronunciation": "FOHLD yor ARMZ",
+   "persian": "دست به سینه شدن",
+   "photo": "media/a2/2026-12-08/photos/fold-your-arms.jpg",
+   "word_audio": "media/a2/2026-12-08/word-audio/fold-your-arms.mp3"
+  },
+  {
+   "word": "forehead",
+   "pos": "noun",
+   "meaning": "the part of your face above your eyes.",
+   "example": "She touched her forehead.",
+   "example_fa": "او پیشانی‌اش را لمس کرد.",
+   "pronunciation": "FOR-hed",
+   "persian": "پیشانی",
+   "photo": "media/a2/2026-12-08/photos/forehead.jpg",
+   "word_audio": "media/a2/2026-12-08/word-audio/forehead.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-08/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Feeling Sick or Fine",
+  "audio": "media/a2/2026-12-08/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-08/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-08/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "The Day I Had the Flu",
+  "audio": "media/a2/2026-12-08/shadowing.mp3",
+  "transcript": "media/a2/2026-12-08/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-08/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-08/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-08/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'feel sick' mean?",
+   "options": [
+    "A common illness like a bad cold.",
+    "To feel unwell, like you might vomit.",
+    "Good or acceptable.",
+    "the part of your face above your eyes."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'fine' mean?",
+   "options": [
+    "Good or acceptable.",
+    "To cross your arms over your chest.",
+    "A common illness like a bad cold.",
+    "To feel unwell, like you might vomit."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'flu' mean?",
+   "options": [
+    "the part of your face above your eyes.",
+    "Good or acceptable.",
+    "To cross your arms over your chest.",
+    "A common illness like a bad cold."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'fold your arms' mean?",
+   "options": [
+    "To feel unwell, like you might vomit.",
+    "A common illness like a bad cold.",
+    "To cross your arms over your chest.",
+    "Good or acceptable."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'forehead' mean?",
+   "options": [
+    "To cross your arms over your chest.",
+    "the part of your face above your eyes.",
+    "To feel unwell, like you might vomit.",
+    "A common illness like a bad cold."
+   ],
+   "answer": 1
+  }
+ ]
+}
