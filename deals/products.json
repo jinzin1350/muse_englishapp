@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "chefman-air-fryer-4qt-rj38",
+      "name_fa": "ایرفرایر شف‌من ۴ کوارتی",
+      "name_en": "Chefman Air Fryer, 4 QT Compact Airfryer with Hi-Fry Technology (RJ38-4TW-BLACK-CA)",
+      "price_cad": 62.48,
+      "regular_cad": 89.99,
+      "discount_pct": 31,
+      "added_fa": "سه‌شنبه، ۸ دسامبر ۲۰۲۶",
+      "image": "img/chefman-air-fryer-4qt-rj38.jpg",
+      "url": "https://www.amazon.ca/dp/B0D5FRXYMJ?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "جمع‌وجور برای ۲ تا ۴ نفر؛ پنجره دید، سبد قابل شست‌وشو در ماشین ظرف‌شویی و تردی بیشتر با Hi-Fry"
+    },
+    {
+      "id": "pharata-humidifier-2-5l-10012",
+      "name_fa": "رطوبت‌ساز فاراتا ۲.۵ لیتری",
+      "name_en": "Pharata Humidifiers for Bedroom Large Room, 2.5L Cool Mist Humidifier (Model 10012)",
+      "price_cad": 33.98,
+      "regular_cad": 49.99,
+      "discount_pct": 32,
+      "added_fa": "سه‌شنبه، ۸ دسامبر ۲۰۲۶",
+      "image": "img/pharata-humidifier-2-5l-10012.jpg",
+      "url": "https://www.amazon.ca/dp/B09XJW3NN2?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "برای هوای خشک زمستان کانادا؛ بی‌صدا، پرکردن از بالا و مناسب اتاق خواب و نوزاد"
+    },
+    {
       "id": "samsung-galaxy-tab-s10-fe-light-blue-128",
       "name_fa": "تبلت سامسونگ Galaxy Tab S10 FE آبی روشن ۱۲۸ گیگابایت",
       "name_en": "Samsung Galaxy Tab S10 FE Light Blue 128GB - AI Tablet, 10.9\", 90Hz, S Pen Included (CAD Version)",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "چرخش ۳۶۰ درجه، دید در شب و صدای دوطرفه بدون اشتراک ماهانه"
-    },
-    {
-      "id": "dyson-v8-origin",
-      "name_fa": "جاروشارژی دایسون V8 Origin",
-      "name_en": "Dyson V8 Origin Cordless Vacuum",
-      "price_cad": 349.99,
-      "regular_cad": 499.99,
-      "discount_pct": 30,
-      "added_fa": "یکشنبه، ۶ دسامبر ۲۰۲۶",
-      "image": "img/dyson-v8-origin.jpg",
-      "url": "https://www.amazon.ca/dp/B0BLTQ1M7T?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "مکش قدرتمند، تا ۴۰ دقیقه کار و فیلتر HEPA برای همه کف‌ها"
-    },
-    {
-      "id": "instant-pot-duo-6qt",
-      "name_fa": "زودپز برقی اینستنت پات Duo شش کوارت",
-      "name_en": "Instant Pot Duo 7-in-1 Electric Pressure Cooker, 6 Quart (IP-DUO60)",
-      "price_cad": 95.56,
-      "regular_cad": 153.7,
-      "discount_pct": 38,
-      "added_fa": "یکشنبه، ۶ دسامبر ۲۰۲۶",
-      "image": "img/instant-pot-duo-6qt.jpg",
-      "url": "https://www.amazon.ca/dp/B00FLYWNYQ?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "هفت کار در یک دستگاه، ظرفیت ۶ کوارت و پخت تا ۷۰ درصد سریع‌تر"
     }
   ],
-  "updated_fa": "دوشنبه ۱۶ آذر"
+  "updated_fa": "سه‌شنبه ۱۷ آذر"
 }
