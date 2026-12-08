@@ -379,7 +379,7 @@ function renderMistakes(v, arg) {
 var REV_ICONS = {
   history: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5" fill="none" stroke="#2E9E5B" stroke-width="1.9"/><path d="M8.2 8.4h7.6M8.2 12h7.6M8.2 15.6h4.8" stroke="#2E9E5B" stroke-width="1.9" stroke-linecap="round"/></svg>',
   words: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 2.8h10a1.2 1.2 0 0 1 1.2 1.2v17.2L12 16.9l-6.2 4.3V4A1.2 1.2 0 0 1 7 2.8z" fill="#F0443E"/><path d="M12 5.6l1.25 2.53 2.79.4-2.02 1.97.48 2.78L12 11.97l-2.5 1.31.48-2.78-2.02-1.97 2.79-.4z" fill="#fff"/></svg>',
-  shadowing: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="9" y="2" width="6" height="11.5" rx="3" fill="#2B3350"/><path d="M6 11.2a6 6 0 0 0 12 0" fill="none" stroke="#2B3350" stroke-width="1.9" stroke-linecap="round"/><path d="M12 17.4V21M8.6 21h6.8" stroke="#2B3350" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  shadowing: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3.4c-4.97 0-9 3.36-9 7.5 0 2.36 1.3 4.45 3.32 5.78-.25 1.24-.9 2.62-1.95 3.74 0 0 3.03-.16 5.06-1.6.5.07 1.02.1 1.57.1 4.97 0 9-3.36 9-7.5s-4.03-7.5-9-7.5z" fill="#2E9E5B"/><circle cx="8.3" cy="11" r="1.35" fill="#fff"/><circle cx="12" cy="11" r="1.35" fill="#fff"/><circle cx="15.7" cy="11" r="1.35" fill="#fff"/></svg>',
   mistakes: '<svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="6" fill="#2F7DE1"/><path d="M7.6 12a4.4 4.4 0 0 1 7.5-3.1M16.4 12a4.4 4.4 0 0 1-7.5 3.1" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><path d="M15.5 5.7v3.4h-3.4M8.5 18.3v-3.4h3.4" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   tricky: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#7C3AED"/><path d="M13 4.5 6.8 13h4L9.8 19.5 16.5 10.6h-4.2z" fill="#fff"/></svg>'
 };
@@ -387,14 +387,14 @@ function reviewActionCard(action, mod, ico, title, desc, count) {
   return '<div class="rev-cat rev-cat-' + mod + '" data-action="' + action + '" role="button" style="cursor:pointer">' +
     '<span class="rev-cat-ico">' + ico + '</span>' +
     '<span class="rev-cat-main"><b>' + title + '</b><span class="rev-cat-desc">' + desc + '</span></span>' +
-    '<span class="rev-cat-count">' + count + '</span>' +
+    '<span class="rev-cat-count"><span class="rev-n">' + count + '</span></span>' +
     '<span class="rev-cat-arrow">\u203A</span></div>';
 }
 function reviewCatCard(href, mod, ico, title, desc, count, countId) {
   return '<a class="rev-cat rev-cat-' + mod + '" href="' + href + '">' +
     '<span class="rev-cat-ico">' + ico + '</span>' +
     '<span class="rev-cat-main"><b>' + title + '</b><span class="rev-cat-desc">' + desc + '</span></span>' +
-    '<span class="rev-cat-count"' + (countId ? ' id="' + countId + '"' : '') + '>' + count + '</span>' +
+    '<span class="rev-cat-count"' + (countId ? ' id="' + countId + '"' : '') + '><span class="rev-n">' + count + '</span></span>' +
     '<span class="rev-cat-arrow">›</span></a>';
 }
 function paintMistakes(v, arr, arg) {
@@ -465,18 +465,18 @@ async function loadReviewHubCounts() {
   const cur = document.getElementById('rev-words-count');
   if (cur) {
     const dueN = srsDueCount(arr);
-    cur.innerHTML = arr.length + (dueN ? ' <span class="rev-due-pill">' + dueN + ' due</span>' : '');
+    cur.innerHTML = '<span class="rev-n">' + arr.length + '</span>' + (dueN ? '<span class="rev-due-pill">' + dueN + ' due</span>' : '');
   }
   loadTrickyIndex().then(function (items) {
     const tc = document.getElementById('rev-tricky-count');
     if (tc) {
       const dN = trickyDueList(items, 'all').length;
-      tc.innerHTML = items.length + (dN ? ' <span class="rev-due-pill">' + dN + ' due</span>' : '');
+      tc.innerHTML = '<span class="rev-n">' + items.length + '</span>' + (dN ? '<span class="rev-due-pill">' + dN + ' due</span>' : '');
     }
   }).catch(function () {});
   const atts = await getAttempts();
   const ac = document.getElementById('rev-att-count');
-  if (ac) ac.textContent = atts.length;
+  if (ac) ac.innerHTML = '<span class="rev-n">' + atts.length + '</span>';
 }
 /* Quiz history page (moved here from Progress, Alireza 2026-11-02):
    overall average + every attempt card (tap to expand, see

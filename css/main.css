@@ -1547,28 +1547,30 @@ a.lesson-tab{text-decoration:none;}
 
 
 /* ============ Review banner (2026-10-02) ============ */
-.rev-title { font-size: 2.55rem; font-weight: 800; color: #1E2A45; letter-spacing: -0.01em; margin: 0.4rem 0 1.1rem; position: relative; padding-bottom: 0.55rem; }
+.rev-title { font-size: 2.05rem; font-weight: 800; color: #1E2A45; letter-spacing: -0.01em; margin: 0.35rem 0 0.95rem; position: relative; padding-bottom: 0.5rem; }
 .rev-title::after { content: ""; position: absolute; left: 0.1rem; bottom: 0; width: 64px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, #F59E0B, #EE4D1C); }
-.rev-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.6rem; background: linear-gradient(120deg, #FFF8EC 0%, #FDEFD8 55%, #FBE3C2 100%); border: 1px solid #F6E7CE; border-radius: 28px; padding: 1.35rem 1.4rem; margin-bottom: 1.05rem; }
+.rev-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.5rem; background: linear-gradient(120deg, #FFF8EC 0%, #FDEFD8 55%, #FBE3C2 100%); border: 1px solid #F6E7CE; border-radius: 26px; padding: 1.05rem 1.15rem; margin-bottom: 0.9rem; }
 .rev-hero::before { content: ""; position: absolute; left: -70px; bottom: -95px; width: 240px; height: 170px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); }
 .rev-hero::after { content: ""; position: absolute; right: -50px; top: -80px; width: 190px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); }
 .rev-hero-text { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; }
-.rev-hero-text h2 { font-size: 1.52rem; font-weight: 800; color: #1E2A45; margin: 0 0 0.45rem; line-height: 1.2; }
-.rev-hero-text p { margin: 0; color: #5B6579; font-size: 0.98rem; line-height: 1.5; }
-.rev-hero-img { position: relative; z-index: 1; height: 148px; width: auto; flex: 0 0 auto; margin: -0.5rem -0.3rem -1rem 0; }
-.rev-cat { position: relative; overflow: hidden; display: flex; align-items: center; gap: 1rem; background: #fff; border: 1px solid #F6EBD9; border-radius: 26px; padding: 1.15rem 1.2rem; margin-bottom: 1rem; text-decoration: none; color: var(--ink); box-shadow: 0 8px 22px rgba(96, 64, 16, 0.06); }
+.rev-hero-text h2 { font-size: 1.32rem; font-weight: 800; color: #1E2A45; margin: 0 0 0.4rem; line-height: 1.25; }
+.rev-hero-text p { margin: 0; color: #5B6579; font-size: 0.88rem; line-height: 1.65; position: relative; padding-inline-start: 0.6rem; }
+.rev-hero-text p::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.2em; width: 3px; height: 1.15em; border-radius: 99px; background: #F26B1D; }
+.rev-hero-img { position: relative; z-index: 1; height: 128px; width: auto; flex: 0 0 auto; margin: -0.4rem -0.2rem -0.85rem 0; }
+.rev-cat { position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.85rem; background: #fff; border: 1px solid #F6EBD9; border-radius: 24px; padding: 0.95rem 1.05rem; margin-bottom: 0.85rem; text-decoration: none; color: var(--ink); box-shadow: 0 8px 22px rgba(96, 64, 16, 0.06); }
 .rev-cat:active { transform: scale(0.99); }
 .rev-cat::after { content: ""; position: absolute; right: -46px; bottom: -64px; width: 165px; height: 130px; border-radius: 50%; background: var(--tint, #FBE3C2); opacity: 0.4; pointer-events: none; }
 .rev-cat-words { --tint: #FBD9AE; --tile: #FDEBD7; --pill: #FDEBD2; }
-.rev-cat-shadowing { --tint: #D9D2F5; --tile: #E9E4FA; --pill: #EAE5FA; }
+.rev-cat-shadowing { --tint: #CDEBD3; --tile: #E2F4E6; --pill: #E4F4E9; }
 .rev-cat-mistakes { --tint: #BCD8F8; --tile: #DCEBFB; --pill: #E1EEFC; }
 .rev-cat-history { --tint: #BFE6CC; --tile: #DDF0E2; --pill: #E4F4E9; }
-.rev-cat-ico { position: relative; z-index: 1; background: var(--tile, #FDF3E3); border-radius: 17px; width: 3.55rem; height: 3.55rem; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-.rev-cat-main { position: relative; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.22rem; min-width: 0; }
-.rev-cat-main b { font-size: 1.17rem; font-weight: 800; color: #232B4D; }
-.rev-cat-desc { font-size: 0.9rem; color: #66708A; line-height: 1.45; }
-.rev-cat-count { position: relative; z-index: 1; font-weight: 800; font-size: 1.28rem; color: #F26B1D; background: var(--pill, #FDF1E7); border-radius: 999px; padding: 0.32rem 0.85rem; }
-.rev-cat-arrow { position: relative; z-index: 1; font-size: 1.65rem; color: #9AA3B8; font-weight: 600; }
+.rev-cat-ico { position: relative; z-index: 1; background: var(--tile, #FDF3E3); border-radius: 15px; width: 3.15rem; height: 3.15rem; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.rev-cat-main { position: relative; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.18rem; min-width: 0; }
+.rev-cat-main b { font-size: 1.06rem; font-weight: 800; color: #232B4D; }
+.rev-cat-desc { font-size: 0.84rem; color: #66708A; line-height: 1.5; }
+.rev-cat-count { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 0.32rem; }
+.rev-n { font-weight: 800; font-size: 1.12rem; color: #F26B1D; background: var(--pill, #FDF1E7); border-radius: 999px; padding: 0.3rem 0.8rem; line-height: 1.15; }
+.rev-cat-arrow { position: relative; z-index: 1; font-size: 1.4rem; color: #9AA3B8; font-weight: 600; }
 .rev-back { display: inline-block; margin-bottom: 0.4rem; color: #EE4D1C; font-weight: 700; text-decoration: none; }
 .review-banner{position:relative;display:block;width:100%;border:0;padding:0;cursor:pointer;
   border-radius:22px;background:#FEFBF6 url('/media/home/review-banner.webp') top center/cover no-repeat;
@@ -5218,7 +5220,7 @@ body.tw-mode #view { max-width: none; padding: 0; margin: 0; }
 .srs-due-banner { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; background: #FFF4E0; border: 1.5px solid #F2C879; border-radius: 14px; padding: 0.6rem 0.8rem; margin: 0 0 0.6rem; font-size: 0.88rem; color: #7A4A12; }
 .srs-chip { display: inline-block; font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-left: 6px; background: #F1EEE6; color: #778; vertical-align: 1px; }
 .srs-chip.srs-due { background: #FDE8E0; color: #C23A10; }
-.rev-due-pill { display: inline-block; font-size: 0.72rem; font-weight: 800; background: #EE4D1C; color: #fff; border-radius: 999px; padding: 2px 8px; vertical-align: 2px; }
+.rev-due-pill { display: block; font-size: 0.7rem; font-weight: 800; background: #EE4D1C; color: #fff; border-radius: 999px; padding: 3px 9px; text-align: center; line-height: 1.3; max-width: 4.4rem; }
 button.hm-btn, button.g-b-cta { border: none; cursor: pointer; font-family: inherit; }
 
 /* ===== Word Map v2 (WordUp-style, 2026-11-07) ===== */
