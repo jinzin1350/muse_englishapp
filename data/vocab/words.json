@@ -249727,5 +249727,640 @@
   ],
   "family": {},
   "note_fa": "افرادی که مدت کوتاهی با هم برخورد می‌کنند و سپس از هم دور می‌شوند."
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/arise.mp3",
+  "categories": [
+   "common-verbs"
+  ],
+  "example_en": "Problems may arise if the system is not tested properly.",
+  "examples_extra": [
+   "A new opportunity arose during the meeting.",
+   "Questions arose about the safety of the design."
+  ],
+  "family": {
+   "past participle": "arisen",
+   "past tense": "arose"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "To begin to exist or happen; to come into being.",
+  "meaning_fa": "به وجود آمدن",
+  "note_fa": "فعل بی‌قاعده است: arise → arose → arisen؛ بیشتر برای مشکل، سؤال و فرصت به کار می‌رود.",
+  "phonetic": "əˈraɪz",
+  "photo": "media/vocab/arise.jpg",
+  "pos": "verb",
+  "synonyms": [
+   "emerge",
+   "occur",
+   "come up"
+  ],
+  "word": "arise"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/realm.mp3",
+  "categories": [
+   "place-distance"
+  ],
+  "example_en": "Quantum computing is still largely in the realm of research.",
+  "examples_extra": [
+   "This question lies outside the realm of science.",
+   "In the realm of cybersecurity, threats evolve quickly."
+  ],
+  "family": {},
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "An area of knowledge, activity, or interest; a domain.",
+  "meaning_fa": "قلمرو، محیط",
+  "note_fa": "realm of یعنی «در قلمروِ / در حوزهِٔ»؛ بیشتر برای موضوع و فعالیت به کار می‌رود تا مکان جغرافیایی.",
+  "phonetic": "relm",
+  "photo": "media/vocab/realm.jpg",
+  "pos": "noun",
+  "synonyms": [
+   "domain",
+   "sphere",
+   "field"
+  ],
+  "word": "realm"
+ },
+ {
+  "antonyms": [
+   "increasing",
+   "growing"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/decreasing.mp3",
+  "categories": [
+   "numbers-quantity"
+  ],
+  "example_en": "The company reported decreasing sales for the third quarter in a row.",
+  "examples_extra": [
+   "Decreasing demand forced the factory to cut production.",
+   "We noticed a decreasing number of visitors this year."
+  ],
+  "family": {
+   "noun": "decrease",
+   "verb": "decrease"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Becoming smaller in size, amount, or number.",
+  "meaning_fa": "کاهش دادن",
+  "note_fa": "شکل وصفی فعل decrease است و قبل از اسم می‌آید: decreasing numbers یعنی «تعدادهای رو به کاهش».",
+  "phonetic": "dɪˈkriːsɪŋ",
+  "photo": "media/vocab/decreasing.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "falling",
+   "declining",
+   "diminishing"
+  ],
+  "word": "decreasing"
+ },
+ {
+  "antonyms": [
+   "fully used"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/underutilized.mp3",
+  "categories": [
+   "work-business"
+  ],
+  "example_en": "The office has several underutilized servers that could be retired.",
+  "examples_extra": [
+   "Many skilled workers remain underutilized in the current market.",
+   "The underutilized office space was converted into meeting rooms."
+  ],
+  "family": {
+   "noun": "underutilization",
+   "verb": "underutilize"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Not used enough or not used to its full capacity.",
+  "meaning_fa": "کمتر از ظرفیت مورد استفاده",
+  "note_fa": "در محیط کاری برای منابع، تجهیزات و نیروهایی به کار می‌رود که از ظرفیتشان کامل استفاده نمی‌شود.",
+  "phonetic": "ˌʌndəˈjuːtəlaɪzd",
+  "photo": "media/vocab/underutilized.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "underused",
+   "unused"
+  ],
+  "word": "underutilized"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/sprawl.mp3",
+  "categories": [
+   "towns-cities"
+  ],
+  "example_en": "Urban sprawl has covered much of the farmland around the city.",
+  "examples_extra": [
+   "The sprawl of the suburbs made public transport difficult to organize.",
+   "Critics blame sprawl for longer commutes and more traffic."
+  ],
+  "family": {
+   "adjective": "sprawling",
+   "verb": "sprawl"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "The uncontrolled spread of buildings or development over a large area.",
+  "meaning_fa": "گسترش بی‌رویه",
+  "note_fa": "بیشتر در ترکیب urban sprawl می‌آید؛ یعنی گسترش بی‌برنامهٔ شهر به اطراف.",
+  "phonetic": "sprɔːl",
+  "photo": "media/vocab/sprawl.jpg",
+  "pos": "noun",
+  "synonyms": [
+   "expansion",
+   "spread"
+  ],
+  "word": "sprawl"
+ },
+ {
+  "antonyms": [
+   "on-premises",
+   "self-hosted"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/hosted.mp3",
+  "categories": [
+   "communication-tech"
+  ],
+  "example_en": "The company moved to a hosted email service to reduce maintenance costs.",
+  "examples_extra": [
+   "A hosted solution means the provider manages the servers for you.",
+   "Their hosted platform handles backups automatically."
+  ],
+  "family": {
+   "noun": "hosting",
+   "verb": "host"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Provided and maintained on a remote server or platform by a provider.",
+  "meaning_fa": "میزبانی‌شده",
+  "note_fa": "در فناوری اطلاعات یعنی سرویس روی سرور ارائه‌دهنده اجرا می‌شود، نه روی سیستم خودتان.",
+  "phonetic": "ˈhəʊstɪd",
+  "photo": "media/vocab/hosted.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "cloud-based",
+   "managed"
+  ],
+  "word": "hosted"
+ },
+ {
+  "antonyms": [
+   "onsite",
+   "on-premises"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/offsite.mp3",
+  "categories": [
+   "work-business"
+  ],
+  "example_en": "All backups are stored offsite to protect them from fire or theft.",
+  "examples_extra": [
+   "The team held an offsite meeting at a hotel outside the city.",
+   "Offsite storage keeps a copy of the data in another location."
+  ],
+  "family": {
+   "adverb": "offsite"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Located or happening away from the main workplace or premises.",
+  "meaning_fa": "خارج از محل سازمان",
+  "note_fa": "متضادش onsite است؛ offsite backup یعنی نسخهٔ پشتیبانی که بیرون از محل اصلی نگه داشته می‌شود.",
+  "phonetic": "ˌɒfˈsaɪt",
+  "photo": "media/vocab/offsite.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "remote",
+   "external"
+  ],
+  "word": "offsite"
+ },
+ {
+  "antonyms": [
+   "individual",
+   "independent"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/collaborative.mp3",
+  "categories": [
+   "work-business"
+  ],
+  "example_en": "Writing the report was a collaborative effort by three departments.",
+  "examples_extra": [
+   "The new software makes collaborative editing much easier.",
+   "She prefers a collaborative style of management."
+  ],
+  "family": {
+   "noun": "collaboration",
+   "verb": "collaborate"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Involving two or more people working together toward a shared goal.",
+  "meaning_fa": "مشارکتی",
+  "note_fa": "collaborative effort یعنی «تلاش مشترک»؛ برای کار گروهی و پروژه‌های چندنفره به کار می‌رود.",
+  "phonetic": "kəˈlæbərətɪv",
+  "photo": "media/vocab/collaborative.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "cooperative",
+   "joint",
+   "shared"
+  ],
+  "word": "collaborative"
+ },
+ {
+  "antonyms": [
+   "immune to",
+   "resistant to"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/susceptible-to.mp3",
+  "categories": [
+   "adjectives-describing"
+  ],
+  "example_en": "Older systems are more susceptible to cyber attacks.",
+  "examples_extra": [
+   "Children are especially susceptible to these infections.",
+   "The bridge is susceptible to damage from flooding."
+  ],
+  "family": {
+   "noun": "susceptibility"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Easily affected or harmed by something; vulnerable to it.",
+  "meaning_fa": "مستعد، آسیب‌پذیر در برابر",
+  "note_fa": "همیشه با to می‌آید: susceptible to + اسم؛ یعنی «در برابر چیزی آسیب‌پذیر بودن».",
+  "phonetic": "səˈseptəbəl",
+  "photo": "media/vocab/susceptible-to.jpg",
+  "pos": "phrase",
+  "synonyms": [
+   "vulnerable to",
+   "prone to",
+   "at risk of"
+  ],
+  "word": "susceptible to"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/credentials.mp3",
+  "categories": [
+   "communication-tech"
+  ],
+  "example_en": "Never share your login credentials with anyone.",
+  "examples_extra": [
+   "The attacker stole the credentials of thousands of users.",
+   "You need valid credentials to access the admin panel."
+  ],
+  "family": {
+   "noun": "credential"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Information such as a username and password used to prove your identity and gain access.",
+  "meaning_fa": "اطلاعات احراز هویت",
+  "note_fa": "در فناوری اطلاعات تقریباً همیشه به صورت جمع به کار می‌رود: login credentials یعنی نام کاربری و رمز عبور.",
+  "phonetic": "krɪˈdenʃəlz",
+  "photo": "media/vocab/credentials.jpg",
+  "pos": "noun",
+  "synonyms": [
+   "login details",
+   "identification"
+  ],
+  "word": "credentials"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/abuse.mp3",
+  "categories": [
+   "crime"
+  ],
+  "example_en": "Some users abuse the system by creating fake accounts.",
+  "examples_extra": [
+   "He was accused of abusing his position for personal gain.",
+   "Attackers can abuse this feature to gain access."
+  ],
+  "family": {
+   "adjective": "abusive",
+   "noun": "abuse"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "To use something in a wrong or harmful way, or to treat someone badly.",
+  "meaning_fa": "سوءاستفاده کردن",
+  "note_fa": "abuse of power یعنی «سوءاستفاده از قدرت»؛ فعل با صدای /z/ و اسم با صدای /s/ تلفظ می‌شود.",
+  "phonetic": "əˈbjuːz",
+  "photo": "media/vocab/abuse.jpg",
+  "pos": "verb",
+  "synonyms": [
+   "misuse",
+   "exploit"
+  ],
+  "word": "abuse"
+ },
+ {
+  "antonyms": [
+   "illegitimate",
+   "fake",
+   "fraudulent"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/legitimate.mp3",
+  "categories": [
+   "adjectives-describing"
+  ],
+  "example_en": "The email looked legitimate, but it was actually a phishing attempt.",
+  "examples_extra": [
+   "She had a legitimate reason for being late.",
+   "Only legitimate users can access this network."
+  ],
+  "family": {
+   "adverb": "legitimately",
+   "noun": "legitimacy"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Allowed by law or rules; real and acceptable.",
+  "meaning_fa": "معتبر، مشروع",
+  "note_fa": "در امنیت سایبری برای تشخیص کاربر یا ایمیل واقعی از جعلی زیاد به کار می‌رود.",
+  "phonetic": "lɪˈdʒɪtɪmət",
+  "photo": "media/vocab/legitimate.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "legal",
+   "valid",
+   "genuine"
+  ],
+  "word": "legitimate"
+ },
+ {
+  "antonyms": [
+   "harmless",
+   "benign"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/malicious.mp3",
+  "categories": [
+   "crime"
+  ],
+  "example_en": "The antivirus blocked a malicious file before it could run.",
+  "examples_extra": [
+   "Malicious software can steal data without the user noticing.",
+   "There was no evidence of malicious intent."
+  ],
+  "family": {
+   "adverb": "maliciously",
+   "noun": "malice"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Intended to cause harm or damage.",
+  "meaning_fa": "مخرب",
+  "note_fa": "malicious code / malicious file در امنیت یعنی کد یا فایل مخرب؛ ریشه‌اش malice یعنی بدخواهی.",
+  "phonetic": "məˈlɪʃəs",
+  "photo": "media/vocab/malicious.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "harmful",
+   "destructive",
+   "hostile"
+  ],
+  "word": "malicious"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/visibility.mp3",
+  "categories": [
+   "communication-tech"
+  ],
+  "example_en": "The new dashboard gives the team full visibility into network traffic.",
+  "examples_extra": [
+   "Without visibility, security incidents can go unnoticed for months.",
+   "Good visibility helps managers spot problems early."
+  ],
+  "family": {
+   "adjective": "visible",
+   "adverb": "visibly"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "The ability to see or monitor what is happening in a system or process.",
+  "meaning_fa": "قابلیت مشاهده و نظارت",
+  "note_fa": "در فناوری یعنی امکان دیدن و پایش وضعیت سیستم؛ معنای دیگرش «میزان دید» در هواشناسی و رانندگی است.",
+  "phonetic": "ˌvɪzɪˈbɪlɪti",
+  "photo": "media/vocab/visibility.jpg",
+  "pos": "noun",
+  "synonyms": [
+   "oversight",
+   "monitoring",
+   "transparency"
+  ],
+  "word": "visibility"
+ },
+ {
+  "antonyms": [
+   "honest",
+   "lawful"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/nefarious.mp3",
+  "categories": [
+   "crime"
+  ],
+  "example_en": "The group used the chat app for nefarious purposes.",
+  "examples_extra": [
+   "Investigators uncovered a nefarious scheme to steal customer data.",
+   "He gained a reputation as a nefarious hacker."
+  ],
+  "family": {
+   "adverb": "nefariously"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Wicked, criminal, or immoral.",
+  "meaning_fa": "بدخواهانه، مجرمانه",
+  "note_fa": "واژه‌ای رسمی و قوی است؛ برای فعالیت‌های مجرمانه و نقشه‌های پلید به کار می‌رود.",
+  "phonetic": "nɪˈfeəriəs",
+  "photo": "media/vocab/nefarious.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "wicked",
+   "criminal",
+   "evil"
+  ],
+  "word": "nefarious"
+ },
+ {
+  "antonyms": [
+   "unallocated"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/allocated.mp3",
+  "categories": [
+   "work-business"
+  ],
+  "example_en": "Each team works within its allocated budget.",
+  "examples_extra": [
+   "The allocated storage was not enough for the growing database.",
+   "You must finish the task in the allocated time."
+  ],
+  "family": {
+   "noun": "allocation",
+   "verb": "allocate"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Given or assigned for a specific purpose or person.",
+  "meaning_fa": "تخصیص داده‌شده",
+  "note_fa": "شکل وصفی allocate است؛ allocated resources یعنی «منابع تخصیص‌یافته».",
+  "phonetic": "ˈæləkeɪtɪd",
+  "photo": "media/vocab/allocated.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "assigned",
+   "designated",
+   "reserved"
+  ],
+  "word": "allocated"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/breach.mp3",
+  "categories": [
+   "crime"
+  ],
+  "example_en": "The data breach exposed the personal details of millions of customers.",
+  "examples_extra": [
+   "Companies must report a breach to the authorities within 72 hours.",
+   "A breach of contract can lead to a lawsuit."
+  ],
+  "family": {
+   "verb": "breach"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "An incident in which security is broken into and data is accessed without permission.",
+  "meaning_fa": "نقض امنیتی، رخنه",
+  "note_fa": "data breach / security breach یعنی رخنه و نفوذ به داده‌ها؛ breach of contract یعنی نقض قرارداد.",
+  "phonetic": "briːtʃ",
+  "photo": "media/vocab/breach.jpg",
+  "pos": "noun",
+  "synonyms": [
+   "violation",
+   "break-in",
+   "infringement"
+  ],
+  "word": "breach"
+ },
+ {
+  "antonyms": [
+   "collect",
+   "gather"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/distribute.mp3",
+  "categories": [
+   "work-business"
+  ],
+  "example_en": "The update will be distributed to all devices automatically.",
+  "examples_extra": [
+   "Volunteers distributed food to families in the area.",
+   "The workload is distributed evenly across the team."
+  ],
+  "family": {
+   "adjective": "distributed",
+   "noun": "distribution"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "To give out or spread something among a number of people or places.",
+  "meaning_fa": "توزیع کردن",
+  "note_fa": "در فناوری، distributed system یعنی سیستمی که کار بین چند سرور توزیع شده است.",
+  "phonetic": "dɪˈstrɪbjuːt",
+  "photo": "media/vocab/distribute.jpg",
+  "pos": "verb",
+  "synonyms": [
+   "share out",
+   "deliver",
+   "spread"
+  ],
+  "word": "distribute"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/geared-toward.mp3",
+  "categories": [
+   "work-business"
+  ],
+  "example_en": "This training program is geared toward new employees.",
+  "examples_extra": [
+   "The app is geared toward small businesses.",
+   "The course is geared toward beginners."
+  ],
+  "family": {},
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Designed or organized for a particular purpose or group of people.",
+  "meaning_fa": "متناسب با نیازهای",
+  "note_fa": "geared toward + گروه یا هدف می‌آید؛ یعنی «با توجه به نیازهای … طراحی‌شده».",
+  "phonetic": "ɡɪəd təˈwɔːd",
+  "photo": "media/vocab/geared-toward.jpg",
+  "pos": "phrase",
+  "synonyms": [
+   "aimed at",
+   "designed for",
+   "tailored to"
+  ],
+  "word": "geared toward"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/associated-with.mp3",
+  "categories": [
+   "linking-words"
+  ],
+  "example_en": "This IP address is associated with several suspicious accounts.",
+  "examples_extra": [
+   "Smoking is associated with a higher risk of heart disease.",
+   "The costs associated with the project were higher than expected."
+  ],
+  "family": {
+   "noun": "association",
+   "verb": "associate"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Connected with something or someone in some way.",
+  "meaning_fa": "مرتبط با",
+  "note_fa": "be associated with یعنی «با … مرتبط بودن»؛ در متن‌های رسمی و علمی خیلی پرکاربرد است.",
+  "phonetic": "əˈsəʊʃieɪtɪd wɪð",
+  "photo": "media/vocab/associated-with.jpg",
+  "pos": "phrase",
+  "synonyms": [
+   "connected with",
+   "linked to",
+   "related to"
+  ],
+  "word": "associated with"
  }
 ]

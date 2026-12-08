@@ -5093,5 +5093,33 @@
   "word": "resulting in",
   "photo": "",
   "audio": ""
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/associated-with.mp3",
+  "example_en": "This IP address is associated with several suspicious accounts.",
+  "examples_extra": [
+   "Smoking is associated with a higher risk of heart disease.",
+   "The costs associated with the project were higher than expected."
+  ],
+  "family": {
+   "noun": "association",
+   "verb": "associate"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Connected with something or someone in some way.",
+  "meaning_fa": "مرتبط با",
+  "note_fa": "be associated with یعنی «با … مرتبط بودن»؛ در متن‌های رسمی و علمی خیلی پرکاربرد است.",
+  "phonetic": "əˈsəʊʃieɪtɪd wɪð",
+  "photo": "media/vocab/associated-with.jpg",
+  "pos": "phrase",
+  "synonyms": [
+   "connected with",
+   "linked to",
+   "related to"
+  ],
+  "word": "associated with"
  }
 ]

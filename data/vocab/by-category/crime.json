@@ -5002,5 +5002,120 @@
    "verb": "abduct"
   },
   "note_fa": "آدم‌ربایی."
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/abuse.mp3",
+  "example_en": "Some users abuse the system by creating fake accounts.",
+  "examples_extra": [
+   "He was accused of abusing his position for personal gain.",
+   "Attackers can abuse this feature to gain access."
+  ],
+  "family": {
+   "adjective": "abusive",
+   "noun": "abuse"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "To use something in a wrong or harmful way, or to treat someone badly.",
+  "meaning_fa": "سوءاستفاده کردن",
+  "note_fa": "abuse of power یعنی «سوءاستفاده از قدرت»؛ فعل با صدای /z/ و اسم با صدای /s/ تلفظ می‌شود.",
+  "phonetic": "əˈbjuːz",
+  "photo": "media/vocab/abuse.jpg",
+  "pos": "verb",
+  "synonyms": [
+   "misuse",
+   "exploit"
+  ],
+  "word": "abuse"
+ },
+ {
+  "antonyms": [
+   "harmless",
+   "benign"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/malicious.mp3",
+  "example_en": "The antivirus blocked a malicious file before it could run.",
+  "examples_extra": [
+   "Malicious software can steal data without the user noticing.",
+   "There was no evidence of malicious intent."
+  ],
+  "family": {
+   "adverb": "maliciously",
+   "noun": "malice"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Intended to cause harm or damage.",
+  "meaning_fa": "مخرب",
+  "note_fa": "malicious code / malicious file در امنیت یعنی کد یا فایل مخرب؛ ریشه‌اش malice یعنی بدخواهی.",
+  "phonetic": "məˈlɪʃəs",
+  "photo": "media/vocab/malicious.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "harmful",
+   "destructive",
+   "hostile"
+  ],
+  "word": "malicious"
+ },
+ {
+  "antonyms": [
+   "honest",
+   "lawful"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/nefarious.mp3",
+  "example_en": "The group used the chat app for nefarious purposes.",
+  "examples_extra": [
+   "Investigators uncovered a nefarious scheme to steal customer data.",
+   "He gained a reputation as a nefarious hacker."
+  ],
+  "family": {
+   "adverb": "nefariously"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Wicked, criminal, or immoral.",
+  "meaning_fa": "بدخواهانه، مجرمانه",
+  "note_fa": "واژه‌ای رسمی و قوی است؛ برای فعالیت‌های مجرمانه و نقشه‌های پلید به کار می‌رود.",
+  "phonetic": "nɪˈfeəriəs",
+  "photo": "media/vocab/nefarious.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "wicked",
+   "criminal",
+   "evil"
+  ],
+  "word": "nefarious"
+ },
+ {
+  "antonyms": [],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/breach.mp3",
+  "example_en": "The data breach exposed the personal details of millions of customers.",
+  "examples_extra": [
+   "Companies must report a breach to the authorities within 72 hours.",
+   "A breach of contract can lead to a lawsuit."
+  ],
+  "family": {
+   "verb": "breach"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "An incident in which security is broken into and data is accessed without permission.",
+  "meaning_fa": "نقض امنیتی، رخنه",
+  "note_fa": "data breach / security breach یعنی رخنه و نفوذ به داده‌ها؛ breach of contract یعنی نقض قرارداد.",
+  "phonetic": "briːtʃ",
+  "photo": "media/vocab/breach.jpg",
+  "pos": "noun",
+  "synonyms": [
+   "violation",
+   "break-in",
+   "infringement"
+  ],
+  "word": "breach"
  }
 ]

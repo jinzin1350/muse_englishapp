@@ -7537,5 +7537,67 @@
   ],
   "family": {},
   "note_fa": "وسوسه‌کننده، جذاب."
+ },
+ {
+  "antonyms": [
+   "immune to",
+   "resistant to"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/susceptible-to.mp3",
+  "example_en": "Older systems are more susceptible to cyber attacks.",
+  "examples_extra": [
+   "Children are especially susceptible to these infections.",
+   "The bridge is susceptible to damage from flooding."
+  ],
+  "family": {
+   "noun": "susceptibility"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Easily affected or harmed by something; vulnerable to it.",
+  "meaning_fa": "مستعد، آسیب‌پذیر در برابر",
+  "note_fa": "همیشه با to می‌آید: susceptible to + اسم؛ یعنی «در برابر چیزی آسیب‌پذیر بودن».",
+  "phonetic": "səˈseptəbəl",
+  "photo": "media/vocab/susceptible-to.jpg",
+  "pos": "phrase",
+  "synonyms": [
+   "vulnerable to",
+   "prone to",
+   "at risk of"
+  ],
+  "word": "susceptible to"
+ },
+ {
+  "antonyms": [
+   "illegitimate",
+   "fake",
+   "fraudulent"
+  ],
+  "audio": "https://pub-b26d6db3b0dd4beeb7e10e9ab20e4012.r2.dev/legitimate.mp3",
+  "example_en": "The email looked legitimate, but it was actually a phishing attempt.",
+  "examples_extra": [
+   "She had a legitimate reason for being late.",
+   "Only legitimate users can access this network."
+  ],
+  "family": {
+   "adverb": "legitimately",
+   "noun": "legitimacy"
+  },
+  "levels": [
+   "c1"
+  ],
+  "meaning_en": "Allowed by law or rules; real and acceptable.",
+  "meaning_fa": "معتبر، مشروع",
+  "note_fa": "در امنیت سایبری برای تشخیص کاربر یا ایمیل واقعی از جعلی زیاد به کار می‌رود.",
+  "phonetic": "lɪˈdʒɪtɪmət",
+  "photo": "media/vocab/legitimate.jpg",
+  "pos": "adjective",
+  "synonyms": [
+   "legal",
+   "valid",
+   "genuine"
+  ],
+  "word": "legitimate"
  }
 ]
