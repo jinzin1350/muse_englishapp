@@ -2,7 +2,10 @@
    Data: series_admin_report() RPC (security definer, is_admin() guard) over
    app_events — SQL in series-admin-report-rpc.sql, run by Alireza; until it
    runs, this page shows a note naming the file.
-   Staff accounts (admins + teachers) are left out, same as the Chat report. */
+   Listening progress: the app reports series_progress events (furthest %
+   reached per episode, +5% steps) since 2026-12-08; older opens have no %
+   and show as –. Staff accounts (admins + teachers) are left out, same as
+   the Chat report. */
 async function apRenderSeriesReport(v) {
   v.innerHTML = apShell('series-report',
     '<div class="ap-head"><h1>🎬 Series report</h1><p class="muted">Series watching: hub views, episode opens and quiz completions ' +
@@ -29,10 +32,17 @@ async function apRenderSeriesReport(v) {
     catch (e) { return s || ''; }
   };
   var epRows = (d.episodes || []).map(function (x) {
-    return '<tr><td>' + esc(x.ep || '') + '</td><td>' + (x.opens || 0) + '</td><td>' + (x.watchers || 0) + '</td><td>' + (x.completed || 0) + '</td></tr>';
+    return '<tr><td>' + esc(x.ep || '') + '</td><td>' + (x.opens || 0) + '</td><td>' + (x.watchers || 0) + '</td><td>' + (x.completed || 0) + '</td><td>' + (x.avg_pct != null ? x.avg_pct + '%' : '–') + '</td><td>' + (x.reached_end || 0) + '</td></tr>';
   }).join('');
   var learnerRows = (d.learners || []).map(function (x) {
-    return '<tr><td>' + esc(x.name || '') + (x.level ? ' <span class="muted">' + esc(x.level) + '</span>' : '') + '</td><td>' + (x.episodes || 0) + '</td><td>' + (x.opens || 0) + '</td><td>' + (x.completed || 0) + '</td><td>' + esc(whenFmt(x.last_at)) + '</td></tr>';
+    return '<tr><td>' + esc(x.name || '') + (x.level ? ' <span class="muted">' + esc(x.level) + '</span>' : '') + '</td><td>' + (x.episodes || 0) + '</td><td>' + (x.opens || 0) + '</td><td>' + (x.completed || 0) + '</td><td>' + (x.best_pct != null ? x.best_pct + '%' : '–') + '</td><td>' + esc(whenFmt(x.last_at)) + '</td></tr>';
+  }).join('');
+  var pctBar = function (pct) {
+    var p = Math.max(0, Math.min(100, pct || 0));
+    return '<div style="background:#eee7da;border-radius:6px;height:8px;min-width:80px"><div style="width:' + p + '%;height:8px;border-radius:6px;background:#e8590c"></div></div>';
+  };
+  var progRows = (d.progress || []).map(function (x) {
+    return '<tr><td>' + esc(x.name || '') + (x.level ? ' <span class="muted">' + esc(x.level) + '</span>' : '') + '</td><td>' + esc(x.ep || '') + '</td><td>' + pctBar(x.pct) + '</td><td><b>' + (x.pct || 0) + '%</b></td><td>' + esc(whenFmt(x.last_at)) + '</td></tr>';
   }).join('');
   var dayRows = (d.daily || []).slice().reverse().map(function (x) {
     return '<tr><td>' + dayFmt(x.day) + '</td><td>' + (x.hub || 0) + '</td><td>' + (x.opens || 0) + '</td><td>' + (x.watchers || 0) + '</td><td>' + (x.completed || 0) + '</td></tr>';
@@ -51,11 +61,14 @@ async function apRenderSeriesReport(v) {
       apKpi('Episodes completed, all time', String(t.completed || 0), rate + ' of opens finished the episode quiz') +
     '</div>' +
     '<div class="card"><h3>Episodes</h3>' +
-      (epRows ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Episode</th><th>Opens</th><th>Watchers</th><th>Completed</th></tr></thead><tbody>' + epRows + '</tbody></table></div>'
+      (epRows ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Episode</th><th>Opens</th><th>Watchers</th><th>Completed</th><th>Avg furthest</th><th>Reached end (≥95%)</th></tr></thead><tbody>' + epRows + '</tbody></table></div>'
               : '<div class="empty">No episode opens yet.</div>') + '</div>' +
     '<div class="card"><h3>Most active watchers</h3>' +
-      (learnerRows ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Episodes opened</th><th>Opens</th><th>Completed</th><th>Last watched</th></tr></thead><tbody>' + learnerRows + '</tbody></table></div>'
+      (learnerRows ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Eps</th><th>Opens</th><th>Done</th><th>Furthest</th><th>Last watched</th></tr></thead><tbody>' + learnerRows + '</tbody></table></div>'
                    : '<div class="empty">No watchers yet.</div>') + '</div>' +
+    '<div class="card"><h3>Progress by learner &amp; episode</h3>' +
+      (progRows ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Episode</th><th>Progress</th><th>%</th><th>Last watched</th></tr></thead><tbody>' + progRows + '</tbody></table></div>'
+                : '<div class="empty">No listening progress recorded yet — progress tracking started 8 Dec 2026; percentages appear as learners watch.</div>') + '</div>' +
     '<div class="card"><h3>Last 14 days</h3>' +
       (dayRows ? '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Day (Toronto)</th><th>Hub views</th><th>Opens</th><th>Watchers</th><th>Completed</th></tr></thead><tbody>' + dayRows + '</tbody></table></div>'
                : '<div class="empty">No activity yet.</div>') + '</div>';

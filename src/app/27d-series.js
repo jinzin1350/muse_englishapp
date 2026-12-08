@@ -20,6 +20,20 @@ function seriesMarkDone(key) {
   const m = seriesDoneMap(); m[key] = 1;
   try { localStorage.setItem('muse_series_v1', JSON.stringify(m)); } catch (e) {}
 }
+/* Listening progress (2026-12-08, Alireza's order): report the furthest
+   position a learner reached in an episode, as a percentage, so the admin
+   Series report can show per-learner progress. Sends at most one event per
+   +5% step (and one at 100%); seeking forward counts as reaching there. */
+var _srProgSent = {};
+function srReportProgress(sid, epSlug, pct) {
+  pct = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const key = sid + '/' + epSlug;
+  const last = _srProgSent[key] || 0;
+  if (pct <= last) return;
+  if (pct < 100 && pct - last < 5) return;
+  _srProgSent[key] = pct;
+  trackEvent('series_progress', { series: sid, ep: epSlug, pct: pct });
+}
 function seriesClip(sid, epSlug, i) {
   return 'media/series/' + sid + '/' + epSlug + '/l' + String(i + 1).padStart(2, '0') + '.mp3';
 }
@@ -31,10 +45,11 @@ function srStop() {
   const b = document.getElementById('sr-playall');
   if (b) { b.classList.remove('playing'); b.innerHTML = '▶ ' + scnT('Play episode', 'پخش قسمت'); }
 }
-function srPlayLine(sid, epSlug, i, row) {
+function srPlayLine(sid, epSlug, i, row, total) {
   srStop();
   const t = _srToken;
   if (row) row.classList.add('playing');
+  if (total) srReportProgress(sid, epSlug, 100 * (i + 1) / total);
   const a = new Audio(playableSrc(seriesClip(sid, epSlug, i)));
   _srAudio = a;
   a.onended = function () { if (t === _srToken && row) row.classList.remove('playing'); };
@@ -51,6 +66,7 @@ function srPlayAll(sid, ep, btn) {
     if (i >= ep.lines.length) { srStop(); return; }
     rows.forEach(function (b) { b.classList.remove('playing'); });
     if (rows[i]) { rows[i].classList.add('playing'); rows[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    srReportProgress(sid, ep.slug, 100 * (i + 1) / ep.lines.length);
     const a = new Audio(playableSrc(seriesClip(sid, ep.slug, i)));
     _srAudio = a;
     const next = function () { i++; step(); };
@@ -246,6 +262,13 @@ function renderSeriesFull(v, s, ep) {
     audio.playbackRate = srSpeeds[srSpeedIdx];
     speedBtn.textContent = srSpeeds[srSpeedIdx] + '×';
   });
+  const srSendProg = function () {
+    const dur = audio.duration || (ep.full && ep.full.dur) || 0;
+    if (dur) srReportProgress(s.id, ep.slug, 100 * audio.currentTime / dur);
+  };
+  audio.addEventListener('timeupdate', srSendProg);
+  audio.addEventListener('pause', srSendProg);
+  audio.addEventListener('ended', function () { srReportProgress(s.id, ep.slug, 100); });
   audio.addEventListener('play', function () { playBtn.textContent = '⏸'; });
   audio.addEventListener('pause', function () { playBtn.textContent = '▶'; });
   bar.addEventListener('click', function (e) {
@@ -331,7 +354,7 @@ function renderSeriesEpisode(v, sid, slug) {
       '<div class="section-title"><h2 dir="rtl" lang="fa">❓ کوییز قسمت</h2></div><div class="sr-quiz">' + quiz + '</div>' +
       '<div class="sr-result" id="sr-result" hidden></div>';
     v.querySelectorAll('.sr-line').forEach(function (row) {
-      row.addEventListener('click', function () { srPlayLine(sid, ep.slug, +row.dataset.i, row); });
+      row.addEventListener('click', function () { srPlayLine(sid, ep.slug, +row.dataset.i, row, ep.lines.length); });
     });
     const playBtn = document.getElementById('sr-playall');
     if (playBtn) playBtn.addEventListener('click', function () { srPlayAll(sid, ep, playBtn); });
