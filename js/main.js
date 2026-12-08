@@ -1451,7 +1451,9 @@ async function refreshMyPoints() {
 }
 
 /* ---------- celebratory points popup (prize-like, queued, auto-dismiss) ---------- */
-/* ---------- Daily quests (2026-10-09): 3 quests/day on home, bonus XP on claim.
+/* ---------- Daily quests (2026-10-09): quests/day on home, bonus XP on claim.
+   4/day since 2026-12-07: lesson anchor + one rotating + chat (daily) +
+   series/job alternating by day.
    Progress is derived from existing local signals (day progress, awarded-points
    log, local XP-day counter); the reward goes through awardPoints() so the
    scores upsert keeps claims idempotent across devices. ---------- */
@@ -1495,6 +1497,35 @@ function challengeVisited() {
     return !!localStorage.getItem('ela_ch_' + state.user.email + '_' + todayStr());
   } catch (e) { return false; }
 }
+/* Series + job quest day-markers (2026-12-07, Alireza): set by the series
+   full-episode player and the scenario engine, read by the alternating
+   daily quest below. Same local pattern as the challenge visit marker. */
+function markSeriesWatch() {
+  try {
+    if (!state.user || state.user.demo || !state.user.email) return;
+    localStorage.setItem('ela_seriesq_' + state.user.email + '_' + todayStr(), '1');
+  } catch (e) {}
+}
+function seriesWatchedToday() {
+  try {
+    if (!state.user || !state.user.email) return false;
+    return !!localStorage.getItem('ela_seriesq_' + state.user.email + '_' + todayStr());
+  } catch (e) { return false; }
+}
+var JOB_QUEST_TRACKS = { uber: 1, nails: 1, hair: 1, makeup: 1, cashier: 1, restaurant: 1 };
+function markJobQuest(track) {
+  try {
+    if (!JOB_QUEST_TRACKS[track]) return;
+    if (!state.user || state.user.demo || !state.user.email) return;
+    localStorage.setItem('ela_jobq_' + state.user.email + '_' + todayStr(), '1');
+  } catch (e) {}
+}
+function jobQuestDoneToday() {
+  try {
+    if (!state.user || !state.user.email) return false;
+    return !!localStorage.getItem('ela_jobq_' + state.user.email + '_' + todayStr());
+  } catch (e) { return false; }
+}
 function pastLessonDone() {
   try {
     const done = ptsGet('done'), t = todayStr(), pre = 'lesson_open|';
@@ -1505,8 +1536,9 @@ function pastLessonDone() {
   } catch (e) { return false; }
 }
 /* Quest pool (2026-10-09): every quest is clickable -> deep-links to the exact
-   activity. 3 shown/day: the lesson quest is the fixed anchor, the other two
-   rotate deterministically by date (same 3 for everyone each day). */
+   activity. Shown/day: the lesson quest is the fixed anchor, one rotates
+   deterministically by date, the chat quest is always in, and the series/job
+   quests alternate by day (same set for everyone each day). */
 function questDefs() {
   const d = todayStr();
   const done = function (action) { return ptsDoneToday(action) ? 1 : 0; };
@@ -1539,6 +1571,12 @@ function questDefs() {
     { key: 'chat', icon: '💬', xp: 20, target: 1, title: 'Chat with a language partner',
       progress: function () { return done('chat_msg'); },
       unit: '', link: '#/chat' },
+    { key: 'series', icon: '🎬', xp: 20, target: 1, title: 'Watch a series episode', titleFa: 'تماشای یک قسمت سریال',
+      progress: function () { return seriesWatchedToday() ? 1 : 0; },
+      unit: '', link: '#/series' },
+    { key: 'job', icon: '💼', xp: 20, target: 1, title: 'Complete a job scenario', titleFa: 'انجام یک سناریوی شغلی',
+      progress: function () { return jobQuestDoneToday() ? 1 : 0; },
+      unit: '', link: '#/scenarios' },
     { key: 'pastlesson', icon: '📚', xp: 20, target: 1, title: 'Review a past lesson',
       progress: function () { return pastLessonDone() ? 1 : 0; },
       unit: '', link: '#/lessons' }
@@ -1564,17 +1602,18 @@ function questDefs() {
     }
   } catch (e) {}
   const anchor = pool[0];
-  const rest = pool.slice(1);
   const dayNum = Math.floor(Date.parse(d + 'T12:00:00') / 86400000);
-  const a = dayNum % rest.length;
-  const b = (dayNum + 3) % rest.length;
-  const picks = [anchor, rest[a], rest[b]];
-  /* Partner-chat quest shows EVERY day (Alireza's order 2026-12-03):
-     one of the three daily quests is always the chat quest. */
-  try {
-    const cq = pool.find(function (x) { return x.key === 'chat'; });
-    if (cq && !picks.some(function (x) { return x.key === 'chat'; })) picks[2] = cq;
-  } catch (e) {}
+  const rest = pool.slice(1).filter(function (x) {
+    return x.key !== 'chat' && x.key !== 'series' && x.key !== 'job';
+  });
+  const picks = [anchor, rest[dayNum % rest.length]];
+  /* Partner-chat quest shows EVERY day (Alireza's order 2026-12-03). */
+  const chatQ = pool.find(function (x) { return x.key === 'chat'; });
+  if (chatQ) picks.push(chatQ);
+  /* Series / job quest alternate daily (Alireza's order 2026-12-07):
+     4 quests a day — even days the series episode, odd days a job scenario. */
+  const altQ = pool.find(function (x) { return x.key === (dayNum % 2 === 0 ? 'series' : 'job'); });
+  if (altQ) picks.push(altQ);
   return picks;
 }
 /* Quests auto-reward (2026-10-09, Alireza's call): no claim button — the moment a
@@ -1611,7 +1650,7 @@ function questCardHTML(q) {
   return '<div class="hm-q-row' + (done ? ' is-done' : '') + '">' +
     '<a class="hm-q-body" href="' + (q.link || '#/home') + '">' +
     '<span class="hm-q-ico" aria-hidden="true">' + q.icon + '</span>' +
-    '<span class="hm-q-main"><span class="hm-q-rtitle">' + q.title + '</span>' +
+    '<span class="hm-q-main"><span class="hm-q-rtitle">' + ((typeof _faOn !== 'undefined' && _faOn && q.titleFa) ? q.titleFa : q.title) + '</span>' +
     '<span class="hm-q-bar"><span style="width:' + pct + '%"></span></span>' +
     '<span class="hm-q-stat">' + progTxt + '</span></span></a>' +
     side + '<span class="hm-q-go" aria-hidden="true">›</span></div>';
@@ -9998,7 +10037,7 @@ function dhQuestRowHTML(q) {
   return '<div class="dh-qrow' + (done ? ' is-done' : '') + '">' +
     '<a class="dh-qmain" href="' + (q.link || '#/home') + '">' +
     '<span class="dh-qico" aria-hidden="true">' + q.icon + '</span>' +
-    '<span class="dh-qbody"><span class="dh-qtitle">' + q.title + '</span>' +
+    '<span class="dh-qbody"><span class="dh-qtitle">' + ((typeof _faOn !== 'undefined' && _faOn && q.titleFa) ? q.titleFa : q.title) + '</span>' +
     '<span class="dh-qbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></span>' +
     '<span class="dh-qprog">' + progTxt + '</span></span>' +
     (done ? '<span class="dh-qgo is-check" aria-hidden="true">✓</span>' : '<span class="dh-qgo" aria-hidden="true">›</span>') +
@@ -16174,7 +16213,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612072016';
+var APP_VERSION = '202612080316';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18217,6 +18256,7 @@ async function renderScenarioPlayer(v, track, slug) {
   document.getElementById('scn-complete').addEventListener('click', function () {
     scnMarkDone(track, slug);
     try { awardPoints('scenario_done', 10, track + '/' + slug); } catch (e) {}
+    try { markJobQuest(track); } catch (e) {}
     this.textContent = '✅ Done — great job!';
     this.classList.add('is-done');
     trackEvent('scenario_done', { track: track, slug: slug });
@@ -18547,6 +18587,7 @@ function renderSeriesFull(v, s, ep) {
     if (box) box.innerHTML = '<div class="empty">Not found.</div>';
   });
   trackEvent('series_full_open', { series: s.id, ep: ep.slug });
+  try { markSeriesWatch(); } catch (e) {}
 }
 function renderSeriesEpisode(v, sid, slug) {
   v.innerHTML = '<div class="empty">Loading…</div>';

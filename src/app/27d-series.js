@@ -288,6 +288,7 @@ function renderSeriesFull(v, s, ep) {
     if (box) box.innerHTML = '<div class="empty">Not found.</div>';
   });
   trackEvent('series_full_open', { series: s.id, ep: ep.slug });
+  try { markSeriesWatch(); } catch (e) {}
 }
 function renderSeriesEpisode(v, sid, slug) {
   v.innerHTML = '<div class="empty">Loading…</div>';

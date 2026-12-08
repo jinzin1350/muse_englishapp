@@ -558,6 +558,7 @@ async function renderScenarioPlayer(v, track, slug) {
   document.getElementById('scn-complete').addEventListener('click', function () {
     scnMarkDone(track, slug);
     try { awardPoints('scenario_done', 10, track + '/' + slug); } catch (e) {}
+    try { markJobQuest(track); } catch (e) {}
     this.textContent = '✅ Done — great job!';
     this.classList.add('is-done');
     trackEvent('scenario_done', { track: track, slug: slug });

@@ -365,7 +365,7 @@ function dhQuestRowHTML(q) {
   return '<div class="dh-qrow' + (done ? ' is-done' : '') + '">' +
     '<a class="dh-qmain" href="' + (q.link || '#/home') + '">' +
     '<span class="dh-qico" aria-hidden="true">' + q.icon + '</span>' +
-    '<span class="dh-qbody"><span class="dh-qtitle">' + q.title + '</span>' +
+    '<span class="dh-qbody"><span class="dh-qtitle">' + ((typeof _faOn !== 'undefined' && _faOn && q.titleFa) ? q.titleFa : q.title) + '</span>' +
     '<span class="dh-qbar" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><span style="width:' + pct + '%"></span></span>' +
     '<span class="dh-qprog">' + progTxt + '</span></span>' +
     (done ? '<span class="dh-qgo is-check" aria-hidden="true">✓</span>' : '<span class="dh-qgo" aria-hidden="true">›</span>') +
