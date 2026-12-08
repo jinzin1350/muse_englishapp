@@ -193,7 +193,13 @@ POS = [("noun phrase", "گروه اسمی"), ("verb phrase", "گروه فعلی"
        ("modal verb", "فعل وجهی"), ("auxiliary verb", "فعل کمکی"), ("noun", "اسم"), ("verb", "فعل"), ("adjective", "صفت"),
        ("adverb", "قید"), ("phrase", "عبارت"), ("idiom", "اصطلاح"), ("preposition", "حرف اضافه"), ("conjunction", "حرف ربط"),
        ("pronoun", "ضمیر"), ("number", "عدد"), ("abbreviation", "مخفف"), ("suffix", "پسوند"), ("prefix", "پیشوند"),
-       ("expression", "عبارت"), ("collocation", "هم‌آیند"), ("interjection", "صوت"), ("determiner", "تعیین‌کننده"), ("plural", "جمع")]
+       ("expression", "عبارت"), ("collocation", "هم‌آیند"), ("interjection", "صوت"), ("determiner", "تعیین‌کننده"), ("plural", "جمع"),
+       # 2026-12-08: labels with a note in brackets (vocab bank); the participle/tense forms are here before they turn up
+       ("verb (present participle)", "فعل (وجه وصفی حال)"), ("verb (past participle)", "فعل (وجه وصفی گذشته)"),
+       ("verb (past tense)", "فعل (گذشته)"), ("verb (gerund)", "اسم مصدر"), ("gerund", "اسم مصدر"),
+       ("present participle", "وجه وصفی حال"), ("past participle", "وجه وصفی گذشته"),
+       ("noun (uncountable)", "اسم غیرقابل‌شمارش"), ("noun (informal)", "اسم (محاوره‌ای)"),
+       ("noun (informal abbreviation)", "مخفف محاوره‌ای"), ("adjective (idiom)", "صفت (اصطلاحی)"), ("idiom (part of)", "بخشی از اصطلاح")]
 POS_D = dict(POS)
 
 def pos_fa(en):
@@ -453,6 +459,8 @@ def refresh_menus(t, active):
     t = re.sub(r'<footer class="gfoot">.*?</footer>', lambda m: GFOOT, t, count=1, flags=re.S)
     t = re.sub(r'<footer class="lfoot">.*?</footer>', lambda m: lfoot(), t, count=1, flags=re.S)
     t = re.sub(r'<footer class="fa-foot">.*?</footer>', lambda m: '<footer class="fa-foot">%s</footer>' % FOOT_LINE, t, count=1, flags=re.S)
+    # a part of speech that had no Persian label when the page was converted gets it once POS has one
+    t = re.sub(r'<span class="wpos"><bdi>([a-z ,/()]+)</bdi></span>', lambda m: '<span class="wpos">%s</span>' % pos_fa(m.group(1)), t)
     return t
 
 def converted(t, active):
