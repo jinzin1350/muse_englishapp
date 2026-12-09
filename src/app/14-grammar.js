@@ -744,6 +744,9 @@ function finishGrammarQuiz() {
   var bonus = q.firstRun && !rec.claimed;
   if (bonus) { rec.claimed = true; awardPoints('grammar_topic_done', 20, 'gtd-' + slug); }
   prog[slug] = rec; setGrammarProgress(prog);
+  /* Daily grammar quest: mark EVERY finished topic quiz (the points bonus
+     above only fires on a topic's first completion). */
+  try { markGrammarQuest(); } catch (e) {}
   var missedSnap = [];
   (q.items || []).forEach(function (it, i) {
     var lg = (q.log || [])[i];

@@ -1480,6 +1480,38 @@ function ptsDoneToday(action) {
   try { return !!ptsGet('done')[action + '|' + todayStr()]; }
   catch (e) { return false; }
 }
+/* Same question as ptsDoneToday, but for actions whose award ref is NOT the
+   date (e.g. grammar_topic_done is ref'd 'gtd-<slug>'): the local points log
+   stamps every award with Date.now(), so "awarded today" is checkable by
+   timestamp regardless of ref. (2026-12-09: the grammar quest could never
+   complete because it only looked for date-ref'd keys.) */
+function ptsActionToday(action) {
+  try {
+    const done = ptsGet('done');
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const t0 = start.getTime();
+    for (const k in done) {
+      if (k.indexOf(action + '|') === 0 && done[k] >= t0) return true;
+    }
+    return false;
+  } catch (e) { return false; }
+}
+/* Grammar quest day-marker (2026-12-09): grammar_topic_done only awards on a
+   topic's FIRST completion, so re-taking a finished topic's quiz awards
+   nothing at all. finishGrammarQuiz sets this marker on EVERY completion —
+   same local pattern as the series/job quest markers. */
+function markGrammarQuest() {
+  try {
+    if (!state.user || state.user.demo || !state.user.email) return;
+    localStorage.setItem('ela_gramq_' + state.user.email + '_' + todayStr(), '1');
+  } catch (e) {}
+}
+function grammarQuestDoneToday() {
+  try {
+    if (!state.user || !state.user.email) return false;
+    return !!localStorage.getItem('ela_gramq_' + state.user.email + '_' + todayStr());
+  } catch (e) { return false; }
+}
 function lessonLink(tab) {
   let d = todayStr();
   try { if (state.lessons && state.lessons[0] && state.lessons[0].date) d = state.lessons[0].date; } catch (e) {}
@@ -1560,7 +1592,7 @@ function questDefs() {
       progress: function () { return done('shadowing_complete'); },
       unit: '', link: lessonLink('shadowing') },
     { key: 'grammar', icon: '📖', xp: 20, target: 1, title: 'Take a grammar quiz',
-      progress: function () { return (done('grammar_quiz') || done('grammar_topic_done')) ? 1 : 0; },
+      progress: function () { return (grammarQuestDoneToday() || ptsActionToday('grammar_topic_done') || ptsActionToday('grammar_quiz')) ? 1 : 0; },
       unit: '', link: '#/grammar' },
     { key: 'review', icon: '🔁', xp: 15, target: 1, title: 'Answer your review questions',
       progress: function () { return done('deck_review'); },
@@ -7389,6 +7421,9 @@ function finishGrammarQuiz() {
   var bonus = q.firstRun && !rec.claimed;
   if (bonus) { rec.claimed = true; awardPoints('grammar_topic_done', 20, 'gtd-' + slug); }
   prog[slug] = rec; setGrammarProgress(prog);
+  /* Daily grammar quest: mark EVERY finished topic quiz (the points bonus
+     above only fires on a topic's first completion). */
+  try { markGrammarQuest(); } catch (e) {}
   var missedSnap = [];
   (q.items || []).forEach(function (it, i) {
     var lg = (q.log || [])[i];
@@ -16220,7 +16255,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612090452';
+var APP_VERSION = '202612091522';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
