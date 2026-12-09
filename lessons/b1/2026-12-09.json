@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-09",
+  "theme": "technology",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "cut [computer]",
+      "pos": "verb",
+      "meaning": "To remove text or images to move them.",
+      "example": "I will cut this paragraph and paste it later.",
+      "example_fa": "این پاراگراف را برش می‌زنم و بعداً آن را جای دیگری می‌چسبانم.",
+      "pronunciation": "KUT",
+      "persian": "برش (کامپیوتر)",
+      "photo": "media/b1/2026-12-09/photos/cut-computer.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/cut-computer.mp3"
+    },
+    {
+      "word": "delete",
+      "pos": "verb",
+      "meaning": "To remove something, like text or a file.",
+      "example": "Please delete this old email.",
+      "example_fa": "لطفاً این ایمیل قدیمی را حذف کن.",
+      "pronunciation": "dih-LEET",
+      "persian": "حذف کردن",
+      "photo": "media/b1/2026-12-09/photos/delete.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/delete.mp3"
+    },
+    {
+      "word": "dial",
+      "pos": "verb",
+      "meaning": "To make a phone call by pressing numbers.",
+      "example": "Please dial the number carefully.",
+      "example_fa": "لطفاً شماره را با دقت بگیر.",
+      "pronunciation": "DY-ul",
+      "persian": "شماره گرفتن",
+      "photo": "media/b1/2026-12-09/photos/dial.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/dial.mp3"
+    },
+    {
+      "word": "dialling code",
+      "pos": "noun",
+      "meaning": "Numbers you dial before a phone number for an area.",
+      "example": "What's the dialling code for London?",
+      "example_fa": "کد شماره‌گیری لندن چیست؟",
+      "pronunciation": "DY-ul-ing KOHD",
+      "persian": "کد شماره‌گیری",
+      "photo": "media/b1/2026-12-09/photos/dialling-code.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/dialling-code.mp3"
+    },
+    {
+      "word": "do an Internet search",
+      "pos": "phrase",
+      "meaning": "To look for information online.",
+      "example": "I'll do an Internet search for that restaurant.",
+      "example_fa": "برای آن رستوران در اینترنت جستجو می‌کنم.",
+      "pronunciation": "doo an IN-ter-net SURCH",
+      "persian": "جستجو در اینترنت",
+      "photo": "media/b1/2026-12-09/photos/do-an-internet-search.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/do-an-internet-search.mp3"
+    },
+    {
+      "word": "document",
+      "pos": "noun",
+      "meaning": "An official paper or file with information.",
+      "example": "Please bring all your travel documents.",
+      "example_fa": "لطفاً همه مدارک سفرتان را بیاورید.",
+      "pronunciation": "DOK-yuh-munt",
+      "persian": "سند، مدرک",
+      "photo": "media/b1/2026-12-09/photos/document.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/document.mp3"
+    },
+    {
+      "word": "dot (in an email address)",
+      "pos": "noun",
+      "meaning": "The symbol '.' used in email addresses.",
+      "example": "My email is 'name dot surname at email dot com'.",
+      "example_fa": "ایمیل من «نام، نقطه، نام خانوادگی، ات، ایمیل، نقطه، کام» است.",
+      "pronunciation": "DOT",
+      "persian": "نقطه (در آدرس ایمیل)",
+      "photo": "media/b1/2026-12-09/photos/dot-in-an-email-address.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/dot-in-an-email-address.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-09/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Tech Words for Every Day",
+    "audio": "media/b1/2026-12-09/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-09/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Sara and the Busy Computer Morning",
+    "audio": "media/b1/2026-12-09/shadowing.mp3",
+    "transcript": "media/b1/2026-12-09/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-09/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-09/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-09/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'cut [computer]' mean?",
+      "options": [
+        "To make a phone call by pressing numbers.",
+        "To look for information online.",
+        "To remove text or images to move them.",
+        "To remove something, like text or a file."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'delete' mean?",
+      "options": [
+        "To look for information online.",
+        "The symbol '.' used in email addresses.",
+        "To remove text or images to move them.",
+        "To remove something, like text or a file."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'dial' mean?",
+      "options": [
+        "Numbers you dial before a phone number for an area.",
+        "To look for information online.",
+        "To make a phone call by pressing numbers.",
+        "To remove something, like text or a file."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'dialling code' mean?",
+      "options": [
+        "To remove something, like text or a file.",
+        "Numbers you dial before a phone number for an area.",
+        "The symbol '.' used in email addresses.",
+        "To look for information online."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'do an Internet search' mean?",
+      "options": [
+        "To remove something, like text or a file.",
+        "To make a phone call by pressing numbers.",
+        "Numbers you dial before a phone number for an area.",
+        "To look for information online."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'document' mean?",
+      "options": [
+        "An official paper or file with information.",
+        "To remove something, like text or a file.",
+        "To remove text or images to move them.",
+        "Numbers you dial before a phone number for an area."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'dot (in an email address)' mean?",
+      "options": [
+        "To remove text or images to move them.",
+        "To remove something, like text or a file.",
+        "The symbol '.' used in email addresses.",
+        "To make a phone call by pressing numbers."
+      ],
+      "answer": 2
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-09",
+ "theme": "nature & environment",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "It’s a … day",
+   "pos": "phrase",
+   "meaning": "Describes the weather for the day.",
+   "example": "It's a sunny day today.",
+   "example_fa": "امروز یک روز آفتابی است.",
+   "pronunciation": "its uh DAY",
+   "persian": "روز ... است",
+   "photo": "media/a1/2026-12-09/photos/its-a-day.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/its-a-day.mp3"
+  },
+  {
+   "word": "lightning",
+   "pos": "noun",
+   "meaning": "A flash of bright light in the sky.",
+   "example": "I saw lightning during the storm.",
+   "example_fa": "در طول طوفان رعد و برق دیدم.",
+   "pronunciation": "LYT-ning",
+   "persian": "رعد و برق",
+   "photo": "media/a1/2026-12-09/photos/lightning.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/lightning.mp3"
+  },
+  {
+   "word": "malaria",
+   "pos": "noun",
+   "meaning": "A serious disease from mosquito bites.",
+   "example": "Malaria is common in hot countries.",
+   "example_fa": "مالاریا در کشورهای گرم شایع است.",
+   "pronunciation": "muh-LAIR-ee-uh",
+   "persian": "مالاریا",
+   "photo": "media/a1/2026-12-09/photos/malaria.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/malaria.mp3"
+  },
+  {
+   "word": "minus",
+   "pos": "preposition",
+   "meaning": "Below zero; less than.",
+   "example": "The temperature is minus five degrees.",
+   "example_fa": "دما منفی پنج درجه است.",
+   "pronunciation": "MY-nus",
+   "persian": "منهای، زیر صفر",
+   "photo": "media/a1/2026-12-09/photos/minus.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/minus.mp3"
+  },
+  {
+   "word": "mosquito",
+   "pos": "noun",
+   "meaning": "a small flying insect that bites",
+   "example": "A mosquito bit me on the arm.",
+   "example_fa": "یک پشه بازویم را نیش زد.",
+   "pronunciation": "mos-KEE-toh",
+   "persian": "پشه",
+   "photo": "media/a1/2026-12-09/photos/mosquito.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/mosquito.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-09/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Nature and Weather",
+  "audio": "media/a1/2026-12-09/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-09/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-09/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Day in Nature",
+  "audio": "media/a1/2026-12-09/shadowing.mp3",
+  "transcript": "media/a1/2026-12-09/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-09/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-09/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-09/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'It’s a … day' mean?",
+   "options": [
+    "a small flying insect that bites",
+    "A serious disease from mosquito bites.",
+    "Below zero; less than.",
+    "Describes the weather for the day."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'lightning' mean?",
+   "options": [
+    "A serious disease from mosquito bites.",
+    "Below zero; less than.",
+    "Describes the weather for the day.",
+    "A flash of bright light in the sky."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'malaria' mean?",
+   "options": [
+    "A flash of bright light in the sky.",
+    "A serious disease from mosquito bites.",
+    "Below zero; less than.",
+    "Describes the weather for the day."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'minus' mean?",
+   "options": [
+    "A serious disease from mosquito bites.",
+    "Describes the weather for the day.",
+    "Below zero; less than.",
+    "A flash of bright light in the sky."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'mosquito' mean?",
+   "options": [
+    "a small flying insect that bites",
+    "Describes the weather for the day.",
+    "A flash of bright light in the sky.",
+    "A serious disease from mosquito bites."
+   ],
+   "answer": 0
+  }
+ ]
+}

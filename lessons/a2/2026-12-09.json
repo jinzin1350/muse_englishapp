@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-09",
+ "theme": "education & learning",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "architect",
+   "pos": "noun",
+   "meaning": "A person who designs buildings.",
+   "example": "My uncle is an architect; he designs houses.",
+   "example_fa": "عمویم معمار است؛ او خانه طراحی می‌کند.",
+   "pronunciation": "AR-ki-tekt",
+   "persian": "معمار",
+   "photo": "media/a2/2026-12-09/photos/architect.jpg",
+   "word_audio": "media/a2/2026-12-09/word-audio/architect.mp3"
+  },
+  {
+   "word": "architecture",
+   "pos": "noun",
+   "meaning": "The art and science of designing buildings.",
+   "example": "I love studying old Roman architecture.",
+   "example_fa": "دوست دارم معماری قدیمی روم را مطالعه کنم.",
+   "pronunciation": "AR-ki-tek-chur",
+   "persian": "معماری",
+   "photo": "media/a2/2026-12-09/photos/architecture.jpg",
+   "word_audio": "media/a2/2026-12-09/word-audio/architecture.mp3"
+  },
+  {
+   "word": "argue",
+   "pos": "verb",
+   "meaning": "To speak angrily because you disagree.",
+   "example": "My brothers often argue about video games.",
+   "example_fa": "برادرانم اغلب سر بازی‌های ویدیویی بحث می‌کنند.",
+   "pronunciation": "AR-gyoo",
+   "persian": "بحث کردن، جر و بحث کردن",
+   "photo": "media/a2/2026-12-09/photos/argue.jpg",
+   "word_audio": "media/a2/2026-12-09/word-audio/argue.mp3"
+  },
+  {
+   "word": "argument [angry discussion]",
+   "pos": "noun",
+   "meaning": "An angry discussion between people who disagree.",
+   "example": "They had an argument about money.",
+   "example_fa": "آنها سر پول با هم جر و بحث کردند.",
+   "pronunciation": "AR-gyoo-munt",
+   "persian": "جر و بحث، مشاجره",
+   "photo": "media/a2/2026-12-09/photos/argument-angry-discussion.jpg",
+   "word_audio": "media/a2/2026-12-09/word-audio/argument-angry-discussion.mp3"
+  },
+  {
+   "word": "arts",
+   "pos": "noun",
+   "meaning": "Subjects like history, literature, and languages.",
+   "example": "I study arts at university.",
+   "example_fa": "من در دانشگاه علوم انسانی می‌خوانم.",
+   "pronunciation": "ARTS",
+   "persian": "علوم انسانی، هنرها",
+   "photo": "media/a2/2026-12-09/photos/arts.jpg",
+   "word_audio": "media/a2/2026-12-09/word-audio/arts.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-09/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: School, Buildings, and Kind Talk",
+  "audio": "media/a2/2026-12-09/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-09/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-09/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "The Architect and the Arts Students",
+  "audio": "media/a2/2026-12-09/shadowing.mp3",
+  "transcript": "media/a2/2026-12-09/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-09/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-09/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-09/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'architect' mean?",
+   "options": [
+    "The art and science of designing buildings.",
+    "A person who designs buildings.",
+    "To speak angrily because you disagree.",
+    "An angry discussion between people who disagree."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'architecture' mean?",
+   "options": [
+    "To speak angrily because you disagree.",
+    "An angry discussion between people who disagree.",
+    "A person who designs buildings.",
+    "The art and science of designing buildings."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'argue' mean?",
+   "options": [
+    "An angry discussion between people who disagree.",
+    "A person who designs buildings.",
+    "To speak angrily because you disagree.",
+    "The art and science of designing buildings."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'argument [angry discussion]' mean?",
+   "options": [
+    "An angry discussion between people who disagree.",
+    "The art and science of designing buildings.",
+    "To speak angrily because you disagree.",
+    "A person who designs buildings."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'arts' mean?",
+   "options": [
+    "The art and science of designing buildings.",
+    "Subjects like history, literature, and languages.",
+    "To speak angrily because you disagree.",
+    "A person who designs buildings."
+   ],
+   "answer": 1
+  }
+ ]
+}
