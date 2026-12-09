@@ -1512,6 +1512,22 @@ function grammarQuestDoneToday() {
     return !!localStorage.getItem('ela_gramq_' + state.user.email + '_' + todayStr());
   } catch (e) { return false; }
 }
+/* Review quest day-marker (2026-12-09 audit): the SRS due review — the
+   Review hub's main activity — finishes a quiz of kind 'srs', which awards
+   no points at all, so the review quest could only ever be completed via
+   the mistakes quiz. finishQuiz sets this marker for 'srs' and 'mistakes'. */
+function markReviewQuest() {
+  try {
+    if (!state.user || state.user.demo || !state.user.email) return;
+    localStorage.setItem('ela_revq_' + state.user.email + '_' + todayStr(), '1');
+  } catch (e) {}
+}
+function reviewQuestDoneToday() {
+  try {
+    if (!state.user || !state.user.email) return false;
+    return !!localStorage.getItem('ela_revq_' + state.user.email + '_' + todayStr());
+  } catch (e) { return false; }
+}
 function lessonLink(tab) {
   let d = todayStr();
   try { if (state.lessons && state.lessons[0] && state.lessons[0].date) d = state.lessons[0].date; } catch (e) {}
@@ -1560,9 +1576,14 @@ function jobQuestDoneToday() {
 }
 function pastLessonDone() {
   try {
+    /* The award must have happened TODAY (2026-12-09 audit): the points log
+       is cumulative, so without the timestamp check any past-lesson open from
+       any earlier day kept this quest permanently pre-completed. */
     const done = ptsGet('done'), t = todayStr(), pre = 'lesson_open|';
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const t0 = start.getTime();
     for (const k in done) {
-      if (k.indexOf(pre) === 0 && k.slice(pre.length) !== t) return true;
+      if (k.indexOf(pre) === 0 && k.slice(pre.length) !== t && done[k] >= t0) return true;
     }
     return false;
   } catch (e) { return false; }
@@ -1573,7 +1594,12 @@ function pastLessonDone() {
    quests alternate by day (same set for everyone each day). */
 function questDefs() {
   const d = todayStr();
-  const done = function (action) { return ptsDoneToday(action) ? 1 : 0; };
+  /* "Done today" is judged by the award TIMESTAMP, not by ref == today
+     (2026-12-09 audit): several actions are ref'd by lesson date or topic,
+     and a lesson done on the device-local day it was actually studied is
+     what the quest means — the old ref check silently failed whenever the
+     lesson's date and the device's today differed. */
+  const done = function (action) { return ptsActionToday(action) ? 1 : 0; };
   const nSteps = stepsForDate(d).length;
   const pool = [
     { key: 'lesson', icon: '📝', xp: 30, target: nSteps, title: 'Complete today\'s lesson',
@@ -1595,7 +1621,7 @@ function questDefs() {
       progress: function () { return (grammarQuestDoneToday() || ptsActionToday('grammar_topic_done') || ptsActionToday('grammar_quiz')) ? 1 : 0; },
       unit: '', link: '#/grammar' },
     { key: 'review', icon: '🔁', xp: 15, target: 1, title: 'Answer your review questions',
-      progress: function () { return done('deck_review'); },
+      progress: function () { return (reviewQuestDoneToday() || done('deck_review')) ? 1 : 0; },
       unit: '', link: '#/review' },
     { key: 'challenge', icon: '🏆', xp: 15, target: 1, title: 'Check out the challenge',
       progress: function () { return challengeVisited() ? 1 : 0; },
@@ -13360,10 +13386,15 @@ function finishQuiz() {
     }
     awardPoints('grammar_quiz', 10, q.date);
   } else if (q.kind === 'mistakes') {
+    try { markReviewQuest(); } catch (e) {}
     awardPoints('deck_review', 10, q.date || todayStr());
     /* Duolingo loop: reviewing mistakes earns a heart back (max 5/day). */
     heartEarned = getHearts() < 5;
     if (heartEarned) setHearts(getHearts() + 1);
+  } else if (q.kind === 'srs') {
+    /* SRS due review awards no points; it still counts as today's review
+       activity for the daily review quest (2026-12-09 audit). */
+    try { markReviewQuest(); } catch (e) {}
   } else if (q.kind === 'assignment') {
     const aId = q.assignmentId || ('noid-' + (q.date || todayStr()));
     if (!rkcDone('assign', aId)) {
@@ -16255,7 +16286,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612091522';
+var APP_VERSION = '202612091602';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
