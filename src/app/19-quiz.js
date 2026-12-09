@@ -247,10 +247,15 @@ function finishQuiz() {
     }
     awardPoints('grammar_quiz', 10, q.date);
   } else if (q.kind === 'mistakes') {
+    try { markReviewQuest(); } catch (e) {}
     awardPoints('deck_review', 10, q.date || todayStr());
     /* Duolingo loop: reviewing mistakes earns a heart back (max 5/day). */
     heartEarned = getHearts() < 5;
     if (heartEarned) setHearts(getHearts() + 1);
+  } else if (q.kind === 'srs') {
+    /* SRS due review awards no points; it still counts as today's review
+       activity for the daily review quest (2026-12-09 audit). */
+    try { markReviewQuest(); } catch (e) {}
   } else if (q.kind === 'assignment') {
     const aId = q.assignmentId || ('noid-' + (q.date || todayStr()));
     if (!rkcDone('assign', aId)) {
