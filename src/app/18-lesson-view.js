@@ -1168,6 +1168,13 @@ function checkShadowingStepDone(dateStr) {
       if (!sents[k].classList.contains('sp-done')) return;
     }
     markStep(dateStr, 'shadowing');
+    /* Quest parity (2026-12-08): the daily "Complete shadowing" quest reads
+       the shadowing_complete points event, which the audio path awards at
+       90% playback. Finishing every speaking-practice sentence IS the
+       shadowing work (it is what marks the step above), so award the same
+       event here too — same kind/points/ref as the audio path, and
+       awardPoints dedupes per kind+ref, so it can only ever award once. */
+    awardPoints('shadowing_complete', 15, dateStr);
   } catch (e) {}
 }
 
