@@ -1566,6 +1566,380 @@
      "q": "آخر قسمت، کلر نیمه‌شب چه کسی را بیدار کرد تا کار با تلویزیون را یادش بدهد؟"
     }
    ]
+  },
+  {
+   "slug": "s01e16-full",
+   "n": 16,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۶ — ترس‌ها",
+   "titleEn": "S1E16 · Fears (Full Episode)",
+   "situationFa": "قسمت کامل 16 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e16.mp3",
+    "transcript": "data/series/modern-family-s01e16.json",
+    "dur": 1269
+   },
+   "vocab": [
+    {
+     "en": "perfectionist",
+     "fa": "کمال‌گرا",
+     "ex": "But I'm too much of a perfectionist I mean, this isn't a job interview."
+    },
+    {
+     "en": "hound",
+     "fa": "کسی رو مدام اذیت کردن / بهش گیر دادن",
+     "ex": "Why are you hounding me?"
+    },
+    {
+     "en": "frilly",
+     "fa": "چین‌دار و دخترانه",
+     "ex": "Seems a little frilly, you know, coming from them."
+    },
+    {
+     "en": "pediatrician",
+     "fa": "پزشک اطفال",
+     "ex": "We got off to an awkward start with our pediatrician, a very nice Asian lady, relevant Dr."
+    },
+    {
+     "en": "ingenious",
+     "fa": "خلاقانه / هوشمندانه",
+     "ex": "How ingenious is that, huh?"
+    },
+    {
+     "en": "intrepid",
+     "fa": "نترس / جسور",
+     "ex": "Two intrepid explorers make their way on a journey."
+    },
+    {
+     "en": "woozy",
+     "fa": "گیج / سرگیجه‌دار",
+     "ex": "That kid gets woozy at barbershops when they spin his chair towards the mirror."
+    },
+    {
+     "en": "fatal",
+     "fa": "کشنده / مرگبار",
+     "ex": "It could be fatal."
+    }
+   ],
+   "idioms": [
+    {
+     "en": "freak out",
+     "fa": "خیلی ترسیدن / وحشت کردن",
+     "note": "وقتی کسی ناگهان خیلی می‌ترسه یا عصبی می‌شه.",
+     "ex": "I'm freaking out right now You need to relax."
+    },
+    {
+     "en": "be on someone",
+     "fa": "به کسی گیر دادن / مدام سر کسی غر زدن",
+     "note": "وقتی چند نفر هم‌زمان به کسی فشار میارن یا سرش غر می‌زنن.",
+     "ex": "Why is everyone on me?"
+    },
+    {
+     "en": "here's the thing",
+     "fa": "اصل ماجرا اینه که...",
+     "note": "قبل از گفتن یه نکته‌ی مهم یا یه خبر استفاده می‌شه.",
+     "ex": "Here's the thing."
+    },
+    {
+     "en": "lame",
+     "fa": "مسخره / کسل‌کننده / بی‌مزه",
+     "note": "اصطلاح عامیانه برای چیزی که خسته‌کننده و بی‌ارزشه.",
+     "ex": "Because school dances are lame."
+    },
+    {
+     "en": "for God's sake",
+     "fa": "تو رو خدا! / به‌خاطر خدا!",
+     "note": "وقتی از چیزی خسته شدی یا خیلی عصبانی هستی.",
+     "ex": "Oh, for God's sake, fine."
+    },
+    {
+     "en": "get off to a start",
+     "fa": "شروع کردن (یه آشنایی یا رابطه)",
+     "note": "درباره‌ی شروع یه رابطه یا آشنایی؛ اینجا شروع آشنایی‌شون با دکتر بود.",
+     "ex": "We got off to an awkward start with our pediatrician, a very nice Asian lady, relevant Dr."
+    },
+    {
+     "en": "take the bold step",
+     "fa": "قدم جسورانه برداشتن",
+     "note": "یه کار جسورانه کردن که بقیه معمولاً انجامش نمی‌دن.",
+     "ex": "So I took the bold step of inviting her over for brunch."
+    },
+    {
+     "en": "make connections",
+     "fa": "آشنا پیدا کردن / رابطه ساختن",
+     "note": "با آدم‌ها آشنا شدن تا بعداً به کارت بیان.",
+     "ex": "It's all about making connections."
+    },
+    {
+     "en": "have a crush on someone",
+     "fa": "به کسی علاقه داشتن / کراش داشتن",
+     "note": "علاقه‌ی عاشقانه و معمولاً پنهونی به کسی.",
+     "ex": "Um, because he's a huge queen and he has a big crush on you."
+    },
+    {
+     "en": "just to be safe",
+     "fa": "برای احتیاط / که خیالم راحت باشه",
+     "note": "یه کار رو انجام می‌دی تا بعداً مشکلی پیش نیاد.",
+     "ex": "I better skip the party tomorrow just to be safe."
+    },
+    {
+     "en": "rattle someone",
+     "fa": "کسی رو به‌هم ریختن / ترسوندن",
+     "note": "کسی رو اون‌قدر بترسونی که تمرکزش رو از دست بده.",
+     "ex": "I'm going to take a little more than getting trapped in a small dark space with a wild animal to rattle your old man."
+    },
+    {
+     "en": "worst nightmare",
+     "fa": "بدترین کابوس",
+     "note": "بدترین چیزی که می‌تونه اتفاق بیفته.",
+     "ex": "Well, her first word was every gay father's worst nightmare."
+    },
+    {
+     "en": "shut up",
+     "fa": "خفه شو! / ساکت شو!",
+     "note": "دستور تند برای ساکت شدن؛ بین خواهر و برادر به شوخی هم گفته می‌شه.",
+     "ex": "Shut up, Alex."
+    },
+    {
+     "en": "leave someone alone",
+     "fa": "کسی رو تنها بذار / دست از سر کسی بردار",
+     "note": "وقتی می‌خوای کسی اذیتت نکنه یا کاری به کارت نداشته باشه.",
+     "ex": "Alex, leave your sister alone."
+    },
+    {
+     "en": "I don't have all day",
+     "fa": "تمام روز وقت ندارم!",
+     "note": "وقتی عجله داری و می‌خوای طرف زودتر کارش رو انجام بده.",
+     "ex": "I don't have all day."
+    },
+    {
+     "en": "throw up",
+     "fa": "بالا آوردن / استفراغ کردن",
+     "note": "به‌خاطر ترس یا بیماری، محتویات معده رو بالا آوردن.",
+     "ex": "I'm going to throw up."
+    },
+    {
+     "en": "take a deep breath",
+     "fa": "نفس عمیق کشیدن",
+     "note": "برای آروم شدن قبل از یه کار استرس‌زا.",
+     "ex": "Put on your seat belt and take three deep breaths and relax."
+    },
+    {
+     "en": "let it go",
+     "fa": "ولش کن / رهاش کن",
+     "note": "وقتی چیزی رو گم کردی یا اتفاقی افتاده که دیگه نمی‌شه درستش کرد.",
+     "ex": "Let it go."
+    },
+    {
+     "en": "clear as day",
+     "fa": "کاملاً واضح",
+     "note": "یه چیزی اون‌قدر واضحه که هیچ شکی توش نیست.",
+     "ex": "It was clear as day."
+    },
+    {
+     "en": "the M word",
+     "fa": "کلمه‌ی «م»",
+     "note": "وقتی نمی‌خوای یه کلمه رو مستقیم بگی، فقط حرف اولش رو می‌گی؛ اینجا «مامان».",
+     "ex": "Look, I don't even think she said the M word."
+    },
+    {
+     "en": "the giant panda in the room",
+     "fa": "موضوع واضحی که همه نادیده می‌گیرن",
+     "note": "شوخی با اصطلاح معروف فیل توی اتاق؛ یعنی یه موضوع بزرگ و واضح که همه از حرف زدن درباره‌ش طفره می‌رن.",
+     "ex": "Am I just supposed to ignore the giant panda in the room?"
+    },
+    {
+     "en": "string together",
+     "fa": "سرهم کردن / پشت سر هم گفتن",
+     "note": "چند کلمه یا هجا رو پشت سر هم گفتن؛ اینجا لی‌لی چند هجا رو سرهم کرد.",
+     "ex": "I'm sure Lily just strung a couple of random syllables together and they happen to sound something like that word, but that's all."
+    },
+    {
+     "en": "what something is cracked up to be",
+     "fa": "اون‌قدرها هم که می‌گن خوب بودن",
+     "note": "وقتی یه چیز اون‌قدر خوب نیست که همه می‌گن.",
+     "ex": "isn't always what it's cracked up to be."
+    },
+    {
+     "en": "put one's fears aside",
+     "fa": "ترس‌هات رو کنار بذار",
+     "note": "با وجود ترس، کاری رو انجام دادن؛ معمولاً برای کمک به کسی.",
+     "ex": "So I put my fears aside and I came to his rescue."
+    },
+    {
+     "en": "come to someone's rescue",
+     "fa": "به کمک کسی رفتن / نجات دادن",
+     "note": "وقتی کسی توی دردسره و تو می‌ری کمکش.",
+     "ex": "So I put my fears aside and I came to his rescue."
+    },
+    {
+     "en": "get out of here",
+     "fa": "از اینجا بریم بیرون",
+     "note": "وقتی می‌خوای سریع یه جا رو ترک کنی.",
+     "ex": "Let's get out of here."
+    },
+    {
+     "en": "what the heck",
+     "fa": "چی؟! / چه خبره؟!",
+     "note": "وقتی از چیزی خیلی تعجب کردی.",
+     "ex": "What the heck?"
+    },
+    {
+     "en": "make one's way",
+     "fa": "راه افتادن / پیش رفتن",
+     "note": "آروم و با تلاش به سمت جایی رفتن.",
+     "ex": "Two intrepid explorers make their way on a journey."
+    },
+    {
+     "en": "turn out",
+     "fa": "معلوم شدن / از آب درآمدن",
+     "note": "وقتی آخرش معلوم می‌شه واقعیت چی بوده.",
+     "ex": "Turns out it was the last owner's Halloween decorations, which is pretty funny."
+    },
+    {
+     "en": "get over something",
+     "fa": "از چیزی گذشتن / کنار اومدن باهاش",
+     "note": "از یه ترس یا مشکل عبور کردن و دیگه اذیتت نکنه.",
+     "ex": "Those are things you get over, but then there's our children."
+    },
+    {
+     "en": "fit in",
+     "fa": "جا افتادن / با جمع جور شدن",
+     "note": "بین بقیه پذیرفته شدن و احساس غریبگی نکردن.",
+     "ex": "Will they fit in?"
+    },
+    {
+     "en": "hope for the best",
+     "fa": "امیدوار بودن به بهترین نتیجه",
+     "note": "وقتی کاری از دستت برنمیاد، فقط امیدوار باشی همه‌چیز خوب پیش بره.",
+     "ex": "Take a deep breath, pull them close, and hope for the best."
+    },
+    {
+     "en": "work out",
+     "fa": "خوب پیش رفتن / درست شدن",
+     "note": "وقتی اوضاع اون‌طوری که می‌خوای پیش می‌ره؛ یا برعکس.",
+     "ex": "I mean, things don't always work out."
+    },
+    {
+     "en": "let someone in on something",
+     "fa": "کسی رو در جریان گذاشتن",
+     "note": "یه راز یا نقشه رو به کسی گفتن.",
+     "ex": "Why didn't you let me in on your little plan?"
+    },
+    {
+     "en": "see right through someone",
+     "fa": "دست کسی رو خوندن / فریب نخوردن",
+     "note": "وقتی می‌فهمی کسی داره دروغ می‌گه یا نقشه‌ای داره.",
+     "ex": "Because you're the worst liar he would have seen right through you."
+    },
+    {
+     "en": "let up",
+     "fa": "دست برداشتن / ول کردن",
+     "note": "وقتی کسی مدام اصرار می‌کنه و تو می‌خوای دست برداره.",
+     "ex": "You're not going to let up, are you?"
+    },
+    {
+     "en": "back in the day",
+     "fa": "قدیم‌ها / اون روزها",
+     "note": "درباره‌ی گذشته و روزهایی که خیلی وقت پیش گذشته.",
+     "ex": "Back in the day, I was quite the dancer."
+    },
+    {
+     "en": "make sense",
+     "fa": "منطقی بودن / معنا داشتن",
+     "note": "وقتی یه چیز با بقیه‌ی ماجرا جور درمیاد.",
+     "ex": "You and Dad together Suddenly makes so much sense."
+    },
+    {
+     "en": "freak show",
+     "fa": "نمایش عجیب‌وغریب / صحنه‌ی مسخره",
+     "note": "یه جمع یا موقعیتی که خیلی عجیب و خنده‌دار به نظر می‌رسه.",
+     "ex": "I just don't want to be part of that freak show."
+    },
+    {
+     "en": "get stuck",
+     "fa": "گیر کردن",
+     "note": "وقتی نمی‌تونی حرکت کنی یا از جایی بیرون بیای.",
+     "ex": "I think I'm stuck."
+    },
+    {
+     "en": "I swear",
+     "fa": "قسم می‌خورم!",
+     "note": "برای تأکید روی اینکه راست می‌گی.",
+     "ex": "I swear."
+    },
+    {
+     "en": "pull over",
+     "fa": "کنار جاده توقف کردن",
+     "note": "ماشین رو کنار جاده نگه داشتن.",
+     "ex": "Pull over now."
+    },
+    {
+     "en": "drink and drive",
+     "fa": "مشروب خوردن و رانندگی کردن",
+     "note": "رانندگی بعد از مشروب خوردن که خیلی خطرناکه و ممنوعه.",
+     "ex": "You're going to drink and drive?"
+    },
+    {
+     "en": "stay in the present",
+     "fa": "در لحظه بودن",
+     "note": "به الان فکر کردن، نه به گذشته و آینده.",
+     "ex": "Stay in the present, buddy."
+    },
+    {
+     "en": "the final piece of the puzzle",
+     "fa": "آخرین قطعه‌ی پازل",
+     "note": "آخرین چیزی که برای کامل شدن یه ماجرا لازمه.",
+     "ex": "Final piece of the puzzle."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "هیلی برای چندمین بار در آزمون رانندگی شرکت می‌کرد؟",
+     "options": [
+      "اولین بار",
+      "سومین بار",
+      "دومین بار"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "در پایان قسمت، معلوم شد زیر خانه‌ی فیل و لوک چه چیزی بوده است؟",
+     "options": [
+      "وسایل تزئینی هالووین صاحب قبلی خانه",
+      "شمش‌های طلا",
+      "نقشه‌ی گنج دزدان دریایی"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "میچل و کامرون چرا دکتر میورا را به صبحانه دعوت کردند؟",
+     "options": [
+      "چون می‌خواستند از او بخواهند به لی‌لی واکسن بزند",
+      "چون دکتر میورا همسایه‌ی آن‌ها بود",
+      "تا با او رابطه بسازند و اگر داروی تامی‌فلو کم شد، لی‌لی دارو بگیرد"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "اولین کلمه‌ی لی‌لی چه بود؟",
+     "options": [
+      "بابا",
+      "مامان",
+      "نه"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "چرا مانی نمی‌خواست به مهمانی در پارک تفریحی برود؟",
+     "options": [
+      "چون تب داشت و دکتر گفته بود استراحت کند",
+      "چون از ترن هوایی می‌ترسید",
+      "چون از فیل خوشش نمی‌آمد"
+     ],
+     "answer": 1
+    }
+   ]
   }
  ]
 }
