@@ -2706,6 +2706,524 @@
      "answer": 1
     }
    ]
+  },
+  {
+   "slug": "s01e17-full",
+   "n": 17,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۷ — حقیقت گفته شود",
+   "titleEn": "S1E17 · Truth Be Told (Full Episode)",
+   "situationFa": "قسمت کامل 17 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e17.mp3",
+    "transcript": "data/series/modern-family-s01e17.json",
+    "dur": 1301
+   },
+   "vocab": [
+    {
+     "en": "audition",
+     "ex": "Is it you're still sad because of that audition that part was mine I was born to play Tevia and said they give it to raw Jackson.",
+     "fa": "آزمون بازیگری"
+    },
+    {
+     "en": "raccoon",
+     "ex": "And this mangy raccoon had busted through your screen.",
+     "fa": "راکون"
+    },
+    {
+     "en": "turtle",
+     "ex": "Shell turtle sting was many things.",
+     "fa": "لاک‌پشت"
+    },
+    {
+     "en": "memorial",
+     "ex": "Well, I'd like to throw a little memorial for show.",
+     "fa": "مراسم یادبود"
+    },
+    {
+     "en": "mortgage",
+     "ex": "We have a mortgage, We have, we have a child to support.",
+     "fa": "وام مسکن"
+    },
+    {
+     "en": "cynical",
+     "ex": "When did I become this horribly cynical person who assumes the worst about people?",
+     "fa": "بدبین"
+    },
+    {
+     "en": "nocturnal",
+     "ex": "But in school, we learn raccoons are nocturnal.",
+     "fa": "شب‌زی"
+    },
+    {
+     "en": "liberated",
+     "ex": "I just feel so liberated.",
+     "fa": "آزاد و رها"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "come on",
+     "ex": "Come on. It's time for your lesson.",
+     "fa": "بجنب! / بی‌خیال!",
+     "note": "وقتی می‌خوای کسی رو تشویق کنی حرکت کنه یا وقتی از حرف کسی تعجب کردی و می‌گی بی‌خیال."
+    },
+    {
+     "en": "get schooled",
+     "ex": "You mean her second lesson because she's just got schooled",
+     "fa": "درس حسابی گرفتن؛ مغلوب شدن",
+     "note": "وقتی کسی در یک رقابت یا بحث کاملاً شکست می‌خوره و درس عبرت می‌گیره."
+    },
+    {
+     "en": "it's not your day",
+     "ex": "It's not your day",
+     "fa": "امروز روز تو نیست",
+     "note": "وقتی همه‌چیز پشت سر هم برای کسی بد پیش می‌ره."
+    },
+    {
+     "en": "born to play (a part)",
+     "ex": "Is it you're still sad because of that audition that part was mine I was born to play Tevia and said they give it to raw Jackson.",
+     "fa": "برای این نقش به دنیا آمده بودن",
+     "note": "وقتی کسی حس می‌کنه یک نقش یا کار دقیقاً برای او ساخته شده."
+    },
+    {
+     "en": "know from (something)",
+     "ex": "What does he know from suffering?",
+     "fa": "از چیزی سر درآوردن",
+     "note": "عبارت محاوره‌ای؛ یعنی دربارهٔ یک موضوع تجربه یا آگاهی داشتن."
+    },
+    {
+     "en": "do the trick",
+     "ex": "Well, if that doesn't work this should do the trick what doesn't kill us makes us stronger We can hang this in your room You can see it every morning start to internalize it pretty soon nothing will keep you down, but it's not",
+     "fa": "کار را راه انداختن؛ جواب دادن",
+     "note": "وقتی یک راه‌حل ساده دقیقاً همون کاری رو می‌کنه که لازم بوده."
+    },
+    {
+     "en": "what doesn't kill us makes us stronger",
+     "ex": "Well, if that doesn't work this should do the trick what doesn't kill us makes us stronger We can hang this in your room You can see it every morning start to internalize it pretty soon nothing will keep you down, but it's not",
+     "fa": "هرچه ما را نکشد، قوی‌ترمان می‌کند",
+     "note": "ضرب‌المثل معروف؛ یعنی سختی‌ها آدم را قوی‌تر می‌کنند."
+    },
+    {
+     "en": "keep (someone) down",
+     "ex": "Well, if that doesn't work this should do the trick what doesn't kill us makes us stronger We can hang this in your room You can see it every morning start to internalize it pretty soon nothing will keep you down, but it's not",
+     "fa": "کسی را زمین‌گیر کردن؛ جلوی پیشرفتش را گرفتن",
+     "note": "وقتی چیزی یا کسی نمی‌ذاره آدم بلند بشه و جلو بره."
+    },
+    {
+     "en": "play a big part in",
+     "ex": "We both believe that animals should play a big part in Lily's life.",
+     "fa": "نقش بزرگی در چیزی داشتن",
+     "note": "وقتی چیزی در زندگی کسی خیلی مهم و تأثیرگذاره."
+    },
+    {
+     "en": "know what you're getting into",
+     "ex": "Life on a farm, they know what they're getting into.",
+     "fa": "می‌دانی داری وارد چه چیزی می‌شوی",
+     "note": "وقتی کسی از قبل می‌دونه کاری که شروع می‌کنه چه سختی‌ها و عواقبی داره."
+    },
+    {
+     "en": "roll over",
+     "ex": "She rolled over when I was in Phoenix.",
+     "fa": "غلتیدن (نوزاد)",
+     "note": "وقتی نوزاد برای اولین بار خودش می‌غلته؛ یکی از مراحل رشد بچه."
+    },
+    {
+     "en": "son of a bitch",
+     "ex": "He's a miserable son of a bitch who may have heard everything I just said.",
+     "fa": "پسرِ… (فحش)",
+     "note": "فحش محاوره‌ای و تند؛ برای کسی که خیلی اذیت‌کننده یا بدجنس باشه."
+    },
+    {
+     "en": "get together with",
+     "ex": "When are you getting together with your gal, pal?",
+     "fa": "با کسی قرار گذاشتن؛ دور هم جمع شدن",
+     "note": "وقتی با کسی ملاقات می‌کنی یا با هم وقت می‌گذرونی."
+    },
+    {
+     "en": "check on",
+     "ex": "Actually, I was just checking on that.",
+     "fa": "سر زدن؛ خبر گرفتن",
+     "note": "وقتی می‌خوای ببینی حال کسی چطوره یا کاری چطور پیش رفته."
+    },
+    {
+     "en": "want a slice (of someone)",
+     "ex": "Everybody wants a slice.",
+     "fa": "(عامیانه) چشم داشتن به کسی",
+     "note": "اصطلاح عامیانه؛ یعنی به کسی علاقهٔ رمانتیک داشتن و دنبالش بودن."
+    },
+    {
+     "en": "be in touch (with someone)",
+     "ex": "How long have you two been in touch with each other?",
+     "fa": "در تماس بودن",
+     "note": "وقتی با کسی مرتب پیام می‌دی یا از حال هم خبر داری."
+    },
+    {
+     "en": "track (someone) down",
+     "ex": "She tracked me down about a year ago.",
+     "fa": "پیدا کردن؛ رد کسی را زدن",
+     "note": "وقتی بعد از مدت‌ها دنبال کسی می‌گردی تا پیداش کنی."
+    },
+    {
+     "en": "what's the big deal?",
+     "ex": "What's the big deal?",
+     "fa": "مگه چی شده؟ چه اشکالی داره؟",
+     "note": "وقتی فکر می‌کنی یک موضوع اون‌قدرها هم مهم نیست."
+    },
+    {
+     "en": "sneak one's way into",
+     "ex": "They get in the little black outfits and try and sneak their way into your marriage.",
+     "fa": "یواشکی راه خود را به جایی باز کردن",
+     "note": "وقتی کسی با حیله و پنهانی وارد یک رابطه یا جمعی می‌شه."
+    },
+    {
+     "en": "prove (someone) wrong",
+     "ex": "Just to prove how wrong you are, I'm going to invite her over here for drinks.",
+     "fa": "ثابت کردن که کسی اشتباه می‌کند",
+     "note": "وقتی با عملت نشون می‌دی حرف طرف اشتباه بوده."
+    },
+    {
+     "en": "invite (someone) over",
+     "ex": "Just to prove how wrong you are, I'm going to invite her over here for drinks.",
+     "fa": "کسی را به خانه دعوت کردن",
+     "note": "وقتی کسی رو برای خوردن نوشیدنی یا شام به خونه‌ت دعوت می‌کنی."
+    },
+    {
+     "en": "have one's heart set on",
+     "ex": "Gee, Phil, I really have my heart set on the rev.",
+     "fa": "دل کسی به چیزی بسته بودن؛ خیلی خواستن",
+     "note": "وقتی کسی خیلی جدی و مصمم چیزی رو می‌خواد."
+    },
+    {
+     "en": "who are we kidding?",
+     "ex": "Oh, who are we kidding?",
+     "fa": "خودمان را گول نزنیم!",
+     "note": "وقتی می‌خوای بگی همه می‌دونیم حقیقت چیه، پس نقش بازی نکنیم."
+    },
+    {
+     "en": "be screwed",
+     "ex": "I am so screwed.",
+     "fa": "گند خوردن به کارت؛ گیر افتادن",
+     "note": "عبارت عامیانه؛ یعنی در دردسر بزرگی افتادی و راه فراری نیست."
+    },
+    {
+     "en": "there's no easy way to say this",
+     "ex": "Well, there's no easy way to say this.",
+     "fa": "گفتنش راحت نیست",
+     "note": "قبل از خبر بد می‌گن؛ یعنی چیزی که می‌خوام بگم سخته."
+    },
+    {
+     "en": "bust through",
+     "ex": "And this mangy raccoon had busted through your screen.",
+     "fa": "با زور از چیزی رد شدن؛ شکستن و عبور کردن",
+     "note": "وقتی چیزی با قدرت و ناگهانی از یک مانع رد می‌شه."
+    },
+    {
+     "en": "make sense",
+     "ex": "It just doesn't make any sense.",
+     "fa": "معنی داشتن؛ منطقی بودن",
+     "note": "وقتی چیزی منطقی و قابل‌فهمه؛ یا برعکس، وقتی چیزی سر در نمی‌یاری."
+    },
+    {
+     "en": "only the good die young",
+     "ex": "Yep, only the good die young.",
+     "fa": "فقط خوب‌ها زود می‌میرند",
+     "note": "جملهٔ معروف؛ یعنی آدم‌های خوب زود از دنیا می‌رن."
+    },
+    {
+     "en": "it all adds up",
+     "ex": "Yeah, it all adds up.",
+     "fa": "همه‌چیز جور درمی‌آید؛ منطقی است",
+     "note": "وقتی نشانه‌ها کنار هم قرار می‌گیرن و داستان کامل و منطقی می‌شه."
+    },
+    {
+     "en": "know (something) when I see it",
+     "ex": "I know a fake crime scene when I see one.",
+     "fa": "وقتی ببینمش می‌شناسمش",
+     "note": "وقتی چیزی رو نمی‌تونی تعریف کنی ولی با دیدنش مطمئنی که همونه."
+    },
+    {
+     "en": "hang up",
+     "ex": "I was hanging up the new poster and it fell on top of him.",
+     "fa": "آویزان کردن",
+     "note": "وقتی چیزی رو مثل پوستر یا لباس به دیوار یا چوب‌لباسی آویزون می‌کنی."
+    },
+    {
+     "en": "been through (this) before",
+     "ex": "I've been through this before.",
+     "fa": "قبلاً این را تجربه کرده بودن",
+     "note": "وقتی قبلاً در یک موقعیت مشابه بودی و می‌دونی چه اتفاقی می‌افته."
+    },
+    {
+     "en": "take care of",
+     "ex": "When Mitchell was nine, I was supposed to take care of his bird.",
+     "fa": "مراقبت کردن؛ مواظب کسی بودن",
+     "note": "وقتی مسئولیت نگهداری از کسی یا چیزی رو به عهده می‌گیری."
+    },
+    {
+     "en": "take the heat",
+     "ex": "I took the heat on the bird.",
+     "fa": "تقصیر را گردن گرفتن؛ سرزنش را تحمل کردن",
+     "note": "وقتی به‌جای کسی دیگه سرزنش یا مجازات یک اشتباه رو قبول می‌کنی."
+    },
+    {
+     "en": "to this day",
+     "ex": "To this day, Mitchell looks at me.",
+     "fa": "تا امروز؛ هنوز هم",
+     "note": "وقتی چیزی از گذشته تا همین حالا ادامه داره."
+    },
+    {
+     "en": "find out",
+     "ex": "And what if he finds out?",
+     "fa": "فهمیدن؛ پی بردن",
+     "note": "وقتی حقیقت چیزی رو کشف می‌کنی."
+    },
+    {
+     "en": "cover one's tracks",
+     "ex": "He's not going to find out because I covered my tracks.",
+     "fa": "رد خود را پاک کردن",
+     "note": "وقتی بعد از یک اشتباه، همهٔ نشانه‌ها رو پنهان می‌کنی تا کسی نفهمه."
+    },
+    {
+     "en": "have closure",
+     "ex": "You know, Manny, I think the only thing that's  going to get you to stop asking all these questions is for you to have a little closure.",
+     "fa": "به آرامش رسیدن؛ بسته شدن یک ماجرا",
+     "note": "وقتی بعد از یک اتفاق ناراحت‌کننده، با حرف زدن یا مراسم خداحافظی، ذهنت آروم می‌گیره."
+    },
+    {
+     "en": "throw a (memorial/party)",
+     "ex": "Well, I'd like to throw a little memorial for show.",
+     "fa": "مراسم گرفتن؛ مهمانی برگزار کردن",
+     "note": "وقتی برای یک مناسبت، مثل یادبود یا جشن، مراسمی ترتیب می‌دی."
+    },
+    {
+     "en": "show (someone) off",
+     "ex": "He loves showing you off.",
+     "fa": "کسی را به رخ کشیدن؛ به کسی افتخار کردن",
+     "note": "وقتی کسی رو با غرور به بقیه نشون می‌دی چون بهش افتخار می‌کنی."
+    },
+    {
+     "en": "luck out",
+     "ex": "Well, you really lucked out.",
+     "fa": "شانس آوردن",
+     "note": "وقتی اتفاق خوبی برات می‌افته که انتظارش رو نداشتی."
+    },
+    {
+     "en": "assume the worst",
+     "ex": "When did I become this horribly cynical person who assumes the worst about people?",
+     "fa": "بدترین را فرض کردن؛ بدبین بودن",
+     "note": "وقتی همیشه فکر می‌کنی بدترین اتفاق ممکن می‌افته."
+    },
+    {
+     "en": "pull up",
+     "ex": "When I pulled up next to you at that stoplight.",
+     "fa": "کنار کشیدن؛ توقف کردن (ماشین)",
+     "note": "وقتی با ماشین کنار جاده یا کنار کسی توقف می‌کنی."
+    },
+    {
+     "en": "run into (someone)",
+     "ex": "Anyway, I'm glad I ran into you.",
+     "fa": "تصادفی کسی را دیدن",
+     "note": "وقتی بدون برنامه‌ریزی و ناگهانی کسی رو می‌بینی."
+    },
+    {
+     "en": "move up (a date)",
+     "ex": "I'm getting worried they're going to move up our court date.",
+     "fa": "جلو انداختن (تاریخ)",
+     "note": "وقتی یک قرار یا تاریخ رو زودتر از زمان قبلی می‌ذاری."
+    },
+    {
+     "en": "bust ass",
+     "ex": "I need you to bust ass preparing.",
+     "fa": "خیلی سخت کار کردن؛ جون کندن",
+     "note": "عبارت عامیانه و تند؛ یعنی با تمام توان کار کردن."
+    },
+    {
+     "en": "in charge",
+     "ex": "So you're in charge now, is that it?",
+     "fa": "مسئول؛ کسی که تصمیم می‌گیرد",
+     "note": "وقتی کسی کنترل یک موقعیت یا گروه رو دستش گرفته."
+    },
+    {
+     "en": "stand up (for yourself)",
+     "ex": "Well, I just figure if my daughter can stand up, then so can I.",
+     "fa": "روی پای خود ایستادن؛ از خود دفاع کردن",
+     "note": "وقتی جلوی دیگران می‌ایستی و از حق خودت دفاع می‌کنی."
+    },
+    {
+     "en": "don't bother",
+     "ex": "So either come in tomorrow or don't bother coming back again.",
+     "fa": "زحمت نکش؛ دیگر برنگرد",
+     "note": "وقتی به کسی می‌گی دیگه لازم نیست کاری بکنه؛ یا به‌صورت تهدید: اگر نیای، دیگه برنگرد."
+    },
+    {
+     "en": "be there (for someone)",
+     "ex": "When I didn't get a date with Fiona Gunderson, shell was there.",
+     "fa": "کنار کسی بودن؛ حمایت کردن",
+     "note": "وقتی در لحظه‌های سخت کنار کسی هستی و حمایتش می‌کنی."
+    },
+    {
+     "en": "raised by wolves",
+     "ex": "I'm raised by a pack of wolves.",
+     "fa": "مثل گرگ بزرگ شدن",
+     "note": "شوخی؛ یعنی کسی آداب معاشرت بلد نیست چون انگار بین گرگ‌ها بزرگ شده."
+    },
+    {
+     "en": "hook up",
+     "ex": "And everybody's hooking up.",
+     "fa": "(عامیانه) با کسی رابطه داشتن",
+     "note": "عبارت عامیانه؛ معمولاً یعنی رابطهٔ عاشقانه یا جنسی با کسی."
+    },
+    {
+     "en": "get the wrong idea",
+     "ex": "You got the wrong idea.",
+     "fa": "اشتباه برداشت کردن",
+     "note": "وقتی کسی منظورت رو بد متوجه می‌شه."
+    },
+    {
+     "en": "waste (time) on (something)",
+     "ex": "Are you telling me that I wasted a year of my life on this relationship?",
+     "fa": "وقت را هدر دادن",
+     "note": "وقتی زمان یا عمرت رو روی چیزی می‌ذاری که ارزشش رو نداره."
+    },
+    {
+     "en": "let (someone) on",
+     "ex": "How many other women have you let on?",
+     "fa": "کسی را سر کار گذاشتن؛ امید واهی دادن",
+     "note": "وقتی به کسی وانمود می‌کنی بهش علاقه داری در حالی که واقعاً این‌طور نیست."
+    },
+    {
+     "en": "break things off (with someone)",
+     "ex": "Just there was a time, a little overlap when I was trying to break things off with Denise.",
+     "fa": "رابطه را تمام کردن",
+     "note": "وقتی رابطهٔ عاشقانه رو به‌طور رسمی تموم می‌کنی."
+    },
+    {
+     "en": "kick (someone) out",
+     "ex": "Claire, if I were you, I would kick him out.",
+     "fa": "کسی را بیرون کردن",
+     "note": "وقتی کسی رو از خونه یا جایی بیرون می‌کنی."
+    },
+    {
+     "en": "run (someone's) life",
+     "ex": "I am not letting people run my life anymore.",
+     "fa": "زندگی کسی را کنترل کردن",
+     "note": "وقتی دیگران برای تو تصمیم می‌گیرن و تو کنترلی روی زندگی خودت نداری."
+    },
+    {
+     "en": "follow your heart",
+     "ex": "Because you followed your heart, and that is worth celebrating.",
+     "fa": "به حرف دلت گوش کن",
+     "note": "وقتی به‌جای منطق، احساست رو دنبال می‌کنی."
+    },
+    {
+     "en": "cut back",
+     "ex": "I mean, yes, we'll have to cut back a little bit, but isn't it worth it if you feel like you're living your life for the first time?",
+     "fa": "کم کردن؛ صرفه‌جویی کردن",
+     "note": "وقتی خرج یا مصرف چیزی رو کمتر می‌کنی."
+    },
+    {
+     "en": "plan B",
+     "ex": "There's no plan B here, Cam.",
+     "fa": "برنامهٔ جایگزین",
+     "note": "وقتی برای وقتی که برنامهٔ اول جواب نداد، یک راه دوم داری."
+    },
+    {
+     "en": "figure it out",
+     "ex": "We're going to figure it out.",
+     "fa": "راه حلش را پیدا کردن",
+     "note": "وقتی بعد از فکر کردن، می‌فهمی چه کار باید بکنی."
+    },
+    {
+     "en": "a bed of lies",
+     "ex": "It's hard to sleep in a bed of lies, isn't it, Jay?",
+     "fa": "بستری از دروغ",
+     "note": "وقتی زندگی یا رابطه‌ای روی دروغ بنا شده و نمی‌تونی باهاش راحت بخوابی."
+    },
+    {
+     "en": "get over (something)",
+     "ex": "Kids get over these things pretty quick.",
+     "fa": "از چیزی گذشتن؛ کنار آمدن",
+     "note": "وقتی بعد از یک اتفاق بد، کم‌کم حالت خوب می‌شه و فراموشش می‌کنی."
+    },
+    {
+     "en": "sleep like a baby",
+     "ex": "He's probably sleeping like a baby right now.",
+     "fa": "مثل بچه خوابیدن؛ خواب عمیق",
+     "note": "وقتی کسی خیلی راحت و عمیق می‌خوابه."
+    },
+    {
+     "en": "wide awake",
+     "ex": "I'm sure he's wide awake, full of guilt.",
+     "fa": "کاملاً بیدار",
+     "note": "وقتی اصلاً خوابت نمی‌بره و کاملاً هوشیاری."
+    },
+    {
+     "en": "you got me",
+     "ex": "You got me.",
+     "fa": "گیرم انداختی؛ لو رفتم",
+     "note": "وقتی کسی حقیقت رو می‌فهمه و دیگه نمی‌تونی انکارش کنی."
+    },
+    {
+     "en": "get off to a rocky start",
+     "ex": "You and I got off to a rocky start.",
+     "fa": "شروع سختی داشتن",
+     "note": "وقتی یک رابطه یا کار در ابتدا پر از مشکل و تنشه."
+    },
+    {
+     "en": "mess (something) up",
+     "ex": "I was afraid I'd mess all that up  if you knew that I was the one that killed your pet.",
+     "fa": "خراب کردن؛ گند زدن به چیزی",
+     "note": "وقتی با اشتباهت یک موقعیت خوب رو خراب می‌کنی."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "options": [
+      "چون در آزمون بازیگری نقش تیویا را به او ندادند",
+      "چون لاک‌پشتش شل مرده است",
+      "چون گلوریا به او دروغ گفته است"
+     ],
+     "q": "در ابتدای قسمت، مانی چرا ناراحت است؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "راکون به اتاق مانی حمله کرد",
+      "پوستر جدید را آویزان می‌کرد و پوستر روی لاک‌پشت افتاد",
+      "لاک‌پشت از پنجره بیرون افتاد"
+     ],
+     "q": "جی واقعاً چطور باعث مرگ لاک‌پشت مانی شد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "همکار جدید کلر",
+      "معلم الکس",
+      "دوست‌دختر قدیمی فیل از دوران دبیرستان"
+     ],
+     "q": "دنیز کیست؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "چون رئیسش او را اخراج کرد",
+      "چون در تلفن به رئیسش توهین کرد و فکر کرد رئیس نشنیده است، بعد تصمیم گرفت دیگر اجازه ندهد دیگران زندگی‌اش را کنترل کنند",
+      "چون می‌خواهد معلم موسیقی شود"
+     ],
+     "q": "میچل چرا از شغلش استعفا داد؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "می‌گوید راکون لاک‌پشت را کشته است",
+      "اعتراف می‌کند خودش به‌طور تصادفی شل را کشته و دروغ گفته است",
+      "می‌گوید گلوریا لاک‌پشت را کشته است"
+     ],
+     "q": "در پایان قسمت، جی به مانی چه اعترافی می‌کند؟"
+    }
+   ]
   }
  ]
 }
