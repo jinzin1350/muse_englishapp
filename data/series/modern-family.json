@@ -446,6 +446,380 @@
    ]
   },
   {
+   "slug": "s01e02-full",
+   "n": 2,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۲ — دزد دوچرخه",
+   "titleEn": "S1E2 · The Bicycle Thief (Full Episode)",
+   "situationFa": "قسمت کامل 2 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e02.mp3",
+    "transcript": "data/series/modern-family-s01e02.json",
+    "dur": 1300
+   },
+   "vocab": [
+    {
+     "en": "ridicule",
+     "ex": "It's a girl's bike I'm all for teaching him a lesson, but I worry about the ridicule he might get from some loudmouth bully",
+     "fa": "تمسخر"
+    },
+    {
+     "en": "bully",
+     "ex": "It's a girl's bike I'm all for teaching him a lesson, but I worry about the ridicule he might get from some loudmouth bully",
+     "fa": "قلدر"
+    },
+    {
+     "en": "mogul",
+     "ex": "I'm a real estate mogul.",
+     "fa": "غول، آدم قدرتمند در یک صنعت"
+    },
+    {
+     "en": "cottage",
+     "ex": "Oh the two-bedroom cottage with the indoor outdoor family room Very good.",
+     "fa": "کلبه، خانه‌ی کوچک"
+    },
+    {
+     "en": "divorce",
+     "ex": "I'm just there till my divorce is final.",
+     "fa": "طلاق"
+    },
+    {
+     "en": "creepy",
+     "ex": "It's creepy.",
+     "fa": "چندش‌آور، ترسناک"
+    },
+    {
+     "en": "burro",
+     "ex": "In Colombia, there's a saying, if you have two stubborn burros that don't like each other, you tie them to the same cart.",
+     "fa": "الاغ"
+    },
+    {
+     "en": "scrapbook",
+     "ex": "So if I went out to the garage to take a picture for a scrapbook, there'd be no surprises?",
+     "fa": "آلبوم خاطرات"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "a tough one",
+     "ex": "That's a tough one",
+     "fa": "سؤال سختیه",
+     "note": "وقتی جواب دادن به یه سؤال یا تصمیم گرفتن خیلی سخته، می‌گن a tough one."
+    },
+    {
+     "en": "move in down the block",
+     "ex": "Desiree just moved in down the block.",
+     "fa": "توی همون محله ساکن شدن",
+     "note": "down the block یعنی چند خانه آن‌طرف‌تر، توی همون خیابان یا محله."
+    },
+    {
+     "en": "have someone over",
+     "ex": "Well, we'll have to have you over sometime.",
+     "fa": "کسی رو به خونه دعوت کردن",
+     "note": "وقتی کسی رو برای دیدن یا غذا به خونت دعوت می‌کنی."
+    },
+    {
+     "en": "coconuts",
+     "ex": "Now who is coconuts enough to divorce you?",
+     "fa": "دیوانه، خل‌وضع",
+     "note": "عامیانه و شوخی‌آمیز به‌جای crazy؛ یعنی کسی عقلش رو از دست داده."
+    },
+    {
+     "en": "take care of",
+     "ex": "certain members of this family don't think you can take care of this bad boy.",
+     "fa": "مراقبت کردن، مواظب بودن",
+     "note": "یعنی از چیزی یا کسی نگهداری کردن و خرابش نکردن."
+    },
+    {
+     "en": "teach someone a lesson",
+     "ex": "It's a girl's bike I'm all for teaching him a lesson, but I worry about the ridicule he might get from some loudmouth bully",
+     "fa": "به کسی درس دادن (با تنبیه)",
+     "note": "وقتی با یه کار عمدی می‌خوای کسی اشتباهش رو بفهمه و دیگه تکرار نکنه."
+    },
+    {
+     "en": "put one's foot down",
+     "ex": "Sometimes a man's got to put his foot down and do what a man's got to do and if the old lady don't like it honey",
+     "fa": "قاطعانه تصمیم گرفتن، کوتاه نیومدن",
+     "note": "وقتی کسی محکم سر حرفش می‌ایسته و دیگه اجازه نمی‌ده نظرش عوض بشه."
+    },
+    {
+     "en": "make a good first impression",
+     "ex": "I just want to make a good first impression.",
+     "fa": "اولین برداشت خوبی گذاشتن",
+     "note": "یعنی در اولین دیدار، طوری رفتار کنی که بقیه ازت خوششون بیاد."
+    },
+    {
+     "en": "fit in",
+     "ex": "You mean you want to fit in and not terrify the villagers?",
+     "fa": "جا افتادن، با جمع هماهنگ شدن",
+     "note": "یعنی مثل بقیه‌ی گروه رفتار کنی و غریبه به نظر نرسی."
+    },
+    {
+     "en": "rub someone the wrong way",
+     "ex": "Her future best friend might be in that class and I don't want to rub anyone the wrong way.",
+     "fa": "کسی رو ناراحت کردن، به مذاق کسی خوش نیومدن",
+     "note": "یعنی کاری یا حرفی بزنی که باعث عصبانیت یا ناراحتی کسی بشه."
+    },
+    {
+     "en": "keep someone grounded",
+     "ex": "He keep us ground.",
+     "fa": "کسی رو سر عقل نگه داشتن",
+     "note": "یعنی نذاری کسی مغرور یا از واقعیت دور بشه؛ پاش رو روی زمین نگه دار."
+    },
+    {
+     "en": "call a guy",
+     "ex": "Call a guy.",
+     "fa": "به یه آدم‌کار زنگ زدن",
+     "note": "یعنی به جای اینکه خودت درستش کنی، به یه تعمیرکار یا متخصص زنگ بزنی."
+    },
+    {
+     "en": "do things for oneself",
+     "ex": "It's important that we teach him how to do things for himself.",
+     "fa": "کارها رو خودش انجام دادن",
+     "note": "یعنی بدون کمک دیگران، مستقل کارها رو انجام دادن."
+    },
+    {
+     "en": "take pride in",
+     "ex": "My culture meant a great pride in doing physical labor.",
+     "fa": "به چیزی افتخار کردن",
+     "note": "یعنی از کاری یا چیزی احساس غرور و رضایت داشتن."
+    },
+    {
+     "en": "show some responsibility",
+     "ex": "is a chance for you to show some responsibility.",
+     "fa": "مسئولیت‌پذیری نشون دادن",
+     "note": "یعنی با رفتارت ثابت کنی که می‌تونی از عهده‌ی یه کار بربیای."
+    },
+    {
+     "en": "make someone look like a jerk",
+     "ex": "Don't make us look like jerks here.",
+     "fa": "کسی رو احمق جلوه دادن",
+     "note": "یعنی کاری کنی که بقیه فکر کنن طرف آدم بد یا نادانیه."
+    },
+    {
+     "en": "butt loads of fun",
+     "ex": "Have, like, three butt loads of fun.",
+     "fa": "خیلی خیلی خوش گذروندن",
+     "note": "عامیانه و اغراق‌آمیز؛ یعنی مقدار خیلی زیادی لذت و سرگرمی."
+    },
+    {
+     "en": "be a total flake",
+     "ex": "The truth, he's a total flake.",
+     "fa": "آدم بی‌مسئولیت و غیرقابل‌اعتماد بودن",
+     "note": "flake به کسی می‌گن که به قولش عمل نمی‌کنه و همیشه جا می‌زنه."
+    },
+    {
+     "en": "a toned-down version",
+     "ex": "Or a slightly toned down version of ourselves.",
+     "fa": "نسخه‌ی ملایم‌تر و کمتر تند",
+     "note": "یعنی همون چیز ولی با شدت کمتر؛ مثلاً رفتار اغراق‌آمیز رو کمتر کردن."
+    },
+    {
+     "en": "make a promise",
+     "ex": "Ten minutes after making a promise to me, he leaves his bike on lock.",
+     "fa": "قول دادن",
+     "note": "یعنی به کسی قول بدی که کاری رو انجام می‌دی."
+    },
+    {
+     "en": "be the tough guy",
+     "ex": "Now, I know that sounds kind of rough, but sometimes it's a dad's job to be the tough guy.",
+     "fa": "نقش آدم سخت‌گیر رو بازی کردن",
+     "note": "یعنی کسی که مجبوره سخت‌گیری کنه و تصمیم‌های ناخوشایند بگیره."
+    },
+    {
+     "en": "take turns",
+     "ex": "We're all over here taking turns blowing bubbles.",
+     "fa": "نوبتی انجام دادن",
+     "note": "یعنی هر کس به نوبت خودش کاری رو انجام بده."
+    },
+    {
+     "en": "move on to",
+     "ex": "OK, we're gonna start with the hello dance, and then we're gonna move on to blocks and finger painting, and then we're gonna do our family dance.",
+     "fa": "سراغ کار بعدی رفتن",
+     "note": "یعنی یه فعالیت رو تموم کنی و به فعالیت بعدی برسی."
+    },
+    {
+     "en": "tamp down",
+     "ex": "Tamp down my natural gifts and dance like a straight guy.",
+     "fa": "سرکوب کردن، کم‌رنگ کردن",
+     "note": "یعنی یه ویژگی یا احساست رو عمداً کمتر نشون بدی."
+    },
+    {
+     "en": "lock oneself out",
+     "ex": "Hi, this is really embarrassing, but I locked myself out of my house.",
+     "fa": "کلید رو جا گذاشتن و پشت در موندن",
+     "note": "یعنی از خونه بیرون بیای و در قفل بشه و کلید داخل بمونه."
+    },
+    {
+     "en": "every time God closes a door, he opens a window",
+     "ex": "closes the door,  he opens a window.",
+     "fa": "هر دری بسته بشه، دری دیگه باز می‌شه",
+     "note": "ضرب‌المثل؛ یعنی وقتی یه فرصت از دست می‌ره، فرصت دیگه‌ای پیش میاد."
+    },
+    {
+     "en": "swipe something",
+     "ex": "So to teach him a lesson, I took his bike and then crazy thing, I put it down for one minute and someone swiped it from me.",
+     "fa": "دزدیدن، کش رفتن",
+     "note": "عامیانه؛ یعنی چیزی رو سریع و پنهونی برداری."
+    },
+    {
+     "en": "get a break on something",
+     "ex": "any chance I could get a break on this one?",
+     "fa": "تخفیف گرفتن",
+     "note": "یعنی قیمت رو کمتر حساب کنن یا بهت ارفاق بدن."
+    },
+    {
+     "en": "throw in",
+     "ex": "I can throw in a bell deal for  five dollars.",
+     "fa": "به‌عنوان اضافه دادن",
+     "note": "یعنی فروشنده چیزی رو مجانی یا ارزون به معامله اضافه کنه."
+    },
+    {
+     "en": "well played",
+     "ex": "Well played, my lord.",
+     "fa": "آفرین، خوب بازی کردی",
+     "note": "وقتی کسی یه حرکت زرنگانه می‌کنه، به شوخی یا جدی می‌گن well played."
+    },
+    {
+     "en": "I didn't mean it",
+     "ex": "I didn't mean it.",
+     "fa": "منظورم اون نبود",
+     "note": "وقتی حرفی زدی که طرف رو ناراحت کرده و می‌خوای بگی قصدی نداشتی."
+    },
+    {
+     "en": "that's not the point",
+     "ex": "That's not the point, Luke.",
+     "fa": "اصل مطلب این نیست",
+     "note": "وقتی بحث داره منحرف می‌شه و می‌خوای به اصل موضوع برگردی."
+    },
+    {
+     "en": "hold that thought",
+     "ex": "Hold that thought.",
+     "fa": "صبر کن، همین فکر رو نگه دار",
+     "note": "یعنی بحث رو همین‌جا متوقف کن، بعداً ادامه می‌دیم."
+    },
+    {
+     "en": "make something up",
+     "ex": "You're making that up, aren't you?",
+     "fa": "از خودت درآوردن، جعل کردن",
+     "note": "یعنی داستانی رو که واقعیت نداره، سرهم کنی."
+    },
+    {
+     "en": "give up one's seat",
+     "ex": "The plane was full, and this old lady needed to get home, so he gave up his seat.",
+     "fa": "جاش رو به کسی دادن",
+     "note": "یعنی صندلی یا نوبتت رو به کسی که بیشتر نیاز داره، واگذار کنی."
+    },
+    {
+     "en": "dying to see someone",
+     "ex": "He was dying to see you.",
+     "fa": "خیلی مشتاق دیدن کسی بودن",
+     "note": "اغراق‌آمیز؛ یعنی خیلی خیلی دلت می‌خواد کسی رو ببینی."
+    },
+    {
+     "en": "work out",
+     "ex": "Look, sometimes things work out just the way you want.",
+     "fa": "درست پیش رفتن، به خوبی تموم شدن",
+     "note": "یعنی اوضاع اون‌طور که می‌خواستی پیش بره و نتیجه خوب بشه."
+    },
+    {
+     "en": "hang in there",
+     "ex": "You gotta hang in there.",
+     "fa": "دووم بیار، تسلیم نشو",
+     "note": "یعنی در شرایط سخت صبر کنی و ادامه بدی."
+    },
+    {
+     "en": "just showing up",
+     "ex": "It's just showing up.",
+     "fa": "فقط حضور داشتن",
+     "note": "یعنی همین که سر وقت حاضر باشی و کنارت باشن، خودش بزرگ‌ترین کاره."
+    },
+    {
+     "en": "eye candy",
+     "ex": "The eye candy here can't leave the house without spending 20 minutes in front of the mirror.",
+     "fa": "آدم خوش‌قیافه و چشم‌نواز",
+     "note": "عامیانه؛ به کسی می‌گن که فقط به خاطر قیافه‌اش جذابه."
+    },
+    {
+     "en": "kill with a crowd",
+     "ex": "I would have killed with this crowd.",
+     "fa": "همه رو شیفته‌ی خودت کردن",
+     "note": "یعنی جلوی یه جمع خیلی موفق باشی و همه ازت خوششون بیاد."
+    },
+    {
+     "en": "clip someone's wings",
+     "ex": "She had to clip my wings, which you used to be the wind beneath.",
+     "fa": "بال‌وپر کسی رو چیدن",
+     "note": "یعنی آزادی یا شوق کسی رو محدود کنی."
+    },
+    {
+     "en": "make it up to someone",
+     "ex": "I'll make it up to you.",
+     "fa": "جبران کردن",
+     "note": "یعنی کاری کنی که اشتباه یا بدیِ گذشته رو جبران کنه."
+    },
+    {
+     "en": "get upgraded",
+     "ex": "Hey, I called that place in Napa and got us upgraded to a villa with a hot tub.",
+     "fa": "ارتقا گرفتن",
+     "note": "یعنی به جای چیز معمولی، نسخه‌ی بهترش رو بهت بدن؛ مثل اتاق بهتر در هتل."
+    },
+    {
+     "en": "hit a few balls",
+     "ex": "This morning I thought I'd go over the club and hit a few balls.",
+     "fa": "چندتا توپ زدن",
+     "note": "در گلف یعنی برای تمرین چند ضربه بزنی."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "دوچرخه‌ی قدیمی هیلی",
+      "یک دوچرخه‌ی کاملاً نو",
+      "دوچرخه‌ی مانی"
+     ],
+     "q": "فیل برای لوک چه دوچرخه‌ای خرید؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "دوچرخه را پنهان کرد و وانمود کرد دزدیده شده",
+      "دوچرخه را فروخت",
+      "دوچرخه را به مانی داد"
+     ],
+     "q": "فیل برای اینکه به لوک درس بدهد چه کار کرد؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "دوچرخه را به یک بچه‌ی دیگر داده است",
+      "دوچرخه را در مسیر ورودی خانه خراش داده است",
+      "دوچرخه را در پارک جا گذاشته است"
+     ],
+     "q": "لوک در آخر به پدرش اعتراف کرد که چه اتفاقی برای دوچرخه افتاده است؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "ناپا",
+      "دیزنی‌لند",
+      "باشگاه گلف"
+     ],
+     "q": "پدر مانی قرار بود او را کجا ببرد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "کلاس شنا",
+      "کلاس موسیقی کودکان",
+      "کلاس بازی کودکان"
+     ],
+     "q": "میچل و کامرون لی‌لی را به چه کلاسی بردند؟"
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
