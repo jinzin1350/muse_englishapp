@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-10",
+  "theme": "review day",
+  "level": "b2",
+  "cefr": "B2",
+  "review": true,
+  "review_of": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "delicious",
+      "pos": "adjective",
+      "meaning": "Having a very pleasant taste.",
+      "example": "This cake is delicious!",
+      "pronunciation": "duh-LISH-us",
+      "persian": "خوشمزه",
+      "photo": "media/b2/2026-12-09/photos/delicious.jpg",
+      "word_audio": "media/b2/2026-12-09/word-audio/delicious.mp3"
+    },
+    {
+      "word": "chips",
+      "pos": "noun",
+      "meaning": "Thin pieces of fried potato. (US: fries)",
+      "example": "I like fish and chips for lunch.",
+      "pronunciation": "CHIPS",
+      "persian": "سیب‌زمینی سرخ‌کرده",
+      "photo": "media/b2/2026-12-09/photos/chips.jpg",
+      "word_audio": "media/b2/2026-12-09/word-audio/chips.mp3"
+    },
+    {
+      "word": "cease",
+      "pos": "verb",
+      "meaning": "To stop doing something.",
+      "example": "The company ceased operations last year.",
+      "pronunciation": "SEESS",
+      "persian": "متوقف کردن، دست کشیدن",
+      "photo": "media/b2/2026-12-07/photos/cease.jpg",
+      "word_audio": "media/b2/2026-12-07/word-audio/cease.mp3"
+    },
+    {
+      "word": "blended learning",
+      "pos": "phrase",
+      "meaning": "Learning that mixes online and classroom teaching methods.",
+      "example": "Blended learning is popular in many universities now.",
+      "pronunciation": "BLEN-did LUR-ning",
+      "persian": "آموزش ترکیبی",
+      "photo": "media/b2/2026-12-07/photos/blended-learning.jpg",
+      "word_audio": "media/b2/2026-12-07/word-audio/blended-learning.mp3"
+    },
+    {
+      "word": "classical",
+      "pos": "adjective",
+      "meaning": "Relating to traditional European music.",
+      "example": "I enjoy listening to classical music.",
+      "pronunciation": "KLASS-ih-kul",
+      "persian": "کلاسیک",
+      "photo": "media/b2/2026-12-07/photos/classical.jpg",
+      "word_audio": "media/b2/2026-12-07/word-audio/classical.mp3"
+    },
+    {
+      "word": "default",
+      "pos": "noun",
+      "meaning": "The standard choice or setting if you don't change it.",
+      "example": "The printer's default setting is black and white.",
+      "pronunciation": "dee-FAWLT",
+      "persian": "پیش‌فرض",
+      "photo": "media/b2/2026-12-08/photos/default.jpg",
+      "word_audio": "media/b2/2026-12-08/word-audio/default.mp3"
+    },
+    {
+      "word": "board",
+      "pos": "noun",
+      "meaning": "A flat piece of wood or plastic.",
+      "example": "We write on the board in class.",
+      "pronunciation": "BORD",
+      "persian": "تخته",
+      "photo": "media/b2/2026-12-07/photos/board.jpg",
+      "word_audio": "media/b2/2026-12-07/word-audio/board.mp3"
+    },
+    {
+      "word": "database",
+      "pos": "noun",
+      "meaning": "An organized collection of information stored on a computer.",
+      "example": "We keep all customer details in a database.",
+      "pronunciation": "DAY-tuh-bays",
+      "persian": "پایگاه داده",
+      "photo": "media/b2/2026-12-08/photos/database.jpg",
+      "word_audio": "media/b2/2026-12-08/word-audio/database.mp3"
+    },
+    {
+      "word": "heavy",
+      "pos": "adjective",
+      "meaning": "Weighing a lot; difficult to lift.",
+      "example": "This box is very heavy.",
+      "pronunciation": "HEV-ee",
+      "persian": "سنگین",
+      "photo": "media/b2/2026-12-09/photos/heavy.jpg",
+      "word_audio": "media/b2/2026-12-09/word-audio/heavy.mp3"
+    },
+    {
+      "word": "cursor",
+      "pos": "noun",
+      "meaning": "A blinking line or arrow on a computer screen.",
+      "example": "Move the cursor to the text you want to edit.",
+      "pronunciation": "KUR-sur",
+      "persian": "مکان‌نما، نشانگر",
+      "photo": "media/b2/2026-12-08/photos/cursor.jpg",
+      "word_audio": "media/b2/2026-12-08/word-audio/cursor.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b2/2026-12-10/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day",
+    "audio": "media/b2/2026-12-10/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b2/2026-12-10/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Heavy Board and the Delicious Lunch",
+    "audio": "media/b2/2026-12-10/shadowing.mp3",
+    "transcript": "media/b2/2026-12-10/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/b2/2026-12-10/shadowing-sentences/001.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/002.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/003.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/004.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/005.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/006.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/007.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/008.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/009.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/010.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/011.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/012.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/013.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/014.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/015.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/016.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/017.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/018.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/019.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/020.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/021.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/022.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/023.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/024.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/025.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/026.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/027.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/028.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/029.mp3",
+      "media/b2/2026-12-10/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'delicious' mean?",
+      "options": [
+        "Thin pieces of fried potato. (US: fries)",
+        "Having a very pleasant taste.",
+        "The standard choice or setting if you don't change it.",
+        "Relating to traditional European music."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'chips' mean?",
+      "options": [
+        "Thin pieces of fried potato. (US: fries)",
+        "The standard choice or setting if you don't change it.",
+        "Relating to traditional European music.",
+        "To stop doing something."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'cease' mean?",
+      "options": [
+        "To stop doing something.",
+        "Weighing a lot; difficult to lift.",
+        "Learning that mixes online and classroom teaching methods.",
+        "A flat piece of wood or plastic."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'blended learning' mean?",
+      "options": [
+        "Learning that mixes online and classroom teaching methods.",
+        "A blinking line or arrow on a computer screen.",
+        "The standard choice or setting if you don't change it.",
+        "Thin pieces of fried potato. (US: fries)"
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'classical' mean?",
+      "options": [
+        "A blinking line or arrow on a computer screen.",
+        "A flat piece of wood or plastic.",
+        "Relating to traditional European music.",
+        "Learning that mixes online and classroom teaching methods."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'default' mean?",
+      "options": [
+        "The standard choice or setting if you don't change it.",
+        "Thin pieces of fried potato. (US: fries)",
+        "To stop doing something.",
+        "A flat piece of wood or plastic."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'board' mean?",
+      "options": [
+        "An organized collection of information stored on a computer.",
+        "The standard choice or setting if you don't change it.",
+        "Relating to traditional European music.",
+        "A flat piece of wood or plastic."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'database' mean?",
+      "options": [
+        "Learning that mixes online and classroom teaching methods.",
+        "An organized collection of information stored on a computer.",
+        "Relating to traditional European music.",
+        "The standard choice or setting if you don't change it."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'heavy' mean?",
+      "options": [
+        "To stop doing something.",
+        "Learning that mixes online and classroom teaching methods.",
+        "Weighing a lot; difficult to lift.",
+        "Having a very pleasant taste."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'cursor' mean?",
+      "options": [
+        "Learning that mixes online and classroom teaching methods.",
+        "Thin pieces of fried potato. (US: fries)",
+        "Having a very pleasant taste.",
+        "A blinking line or arrow on a computer screen."
+      ],
+      "answer": 3
+    }
+  ]
+}

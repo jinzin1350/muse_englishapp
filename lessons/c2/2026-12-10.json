@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-10",
+  "theme": "review day",
+  "level": "c2",
+  "cefr": "C2",
+  "review": true,
+  "review_of": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "facilitating",
+      "pos": "verb (present participle)",
+      "meaning": "Making a process or action easier to achieve.",
+      "example": "Technology is facilitating remote learning for students worldwide.",
+      "pronunciation": "fuh-SIL-uh-tayt-ing",
+      "persian": "تسهیل کردن، آسان‌سازی",
+      "photo": "media/c2/2026-12-08/photos/facilitating.jpg",
+      "word_audio": "media/c2/2026-12-08/word-audio/facilitating.mp3"
+    },
+    {
+      "word": "escape the crowds",
+      "pos": "phrase",
+      "meaning": "To go to a less populated place.",
+      "example": "We went to a secluded beach to escape the crowds.",
+      "pronunciation": "es-KAYP thuh KROWDZ",
+      "persian": "فرار از شلوغی",
+      "photo": "media/c2/2026-12-09/photos/escape-the-crowds.jpg",
+      "word_audio": "media/c2/2026-12-09/word-audio/escape-the-crowds.mp3"
+    },
+    {
+      "word": "population explosion",
+      "pos": "noun",
+      "meaning": "A sudden, rapid increase in population size.",
+      "example": "The population explosion puts strain on global resources.",
+      "pronunciation": "pop-yuh-LAY-shun ek-SPLOH-zhun",
+      "persian": "انفجار جمعیت",
+      "photo": "media/c2/2026-12-07/photos/population explosion.jpg",
+      "word_audio": "media/c2/2026-12-07/word-audio/population explosion.mp3"
+    },
+    {
+      "word": "demolish",
+      "pos": "verb",
+      "meaning": "To completely destroy a building or structure.",
+      "example": "They plan to demolish the old factory next month.",
+      "pronunciation": "duh-MOL-ish",
+      "persian": "تخریب کردن، ویران کردن",
+      "photo": "media/c2/2026-12-08/photos/demolish.jpg",
+      "word_audio": "media/c2/2026-12-08/word-audio/demolish.mp3"
+    },
+    {
+      "word": "mega-city",
+      "pos": "noun",
+      "meaning": "A very large city, typically with over ten million people.",
+      "example": "Tokyo is a prime example of a bustling mega-city.",
+      "pronunciation": "MEG-uh-SIT-ee",
+      "persian": "کلان‌شهر، ابرشهر",
+      "photo": "media/c2/2026-12-07/photos/mega-city.jpg",
+      "word_audio": "media/c2/2026-12-07/word-audio/mega-city.mp3"
+    },
+    {
+      "word": "drink-driving",
+      "pos": "noun",
+      "meaning": "The act of driving a vehicle after consuming alcohol.",
+      "example": "Drink-driving is a serious offense with severe penalties.",
+      "pronunciation": "DRINK-DRY-ving",
+      "persian": "رانندگی در حالت مستی",
+      "photo": "media/c2/2026-12-09/photos/drink-driving.jpg",
+      "word_audio": "media/c2/2026-12-09/word-audio/drink-driving.mp3"
+    },
+    {
+      "word": "MP3 player",
+      "pos": "noun",
+      "meaning": "A portable electronic device for playing digital audio.",
+      "example": "I used my MP3 player to listen to music on the bus.",
+      "pronunciation": "em-pee-THREE PLAY-er",
+      "persian": "پخش کننده MP3",
+      "photo": "media/c2/2026-12-07/photos/MP3 player.jpg",
+      "word_audio": "media/c2/2026-12-07/word-audio/MP3 player.mp3"
+    },
+    {
+      "word": "evacuate",
+      "pos": "verb",
+      "meaning": "To remove people from a dangerous place.",
+      "example": "Residents were ordered to evacuate due to the approaching storm.",
+      "pronunciation": "ee-VAK-yoo-ayt",
+      "persian": "تخلیه کردن",
+      "photo": "media/c2/2026-12-08/photos/evacuate.jpg",
+      "word_audio": "media/c2/2026-12-08/word-audio/evacuate.mp3"
+    },
+    {
+      "word": "equality of opportunity",
+      "pos": "noun phrase",
+      "meaning": "Everyone having the same chances to succeed.",
+      "example": "Education aims to provide equality of opportunity for all students.",
+      "pronunciation": "ee-KWOL-uh-tee ov op-or-TOO-nuh-tee",
+      "persian": "برابری فرصت‌ها",
+      "photo": "media/c2/2026-12-08/photos/equality-of-opportunity.jpg",
+      "word_audio": "media/c2/2026-12-08/word-audio/equality-of-opportunity.mp3"
+    },
+    {
+      "word": "ecotourism",
+      "pos": "noun",
+      "meaning": "Tourism directed towards natural environments, supporting conservation.",
+      "example": "Ecotourism helps protect endangered species and habitats.",
+      "pronunciation": "EE-koh-TOOR-iz-um",
+      "persian": "بوم‌گردی، اکوتوریسم",
+      "photo": "media/c2/2026-12-09/photos/ecotourism.jpg",
+      "word_audio": "media/c2/2026-12-09/word-audio/ecotourism.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c2/2026-12-10/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day",
+    "audio": "media/c2/2026-12-10/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c2/2026-12-10/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Teacher in the Mega-City",
+    "audio": "media/c2/2026-12-10/shadowing.mp3",
+    "transcript": "media/c2/2026-12-10/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c2/2026-12-10/shadowing-sentences/001.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/002.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/003.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/004.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/005.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/006.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/007.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/008.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/009.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/010.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/011.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/012.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/013.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/014.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/015.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/016.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/017.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/018.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/019.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/020.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/021.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/022.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/023.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/024.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/025.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/026.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/027.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/028.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/029.mp3",
+      "media/c2/2026-12-10/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'facilitating' mean?",
+      "options": [
+        "Making a process or action easier to achieve.",
+        "Tourism directed towards natural environments, supporting conservation.",
+        "Everyone having the same chances to succeed.",
+        "A portable electronic device for playing digital audio."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'escape the crowds' mean?",
+      "options": [
+        "To remove people from a dangerous place.",
+        "The act of driving a vehicle after consuming alcohol.",
+        "To go to a less populated place.",
+        "To completely destroy a building or structure."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'population explosion' mean?",
+      "options": [
+        "To completely destroy a building or structure.",
+        "A sudden, rapid increase in population size.",
+        "Making a process or action easier to achieve.",
+        "To remove people from a dangerous place."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'demolish' mean?",
+      "options": [
+        "To remove people from a dangerous place.",
+        "A sudden, rapid increase in population size.",
+        "Tourism directed towards natural environments, supporting conservation.",
+        "To completely destroy a building or structure."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'mega-city' mean?",
+      "options": [
+        "To remove people from a dangerous place.",
+        "A very large city, typically with over ten million people.",
+        "To completely destroy a building or structure.",
+        "A sudden, rapid increase in population size."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'drink-driving' mean?",
+      "options": [
+        "To completely destroy a building or structure.",
+        "Tourism directed towards natural environments, supporting conservation.",
+        "A sudden, rapid increase in population size.",
+        "The act of driving a vehicle after consuming alcohol."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'MP3 player' mean?",
+      "options": [
+        "A sudden, rapid increase in population size.",
+        "To go to a less populated place.",
+        "To remove people from a dangerous place.",
+        "A portable electronic device for playing digital audio."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'evacuate' mean?",
+      "options": [
+        "A portable electronic device for playing digital audio.",
+        "To remove people from a dangerous place.",
+        "To go to a less populated place.",
+        "Tourism directed towards natural environments, supporting conservation."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'equality of opportunity' mean?",
+      "options": [
+        "A sudden, rapid increase in population size.",
+        "To remove people from a dangerous place.",
+        "Everyone having the same chances to succeed.",
+        "To completely destroy a building or structure."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'ecotourism' mean?",
+      "options": [
+        "To remove people from a dangerous place.",
+        "A portable electronic device for playing digital audio.",
+        "Everyone having the same chances to succeed.",
+        "Tourism directed towards natural environments, supporting conservation."
+      ],
+      "answer": 3
+    }
+  ]
+}

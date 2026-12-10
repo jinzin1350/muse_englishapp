@@ -1,0 +1,254 @@
+{
+ "date": "2026-12-10",
+ "theme": "review day",
+ "level": "a1",
+ "cefr": "A1",
+ "review": true,
+ "review_of": [
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "vegetable(s)",
+   "pos": "noun",
+   "meaning": "a plant or part of a plant used as food",
+   "example": "Carrots and potatoes are vegetables.",
+   "example_fa": "هویج و سیب‌زمینی سبزیجات هستند.",
+   "pronunciation": "VEJ-tuh-bul",
+   "persian": "سبزیجات",
+   "photo": "media/a1/2026-12-07/photos/vegetables.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/vegetables.mp3"
+  },
+  {
+   "word": "change money",
+   "pos": "phrase",
+   "meaning": "To exchange one currency for another.",
+   "example": "I need to change money for my trip.",
+   "example_fa": "برای سفرم باید پول تبدیل کنم.",
+   "pronunciation": "CHAYNJ MUN-ee",
+   "persian": "پول چنج کردن، ارز تبدیل کردن",
+   "photo": "media/a1/2026-12-08/photos/change-money.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/change-money.mp3"
+  },
+  {
+   "word": "chopsticks",
+   "pos": "noun",
+   "meaning": "Two small sticks used to eat Asian food.",
+   "example": "I can't eat with chopsticks very well.",
+   "example_fa": "نمی‌توانم خیلی خوب با چوب غذاخوری غذا بخورم.",
+   "pronunciation": "CHOP-stiks",
+   "persian": "چوب غذاخوری",
+   "photo": "media/a1/2026-12-08/photos/chopsticks.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/chopsticks.mp3"
+  },
+  {
+   "word": "vegetarian",
+   "pos": "noun",
+   "meaning": "a person who does not eat meat",
+   "example": "My friend is a vegetarian.",
+   "example_fa": "دوست من گیاه‌خوار است.",
+   "pronunciation": "vej-ih-TAIR-ee-un",
+   "persian": "گیاه‌خوار",
+   "photo": "media/a1/2026-12-07/photos/vegetarian.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/vegetarian.mp3"
+  },
+  {
+   "word": "It’s a … day",
+   "pos": "phrase",
+   "meaning": "Describes the weather for the day.",
+   "example": "It's a sunny day today.",
+   "example_fa": "امروز یک روز آفتابی است.",
+   "pronunciation": "its uh DAY",
+   "persian": "روز ... است",
+   "photo": "media/a1/2026-12-09/photos/its-a-day.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/its-a-day.mp3"
+  },
+  {
+   "word": "malaria",
+   "pos": "noun",
+   "meaning": "A serious disease from mosquito bites.",
+   "example": "Malaria is common in hot countries.",
+   "example_fa": "مالاریا در کشورهای گرم شایع است.",
+   "pronunciation": "muh-LAIR-ee-uh",
+   "persian": "مالاریا",
+   "photo": "media/a1/2026-12-09/photos/malaria.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/malaria.mp3"
+  },
+  {
+   "word": "wine",
+   "pos": "noun",
+   "meaning": "An alcoholic drink made from grapes.",
+   "example": "Do you like red wine?",
+   "example_fa": "آیا شراب قرمز دوست داری؟",
+   "pronunciation": "WINE",
+   "persian": "شراب",
+   "photo": "media/a1/2026-12-07/photos/wine.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/wine.mp3"
+  },
+  {
+   "word": "strawberry (-ies)",
+   "pos": "noun",
+   "meaning": "A small, red, sweet fruit.",
+   "example": "My favorite fruit is strawberry.",
+   "example_fa": "میوهٔ مورد علاقهٔ من توت‌فرنگی است.",
+   "pronunciation": "STRAW-buh-ree",
+   "persian": "توت‌فرنگی",
+   "photo": "media/a1/2026-12-07/photos/strawberries.jpg",
+   "word_audio": "media/a1/2026-12-07/word-audio/strawberries.mp3"
+  },
+  {
+   "word": "mosquito",
+   "pos": "noun",
+   "meaning": "a small flying insect that bites",
+   "example": "A mosquito bit me on the arm.",
+   "example_fa": "یک پشه بازویم را نیش زد.",
+   "pronunciation": "mos-KEE-toh",
+   "persian": "پشه",
+   "photo": "media/a1/2026-12-09/photos/mosquito.jpg",
+   "word_audio": "media/a1/2026-12-09/word-audio/mosquito.mp3"
+  },
+  {
+   "word": "close the curtains",
+   "pos": "phrase",
+   "meaning": "To pull curtains together to cover a window.",
+   "example": "Please close the curtains, it's getting dark.",
+   "example_fa": "لطفاً پرده‌ها را بکش، دارد تاریک می‌شود.",
+   "pronunciation": "KLOHS thuh KUR-tunz",
+   "persian": "پرده‌ها را کشیدن",
+   "photo": "media/a1/2026-12-08/photos/close-the-curtains.jpg",
+   "word_audio": "media/a1/2026-12-08/word-audio/close-the-curtains.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-10/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day",
+  "audio": "media/a1/2026-12-10/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-10/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-10/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Sunny Day at Home",
+  "audio": "media/a1/2026-12-10/shadowing.mp3",
+  "transcript": "media/a1/2026-12-10/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-10/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-10/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-10/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'vegetable(s)' mean?",
+   "options": [
+    "A small, red, sweet fruit.",
+    "a plant or part of a plant used as food",
+    "To pull curtains together to cover a window.",
+    "a person who does not eat meat"
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'change money' mean?",
+   "options": [
+    "A small, red, sweet fruit.",
+    "a person who does not eat meat",
+    "An alcoholic drink made from grapes.",
+    "To exchange one currency for another."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'chopsticks' mean?",
+   "options": [
+    "A serious disease from mosquito bites.",
+    "Two small sticks used to eat Asian food.",
+    "A small, red, sweet fruit.",
+    "a small flying insect that bites"
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'vegetarian' mean?",
+   "options": [
+    "a small flying insect that bites",
+    "To exchange one currency for another.",
+    "a person who does not eat meat",
+    "An alcoholic drink made from grapes."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'It’s a … day' mean?",
+   "options": [
+    "Two small sticks used to eat Asian food.",
+    "A serious disease from mosquito bites.",
+    "To pull curtains together to cover a window.",
+    "Describes the weather for the day."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'malaria' mean?",
+   "options": [
+    "a person who does not eat meat",
+    "a plant or part of a plant used as food",
+    "a small flying insect that bites",
+    "A serious disease from mosquito bites."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'wine' mean?",
+   "options": [
+    "An alcoholic drink made from grapes.",
+    "Two small sticks used to eat Asian food.",
+    "To exchange one currency for another.",
+    "A serious disease from mosquito bites."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'strawberry (-ies)' mean?",
+   "options": [
+    "A small, red, sweet fruit.",
+    "An alcoholic drink made from grapes.",
+    "Two small sticks used to eat Asian food.",
+    "To exchange one currency for another."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'mosquito' mean?",
+   "options": [
+    "To pull curtains together to cover a window.",
+    "Describes the weather for the day.",
+    "To exchange one currency for another.",
+    "a small flying insect that bites"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'close the curtains' mean?",
+   "options": [
+    "To exchange one currency for another.",
+    "Two small sticks used to eat Asian food.",
+    "To pull curtains together to cover a window.",
+    "a person who does not eat meat"
+   ],
+   "answer": 2
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-10",
+  "theme": "review day",
+  "level": "c1",
+  "cefr": "C1",
+  "review": true,
+  "review_of": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "do some revision",
+      "pos": "phrase",
+      "meaning": "To study again for an exam or test.",
+      "example": "I need to do some revision for my history exam tonight.",
+      "pronunciation": "doo sum ri-VIZH-un",
+      "persian": "مرور کردن، بازبینی کردن",
+      "photo": "media/c1/2026-12-08/photos/do-some-revision.jpg",
+      "word_audio": "media/c1/2026-12-08/word-audio/do-some-revision.mp3"
+    },
+    {
+      "word": "cross your legs",
+      "pos": "verb phrase",
+      "meaning": "To place one leg over the other while sitting.",
+      "example": "She sat elegantly, crossing her legs during the interview.",
+      "pronunciation": "KROSS yor LEGZ",
+      "persian": "پا روی پا انداختن",
+      "photo": "media/c1/2026-12-07/photos/cross-your-legs.jpg",
+      "word_audio": "media/c1/2026-12-07/word-audio/cross-your-legs.mp3"
+    },
+    {
+      "word": "devastated",
+      "pos": "adjective",
+      "meaning": "Feeling extremely shocked, sad, or disappointed.",
+      "example": "She was utterly devastated by the news of her loss.",
+      "pronunciation": "DEV-uh-stay-tid",
+      "persian": "ویران، دلشکسته",
+      "photo": "media/c1/2026-12-07/photos/devastated.jpg",
+      "word_audio": "media/c1/2026-12-07/word-audio/devastated.mp3"
+    },
+    {
+      "word": "crave",
+      "pos": "verb",
+      "meaning": "To have a very strong desire for something.",
+      "example": "After a long day, I always crave a hot cup of tea.",
+      "pronunciation": "KRAYV",
+      "persian": "هوس کردن، اشتیاق داشتن",
+      "photo": "media/c1/2026-12-07/photos/crave.jpg",
+      "word_audio": "media/c1/2026-12-07/word-audio/crave.mp3"
+    },
+    {
+      "word": "Be groomed for",
+      "pos": "phrase",
+      "meaning": "To be prepared over time for an important position.",
+      "example": "She is being groomed for the position of vice president.",
+      "pronunciation": "bee GROOMD for",
+      "persian": "برای تصدی یک سمت آماده شدن",
+      "photo": "media/c1/2026-12-09/photos/be-groomed-for.jpg",
+      "word_audio": "media/c1/2026-12-09/word-audio/be-groomed-for.mp3"
+    },
+    {
+      "word": "allocated",
+      "pos": "adjective",
+      "meaning": "Given or assigned for a specific purpose or person.",
+      "example": "Each team works within its allocated budget.",
+      "pronunciation": "AL-uh-kay-tid",
+      "persian": "تخصیص داده‌شده",
+      "photo": "media/c1/2026-12-09/photos/allocated.jpg",
+      "word_audio": "media/c1/2026-12-09/word-audio/allocated.mp3"
+    },
+    {
+      "word": "confidential",
+      "pos": "adjective",
+      "meaning": "Secret; intended to be kept private and not shared.",
+      "example": "The message was highly confidential.",
+      "pronunciation": "kon-fi-DEN-shul",
+      "persian": "محرمانه",
+      "photo": "media/c1/2026-12-09/photos/confidential.jpg",
+      "word_audio": "media/c1/2026-12-09/word-audio/confidential.mp3"
+    },
+    {
+      "word": "diffident",
+      "pos": "adjective",
+      "meaning": "Lacking self-confidence; shy and hesitant.",
+      "example": "His diffident manner made it hard for him to speak up.",
+      "pronunciation": "DIF-ih-dunt",
+      "persian": "کمرو، خجالتی",
+      "photo": "media/c1/2026-12-07/photos/diffident.jpg",
+      "word_audio": "media/c1/2026-12-07/word-audio/diffident.mp3"
+    },
+    {
+      "word": "eloquent",
+      "pos": "adjective",
+      "meaning": "Fluent or persuasive in speaking or writing.",
+      "example": "Her eloquent speech moved the entire audience.",
+      "pronunciation": "EL-uh-kwunt",
+      "persian": "فصیح، شیوا، بلیغ",
+      "photo": "media/c1/2026-12-08/photos/eloquent.jpg",
+      "word_audio": "media/c1/2026-12-08/word-audio/eloquent.mp3"
+    },
+    {
+      "word": "collaborative",
+      "pos": "adjective",
+      "meaning": "Involving two or more people working together toward a shared goal.",
+      "example": "Writing the report was a collaborative effort by three departments.",
+      "pronunciation": "kuh-LAB-uh-ruh-tiv",
+      "persian": "مشارکتی",
+      "photo": "media/c1/2026-12-09/photos/collaborative.jpg",
+      "word_audio": "media/c1/2026-12-09/word-audio/collaborative.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c1/2026-12-10/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day",
+    "audio": "media/c1/2026-12-10/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c1/2026-12-10/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Sara and the Exam Week",
+    "audio": "media/c1/2026-12-10/shadowing.mp3",
+    "transcript": "media/c1/2026-12-10/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c1/2026-12-10/shadowing-sentences/001.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/002.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/003.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/004.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/005.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/006.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/007.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/008.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/009.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/010.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/011.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/012.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/013.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/014.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/015.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/016.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/017.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/018.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/019.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/020.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/021.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/022.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/023.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/024.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/025.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/026.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/027.mp3",
+      "media/c1/2026-12-10/shadowing-sentences/028.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'do some revision' mean?",
+      "options": [
+        "To study again for an exam or test.",
+        "Involving two or more people working together toward a shared goal.",
+        "Fluent or persuasive in speaking or writing.",
+        "Given or assigned for a specific purpose or person."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'cross your legs' mean?",
+      "options": [
+        "To place one leg over the other while sitting.",
+        "Lacking self-confidence; shy and hesitant.",
+        "Given or assigned for a specific purpose or person.",
+        "Involving two or more people working together toward a shared goal."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'devastated' mean?",
+      "options": [
+        "Secret; intended to be kept private and not shared.",
+        "Feeling extremely shocked, sad, or disappointed.",
+        "Given or assigned for a specific purpose or person.",
+        "Involving two or more people working together toward a shared goal."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'crave' mean?",
+      "options": [
+        "Given or assigned for a specific purpose or person.",
+        "To have a very strong desire for something.",
+        "To place one leg over the other while sitting.",
+        "To study again for an exam or test."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'Be groomed for' mean?",
+      "options": [
+        "To be prepared over time for an important position.",
+        "To have a very strong desire for something.",
+        "Involving two or more people working together toward a shared goal.",
+        "Secret; intended to be kept private and not shared."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'allocated' mean?",
+      "options": [
+        "To study again for an exam or test.",
+        "Fluent or persuasive in speaking or writing.",
+        "Given or assigned for a specific purpose or person.",
+        "To have a very strong desire for something."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'confidential' mean?",
+      "options": [
+        "To have a very strong desire for something.",
+        "To be prepared over time for an important position.",
+        "Fluent or persuasive in speaking or writing.",
+        "Secret; intended to be kept private and not shared."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'diffident' mean?",
+      "options": [
+        "Secret; intended to be kept private and not shared.",
+        "Involving two or more people working together toward a shared goal.",
+        "Lacking self-confidence; shy and hesitant.",
+        "Fluent or persuasive in speaking or writing."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'eloquent' mean?",
+      "options": [
+        "Fluent or persuasive in speaking or writing.",
+        "Lacking self-confidence; shy and hesitant.",
+        "Secret; intended to be kept private and not shared.",
+        "To be prepared over time for an important position."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'collaborative' mean?",
+      "options": [
+        "To study again for an exam or test.",
+        "Involving two or more people working together toward a shared goal.",
+        "To have a very strong desire for something.",
+        "Lacking self-confidence; shy and hesitant."
+      ],
+      "answer": 1
+    }
+  ]
+}

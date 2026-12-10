@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-10",
+  "theme": "review day",
+  "level": "b1",
+  "cefr": "B1",
+  "review": true,
+  "review_of": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "at [place]",
+      "pos": "preposition",
+      "meaning": "In a specific place or location.",
+      "example": "We met at the park yesterday.",
+      "example_fa": "ما دیروز در پارک همدیگر را دیدیم.",
+      "pronunciation": "AT",
+      "persian": "در (مکان)",
+      "photo": "media/b1/2026-12-08/photos/at-place.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-place.mp3"
+    },
+    {
+      "word": "ask sb for sth",
+      "pos": "verb phrase",
+      "meaning": "To request something from someone.",
+      "example": "She asked her friend for help.",
+      "example_fa": "او از دوستش کمک خواست.",
+      "pronunciation": "ASK sum-buh-dee for SUM-thing",
+      "persian": "از کسی چیزی خواستن",
+      "photo": "media/b1/2026-12-07/photos/ask-sb-for-sth.jpg",
+      "word_audio": "media/b1/2026-12-07/word-audio/ask-sb-for-sth.mp3"
+    },
+    {
+      "word": "as well (as)",
+      "pos": "phrase",
+      "meaning": "In addition to; and also.",
+      "example": "She sings as well as plays guitar.",
+      "example_fa": "او هم آواز می‌خواند و هم گیتار می‌زند.",
+      "pronunciation": "az WEL az",
+      "persian": "علاوه بر، همچنین",
+      "photo": "media/b1/2026-12-07/photos/as-well-as.jpg",
+      "word_audio": "media/b1/2026-12-07/word-audio/as-well-as.mp3"
+    },
+    {
+      "word": "at the moment",
+      "pos": "phrase",
+      "meaning": "Now; right now.",
+      "example": "I am busy at the moment.",
+      "example_fa": "در حال حاضر سرم شلوغ است.",
+      "pronunciation": "at thuh MOH-munt",
+      "persian": "در حال حاضر",
+      "photo": "media/b1/2026-12-08/photos/at-the-moment.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-the-moment.mp3"
+    },
+    {
+      "word": "at once",
+      "pos": "phrase",
+      "meaning": "Immediately; at the same time.",
+      "example": "Please come here at once!",
+      "example_fa": "لطفاً فوراً بیا اینجا!",
+      "pronunciation": "at WUNS",
+      "persian": "فورا، یکباره",
+      "photo": "media/b1/2026-12-08/photos/at-once.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-once.mp3"
+    },
+    {
+      "word": "at all",
+      "pos": "phrase",
+      "meaning": "Used to emphasize a negative statement.",
+      "example": "I don't like coffee at all.",
+      "example_fa": "من اصلاً قهوه دوست ندارم.",
+      "pronunciation": "at AWL",
+      "persian": "اصلا، به هیچ وجه",
+      "photo": "media/b1/2026-12-08/photos/at-all.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-all.mp3"
+    },
+    {
+      "word": "as if/though",
+      "pos": "conjunction",
+      "meaning": "In a way that suggests something is true.",
+      "example": "He looked as if he hadn't slept.",
+      "example_fa": "به نظر می‌رسید انگار نخوابیده است.",
+      "pronunciation": "az IF",
+      "persian": "انگار که، گویی",
+      "photo": "media/b1/2026-12-07/photos/as-if-though.jpg",
+      "word_audio": "media/b1/2026-12-07/word-audio/as-if-though.mp3"
+    },
+    {
+      "word": "as soon as",
+      "pos": "conjunction",
+      "meaning": "At the very moment; immediately when.",
+      "example": "Call me as soon as you arrive.",
+      "example_fa": "به محض اینکه رسیدی، به من زنگ بزن.",
+      "pronunciation": "az SOON az",
+      "persian": "به محض اینکه",
+      "photo": "media/b1/2026-12-07/photos/as-soon-as.jpg",
+      "word_audio": "media/b1/2026-12-07/word-audio/as-soon-as.mp3"
+    },
+    {
+      "word": "at first",
+      "pos": "phrase",
+      "meaning": "In the beginning; initially.",
+      "example": "At first, I found the game difficult.",
+      "example_fa": "اولش بازی برایم سخت بود.",
+      "pronunciation": "at FURST",
+      "persian": "در ابتدا، اولش",
+      "photo": "media/b1/2026-12-08/photos/at-first.jpg",
+      "word_audio": "media/b1/2026-12-08/word-audio/at-first.mp3"
+    },
+    {
+      "word": "do an Internet search",
+      "pos": "phrase",
+      "meaning": "To look for information online.",
+      "example": "I'll do an Internet search for that restaurant.",
+      "example_fa": "برای آن رستوران در اینترنت جستجو می‌کنم.",
+      "pronunciation": "doo an IN-ter-net SURCH",
+      "persian": "جستجو در اینترنت",
+      "photo": "media/b1/2026-12-09/photos/do-an-internet-search.jpg",
+      "word_audio": "media/b1/2026-12-09/word-audio/do-an-internet-search.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-10/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day",
+    "audio": "media/b1/2026-12-10/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-10/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "At First, At the Park",
+    "audio": "media/b1/2026-12-10/shadowing.mp3",
+    "transcript": "media/b1/2026-12-10/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-10/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-10/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-10/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'at [place]' mean?",
+      "options": [
+        "To look for information online.",
+        "Immediately; at the same time.",
+        "In addition to; and also.",
+        "In a specific place or location."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'ask sb for sth' mean?",
+      "options": [
+        "In the beginning; initially.",
+        "In a specific place or location.",
+        "In addition to; and also.",
+        "To request something from someone."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'as well (as)' mean?",
+      "options": [
+        "To request something from someone.",
+        "In addition to; and also.",
+        "Used to emphasize a negative statement.",
+        "Now; right now."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'at the moment' mean?",
+      "options": [
+        "At the very moment; immediately when.",
+        "Now; right now.",
+        "In addition to; and also.",
+        "In a specific place or location."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'at once' mean?",
+      "options": [
+        "In a specific place or location.",
+        "To request something from someone.",
+        "Immediately; at the same time.",
+        "To look for information online."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'at all' mean?",
+      "options": [
+        "In a way that suggests something is true.",
+        "Used to emphasize a negative statement.",
+        "To look for information online.",
+        "To request something from someone."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'as if/though' mean?",
+      "options": [
+        "Now; right now.",
+        "Immediately; at the same time.",
+        "At the very moment; immediately when.",
+        "In a way that suggests something is true."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'as soon as' mean?",
+      "options": [
+        "At the very moment; immediately when.",
+        "In the beginning; initially.",
+        "Immediately; at the same time.",
+        "In a specific place or location."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'at first' mean?",
+      "options": [
+        "In the beginning; initially.",
+        "In addition to; and also.",
+        "Immediately; at the same time.",
+        "At the very moment; immediately when."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'do an Internet search' mean?",
+      "options": [
+        "In a way that suggests something is true.",
+        "Used to emphasize a negative statement.",
+        "In a specific place or location.",
+        "To look for information online."
+      ],
+      "answer": 3
+    }
+  ]
+}

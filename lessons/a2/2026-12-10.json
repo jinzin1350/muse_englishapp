@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-10",
+  "theme": "review day",
+  "level": "a2",
+  "cefr": "A2",
+  "review": true,
+  "review_of": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "review_window_words": 15,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "catch (a bus/train)",
+      "pos": "verb",
+      "meaning": "To get on a bus or train.",
+      "example": "I need to catch the next bus.",
+      "example_fa": "باید سوار اتوبوس بعدی شوم.",
+      "pronunciation": "KACH",
+      "persian": "سوار شدن (اتوبوس/قطار)",
+      "photo": "media/a2/2026-12-07/photos/catch-a-bus-train.jpg",
+      "word_audio": "media/a2/2026-12-07/word-audio/catch-a-bus-train.mp3"
+    },
+    {
+      "word": "argue",
+      "pos": "verb",
+      "meaning": "To speak angrily because you disagree.",
+      "example": "My brothers often argue about video games.",
+      "example_fa": "برادرانم اغلب سر بازی‌های ویدیویی بحث می‌کنند.",
+      "pronunciation": "AR-gyoo",
+      "persian": "بحث کردن، جر و بحث کردن",
+      "photo": "media/a2/2026-12-09/photos/argue.jpg",
+      "word_audio": "media/a2/2026-12-09/word-audio/argue.mp3"
+    },
+    {
+      "word": "change trains",
+      "pos": "phrase",
+      "meaning": "To get off one train and onto another.",
+      "example": "We need to change trains at the next station.",
+      "example_fa": "باید در ایستگاه بعدی قطار عوض کنیم.",
+      "pronunciation": "CHAYNJ TRAYNZ",
+      "persian": "قطار عوض کردن",
+      "photo": "media/a2/2026-12-07/photos/change-trains.jpg",
+      "word_audio": "media/a2/2026-12-07/word-audio/change-trains.mp3"
+    },
+    {
+      "word": "architect",
+      "pos": "noun",
+      "meaning": "A person who designs buildings.",
+      "example": "My uncle is an architect; he designs houses.",
+      "example_fa": "عمویم معمار است؛ او خانه طراحی می‌کند.",
+      "pronunciation": "AR-ki-tekt",
+      "persian": "معمار",
+      "photo": "media/a2/2026-12-09/photos/architect.jpg",
+      "word_audio": "media/a2/2026-12-09/word-audio/architect.mp3"
+    },
+    {
+      "word": "fold your arms",
+      "pos": "phrase",
+      "meaning": "To cross your arms over your chest.",
+      "example": "He stood there with his arms folded.",
+      "example_fa": "او آنجا ایستاده بود و دست به سینه بود.",
+      "pronunciation": "FOHLD yor ARMZ",
+      "persian": "دست به سینه شدن",
+      "photo": "media/a2/2026-12-08/photos/fold-your-arms.jpg",
+      "word_audio": "media/a2/2026-12-08/word-audio/fold-your-arms.mp3"
+    },
+    {
+      "word": "architecture",
+      "pos": "noun",
+      "meaning": "The art and science of designing buildings.",
+      "example": "I love studying old Roman architecture.",
+      "example_fa": "دوست دارم معماری قدیمی روم را مطالعه کنم.",
+      "pronunciation": "AR-ki-tek-chur",
+      "persian": "معماری",
+      "photo": "media/a2/2026-12-09/photos/architecture.jpg",
+      "word_audio": "media/a2/2026-12-09/word-audio/architecture.mp3"
+    },
+    {
+      "word": "cathedral",
+      "pos": "noun",
+      "meaning": "A very large and important church.",
+      "example": "We visited a beautiful old cathedral.",
+      "example_fa": "ما از یک کلیسای جامع قدیمی و زیبا دیدن کردیم.",
+      "pronunciation": "kuh-THEE-drul",
+      "persian": "کلیسای جامع",
+      "photo": "media/a2/2026-12-07/photos/cathedral.jpg",
+      "word_audio": "media/a2/2026-12-07/word-audio/cathedral.mp3"
+    },
+    {
+      "word": "flu",
+      "pos": "noun",
+      "meaning": "A common illness like a bad cold.",
+      "example": "I have the flu and feel very tired.",
+      "example_fa": "آنفولانزا گرفتم و خیلی خسته‌ام.",
+      "pronunciation": "FLOO",
+      "persian": "آنفولانزا، سرماخوردگی شدید",
+      "photo": "media/a2/2026-12-08/photos/flu.jpg",
+      "word_audio": "media/a2/2026-12-08/word-audio/flu.mp3"
+    },
+    {
+      "word": "forehead",
+      "pos": "noun",
+      "meaning": "the part of your face above your eyes.",
+      "example": "She touched her forehead.",
+      "example_fa": "او پیشانی‌اش را لمس کرد.",
+      "pronunciation": "FOR-hed",
+      "persian": "پیشانی",
+      "photo": "media/a2/2026-12-08/photos/forehead.jpg",
+      "word_audio": "media/a2/2026-12-08/word-audio/forehead.mp3"
+    },
+    {
+      "word": "argument [angry discussion]",
+      "pos": "noun",
+      "meaning": "An angry discussion between people who disagree.",
+      "example": "They had an argument about money.",
+      "example_fa": "آنها سر پول با هم جر و بحث کردند.",
+      "pronunciation": "AR-gyoo-munt",
+      "persian": "جر و بحث، مشاجره",
+      "photo": "media/a2/2026-12-09/photos/argument-angry-discussion.jpg",
+      "word_audio": "media/a2/2026-12-09/word-audio/argument-angry-discussion.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-10/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day",
+    "audio": "media/a2/2026-12-10/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-10/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-10/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "Sara and the Big Cathedral",
+    "audio": "media/a2/2026-12-10/shadowing.mp3",
+    "transcript": "media/a2/2026-12-10/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-10/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-10/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-10/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'catch (a bus/train)' mean?",
+      "options": [
+        "To get on a bus or train.",
+        "A person who designs buildings.",
+        "A very large and important church.",
+        "To cross your arms over your chest."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'argue' mean?",
+      "options": [
+        "To speak angrily because you disagree.",
+        "An angry discussion between people who disagree.",
+        "To get on a bus or train.",
+        "A person who designs buildings."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'change trains' mean?",
+      "options": [
+        "A very large and important church.",
+        "A person who designs buildings.",
+        "To get off one train and onto another.",
+        "To get on a bus or train."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'architect' mean?",
+      "options": [
+        "The art and science of designing buildings.",
+        "A person who designs buildings.",
+        "To speak angrily because you disagree.",
+        "A very large and important church."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'fold your arms' mean?",
+      "options": [
+        "A very large and important church.",
+        "To get on a bus or train.",
+        "the part of your face above your eyes.",
+        "To cross your arms over your chest."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'architecture' mean?",
+      "options": [
+        "To speak angrily because you disagree.",
+        "The art and science of designing buildings.",
+        "To get on a bus or train.",
+        "A very large and important church."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'cathedral' mean?",
+      "options": [
+        "To speak angrily because you disagree.",
+        "To get off one train and onto another.",
+        "A very large and important church.",
+        "To get on a bus or train."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'flu' mean?",
+      "options": [
+        "To get off one train and onto another.",
+        "To cross your arms over your chest.",
+        "An angry discussion between people who disagree.",
+        "A common illness like a bad cold."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'forehead' mean?",
+      "options": [
+        "To speak angrily because you disagree.",
+        "A person who designs buildings.",
+        "The art and science of designing buildings.",
+        "the part of your face above your eyes."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'argument [angry discussion]' mean?",
+      "options": [
+        "To get on a bus or train.",
+        "To cross your arms over your chest.",
+        "The art and science of designing buildings.",
+        "An angry discussion between people who disagree."
+      ],
+      "answer": 3
+    }
+  ]
+}
