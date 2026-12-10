@@ -1,0 +1,817 @@
+{
+ "id": "modern-family",
+ "titleEn": "Modern Family",
+ "titleFa": "مدرن فمیلی",
+ "art": "media/series/modern-family.webp",
+ "hero": "media/series/modern-family-hero.webp?v=1",
+ "charOrder": [
+  "phil",
+  "claire",
+  "haley",
+  "alex",
+  "luke",
+  "jay",
+  "gloria",
+  "manny",
+  "mitchell",
+  "cameron"
+ ],
+ "characters": {
+  "phil": {
+   "fa": "فیل",
+   "name": "Phil",
+   "voice": "avocado_v2:MAI_03",
+   "who": "پدر خانواده‌ی دانفی؛ مشاور املاک",
+   "trait": "خوش‌قلب، پرانرژی و بچه‌مثبت"
+  },
+  "claire": {
+   "fa": "کلر",
+   "name": "Claire",
+   "voice": "avocado_v2:Vanessa",
+   "who": "مادر خانواده‌ی دانفی",
+   "trait": "منظم، کنترل‌گر و مهربان"
+  },
+  "haley": {
+   "fa": "هیلی",
+   "name": "Haley",
+   "voice": "avocado_v2:Vanessa",
+   "who": "دختر بزرگ خانواده",
+   "trait": "اجتماعی، شیک‌پوش و بی‌خیال"
+  },
+  "alex": {
+   "fa": "الکس",
+   "name": "Alex",
+   "voice": "avocado_v2:Vanessa",
+   "who": "دختر وسط خانواده",
+   "trait": "باهوش، درس‌خوان و طعنه‌زن"
+  },
+  "luke": {
+   "fa": "لوک",
+   "name": "Luke",
+   "voice": "avocado_v2:MAI_01",
+   "who": "پسر کوچک خانواده",
+   "trait": "شیطون، بی‌خیال و کنجکاو"
+  },
+  "jay": {
+   "fa": "جی",
+   "name": "Jay",
+   "voice": "avocado_v2:MAI_03",
+   "who": "پدربزرگ خانواده؛ صاحب شرکت کمد و کابینت",
+   "trait": "جدی، ثروتمند و کم‌حرف"
+  },
+  "gloria": {
+   "fa": "گلوریا",
+   "name": "Gloria",
+   "voice": "avocado_v2:Vanessa",
+   "who": "همسر جی؛ اهل کلمبیا",
+   "trait": "پرانرژی، احساساتی و رک"
+  },
+  "manny": {
+   "fa": "مانی",
+   "name": "Manny",
+   "voice": "avocado_v2:MAI_01",
+   "who": "پسر گلوریا",
+   "trait": "رمانتیک، شاعرمسلک و زودرس"
+  },
+  "mitchell": {
+   "fa": "میچل",
+   "name": "Mitchell",
+   "voice": "avocado_v2:MAI_03",
+   "who": "پسر جی؛ وکیل",
+   "trait": "دقیق، مضطرب و محتاط"
+  },
+  "cameron": {
+   "fa": "کامرون",
+   "name": "Cameron",
+   "voice": "avocado_v2:MAI_01",
+   "who": "شریک زندگی میچل؛ معلم موسیقی",
+   "trait": "احساساتی، نمایشی و مهربان"
+  }
+ },
+ "episodes": [
+  {
+   "slug": "s01e11-full",
+   "n": 11,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۱ — تمام شب بیدار",
+   "titleEn": "S1E11 · Up All Night (Full Episode)",
+   "situationFa": "قسمت کامل 11 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e11.mp3",
+    "transcript": "data/series/modern-family-s01e11.json",
+    "dur": 1299
+   },
+   "vocab": [
+    {
+     "en": "cologne",
+     "ex": "That's too much cologne",
+     "fa": "ادکلن"
+    },
+    {
+     "en": "inappropriate",
+     "ex": "It's inappropriate because it's your teacher.",
+     "fa": "نامناسب؛ بیجا"
+    },
+    {
+     "en": "kidney stone",
+     "ex": "Maybe it's just a kidney stone.",
+     "fa": "سنگ کلیه"
+    },
+    {
+     "en": "overreact",
+     "ex": "I think I was probably just overreacting because there's an alien inside of me.",
+     "fa": "واکنش بیش از حد نشان دادن"
+    },
+    {
+     "en": "naive",
+     "ex": "You must have been pretty naive.",
+     "fa": "ساده‌لوح؛ زودباور"
+    },
+    {
+     "en": "persuasive",
+     "ex": "Colombia can be very persuasive.",
+     "fa": "قانع‌کننده"
+    },
+    {
+     "en": "curveball",
+     "ex": "Never hit a curveball.",
+     "fa": "توپ منحنی (در بیسبال)"
+    },
+    {
+     "en": "reputation",
+     "ex": "The fireman in our town have a reputation for being Hot.",
+     "fa": "شهرت؛ آوازه"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "end up",
+     "ex": "That's how girls end up dead.",
+     "fa": "کار به جایی کشیدن؛ سرانجام به وضعی رسیدن",
+     "note": "برای نتیجه‌ی پایانی یک رفتار یا ماجرا به کار می‌رود، مخصوصاً وقتی نتیجه ناخواسته یا هشداردهنده است."
+    },
+    {
+     "en": "pick up",
+     "ex": "I picked up one of those water weasels you hook it on the end of the hose and it flies around in the air Just like a weasel.",
+     "fa": "خریدن و آوردن؛ تهیه کردن",
+     "note": "در گفت‌وگوی روزمره یعنی چیزی را از مغازه خریدن و با خود آوردن؛ برای برداشتن اشیا هم به کار می‌رود."
+    },
+    {
+     "en": "what the hell",
+     "ex": "What the hell?",
+     "fa": "این دیگه چیه؟!",
+     "note": "برای نشان دادن تعجب شدید، ناباوری یا عصبانیت گفته می‌شود و لحنی تند و غیررسمی دارد."
+    },
+    {
+     "en": "out of the blue",
+     "ex": "Now, he just sails in here out of the blue.",
+     "fa": "یهو و بی‌خبر؛ کاملاً غیرمنتظره",
+     "note": "وقتی کسی یا چیزی بدون هیچ مقدمه و هشداری ناگهان ظاهر می‌شود."
+    },
+    {
+     "en": "show up empty-handed",
+     "ex": "You think I show up empty-handed?",
+     "fa": "دست‌خالی آمدن",
+     "note": "یعنی به مهمانی یا دیدن کسی رفتن، بدون این‌که هدیه یا چیزی با خود برده باشیم."
+    },
+    {
+     "en": "show up",
+     "ex": "All I see is a dad who doesn't show up.",
+     "fa": "حاضر شدن؛ سر قرار آمدن",
+     "note": "یعنی در جایی که قرار بوده یا انتظار می‌رفته حاضر شدن؛ حاضر نشدن و بدقولی کردن برعکس آن است."
+    },
+    {
+     "en": "be headed out",
+     "ex": "So we were just headed out to dinner.",
+     "fa": "در حال رفتن بودن؛ راهی بودن",
+     "note": "وقتی کسی تازه از خانه یا جایی راه افتاده و دارد می‌رود."
+    },
+    {
+     "en": "fall for something",
+     "ex": "I just can't believe you ever fell for that act.",
+     "fa": "گول چیزی را خوردن؛ فریب خوردن",
+     "note": "یعنی حرف، ظاهر یا نمایشی را باور کردن و فریب خوردن."
+    },
+    {
+     "en": "cry oneself to sleep",
+     "ex": "It is a method of getting the baby to sleep to the night by, yes, basically letting her cry herself to sleep.",
+     "fa": "آن‌قدر گریه کردن تا خواب رفتن",
+     "note": "بیشتر درباره‌ی بچه‌ها گفته می‌شود؛ یعنی گریه آن‌قدر ادامه پیدا کند تا خواب غلبه کند."
+    },
+    {
+     "en": "happen to be",
+     "ex": "It's just hard if you happen to be a person who hates to hear another person suffer.",
+     "fa": "اتفاقاً ... بودن",
+     "note": "برای گفتن یک ویژگی یا وضعیت تصادفی و اتفاقی درباره‌ی کسی یا چیزی به کار می‌رود."
+    },
+    {
+     "en": "a light sleeper",
+     "ex": "I'm a light sleeper.",
+     "fa": "کسی که خوابش سبک است",
+     "note": "به کسی می‌گویند که با کوچک‌ترین صدا یا حرکتی از خواب بیدار می‌شود."
+    },
+    {
+     "en": "used to",
+     "ex": "Well, listen, you said you used to like riding motorcycles, right?",
+     "fa": "قبلاً عادت داشتن؛ در گذشته ... می‌کردم",
+     "note": "برای کار یا وضعیتی در گذشته به کار می‌رود که دیگر ادامه ندارد."
+    },
+    {
+     "en": "help someone out",
+     "ex": "Hey, help me out here.",
+     "fa": "به کسی کمک کردن؛ دست کسی را گرفتن",
+     "note": "یعنی در یک کار مشخص به کسی کمک کردن، مخصوصاً وقتی طرف گیر کرده و تنها از پسش برنمی‌آید."
+    },
+    {
+     "en": "not buy a word of it",
+     "ex": "How come I don't buy a word of it?",
+     "fa": "یک کلمه‌اش را هم باور نکردن",
+     "note": "یعنی حرف‌های طرف را کاملاً دروغ و ساختگی دانستن و هیچ بخشی از آن را قبول نداشتن."
+    },
+    {
+     "en": "chase a good time",
+     "ex": "I'm just off chasing a good time?",
+     "fa": "دنبال خوش‌گذرانی بودن",
+     "note": "برای کسی که مدام دنبال تفریح و لذت است و مسئولیت‌هایش را جدی نمی‌گیرد."
+    },
+    {
+     "en": "live in the now",
+     "ex": "I live in the now.",
+     "fa": "در لحظه زندگی کردن",
+     "note": "یعنی به گذشته و آینده فکر نکردن و از همین لحظه‌ی حال لذت بردن."
+    },
+    {
+     "en": "gather around",
+     "ex": "Okay, kids, gather around.",
+     "fa": "دور هم جمع شدن",
+     "note": "وقتی چند نفر دور یک نفر یا یک چیز حلقه می‌زنند و جمع می‌شوند."
+    },
+    {
+     "en": "in case anything happens",
+     "ex": "But look, in case anything happens, I",
+     "fa": "اگر اتفاقی افتاد؛ محض احتیاط",
+     "note": "برای آماده بودن در برابر یک احتمال بد یا پیش‌بینی‌نشده گفته می‌شود."
+    },
+    {
+     "en": "get dressed up",
+     "ex": "My wife got dressed up for the fireman last night.",
+     "fa": "شیک کردن؛ به خود رسیدن و لباس مهمانی پوشیدن",
+     "note": "یعنی برای جلب توجه یا یک مناسبت خاص، حسابی به ظاهر و لباس خود رسیدن."
+    },
+    {
+     "en": "drop it",
+     "ex": "Let's drop it.",
+     "fa": "ولش کن؛ بی‌خیال این موضوع شو",
+     "note": "وقتی می‌خواهیم یک بحث یا موضوع همان‌جا تمام شود و ادامه پیدا نکند."
+    },
+    {
+     "en": "one's old man",
+     "ex": "When was the last time you saw your old man scared?",
+     "fa": "پدر (به زبان محاوره)",
+     "note": "گفتن پدر با لحنی خودمانی و محاوره‌ای است، مخصوصاً وقتی بچه‌ها درباره‌ی پدرشان حرف می‌زنند."
+    },
+    {
+     "en": "it hits someone",
+     "ex": "It's just really  hitting me.",
+     "fa": "یهو به آدم اثر کردن؛ تازه سنگینی‌اش را حس کردن",
+     "note": "وقتی یک واقعیت یا احساس ناگهان و با شدت به آدم می‌رسد و تازه متوجه عمق آن می‌شود."
+    },
+    {
+     "en": "hold back",
+     "ex": "Hold back a sec.",
+     "fa": "صبر کن؛ یک لحظه بایست",
+     "note": "در این‌جا یعنی یک لحظه صبر کن و جلوتر نرو؛ برای نگه داشتن کسی یا چیزی هم به کار می‌رود."
+    },
+    {
+     "en": "the man of the house",
+     "ex": "But there is a scenario where you could be the man of the house, and you need to know all the pen numbers and passwords.",
+     "fa": "مرد خانه",
+     "note": "به مردی می‌گویند که مسئولیت و اداره‌ی خانه و خانواده با اوست."
+    },
+    {
+     "en": "run someone to a place",
+     "ex": "I'm just going to run them to school.",
+     "fa": "کسی را با ماشین جایی رساندن",
+     "note": "یعنی کسی را سریع با ماشین به جایی مثل مدرسه رساندن و برگشتن."
+    },
+    {
+     "en": "bond with someone",
+     "ex": "I thought you said you wanted me to bond with Javier.",
+     "fa": "با کسی صمیمی شدن؛ رابطه‌ی نزدیک برقرار کردن",
+     "note": "برای نزدیک شدن عاطفی دو نفر به کار می‌رود، مثلاً پدر و فرزند یا دو دوست."
+    },
+    {
+     "en": "keep someone up all night",
+     "ex": "That's where people go to learn things like not to keep children up all night.",
+     "fa": "کسی را تمام شب بیدار نگه داشتن",
+     "note": "یعنی کاری کنیم که کسی نتواند بخوابد و مجبور شود بیدار بماند."
+    },
+    {
+     "en": "drag someone to a place",
+     "ex": "He's dragging me to this bar with some of his old baseball pals.",
+     "fa": "کسی را به زور جایی بردن؛ کشاندن",
+     "note": "یعنی کسی را که چندان رغبتی ندارد، با اصرار با خود جایی بردن."
+    },
+    {
+     "en": "make fun of someone",
+     "ex": "It's just funny to me that you make fun of me because I was seduced by him, and here you are.",
+     "fa": "مسخره کردن؛ دست انداختن",
+     "note": "یعنی کسی یا چیزی را موضوع خنده و تمسخر قرار دادن."
+    },
+    {
+     "en": "mess up",
+     "ex": "Claire messed up.",
+     "fa": "خراب کردن؛ گند زدن",
+     "note": "یعنی کاری را اشتباه انجام دادن و نتیجه‌اش را خراب کردن."
+    },
+    {
+     "en": "cash something in",
+     "ex": "Now, I could have cashed that in right away for something small.",
+     "fa": "امتیاز یا فرصتی را نقد کردن؛ از چیزی به نفع خود استفاده کردن",
+     "note": "یعنی یک امتیاز یا طلب ذخیره‌شده را در موقع مناسب خرج کردن و از آن سود بردن."
+    },
+    {
+     "en": "a golden ticket",
+     "ex": "Oh, Phil has a golden ticket.",
+     "fa": "فرصت طلایی؛ برگ برنده",
+     "note": "یعنی یک امتیاز یا فرصت ویژه که راه رسیدن به چیزهای خوب را باز می‌کند."
+    },
+    {
+     "en": "hold on to something",
+     "ex": "But the longer you hold on to it, the more the guilt builds, the more you get.",
+     "fa": "نگه داشتن؛ رها نکردن",
+     "note": "یعنی چیزی را پیش خود نگه داریم و از دستش ندهیم تا بعداً در موقع مناسب استفاده کنیم."
+    },
+    {
+     "en": "mess around with something",
+     "ex": "Now he's messing around with my remote control.",
+     "fa": "با چیزی ور رفتن",
+     "note": "یعنی بدون هدف مشخص با یک وسیله بازی کردن یا آن را دست‌کاری کردن."
+    },
+    {
+     "en": "check things out",
+     "ex": "Just to check things out, OK?",
+     "fa": "سر زدن و اوضاع را بررسی کردن",
+     "note": "یعنی رفتن و از نزدیک دیدن که چه خبر است و همه‌چیز سر جایش هست یا نه."
+    },
+    {
+     "en": "get in trouble",
+     "ex": "Well, she's back there now, so why don't you go so you don't get in trouble?",
+     "fa": "به دردسر افتادن",
+     "note": "یعنی کاری کنیم که برایمان مشکل، دعوا یا تنبیه پیش بیاید."
+    },
+    {
+     "en": "bring someone down",
+     "ex": "You can't bring me down.",
+     "fa": "روحیه‌ی کسی را خراب کردن؛ کسی را پایین کشیدن",
+     "note": "یعنی با حرف یا رفتار، حال و اعتمادبه‌نفس کسی را بد کردن."
+    },
+    {
+     "en": "look forward to something",
+     "ex": "Well, I figured you were looking forward to killing me, so I'm not going to take that away from you.",
+     "fa": "مشتاقانه منتظر چیزی بودن",
+     "note": "برای چیزی گفته می‌شود که با اشتیاق و خوشحالی منتظرش هستیم."
+    },
+    {
+     "en": "owe someone a favor",
+     "ex": "He owes me a little favor.",
+     "fa": "یک لطف به کسی بدهکار بودن",
+     "note": "یعنی چون کسی قبلاً برایمان کاری کرده است، ما هم وظیفه داریم جبران کنیم."
+    },
+    {
+     "en": "walk down the aisle",
+     "ex": "And we're both walking down the aisle.",
+     "fa": "ازدواج کردن",
+     "note": "اصطلاحی برای مراسم ازدواج است و به راه رفتن عروس و داماد در راهروی محل مراسم اشاره دارد."
+    },
+    {
+     "en": "can't help it",
+     "ex": "I can't help it.",
+     "fa": "دست خودم نیست؛ نمی‌توانم جلویش را بگیرم",
+     "note": "وقتی یک رفتار یا واکنش از کنترل ما خارج است و اختیارش را نداریم."
+    },
+    {
+     "en": "with one's bare hands",
+     "ex": "No, but I bought them with my bare hands.",
+     "fa": "با دست خالی؛ بدون هیچ وسیله‌ای",
+     "note": "یعنی کاری را فقط با دست و بدون هیچ ابزار یا کمکی انجام دادن."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "پیتزا و نوشابه",
+      "خرچنگ",
+      "مرغ سوخاری"
+     ],
+     "q": "خاویر، پدر مانی، وقتی سرزده به خانه‌ی جی آمد برای شام چه آورده بود؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "مچ پایش شکسته بود",
+      "حمله‌ی قلبی کرده بود",
+      "سنگ کلیه داشت"
+     ],
+     "q": "چرا فیل نیمه‌شب با درد شدید به بیمارستان رفت؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "چون آتش‌نشان‌های شهر به خوش‌تیپ بودن معروف بودند و او می‌خواست جذاب به نظر برسد",
+      "چون بعدش قرار بود به یک مهمانی برود",
+      "چون هیچ لباس دیگری دم دستش نبود"
+     ],
+     "q": "چرا کلر وقتی قرار بود آتش‌نشان‌ها بیایند، لباس شیک و کفش پاشنه‌دار پوشید؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "با پخش کردن فیلم برای او",
+      "با سوار کردنش در ماشین تا خوابش ببرد",
+      "با گذاشتن او به گریه کردن تا خودش بخوابد"
+     ],
+     "q": "میچل می‌خواست لی‌لی را با چه روشی بخواباند؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "با هم به رستوران رفتند و شام خوردند",
+      "بیلیارد بازی کردند و نیمه‌شب رفتند توپ بیسبال بزنند",
+      "تمام شب را تلویزیون تماشا کردند"
+     ],
+     "q": "جی و خاویر آن شب را چطور با هم گذراندند؟"
+    }
+   ]
+  },
+  {
+   "slug": "s01e12-full",
+   "n": 12,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۲ — توی خونه‌ی من نه",
+   "titleEn": "S1E12 · Not in My House (Full Episode)",
+   "situationFa": "قسمت کامل 12 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e12.mp3",
+    "transcript": "data/series/modern-family-s01e12.json",
+    "dur": 1282
+   },
+   "vocab": [
+    {
+     "en": "journal",
+     "ex": "Alex read my journal.",
+     "fa": "دفتر خاطرات"
+    },
+    {
+     "en": "sleepover",
+     "ex": "I'm going to pick up Luke from his sleepover.",
+     "fa": "شب‌مانی در خانه دوست"
+    },
+    {
+     "en": "topless",
+     "ex": "It was a topless woman on a tractor.",
+     "fa": "بالاتنه‌برهنه"
+    },
+    {
+     "en": "marionette",
+     "ex": "OK, this might be a good time to mention to you that the marionettes are not kind to latecomers.",
+     "fa": "عروسک نخی خیمه‌شب‌بازی"
+    },
+    {
+     "en": "nuisance",
+     "ex": "They're a damn nuisance.",
+     "fa": "مایه دردسر، چیز آزاردهنده"
+    },
+    {
+     "en": "mortified",
+     "ex": "Matter of fact, he'd be mortified if you brought it up with him ever.",
+     "fa": "به‌شدت شرمنده و خجالت‌زده"
+    },
+    {
+     "en": "privacy",
+     "ex": "So you're violating our privacy.",
+     "fa": "حریم خصوصی"
+    },
+    {
+     "en": "embarrassed",
+     "ex": "Well, he was really embarrassed, but everything's fine now.",
+     "fa": "خجالت‌زده، شرمنده"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "keep your hands off something",
+     "ex": "Just keep your hands off my stuff.",
+     "fa": "دست به چیزی نزن، به چیزی دست نزن",
+     "note": "هشدار جدی برای این‌که کسی به وسایل شخصی آدم دست نزند یا آن‌ها را برندارد."
+    },
+    {
+     "en": "call someone back",
+     "ex": "I'm gonna have to call you back.",
+     "fa": "بعداً دوباره به کسی زنگ زدن",
+     "note": "وقتی وسط مکالمه مجبور می‌شوی قطع کنی و قول می‌دهی بعداً خودت تماس بگیری."
+    },
+    {
+     "en": "first of all",
+     "ex": "First of all, that's",
+     "fa": "اول از همه، قبل از هر چیز",
+     "note": "برای شروع حرف و گفتن مهم‌ترین نکته یا اولین دلیل استفاده می‌شود."
+    },
+    {
+     "en": "send out",
+     "ex": "There is this guy at work who  sends out these links.",
+     "fa": "برای همه فرستادن، پخش کردن",
+     "note": "وقتی چیزی مثل لینک یا ایمیل برای تعداد زیادی آدم فرستاده می‌شود."
+    },
+    {
+     "en": "have every intention of doing something",
+     "ex": "Anyway, I had every intention of telling Claire.",
+     "fa": "کاملاً قصد انجام کاری را داشتن",
+     "note": "برای تأکید بر این‌که واقعاً تصمیم داشتی کاری را بکنی، حتی اگر نشد یا دیر شد."
+    },
+    {
+     "en": "pick someone up",
+     "ex": "I'm going to pick up Luke from his sleepover.",
+     "fa": "رفتن دنبال کسی و آوردنش",
+     "note": "وقتی با ماشین یا پیاده می‌روی کسی را از جایی برمی‌داری و با خودت می‌آوری."
+    },
+    {
+     "en": "handle something",
+     "ex": "Just know I will handle this, OK?",
+     "fa": "از پس کاری برآمدن، موضوعی را مدیریت کردن",
+     "note": "وقتی می‌گویی خودت مسئولیت یک موضوع حساس را قبول می‌کنی و درستش می‌کنی."
+    },
+    {
+     "en": "end up",
+     "ex": "If we don't handle it right, Luke might end up having an unhealthy attitude about sex or agribusiness.",
+     "fa": "در نهایت به جایی رسیدن، سر از جایی درآوردن",
+     "note": "برای نتیجه‌ای به کار می‌رود که آخر یک ماجرا پیش می‌آید، معمولاً بدون این‌که از اول قصدش را داشته باشی."
+    },
+    {
+     "en": "all over again",
+     "ex": "I keep forgetting it's there, and every time it happens, it scares me all over again.",
+     "fa": "دوباره از اول، باز از نو",
+     "note": "وقتی یک اتفاق یا حس ناخوشایند هر بار دقیقاً مثل دفعه اول تکرار می‌شود."
+    },
+    {
+     "en": "there you go",
+     "ex": "There you go.",
+     "fa": "بفرما، دیدی گفتم",
+     "note": "حرف روزمره‌ای که هنگام تحویل دادن چیزی به کسی یا وقتی حرفت ثابت می‌شود می‌گویی."
+    },
+    {
+     "en": "grow up",
+     "ex": "I grew up one mile away from Missouri's largest waterslide, and third largest in the country.",
+     "fa": "بزرگ شدن، بچگی را جایی گذراندن",
+     "note": "هم برای بزرگ شدن آدم به کار می‌رود، هم برای جایی که دوران کودکی‌ات را در آن گذرانده‌ای."
+    },
+    {
+     "en": "turn your back on someone",
+     "ex": "How can you just turn your back on a friend like that?",
+     "fa": "به کسی پشت کردن، کسی را در سختی تنها گذاشتن",
+     "note": "وقتی کسی به کمکت نیاز دارد و تو بی‌تفاوت از کنارش رد می‌شوی."
+    },
+    {
+     "en": "make something up",
+     "ex": "You made that up.",
+     "fa": "چیزی را از خود درآوردن، سرهم کردن",
+     "note": "وقتی کسی حرف یا اسمی را همان لحظه اختراع می‌کند و واقعیت ندارد."
+    },
+    {
+     "en": "come on",
+     "ex": "Cam, come on, really?",
+     "fa": "بی‌خیال، بس کن دیگه",
+     "note": "حرف محاوره‌ای برای اعتراض دوستانه، تعجب یا تشویق کسی به انجام کاری."
+    },
+    {
+     "en": "I got this",
+     "ex": "I got this.",
+     "fa": "خودم درستش می‌کنم، بسپرش به من",
+     "note": "حرف محاوره‌ای برای این‌که بگویی مسئولیت یک کار با توست و لازم نیست بقیه نگران باشند."
+    },
+    {
+     "en": "be drawn to something",
+     "ex": "Breasts are like these scary, mystical things that he's drawn to, like Frodo to Mordor.",
+     "fa": "به سمت چیزی کشیده شدن، جذب چیزی شدن",
+     "note": "وقتی چیزی ناخودآگاه توجه و علاقه آدم را به خودش می‌کشد و نمی‌تواند از آن دل بکند."
+    },
+    {
+     "en": "go through something",
+     "ex": "You are going to be going through some changes soon and I think now you can feel safe talking to me about whatever.",
+     "fa": "دوره یا تجربه‌ای را از سر گذراندن",
+     "note": "برای دوره‌های سخت یا تغییرات مهم زندگی به کار می‌رود که آدم در حال تجربه کردنشان است."
+    },
+    {
+     "en": "move things around",
+     "ex": "Sometimes it's good to move things around just to see how they look.",
+     "fa": "جای وسایل را عوض کردن، چیدمان را تغییر دادن",
+     "note": "وقتی برای تنوع یا دیدن نتیجه، وسایل خانه را جابه‌جا می‌کنی."
+    },
+    {
+     "en": "give someone a hand",
+     "ex": "Hey, give me a hand here, will you?",
+     "fa": "به کسی کمک کردن، دست کسی را گرفتن",
+     "note": "درخواست یا پیشنهاد کمک در یک کار عملی و فوری."
+    },
+    {
+     "en": "take a look",
+     "ex": "Let me take a better look.",
+     "fa": "نگاهی انداختن، بررسی کردن",
+     "note": "وقتی می‌خواهی چیزی را از نزدیک و با دقت ببینی."
+    },
+    {
+     "en": "actions speak louder than words",
+     "ex": "And you can pretend to be innocent all you want, but action speaks louder than words.",
+     "fa": "عمل آدم از حرفش رساتر است",
+     "note": "ضرب‌المثل معروفی یعنی رفتار واقعی آدم نشان می‌دهد چه نیتی دارد، نه حرف‌هایی که می‌زند."
+    },
+    {
+     "en": "put up with something",
+     "ex": "But you know, if I can put up with those, you can put up with a piece of art.",
+     "fa": "چیزی را تحمل کردن، با چیزی ساختن",
+     "note": "وقتی چیزی اذیتت می‌کند ولی به خاطر دیگران یا شرایط قبولش می‌کنی."
+    },
+    {
+     "en": "get into trouble",
+     "ex": "Is that your favorite thing when your brother or sister gets into trouble?",
+     "fa": "به دردسر افتادن، کار دست خود دادن",
+     "note": "وقتی کسی کاری می‌کند که برایش تنبیه یا مشکل درست می‌شود."
+    },
+    {
+     "en": "have something under control",
+     "ex": "I appreciate your concern, but your father has it under control.",
+     "fa": "اوضاع را تحت کنترل داشتن",
+     "note": "برای اطمینان دادن به دیگران که یک موضوع حساس مدیریت شده و جای نگرانی نیست."
+    },
+    {
+     "en": "bring something up",
+     "ex": "Matter of fact, he'd be mortified if you brought it up with him ever.",
+     "fa": "موضوعی را پیش کشیدن، حرف چیزی را وسط آوردن",
+     "note": "وقتی موضوعی حساس را در گفت‌وگو مطرح می‌کنی، مخصوصاً چیزی که طرف مقابل دوست ندارد درباره‌اش حرف بزنی."
+    },
+    {
+     "en": "make someone out to be",
+     "ex": "If it'll prove to you that I'm not the obsessive Hippoholic that you make me out to be, let's go to the puppet show.",
+     "fa": "کسی را جور خاصی جلوه دادن",
+     "note": "وقتی دیگران تو را طوری توصیف می‌کنند که انگار آدم خاصی هستی، معمولاً بدتر از چیزی که واقعاً هستی."
+    },
+    {
+     "en": "it's killing you",
+     "ex": "I know it's killing you not to get back there in the middle of that.",
+     "fa": "داری از درون می‌سوزی، خیلی اذیتت می‌کند",
+     "note": "حرف محاوره‌ای برای وقتی که یک میل یا نگرانی شدید کسی را از درون عذاب می‌دهد."
+    },
+    {
+     "en": "can't say no",
+     "ex": "Well, he just can't say no to anybody who needs help.",
+     "fa": "نه گفتن بلد نبودن، نتوانستن درخواست کسی را رد کردن",
+     "note": "درباره آدم‌هایی که هر کس کمکی بخواهد قبول می‌کنند و خودشان را به زحمت می‌اندازند."
+    },
+    {
+     "en": "get rid of something",
+     "ex": "Get rid of the boat.",
+     "fa": "از شر چیزی خلاص شدن، چیزی را رد کردن",
+     "note": "وقتی چیزی را که دوست نداری یا لازم نداری دور می‌اندازی یا می‌فروشی."
+    },
+    {
+     "en": "come off",
+     "ex": "His hand came off.",
+     "fa": "کنده شدن، جدا شدن",
+     "note": "وقتی قسمتی از یک وسیله از جایش درمی‌آید یا می‌افتد."
+    },
+    {
+     "en": "drop it",
+     "ex": "Just drop it, kid.",
+     "fa": "ولش کن، بی‌خیالش شو",
+     "note": "حرف محاوره‌ای برای بستن یک بحث یا رها کردن یک موضوع ناراحت‌کننده."
+    },
+    {
+     "en": "perfect on paper",
+     "ex": "Your mom and I were perfect on paper, and you know how that ended.",
+     "fa": "روی کاغذ بی‌نقص بودن",
+     "note": "درباره چیزی که در ظاهر و تئوری عالی به نظر می‌رسد ولی در عمل و واقعیت جواب نمی‌دهد."
+    },
+    {
+     "en": "at the end of the day",
+     "ex": "At the end of the day, there's no one I'd rather come home to.",
+     "fa": "در نهایت، آخرش که حساب کنی",
+     "note": "برای گفتن نتیجه و حرف آخر بعد از همه بحث‌ها و ماجراها."
+    },
+    {
+     "en": "draw on something",
+     "ex": "Did you draw on my poster?",
+     "fa": "روی چیزی نقاشی یا خط‌خطی کردن",
+     "note": "وقتی کسی روی یک سطح یا وسیله‌ای که نباید، با مداد یا خودکار چیزی می‌کشد."
+    },
+    {
+     "en": "be such a baby",
+     "ex": "Oh, it don't be such a baby.",
+     "fa": "خیلی بچه‌بازی درآوردن، مثل بچه‌ها رفتار کردن",
+     "note": "طعنه دوستانه به کسی که برای یک موضوع کوچک بیش از حد ناراحت یا حساس شده است."
+    },
+    {
+     "en": "couldn't help it",
+     "ex": "I couldn't help it.",
+     "fa": "دست خودم نبود، نتوانستم جلوی خودم را بگیرم",
+     "note": "برای توجیه کاری که می‌دانستی درست نیست ولی ناخودآگاه انجامش دادی."
+    },
+    {
+     "en": "take things too far",
+     "ex": "Sometimes I take things too far.",
+     "fa": "زیاده‌روی کردن، شورش را درآوردن",
+     "note": "وقتی کسی یک کار خوب یا یک شوخی را آن‌قدر ادامه می‌دهد که از حد می‌گذرد."
+    },
+    {
+     "en": "work out",
+     "ex": "How'd everything work out with the gardener?",
+     "fa": "سرانجام چیزی مشخص شدن، خوب پیش رفتن",
+     "note": "وقتی می‌پرسی یک ماجرا یا مشکل در نهایت چطور تمام شد."
+    },
+    {
+     "en": "give someone a chance",
+     "ex": "Let's give him a chance.",
+     "fa": "به کسی فرصت دادن",
+     "note": "وقتی به کسی یا چیزی که در نگاه اول دوستش نداری، فرصت ثابت کردن خودش را می‌دهی."
+    },
+    {
+     "en": "couldn't care less",
+     "ex": "I couldn't care less about the picture.",
+     "fa": "اصلاً برایم مهم نبودن، ذره‌ای اهمیت ندادن",
+     "note": "برای تأکید کامل بر بی‌تفاوتی نسبت به یک موضوع که دیگران فکر می‌کنند ناراحتت کرده است."
+    },
+    {
+     "en": "be off in your own world",
+     "ex": "Haley's off in her own world.",
+     "fa": "توی دنیای خود بودن، حواس جای دیگر بودن",
+     "note": "درباره کسی که همیشه سرش به کار خودش است و از اتفاقات دور و برش بی‌خبر می‌ماند."
+    },
+    {
+     "en": "deal with something",
+     "ex": "Let's just call Gloria and have her deal with it, OK?",
+     "fa": "به موضوعی رسیدگی کردن، مشکل را حل کردن",
+     "note": "وقتی رسیدگی به یک مسئله یا آدم دشوار را به کسی می‌سپاری."
+    },
+    {
+     "en": "have something to do with something",
+     "ex": "I think this has something to do with the Gardner.",
+     "fa": "به چیزی ربط داشتن، با چیزی مرتبط بودن",
+     "note": "وقتی حدس می‌زنی بین دو موضوع یا اتفاق ارتباطی وجود دارد."
+    },
+    {
+     "en": "who are we kidding?",
+     "ex": "Who are we kidding?",
+     "fa": "خودمان را گول نزنیم، داریم کی را دست می‌اندازیم؟",
+     "note": "حرف محاوره‌ای برای اعتراف به یک واقعیت بدیهی که هر دو طرف می‌دانند ولی به زبان نمی‌آورند."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "لوک آن را از اینترنت پیدا کرده بود",
+      "یکی از همکاران فیل آن را برای او فرستاده بود",
+      "الکس آن را روی کامپیوتر گذاشته بود"
+     ],
+     "q": "عکس زن روی تراکتور در واقع از کجا آمده بود؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "از یک عتیقه‌فروشی قدیمی",
+      "از یک حراجی اینترنتی",
+      "در لاس‌وگاس، با پولی که در کازینو برده بود"
+     ],
+     "q": "جی مجسمه سگ پیشخدمت (بارکلی) را از کجا خریده بود؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "چون روز عروسی‌اش بود و کمی اضطراب داشت",
+      "چون از کارش اخراج شده بود",
+      "چون برادرش در تصادف آسیب دیده بود"
+     ],
+     "q": "باغبان چرا گریه می‌کرد و ناراحت بود؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "الکس",
+      "لوک",
+      "فیل"
+     ],
+     "q": "در پایان معلوم شد چه کسی واقعاً دفتر خاطرات هیلی را خوانده بود؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "آن را دور انداخت",
+      "آن را به گلوریا فروخت",
+      "آن را به میچل و کم هدیه داد"
+     ],
+     "q": "جی در پایان قسمت با بارکلی چه کار کرد؟"
+    }
+   ]
+  }
+ ]
+}

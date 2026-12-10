@@ -1,11 +1,12 @@
 /* Series — «انگلیسی با سریال» (2026-12-06, Alireza's order): learn English
-   with shows. Two series at pilot stage:
-   - roomies «هم‌خونه‌ها» — our own mini sitcom (studio voices).
-   - friends «فرندز» — real Friends scenes, condensed, read by our studio
-     voices (Alireza accepted the copyright call himself, 2026-12-06).
+   with shows. Live series:
+   - friends «فرندز» — full episodes, original audio (Alireza accepted the
+     copyright call himself, 2026-12-06).
+   - modern-family «مدرن فمیلی» — full episodes, original audio (added
+     2026-12-10, same formula as Friends).
    Each episode = per-line studio clips on R2 (media/series/<id>/<ep>/lNN.mp3)
    + transcript EN/FA + episode vocab + idioms + a short quiz. */
-var SERIES_IDS = ['friends'];
+var SERIES_IDS = ['friends', 'modern-family'];
 var _seriesCache = {};
 function seriesLoad(id) {
   if (_seriesCache[id]) return Promise.resolve(_seriesCache[id]);
@@ -83,20 +84,21 @@ var SR_CHAR_TRAITS = {
   monica: 'منظم، سخت‌کوش و مهربان', phoebe: 'خلاق، عجیب و دوست‌داشتنی',
   rachel: 'شیک‌پوش، مستقل و جاه‌طلب', ross: 'باهوش، علاقه‌مند به علم و جدی'
 };
-function srBannerHTML(label) {
-  return '<div class="sr2-banner"><img src="media/series/friends-hero.webp?v=3" alt="">' +
+function srBannerHTML(label, hero) {
+  return '<div class="sr2-banner"><img src="' + esc(hero || 'media/series/friends-hero.webp?v=3') + '" alt="">' +
     '<span class="sr2-banner-t">' + esc(label) + '<i></i></span></div>';
 }
 function seriesBlockHTML(s, done) {
-  const chars = SR_CHAR_ORDER.filter(function (k) { return s.characters[k]; }).map(function (k) {
+  const order = s.charOrder || SR_CHAR_ORDER;
+  const chars = order.filter(function (k) { return s.characters[k]; }).map(function (k) {
     const c = s.characters[k];
     return '<a class="sr2-char" href="#/series/' + s.id + '">' +
       '<img src="media/series/chars/' + k + '.webp?v=2" alt="" loading="lazy">' +
       '<b>' + esc(c.name) + '</b>' +
-      '<span class="sr2-char-fa" dir="rtl" lang="fa">' + esc(c.fa) + ' · ' + esc(SR_CHAR_TRAITS[k] || c.who) + '</span>' +
+      '<span class="sr2-char-fa" dir="rtl" lang="fa">' + esc(c.fa) + ' · ' + esc(c.trait || SR_CHAR_TRAITS[k] || c.who) + '</span>' +
       '<span class="sr2-chev">›</span></a>';
   }).join('');
-  return srBannerHTML(s.titleEn) +
+  return srBannerHTML(s.titleEn, s.hero) +
     '<div class="section-title"><h2 class="sr2-sec" dir="rtl" lang="fa">شخصیت‌ها</h2></div><div class="sr2-chars">' + chars + '</div>' +
     '<a class="sr2-cta" href="#/series/' + s.id + '"><span class="sr2-cta-ic">▶</span> <span dir="rtl" lang="fa">شروع یادگیری</span></a>';
 }
@@ -128,7 +130,7 @@ function renderSeriesEpisodes(v, sid) {
     }).join('');
     v.innerHTML = '<a class="scn-back" href="#/series">‹ ' + scnT('Learn with series', 'انگلیسی با سریال') + '</a>' +
       '<h1 class="sr2-h1"><span class="sr2-clap">🎬</span> <span class="sr2-u" dir="rtl" lang="fa">قسمت‌ها</span></h1>' +
-      srBannerHTML(s.titleEn + ' • Season 1') +
+      srBannerHTML(s.titleEn + ' • Season 1', s.hero) +
       '<div class="sr2-eps">' + eps + '</div>';
     trackEvent('series_eps', { series: sid });
   }).catch(function () { v.innerHTML = '<div class="empty">Not found.</div>'; });
@@ -394,14 +396,14 @@ function renderSeriesEpisode(v, sid, slug) {
 }
 function renderSeries(v, arg) {
   if (!arg) { renderSeriesHub(v); return; }
-  const dash = arg.indexOf('-');
-  if (dash < 0) {
-    if (SERIES_IDS.indexOf(arg) !== -1) { renderSeriesEpisodes(v, arg); return; }
-    renderSeriesHub(v); return;
+  if (SERIES_IDS.indexOf(arg) !== -1) { renderSeriesEpisodes(v, arg); return; }
+  /* Series ids may themselves contain a dash ('modern-family'), so match the
+     longest known id prefix instead of splitting on the first dash. */
+  for (var i = 0; i < SERIES_IDS.length; i++) {
+    var id = SERIES_IDS[i];
+    if (arg.indexOf(id + '-') === 0) { renderSeriesEpisode(v, id, arg.slice(id.length + 1)); return; }
   }
-  const sid = arg.slice(0, dash);
-  if (SERIES_IDS.indexOf(sid) === -1) { renderSeriesHub(v); return; }
-  renderSeriesEpisode(v, sid, arg.slice(dash + 1));
+  renderSeriesHub(v);
 }
 /* Home banner card — appended after the scenario track cards. */
 function seriesCardHTML() {
