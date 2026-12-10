@@ -1568,6 +1568,398 @@
    ]
   },
   {
+   "slug": "s01e15-full",
+   "n": 15,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۵ — ولنتاین خاص من",
+   "titleEn": "S1E15 · My Funky Valentine (Full Episode)",
+   "situationFa": "قسمت کامل 15 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e15.mp3",
+    "transcript": "data/series/modern-family-s01e15.json",
+    "dur": 1301
+   },
+   "vocab": [
+    {
+     "en": "magician",
+     "ex": "magician, because I love magicians.",
+     "fa": "شعبده‌باز"
+    },
+    {
+     "en": "hilarious",
+     "ex": "The guy's hilarious.",
+     "fa": "خیلی خنده‌دار"
+    },
+    {
+     "en": "repurposed",
+     "ex": "We repurposed it.",
+     "fa": "تغییر کاربری داده‌شده / دوباره استفاده‌شده"
+    },
+    {
+     "en": "rehearsing",
+     "ex": "Oh, you've been rehearsing for weeks.",
+     "fa": "تمرین کردن"
+    },
+    {
+     "en": "closing argument",
+     "ex": "I just I'm really nervous about my closing argument.",
+     "fa": "دفاعیه‌ی پایانی"
+    },
+    {
+     "en": "commemorate",
+     "ex": "Yes, to commemorate our love.",
+     "fa": "گرامی داشتن / جشن گرفتن"
+    },
+    {
+     "en": "attentive",
+     "ex": "I'm sorry, I have not been attentive.",
+     "fa": "توجه‌کننده / دقیق"
+    },
+    {
+     "en": "unacceptable",
+     "ex": "I invited her in the poem, right after the line of ,\"My love is deeper than the Great Lakes.\" OK, well, this is unacceptable.",
+     "fa": "غیرقابل‌قبول"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "trust me",
+     "ex": "Trust me.",
+     "fa": "به من اعتماد کن",
+     "note": "وقتی می‌خوای طرف مقابل به حرفت اعتماد کنه و نگران نباشه."
+    },
+    {
+     "en": "for God's sake",
+     "ex": "Oh, for God's sake.",
+     "fa": "تو رو خدا! / به خدا!",
+     "note": "برای ابراز کلافگی یا تعجب وقتی چیزی خیلی عجیب یا آزاردهنده‌ست."
+    },
+    {
+     "en": "I won't lie",
+     "ex": "Gloria and I are from different generations and I won't lie.",
+     "fa": "راستش رو بخوام بگم / دروغ نمی‌گم",
+     "note": "وقتی می‌خوای صادقانه حرف بزنی و نظر واقعیت رو بگی."
+    },
+    {
+     "en": "I don't get it",
+     "ex": "I don't get it.",
+     "fa": "متوجه نمی‌شم / نمی‌فهمم",
+     "note": "وقتی یه شوخی یا حرفی رو متوجه نمی‌شی."
+    },
+    {
+     "en": "cut up",
+     "ex": "I don't see how you just cut up one of your bows.",
+     "fa": "بریدن / تکه‌تکه کردن",
+     "note": "با قیچی یا چاقو چیزی رو به تکه‌های کوچک‌تر بریدن."
+    },
+    {
+     "en": "dress someone up",
+     "ex": "I mean, you dress her up for every holiday.",
+     "fa": "لباس شیک تن کسی کردن",
+     "note": "کسی رو برای یه مناسبت خاص خوش‌تیپ و مرتب کردن."
+    },
+    {
+     "en": "in the spirit",
+     "ex": "Not in the spirit.",
+     "fa": "در حال‌وهوای چیزی بودن",
+     "note": "با حس و حال یه مناسبت یا جشن همراه بودن."
+    },
+    {
+     "en": "we get it",
+     "ex": "We get it.",
+     "fa": "فهمیدیم / گرفتیم",
+     "note": "وقتی منظورت رو فهمیدی و دیگه نیازی به توضیح بیشتر نیست."
+    },
+    {
+     "en": "in a row",
+     "ex": "I have hand-picked a card, drawn a heart in the steam on the medicine cabinet, and taken Claire to Fratelli's a family-style Italian restaurant for 17 years in a row.",
+     "fa": "پشت سر هم / متوالی",
+     "note": "برای چند بار پیاپی و بدون وقفه."
+    },
+    {
+     "en": "hand-picked",
+     "ex": "I have hand-picked a card, drawn a heart in the steam on the medicine cabinet, and taken Claire to Fratelli's a family-style Italian restaurant for 17 years in a row.",
+     "fa": "با دقت انتخاب‌شده",
+     "note": "چیزی که با وسواس و دقت زیاد از بین گزینه‌ها انتخاب شده."
+    },
+    {
+     "en": "what do you have in mind?",
+     "ex": "What do you have in mind?",
+     "fa": "چی تو ذهنته؟ / چه فکری داری؟",
+     "note": "وقتی می‌خوای بدونی طرف مقابل چه برنامه یا ایده‌ای داره."
+    },
+    {
+     "en": "take a nap",
+     "ex": "You might want to take a nap at work today.",
+     "fa": "چرت زدن",
+     "note": "یه خواب کوتاه در طول روز."
+    },
+    {
+     "en": "swing by",
+     "ex": "I'll swing by after work to pick you up.",
+     "fa": "یه سر زدن / سر راه اومدن",
+     "note": "یه دیدار کوتاه و غیررسمی، معمولاً سر راه."
+    },
+    {
+     "en": "pick someone up",
+     "ex": "Why don't you meet me in the hotel bar and see if you can pick me up there?",
+     "fa": "(در بار) مخ کسی رو زدن / با کسی آشنا شدن",
+     "note": "در بار یا مهمانی با کسی آشنا شدن و باهاش قرار گذاشتن."
+    },
+    {
+     "en": "it's not a big deal",
+     "ex": "It's not a big deal, Claire.",
+     "fa": "چیز مهمی نیست / اشکالی نداره",
+     "note": "وقتی می‌خوای بگی یه موضوع اون‌قدرها هم مهم نیست."
+    },
+    {
+     "en": "for a living",
+     "ex": "I just train tigers for a living.",
+     "fa": "برای امرار معاش / به‌عنوان شغل",
+     "note": "برای اینکه بگی کسی از چه راهی پول درمیاره."
+    },
+    {
+     "en": "settle (a case)",
+     "ex": "I was this close to nailing it, and then my client gets scared and settles.",
+     "fa": "(پرونده رو) با توافق بستن",
+     "note": "در دادگاه، وقتی طرفین به‌جای ادامه‌ی محاکمه با هم توافق می‌کنن."
+    },
+    {
+     "en": "nail it",
+     "ex": "I was this close to nailing it, and then my client gets scared and settles.",
+     "fa": "موفق شدن / درست انجامش دادن",
+     "note": "یه کار رو خیلی خوب و دقیق انجام دادن."
+    },
+    {
+     "en": "roll over the little guy",
+     "ex": "All about the big government rolling over the little guy.",
+     "fa": "آدم کوچیک رو له کردن",
+     "note": "وقتی یه قدرت بزرگ، آدم ضعیف‌تر رو زیر پا می‌ذاره."
+    },
+    {
+     "en": "pour one's heart and soul into something",
+     "ex": "I poured my heart and soul into a palm, left it on our desk.",
+     "fa": "با تمام وجود و احساس انجام دادن",
+     "note": "وقتی تمام احساس و انرژیت رو روی یه کار می‌ذاری."
+    },
+    {
+     "en": "on a date",
+     "ex": "And she's on a date with them at my favorite restaurant, Great Shakespeare.",
+     "fa": "سر قرار عاشقانه بودن",
+     "note": "وقتی دو نفر برای یه قرار عاشقانه بیرون می‌رن."
+    },
+    {
+     "en": "shoot over to",
+     "ex": "We're going to shoot over to Great Shakespeare.",
+     "fa": "سریع رفتن / یه سر رفتن",
+     "note": "سریع و بدون معطلی به یه جا رفتن."
+    },
+    {
+     "en": "go through",
+     "ex": "I didn't know you were going to be going through all this.",
+     "fa": "از سر گذروندن / تجربه کردن",
+     "note": "یه دوره‌ی سخت یا یه تجربه‌ی خاص رو پشت سر گذاشتن."
+    },
+    {
+     "en": "track it down",
+     "ex": "It's the day you track it down, tie it up, and take it home.",
+     "fa": "ردش رو گرفتن / پیداش کردن",
+     "note": "با جست‌وجو چیزی یا کسی رو پیدا کردن."
+    },
+    {
+     "en": "pull it off",
+     "ex": "Now, if we can pull this off, you and your little lady friend will be belly-up to an ice cream counter, having a milkshake with two straws.",
+     "fa": "موفق شدن / از پسش براومدن",
+     "note": "یه کار سخت رو با موفقیت انجام دادن."
+    },
+    {
+     "en": "belly-up to",
+     "ex": "Now, if we can pull this off, you and your little lady friend will be belly-up to an ice cream counter, having a milkshake with two straws.",
+     "fa": "نشستن روبروی پیشخوان",
+     "note": "نزدیک پیشخوان نشستن، مثل نشستن پای بار."
+    },
+    {
+     "en": "in town for",
+     "ex": "So, Clive, you in town for a convention, or do you just forget your name a lot?",
+     "fa": "برای کاری به شهر اومدن",
+     "note": "وقتی کسی برای یه هدف مشخص موقتاً به شهر اومده."
+    },
+    {
+     "en": "smooth talker",
+     "ex": "You're a pretty smooth talker, Clive.",
+     "fa": "آدم خوش‌زبون / چرب‌زبون",
+     "note": "کسی که خیلی راحت و با حرف‌های قشنگ دل بقیه رو می‌بره."
+    },
+    {
+     "en": "boy scout",
+     "ex": "You're quite the boy scout, Clive.",
+     "fa": "پسر خوب و سر به راه",
+     "note": "کنایه به آدمی که خیلی خوب، مؤدب و قانون‌مداره."
+    },
+    {
+     "en": "earn a merit badge",
+     "ex": "Tell me, would you be interested in  earning a merit badge tonight?",
+     "fa": "مدال لیاقت گرفتن",
+     "note": "در پیشاهنگی، برای انجام یه مهارت مدال می‌دن؛ اینجا با شوخی به کار رفته."
+    },
+    {
+     "en": "make lists for days",
+     "ex": "Oh, no, she can make lists for days.",
+     "fa": "برای روزها لیست درست کردن",
+     "note": "«برای روزها» یعنی خیلی زیاد و بی‌پایان؛ کنایه از اینکه لیست‌ها تمومی ندارن."
+    },
+    {
+     "en": "be right back",
+     "ex": "Oh, be right back.",
+     "fa": "الان برمی‌گردم",
+     "note": "وقتی برای مدت خیلی کوتاهی می‌خوای بری و زود برگردی."
+    },
+    {
+     "en": "have eyes on someone",
+     "ex": "Do you have eyes on her?",
+     "fa": "چشم‌ت بهش هست؟ / زیر نظرش داری؟",
+     "note": "وقتی می‌خوای بدونی کسی رو زیر نظر داری یا نه."
+    },
+    {
+     "en": "win someone's heart",
+     "ex": "I'm off to win the heart of my beloved.  and I'm off to win the heart of my beloved.",
+     "fa": "دل کسی رو به دست آوردن",
+     "note": "با تلاش و محبت، عشق کسی رو به دست آوردن."
+    },
+    {
+     "en": "deal with someone directly",
+     "ex": "We will deal with him directly.",
+     "fa": "مستقیم باهاش برخورد کردن",
+     "note": "بدون واسطه و رودررو با کسی روبه‌رو شدن."
+    },
+    {
+     "en": "take part in",
+     "ex": "You have been selected to take part in a random survey that you could win cash and prizes.",
+     "fa": "شرکت کردن در",
+     "note": "در یه فعالیت یا برنامه شرکت کردن."
+    },
+    {
+     "en": "by heart",
+     "ex": "I don't know them by heart.",
+     "fa": "از حفظ / از بر",
+     "note": "چیزی رو بدون نگاه کردن به متن، از حفظ بلد بودن."
+    },
+    {
+     "en": "drop the accent",
+     "ex": "You can drop the accent.",
+     "fa": "لهجه رو بذار کنار",
+     "note": "وقتی از کسی می‌خوای دیگه با لهجه‌ی ساختگی حرف نزنه."
+    },
+    {
+     "en": "get your butt kicked",
+     "ex": "Get out here before you get your butt kicked.",
+     "fa": "کتک خوردن / له شدن",
+     "note": "تعبیر عامیانه برای اینکه حسابی کتک بخوری یا شکست بخوری."
+    },
+    {
+     "en": "I got this",
+     "ex": "No, I got this.",
+     "fa": "من حلش می‌کنم / سپردم به من",
+     "note": "وقتی می‌خوای بگی خودت از پس یه کار برمیای."
+    },
+    {
+     "en": "claim ownership of",
+     "ex": "Sir, you have no right to claim ownership of another person's work.",
+     "fa": "ادعای مالکیت چیزی رو کردن",
+     "note": "گفتن چیزی مال توئه، درحالی‌که واقعاً مال تو نیست."
+    },
+    {
+     "en": "right here, right now",
+     "ex": "And that's what this little guy is doing right here, right now.",
+     "fa": "همین‌جا، همین الان",
+     "note": "برای تأکید روی اینکه چیزی دقیقاً در همین لحظه و همین مکان اتفاق می‌فته."
+    },
+    {
+     "en": "I hope you don't mind",
+     "ex": "I hope you don't mind.",
+     "fa": "امیدوارم اشکالی نداشته باشه",
+     "note": "وقتی می‌خوای کاری بکنی و مطمئن بشی طرف مقابل ناراحت نمی‌شه."
+    },
+    {
+     "en": "you've got to be kidding me",
+     "ex": "You've got to be kidding me.",
+     "fa": "داری شوخی می‌کنی؟ / حتماً شوخی می‌کنی",
+     "note": "وقتی از تعجب نمی‌تونی باور کنی چیزی که شنیدی واقعیه."
+    },
+    {
+     "en": "let's get out of here",
+     "ex": "Let's get out of here.",
+     "fa": "بزن بریم از اینجا",
+     "note": "وقتی می‌خوای سریع از یه جا بری بیرون."
+    },
+    {
+     "en": "have a visual",
+     "ex": "Yep, have a visual.",
+     "fa": "دیدمش / تو دیدمه",
+     "note": "اصطلاح محاوره‌ای برای اینکه بگی کسی رو می‌بینی و زیر نظر داری."
+    },
+    {
+     "en": "no kidding",
+     "ex": "No kidding.",
+     "fa": "شوخی نمی‌کنی؟ / واقعاً؟",
+     "note": "وقتی از شنیدن چیزی تعجب می‌کنی و باورت نمی‌شه."
+    },
+    {
+     "en": "there you go",
+     "ex": "There you go.",
+     "fa": "بفرما / همین‌طوره",
+     "note": "وقتی چیزی رو به کسی می‌دی یا حرفش رو تأیید می‌کنی."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "به کلاس سالسا",
+      "به دیدن یه کمدین",
+      "به رستوران فراتلی"
+     ],
+     "q": "جی گلوریا رو برای روز ولنتاین کجا برد؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "به هتل رفتن و نقش‌بازی کردن",
+      "به خونه‌ی جی رفتن",
+      "به سینما رفتن"
+     ],
+     "q": "فیل و کلر شب ولنتاین به‌جای رفتن به رستوران همیشگی‌شون چی کار کردن؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "قاضی بهش اجازه نداد",
+      "دادگاه تعطیل شد",
+      "موکلش ترسید و پرونده رو با توافق بست"
+     ],
+     "q": "چرا میچل دفاعیه‌ی پایانی‌ش رو که هفته‌ها تمرین کرده بود ارائه نداد؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "شعر رو پاره کرد",
+      "ادعا کرد خودش شعر رو نوشته",
+      "شعر رو به فیونا داد"
+     ],
+     "q": "درکوس با شعر مانی چی کار کرد؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "برن سالسا برقصن",
+      "به خونه برگردن",
+      "به دیدن یه کمدین دیگه برن"
+     ],
+     "q": "جی و گلوریا آخر شب چه تصمیمی گرفتن؟"
+    }
+   ]
+  },
+  {
    "slug": "s01e16-full",
    "n": 16,
    "level": "B1",
