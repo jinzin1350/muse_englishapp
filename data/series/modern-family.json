@@ -812,6 +812,404 @@
      "q": "جی در پایان قسمت با بارکلی چه کار کرد؟"
     }
    ]
+  },
+  {
+   "slug": "s01e13-full",
+   "n": 13,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۳ — پانزده درصد",
+   "titleEn": "S1E13 · Fifteen Percent (Full Episode)",
+   "situationFa": "قسمت کامل 13 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e13.mp3",
+    "transcript": "data/series/modern-family-s01e13.json",
+    "dur": 1305
+   },
+   "vocab": [
+    {
+     "en": "receiver",
+     "ex": "It's it's a home theater What so I can't point it at the TV when I want to watch the TV you point at the receiver.",
+     "fa": "رسیور، دستگاه گیرندهٔ سیستم صوتی‌تصویری"
+    },
+    {
+     "en": "supportive",
+     "ex": "She used to be very supportive of me",
+     "fa": "حمایتگر، پشتیبان"
+    },
+    {
+     "en": "offended",
+     "ex": "I wasn't offended by it.",
+     "fa": "رنجیده، دلخور"
+    },
+    {
+     "en": "humiliating",
+     "ex": "so humiliating.",
+     "fa": "تحقیرآمیز، خجالت‌آور"
+    },
+    {
+     "en": "makeover",
+     "ex": "We're giving her a makeover.",
+     "fa": "تغییر کامل ظاهر (آرایش، مو و لباس)"
+    },
+    {
+     "en": "florist",
+     "ex": "I said something to the florist and he said, oh, don't worry about it.",
+     "fa": "گلفروش، مغازهٔ گل‌فروشی"
+    },
+    {
+     "en": "bookie",
+     "ex": "I owe a bookie 20 Gs and he's a serious guy.",
+     "fa": "شرط‌بند؛ کسی که شرط‌بندی قبول می‌کند"
+    },
+    {
+     "en": "tailor",
+     "ex": "My father was a tailor.",
+     "fa": "خیاط"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "till the day I die",
+     "ex": "Well, that's a that is a tough one, but I would say yes people can change That's what I believe anyway, and I will till the day I die You realize you're proving the exact opposite of your point See she's changed.",
+     "fa": "تا روزی که بمیرم، تا آخر عمرم",
+     "note": "برای تأکید روی این‌که یک باور یا عادت تا پایان عمر تغییر نمی‌کند."
+    },
+    {
+     "en": "used to",
+     "ex": "She used to be very supportive of me",
+     "fa": "قبلاً (عادت یا وضعیت گذشته که دیگر نیست)",
+     "note": "برای کاری یا حالتی در گذشته که حالا دیگر ادامه ندارد؛ بعد از آن فعل ساده می‌آید."
+    },
+    {
+     "en": "struggle with something",
+     "ex": "The um the trouble is Claire struggles with technology of any kind.",
+     "fa": "با چیزی دست‌وپنجه نرم کردن، در چیزی ضعیف بودن",
+     "note": "وقتی کسی در انجام کاری مشکل دارد و برایش سخت است."
+    },
+    {
+     "en": "not do something justice",
+     "ex": "I'm not doing it justice really high.",
+     "fa": "حق مطلب را ادا نکردن، چیزی را خوب توصیف نکردن",
+     "note": "وقتی تعریف یا توصیف ما ضعیف‌تر از خود آن چیز از آب درمی‌آید."
+    },
+    {
+     "en": "figure out",
+     "ex": "We were just using the time to finally figure out how to use the car's voice command.",
+     "fa": "فهمیدن، راهش را پیدا کردن",
+     "note": "با فکر و تلاش، جواب یا روش انجام کاری را پیدا کردن."
+    },
+    {
+     "en": "run into someone",
+     "ex": "I ran into your dad and some of his friends.",
+     "fa": "اتفاقی کسی را دیدن، به کسی بر خوردن",
+     "note": "دیدار غیرمنتظره و بدون برنامه با یک آشنا."
+    },
+    {
+     "en": "let something pass",
+     "ex": "Just let it pass.",
+     "fa": "از چیزی گذشتن، بی‌خیال چیزی شدن",
+     "note": "یعنی روی یک حرف یا اتفاق حساس نشوی و ردش کنی."
+    },
+    {
+     "en": "come out of the closet",
+     "ex": "I came out of the closet in my mid 20s.",
+     "fa": "آشکارا گفتن که همجنسگراست، از پستو بیرون آمدن",
+     "note": "اصطلاح شناخته‌شده برای علنی کردن گرایش جنسی پس از پنهان کردنش."
+    },
+    {
+     "en": "get up the courage",
+     "ex": "And then I think the Christmas of my second year, I finally got up the courage to tell him.",
+     "fa": "جرئت پیدا کردن، دل به دریا زدن",
+     "note": "وقتی بعد از مدت‌ها تردید، شجاعت انجام کاری سخت را پیدا می‌کنی."
+    },
+    {
+     "en": "take a chance on something",
+     "ex": "Stupid is not following your heart and taking a chance on love.",
+     "fa": "ریسک کردن روی چیزی، شانس خود را امتحان کردن",
+     "note": "پذیرفتن یک فرصت با وجود نامعلوم بودن نتیجه‌اش."
+    },
+    {
+     "en": "just around the corner",
+     "ex": "In my country, there's a saying that means love is just around the corner.",
+     "fa": "همین نزدیکی‌ها، خیلی نزدیک (از نظر زمان یا مکان)",
+     "note": "برای چیزی که به‌زودی اتفاق می‌افتد یا خیلی نزدیک است."
+    },
+    {
+     "en": "freak someone out",
+     "ex": "OK, he's starting to freak me out.",
+     "fa": "کسی را بدجور ترساندن یا مضطرب کردن",
+     "note": "وقتی رفتار یا حرف کسی حسابی آدم را می‌ترساند یا نگران می‌کند."
+    },
+    {
+     "en": "cross to the other side",
+     "ex": "They've crossed the other side.",
+     "fa": "مردن (به شوخی یا با کنایه)",
+     "note": "تعبیر غیرمستقیم و شوخ‌طبعانه برای مردن؛ این‌جا کامرون دربارهٔ گل‌های پژمرده می‌گوید."
+    },
+    {
+     "en": "faze someone",
+     "ex": "But when my father introduces you as a friend of my son doesn't faze you in the least.",
+     "fa": "کسی را دستپاچه یا نگران کردن",
+     "note": "معمولاً منفی به کار می‌رود؛ یعنی چیزی اصلاً طرف را به هم نریزد."
+    },
+    {
+     "en": "play someone for a fool",
+     "ex": "Because the florist played me for a fool.",
+     "fa": "کسی را احمق فرض کردن، سر کسی کلاه گذاشتن",
+     "note": "وقتی کسی با تو طوری رفتار می‌کند که انگار ساده‌لوحی و راحت گول می‌خوری."
+    },
+    {
+     "en": "catch up",
+     "ex": "in, catch up.",
+     "fa": "از حال هم باخبر شدن، گپ جبرانی زدن",
+     "note": "وقتی بعد از مدتی با کسی حرف می‌زنی تا بفهمی در این مدت چه خبر بوده."
+    },
+    {
+     "en": "turn out",
+     "ex": "I'm sorry this didn't turn out like you wanted.",
+     "fa": "از آب درآمدن، نتیجه‌اش شدن",
+     "note": "برای این‌که چیزی در پایان چطور شد یا چه نتیجه‌ای داشت."
+    },
+    {
+     "en": "give it a shot",
+     "ex": "If any of us is with anybody in ten years, how about you and me give it a shot?",
+     "fa": "امتحانش کردن، یک فرصت به چیزی دادن",
+     "note": "یعنی یک بار تلاش کنی، حتی اگر از نتیجه مطمئن نباشی."
+    },
+    {
+     "en": "hit on someone",
+     "ex": "I mean, he's the only one of your friends that never hits on me.",
+     "fa": "به کسی نخ دادن، قصد مخ‌زنی داشتن",
+     "note": "رفتار یا حرف عاشقانه و جنسی نسبت به کسی، معمولاً بدون دعوت قبلی."
+    },
+    {
+     "en": "open up to someone",
+     "ex": "And I just want you to know that you can open up to me.",
+     "fa": "با کسی درد دل کردن، حرف دل را زدن",
+     "note": "وقتی احساسات و رازهایت را صادقانه با کسی در میان می‌گذاری."
+    },
+    {
+     "en": "lose your temper",
+     "ex": "Because I lost my temper and it didn't work.",
+     "fa": "از کوره در رفتن، عصبانی شدن",
+     "note": "وقتی کنترل اعصابت را از دست می‌دهی و تند می‌شوی."
+    },
+    {
+     "en": "when it comes to something",
+     "ex": "Well, honey, when it comes to anything electronic, you're not exactly the best student.",
+     "fa": "وقتی پای چیزی وسط می‌آید، در موردِ",
+     "note": "برای محدود کردن حرف به یک موضوع خاص استفاده می‌شود."
+    },
+    {
+     "en": "bring something up",
+     "ex": "I thought we agreed not to bring up the cheerleading.",
+     "fa": "موضوعی را پیش کشیدن، حرف چیزی را زدن",
+     "note": "شروع کردن صحبت دربارهٔ موضوعی، مخصوصاً موضوع حساس."
+    },
+    {
+     "en": "get away with something",
+     "ex": "Do you think I can get away with something like that?",
+     "fa": "قسر در رفتن، بدون عواقب کاری را کردن",
+     "note": "کاری را انجام بدهی و کسی متوجه نشود یا مجازات نشوی؛ این‌جا دربارهٔ پوشیدن لباسی خاص است."
+    },
+    {
+     "en": "prove someone wrong",
+     "ex": "And just to prove how wrong you are, I'm going to teach our dumbest kid how to use it in 20 minutes or less.",
+     "fa": "ثابت کردن که کسی اشتباه می‌کند",
+     "note": "با عمل نشان بدهی که نظر طرف مقابل غلط بوده است."
+    },
+    {
+     "en": "get medieval on someone",
+     "ex": "I got all medieval on the forest.",
+     "fa": "حسابی سر کسی تلافی کردن، به کسی سخت گرفتن",
+     "note": "اصطلاح عامیانه و اغراق‌آمیز برای برخورد خیلی تند و خشن با کسی؛ این‌جا کامرون با اغراق دربارهٔ اعتراضش به گلفروش می‌گوید."
+    },
+    {
+     "en": "never know the difference",
+     "ex": "You'll never know the difference.",
+     "fa": "اصلاً متوجه فرقش نشدن",
+     "note": "وقتی چیزی عوض شده ولی هیچ‌کس نمی‌تواند تغییرش را تشخیص بدهد."
+    },
+    {
+     "en": "say something out loud",
+     "ex": "Well, I mean, I never said this out loud before to anyone.",
+     "fa": "چیزی را با صدای بلند گفتن (برای اولین بار)",
+     "note": "حرفی را که همیشه در دلت بوده، بالاخره به زبان آوردن."
+    },
+    {
+     "en": "dough",
+     "ex": "And you offering to give me the dough?",
+     "fa": "پول (عامیانه)",
+     "note": "واژهٔ عامیانه برای پول نقد؛ شورتی فکر می‌کند جی قرار است پول بدهی‌اش را بدهد."
+    },
+    {
+     "en": "knock someone out",
+     "ex": "You know, if you weren't lending me 20 Gs, I knock you out right now.",
+     "fa": "کسی را بیهوش کردن، ناک‌اوت کردن",
+     "note": "با یک ضربه کسی را از پا درآوردن؛ این‌جا شورتی به شوخی و از روی عصبانیت می‌گوید."
+    },
+    {
+     "en": "give up",
+     "ex": "Give up.",
+     "fa": "تسلیم شدن، بی‌خیال شدن",
+     "note": "وقتی تلاش را رها می‌کنی چون ادامه‌اش را بی‌فایده می‌بینی؛ کلر موقع تست ریموت طعنه‌آمیز به هیلی می‌گوید."
+    },
+    {
+     "en": "go through something",
+     "ex": "We went through this.",
+     "fa": "چیزی را از اول تا آخر مرور و تمرین کردن",
+     "note": "این‌جا یعنی مراحل آموزش ریموت را قدم‌به‌قدم با کسی تمرین کردن."
+    },
+    {
+     "en": "miss the point",
+     "ex": "No, honey, you're missing the point.",
+     "fa": "اصل مطلب را نگرفتن",
+     "note": "وقتی کسی نکتهٔ اصلی حرف یا ماجرا را متوجه نمی‌شود."
+    },
+    {
+     "en": "be on the hook for something",
+     "ex": "And now I'm the one on the hook for it.",
+     "fa": "مسئول و گرفتار چیزی شدن، هزینه‌اش پای کسی افتادن",
+     "note": "وقتی عواقب یا پرداخت یک ماجرا گردن تو می‌افتد؛ جی آخر سر مسئول بدهی شورتی شد."
+    },
+    {
+     "en": "make something up",
+     "ex": "I just, uh, I made that up to mess with you for dissing cam.",
+     "fa": "چیزی را از خود درآوردن، سر هم کردن",
+     "note": "حرف یا داستانی ساختن که واقعیت ندارد؛ میچل اعتراف می‌کند ماجرای گی بودن شورتی را ساخته بود."
+    },
+    {
+     "en": "mess with someone",
+     "ex": "I just, uh, I made that up to mess with you for dissing cam.",
+     "fa": "سر به سر کسی گذاشتن، کسی را دست انداختن",
+     "note": "شوخی کردن با کسی یا اذیت کردنش برای خنده."
+    },
+    {
+     "en": "diss someone",
+     "ex": "I just, uh, I made that up to mess with you for dissing cam.",
+     "fa": "به کسی بی‌احترامی کردن، کسی را تحقیر کردن (عامیانه)",
+     "note": "شکل کوتاه و عامیانهٔ بی‌احترامی کردن؛ میچل می‌گوید جی به کامرون بی‌احترامی کرده است."
+    },
+    {
+     "en": "reach out to someone",
+     "ex": "I reached out to him, you know, to let him know it's okay to be gay.",
+     "fa": "با کسی تماس گرفتن و دست یاری دراز کردن",
+     "note": "وقتی خودت پیش‌قدم می‌شوی تا با کسی حرف بزنی یا کمکش کنی."
+    },
+    {
+     "en": "fight someone off with a stick",
+     "ex": "You gonna be fighting men off with a stick.",
+     "fa": "خواستگارها را با چوب راندن (اغراق شوخ‌طبعانه)",
+     "note": "اغراق خنده‌دار برای این‌که کسی آن‌قدر جذاب شده که طرفدارهایش زیاد شده‌اند."
+    },
+    {
+     "en": "the one",
+     "ex": "I think he might be the one.",
+     "fa": "نیمهٔ گمشده، همان آدم مناسب برای ازدواج",
+     "note": "در روابط عاشقانه یعنی همان شخصی که آدم دنبالش بوده است."
+    },
+    {
+     "en": "check it out",
+     "ex": "Check it out much.",
+     "fa": "ببینش، نگاهش کن، امتحانش کن",
+     "note": "برای جلب توجه کسی به چیزی و دعوت به دیدن یا امتحان کردنش؛ فیل موقع نشان دادن فرمان صوتی ماشین می‌گوید."
+    },
+    {
+     "en": "give or take",
+     "ex": "Give or take, 15%.",
+     "fa": "کم‌وبیش، حدوداً",
+     "note": "برای گفتن یک عدد تقریبی که کمی بالا و پایین دارد."
+    },
+    {
+     "en": "as ... as they come",
+     "ex": "Gay as they come.",
+     "fa": "در حد اعلای یک صفت بودن، کاملاً و تمام‌عیار",
+     "note": "برای تأکید شدید روی یک ویژگی؛ یعنی از این بیشتر نمی‌شود."
+    },
+    {
+     "en": "it's getting old",
+     "ex": "that I have a family, it's getting a little old.",
+     "fa": "دیگر دارد تکراری و خسته‌کننده می‌شود",
+     "note": "وقتی یک رفتار یا وضعیت آن‌قدر تکرار شده که دیگر تحملش سخت است."
+    },
+    {
+     "en": "be obsessed with something",
+     "ex": "I am so obsessed with this whole vampire thing right now.",
+     "fa": "دیوانه‌وار شیفتهٔ چیزی بودن",
+     "note": "علاقهٔ خیلی شدید و فکری به یک موضوع؛ این‌جا ویتنی دربارهٔ داستان‌های خون‌آشامی می‌گوید."
+    },
+    {
+     "en": "gaydar",
+     "ex": "No, my gaydar is never wrong and it is pinging like word of mouth.",
+     "fa": "حس تشخیص همجنسگرا بودن دیگران (عامیانه)",
+     "note": "واژهٔ عامیانه و شوخی‌آمیز برای توانایی حدس زدن گرایش جنسی آدم‌ها از روی رفتارشان."
+    },
+    {
+     "en": "you gotta be kidding",
+     "ex": "You gotta be kidding.",
+     "fa": "شوخی می‌کنی! حتماً داری شوخی می‌کنی",
+     "note": "برای نشان دادن ناباوری و تعجب از حرفی که شنیده‌ای."
+    },
+    {
+     "en": "couldn't be more wrong",
+     "ex": "Listen, you couldn't be more wrong about this.",
+     "fa": "از این بیشتر نمی‌شود اشتباه کرد",
+     "note": "یعنی طرف کاملاً و صددرصد اشتباه می‌کند."
+    },
+    {
+     "en": "put out",
+     "ex": "Put out?",
+     "fa": "از نظر جنسی راحت در دسترس بودن (عامیانه)",
+     "note": "اصطلاح عامیانه؛ گلوریا حرفش را اشتباه می‌فهمد و ویتنی از او می‌پرسد آیا منظورش همین است."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "به‌عنوان همسر پسرش",
+      "به‌عنوان «دوستِ پسرم»",
+      "به‌عنوان دامادش"
+     ],
+     "q": "جی در رستوران، کامرون را چطور به دوستانش معرفی کرد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "خودش در ده دقیقه ریموت را به کلر یاد بدهد",
+      "یک ریموت ساده‌تر بخرد",
+      "در ۲۰ دقیقه یا کمتر، کار با ریموت را به هیلی یاد بدهد"
+     ],
+     "q": "فیل برای این‌که ثابت کند کلر اشتباه می‌کند، قول داد چه کاری بکند؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "چون گل‌ها رنگی نبودند که سفارش داده بود",
+      "چون گلفروش گل‌ها را یک روز دیر رسانده بود",
+      "چون فکر می‌کرد گل‌ها پژمرده‌اند و گلفروش او را احمق فرض کرده است"
+     ],
+     "q": "کامرون چرا از گلفروش شاکی بود و می‌خواست گل‌ها را عوض کند؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "به یک شرط‌بند ۲۰ هزار دلار بدهکار بود",
+      "همجنسگرا بود و پنهانش می‌کرد",
+      "می‌خواست بدون خداحافظی از شهر برود"
+     ],
+     "q": "راز واقعی شورتی، دوست جی، چه بود؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "لوک را",
+      "فیل را",
+      "هیلی را"
+     ],
+     "q": "آخر قسمت، کلر نیمه‌شب چه کسی را بیدار کرد تا کار با تلویزیون را یادش بدهد؟"
+    }
+   ]
   }
  ]
 }
