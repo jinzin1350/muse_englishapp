@@ -90,6 +90,362 @@
  },
  "episodes": [
   {
+   "slug": "s01e01-full",
+   "n": 1,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱ — پایلوت",
+   "titleEn": "S1E1 · Pilot (Full Episode)",
+   "situationFa": "قسمت کامل 1 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e01.mp3",
+    "transcript": "data/series/modern-family-s01e01.json",
+    "dur": 1389
+   },
+   "vocab": [
+    {
+     "en": "banister",
+     "fa": "نرده‌ی پله",
+     "ex": "Luke got his head stuck in the banister again."
+    },
+    {
+     "en": "surrogate",
+     "fa": "مادر جایگزین؛ کسی که به‌جای دیگری بچه رو به دنیا می‌آره",
+     "ex": "So we had initially asked one of our lesbian friends to be a surrogate."
+    },
+    {
+     "en": "orphanage",
+     "fa": "پرورشگاه",
+     "ex": "That orphanage, it was all women."
+    },
+    {
+     "en": "thrilled",
+     "fa": "خیلی خوشحال و هیجان‌زده",
+     "ex": "You and your wife must be thrilled."
+    },
+    {
+     "en": "adorable",
+     "fa": "خیلی ناز و دوست‌داشتنی",
+     "ex": "Oh, she's adorable."
+    },
+    {
+     "en": "senior",
+     "fa": "دانش‌آموز سال آخر دبیرستان",
+     "ex": "Yeah, I'm a senior."
+    },
+    {
+     "en": "judgmental",
+     "fa": "قضاوت‌گر؛ اهل قضاوت کردن بقیه",
+     "ex": "They'd say something judgmental."
+    },
+    {
+     "en": "bucks",
+     "fa": "دلار (عامیانه)",
+     "ex": "Hey, I give you 50 bucks not to do this."
+    }
+   ],
+   "idioms": [
+    {
+     "en": "take it down a notch",
+     "fa": "یه کم آروم‌ترش کن؛ شدت چیزی رو کم کن",
+     "note": "وقتی کسی زیادی هیجانی یا تند شده، یعنی شدت رو کم کن.",
+     "ex": "Let's take it down a notch."
+    },
+    {
+     "en": "come on",
+     "fa": "بجنب! بی‌خیال! واقعاً؟",
+     "note": "عبارتی برای تشویق، اعتراض یا تعجب؛ بسته به لحن معنی‌اش عوض می‌شه.",
+     "ex": "Come on, coach."
+    },
+    {
+     "en": "take someone out",
+     "fa": "کسی رو بیرون بردن؛ از زمین بازی بیرون کشیدن",
+     "note": "اینجا یعنی بازیکن رو از زمین بازی بیرون بردن؛ معمولاً هم یعنی کسی رو به گردش یا قرار بردن.",
+     "ex": "You want to take him out?"
+    },
+    {
+     "en": "get stuck",
+     "fa": "گیر کردن",
+     "note": "وقتی نمی‌تونی از جایی دربیای یا از یه وضعیت خلاص بشی.",
+     "ex": "Buddy, why do you keep getting stuck like this?"
+    },
+    {
+     "en": "hang on a second",
+     "fa": "یه لحظه صبر کن",
+     "note": "برای اینکه توجه کسی رو نگه داری یا کمی وقت بخوای.",
+     "ex": "Hang on a second."
+    },
+    {
+     "en": "shut up",
+     "fa": "دهنت رو ببند! ساکت شو!",
+     "note": "معمولاً بین دوست‌ها با لحن شوخی هم گفته می‌شه.",
+     "ex": "Shut up."
+    },
+    {
+     "en": "embarrass someone",
+     "fa": "کسی رو خجالت‌زده کردن",
+     "note": "کاری کردن که طرف پیش بقیه شرمنده بشه.",
+     "ex": "You know, I might as well just tell him not to come because you guys are just going to embarrass me again."
+    },
+    {
+     "en": "keep it real",
+     "fa": "واقعی بمون؛ خودت باش",
+     "note": "خودت باش و تظاهر نکن.",
+     "ex": "keep it real."
+    },
+    {
+     "en": "it's all good",
+     "fa": "همه‌چی خوبه؛ مشکلی نیست",
+     "note": "یعنی اشکالی نداره؛ همه‌چیز روبه‌راهه.",
+     "ex": "It's all good."
+    },
+    {
+     "en": "for God's sake",
+     "fa": "به‌خاطر خدا! تو رو خدا!",
+     "note": "وقتی از چیزی کلافه یا عصبانی شدی.",
+     "ex": "Oh, for God's sakes."
+    },
+    {
+     "en": "watch it",
+     "fa": "مواظب باش! مراقب حرفت باش!",
+     "note": "یه هشدار دوستانه یا جدی.",
+     "ex": "Hey, watch it."
+    },
+    {
+     "en": "toughen someone up",
+     "fa": "کسی رو سرسخت‌تر کردن",
+     "note": "از نازک‌نارنجی بودن درآوردن کسی؛ قوی‌ترش کردن.",
+     "ex": "Well, if it toughens them up a little bit, then..."
+    },
+    {
+     "en": "make love",
+     "fa": "عشق‌بازی کردن",
+     "note": "رابطه‌ی عاشقانه داشتن.",
+     "ex": "He seemed like all we did was fight and make love, fight and make love, fight and make love."
+    },
+    {
+     "en": "wide awake",
+     "fa": "کاملاً بیدار",
+     "note": "اصلاً خواب‌آلود نیست؛ کاملاً هوشیار.",
+     "ex": "She barely slept in the plane and she's still wide awake."
+    },
+    {
+     "en": "what the hell",
+     "fa": "چی؟! چه خبره؟!",
+     "note": "وقتی از چیزی خیلی تعجب یا عصبانیت داری.",
+     "ex": "So here, what the hell is that supposed to mean?"
+    },
+    {
+     "en": "gain a few extra pounds",
+     "fa": "چند کیلو اضافه کردن",
+     "note": "کمی چاق شدن.",
+     "ex": "Yes, I've gained a few extra pounds while we were expecting the baby, which has been very difficult, but apparently your body does a nesting, very maternal primal thing where it retains nutrients, some sort of"
+    },
+    {
+     "en": "expecting a baby",
+     "fa": "بچه در راه داشتن؛ باردار بودن",
+     "note": "یعنی باردار بودن، ولی با لحن مؤدبانه‌تر و غیرمستقیم.",
+     "ex": "Yes, I've gained a few extra pounds while we were expecting the baby, which has been very difficult, but apparently your body does a nesting, very maternal primal thing where it retains nutrients, some sort of"
+    },
+    {
+     "en": "tear someone away from something",
+     "fa": "کسی رو از چیزی جدا کردن",
+     "note": "با زور از چیزی که دوست داره دورش کردن.",
+     "ex": "We tore you away from everything you know, but don't worry, things are normal here."
+    },
+    {
+     "en": "I don't blame you",
+     "fa": "سرزنشت نمی‌کنم؛ حق داری",
+     "note": "اگه جای تو بودم همین کار رو می‌کردم.",
+     "ex": "And I don't blame you."
+    },
+    {
+     "en": "turn into",
+     "fa": "تبدیل شدن به",
+     "note": "یه چیزی کم‌کم تبدیل به چیز دیگه‌ای شدن.",
+     "ex": "I know, and something that's supposed to be nothing but joyful suddenly turns into this huge fight."
+    },
+    {
+     "en": "come straight out with it",
+     "fa": "رک و راست گفتن",
+     "note": "بدون تعارف و طفره رفتن، حقیقت رو گفتن.",
+     "ex": "And I want you to just come straight out with it."
+    },
+    {
+     "en": "chillax",
+     "fa": "آروم باش و خونسرد شو",
+     "note": "ترکیب عامیانه از «آروم باش» و «استراحت کن»؛ وقتی می‌خوای به کسی بگی خونسرد باش.",
+     "ex": "that's all chillax."
+    },
+    {
+     "en": "drama queen",
+     "fa": "کسی که از هر چیز کوچیکی جنجال می‌سازه",
+     "note": "از هر موضوع کوچیکی یه ماجرای بزرگ و پر سر و صدا درست می‌کنه.",
+     "ex": "You're a little better off because he was a bit of a drama queen."
+    },
+    {
+     "en": "the wind in his back, not the spit in his face",
+     "fa": "پشت کسی بودن و حمایتش کردن، نه تحقیرش",
+     "note": "مثل باد پشت سر که آدم رو جلو می‌بره، نه تف توی صورت که تحقیرکننده‌ست.",
+     "ex": "To be the wind in his back, not"
+    },
+    {
+     "en": "I gave her my heart",
+     "fa": "دلم رو بهش دادم؛ عاشقش شدم",
+     "note": "یعنی عاشقش شدم و بهش اعتماد کردم.",
+     "ex": "I gave her my heart."
+    },
+    {
+     "en": "respect someone's privacy",
+     "fa": "به حریم خصوصی کسی احترام گذاشتن",
+     "note": "سرک نکشیدن توی کارهای شخصی بقیه.",
+     "ex": "I know, sweetie, but you need to respect their privacy."
+    },
+    {
+     "en": "make trouble for someone",
+     "fa": "برای کسی دردسر درست کردن",
+     "note": "اذیت کردن و مشکل ساختن برای کسی.",
+     "ex": "I know, and I know you like to make trouble for your sister, but it's not going to work this time."
+    },
+    {
+     "en": "learn one's lesson",
+     "fa": "درست رو یاد گرفتن",
+     "note": "از اشتباه درس گرفتن و دیگه تکرارش نکردن.",
+     "ex": "I think you've learned your lesson."
+    },
+    {
+     "en": "forget it",
+     "fa": "بی‌خیالش! ولش کن!",
+     "note": "وقتی نمی‌خوای ادامه بدی یا موضوع رو تموم می‌کنی.",
+     "ex": "Oh, forget it."
+    },
+    {
+     "en": "freak out",
+     "fa": "وحشت کردن؛ از کوره در رفتن",
+     "note": "یه واکنش شدید احساسی؛ خیلی ترسیدن یا عصبانی شدن.",
+     "ex": "She's like completely freaking out and embarrassing me."
+    },
+    {
+     "en": "get it right",
+     "fa": "درست انجامش دادن",
+     "note": "بالاخره موفق شدن که یه کار رو درست انجام بدی.",
+     "ex": "Been trying all my life to get it right."
+    },
+    {
+     "en": "screw up",
+     "fa": "گند زدن؛ خراب کردن",
+     "note": "یه کار رو حسابی خراب کردن.",
+     "ex": "I'm still screwing up."
+    },
+    {
+     "en": "write the book on something",
+     "fa": "تو یه موضوعی استاد تمام‌عیار بودن",
+     "note": "انگار کتابش رو خودت نوشتی؛ یعنی کاملاً واردی.",
+     "ex": "I mean, it's not like I wrote the book on"
+    },
+    {
+     "en": "turn it off",
+     "fa": "خاموشش کن؛ قطعش کن",
+     "note": "اینجا یعنی آهنگ رو قطع کن.",
+     "ex": "Just turn it off."
+    },
+    {
+     "en": "from different worlds",
+     "fa": "از دو دنیای متفاوت",
+     "note": "یعنی دو آدم با زندگی و فرهنگ کاملاً متفاوت.",
+     "ex": "We're from different worlds."
+    },
+    {
+     "en": "through fair or stormy weather",
+     "fa": "در خوشی و سختی؛ همیشه",
+     "note": "چه هوا آفتابی باشه چه طوفانی؛ یعنی در هر شرایطی.",
+     "ex": "Love is what binds us through fair or stormy weather."
+    },
+    {
+     "en": "be in a bad mood",
+     "fa": "بدخلق بودن؛ حال و حوصله نداشتن",
+     "note": "وقتی کسی عصبی و بی‌حوصله‌ست.",
+     "ex": "You're in such a bad mood nd I know why."
+    },
+    {
+     "en": "break up",
+     "fa": "جدا شدن؛ تموم کردن رابطه",
+     "note": "تموم کردن رابطه‌ی عاشقانه.",
+     "ex": "You two broke up."
+    },
+    {
+     "en": "uptight",
+     "fa": "خشک و عصبی؛ زیادی سخت‌گیر",
+     "note": "کسی که راحت نیست و زیادی به همه‌چی سخت می‌گیره.",
+     "ex": "I think what Dad is trying to say is that, Mitchell, you're a little uptight."
+    },
+    {
+     "en": "what's up?",
+     "fa": "چه خبر؟",
+     "note": "سلام و احوال‌پرسی غیررسمی.",
+     "ex": "Okay, what's up?"
+    },
+    {
+     "en": "have someone over",
+     "fa": "کسی رو به خونه دعوت کردن",
+     "note": "میزبان کسی بودن؛ دعوت کردن کسی به خونه.",
+     "ex": "Haley had her first boy over today, and Phil shot him."
+    },
+    {
+     "en": "love knows no race, creed, or gender",
+     "fa": "عشق نه نژاد می‌شناسه، نه مذهب، نه جنسیت",
+     "note": "عشق مرز نمی‌شناسه؛ برای همه‌ست.",
+     "ex": "Love knows no race, creed, or gender."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "میچل و کامرون بچه‌شون رو از کدوم کشور به فرزندی گرفتن؟",
+     "options": [
+      "کلمبیا",
+      "ویتنام",
+      "کانادا"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "سر لوک کجا گیر کرده بود؟",
+     "options": [
+      "نرده‌ی پله",
+      "درِ ماشین",
+      "پنجره‌ی اتاق"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مانی شعرش رو برای کی نوشته بود؟",
+     "options": [
+      "هیلی",
+      "گلوریا",
+      "برندا فلدمن"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "جی توی شام به میچل و کامرون چه پیشنهادی داد؟",
+     "options": [
+      "یه خونه‌ی بزرگ‌تر بخرن",
+      "یه سگ بگیرن",
+      "به ویتنام برگردن"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "اسم بچه‌ی میچل و کامرون چیه؟",
+     "options": [
+      "لانا",
+      "لیلین",
+      "لی‌لی"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
