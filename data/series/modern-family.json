@@ -1966,6 +1966,428 @@
    ]
   },
   {
+   "slug": "s01e06-full",
+   "n": 6,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۶ — برای همسرت بدو",
+   "titleEn": "S1E6 · Run for Your Wife (Full Episode)",
+   "situationFa": "قسمت کامل ۶ سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e06.mp3",
+    "transcript": "data/series/modern-family-s01e06.json",
+    "dur": 1250
+   },
+   "vocab": [
+    {
+     "en": "heritage",
+     "ex": "I want my new classmates to know I'm proud of my heritage.",
+     "fa": "میراث فرهنگی، ریشه و پیشینه"
+    },
+    {
+     "en": "poncho",
+     "ex": "It's a traditional Colombian poncho.",
+     "fa": "پانچو، شنل سنتی"
+    },
+    {
+     "en": "spontaneous",
+     "ex": "Jay's very spontaneous.",
+     "fa": "خودجوش، بی‌برنامه و ناگهانی"
+    },
+    {
+     "en": "condescending",
+     "ex": "So she'll be all judgmental and condescending?",
+     "fa": "از بالا به پایین نگاه‌کننده، تحقیرآمیز"
+    },
+    {
+     "en": "judgmental",
+     "ex": "Of course she's going to be judgmental",
+     "fa": "قضاوت‌گر، عیب‌جو"
+    },
+    {
+     "en": "flamboyant",
+     "ex": "My dad has this perception that I was very flamboyant as a kid, which is just, it's nonsense because I kept the whole gay thing very into raps.",
+     "fa": "پرجلوه، نمایشی و پرزرق‌وبرق"
+    },
+    {
+     "en": "rudderless",
+     "ex": "They are rudderless.",
+     "fa": "بی‌هدف و سرگردان"
+    },
+    {
+     "en": "cocky",
+     "ex": "You feeling cocky?",
+     "fa": "از خود راضی، پرمدعا"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "be behind",
+     "ex": "Wow, first day of school and you're already behind?",
+     "fa": "عقب بودن",
+     "note": "یعنی از برنامه یا بقیه عقب افتاده‌ای و کارت را به‌موقع انجام نداده‌ای."
+    },
+    {
+     "en": "go, go, go",
+     "ex": "From the minute we get up at seven till we drop them off at school, it is go, go, go.",
+     "fa": "بی‌وقفه در جنب‌وجوش بودن",
+     "note": "یعنی از صبح تا شب یک لحظه هم آرامش نیست و همه‌چیز با عجله پیش می‌رود."
+    },
+    {
+     "en": "drop off",
+     "ex": "From the minute we get up at seven till we drop them off at school, it is go, go, go.",
+     "fa": "کسی را جایی رساندن و پیاده کردن",
+     "note": "یعنی کسی را با ماشین به جایی ببری و همان‌جا پیاده‌اش کنی و خودت بروی."
+    },
+    {
+     "en": "grow up",
+     "ex": "Yep, they grow up.",
+     "fa": "بزرگ شدن",
+     "note": "یعنی کودک کم‌کم بزرگ و بالغ می‌شود؛ برای گذر زمان و بزرگ شدن بچه‌ها به کار می‌رود."
+    },
+    {
+     "en": "get going",
+     "ex": "Come on, Annie, let's get going.",
+     "fa": "راه افتادن، حرکت کردن",
+     "note": "یعنی دیگر معطل نکنیم و حرکت کنیم یا کاری را شروع کنیم."
+    },
+    {
+     "en": "cutie pie",
+     "ex": "You are a cutie pie.",
+     "fa": "عزیز دلم، نازنین",
+     "note": "خطاب محبت‌آمیز برای بچه یا کسی که خیلی دوست‌داشتنی و بانمک است."
+    },
+    {
+     "en": "baby-proof",
+     "ex": "Are you still baby-proofing?",
+     "fa": "خانه را برای نوزاد امن کردن",
+     "note": "یعنی خطرهای خانه مثل گوشه‌های تیز و پریزها را طوری امن کنی که بچه آسیب نبیند."
+    },
+    {
+     "en": "be done with something",
+     "ex": "I really thought you were done with this.",
+     "fa": "دیگر کاری را کنار گذاشتن",
+     "note": "یعنی کاری یا عادتی را کاملا تمام کرده و دیگر سراغش نروی."
+    },
+    {
+     "en": "shutterbug",
+     "ex": "I guess I'm somewhat of a shutter bug.",
+     "fa": "عاشق عکاسی",
+     "note": "به کسی می‌گویند که همیشه دوربین دستش است و از همه‌چیز عکس می‌گیرد."
+    },
+    {
+     "en": "take turns",
+     "ex": "We've been taking turns driving with her.",
+     "fa": "نوبتی انجام دادن",
+     "note": "یعنی چند نفر کاری را به نوبت انجام بدهند تا نوبت به همه برسد."
+    },
+    {
+     "en": "rules of the road",
+     "ex": "One of the really standard rules of the road is we want to keep a safe distance between us and the car in front of it.",
+     "fa": "قوانین رانندگی",
+     "note": "مجموعه قانون‌ها و اصول درست رانندگی در خیابان و جاده است."
+    },
+    {
+     "en": "all messed up",
+     "ex": "This navigation system is all messed up.",
+     "fa": "قاطی‌پاتی، خراب و به‌هم‌ریخته",
+     "note": "یعنی چیزی درست کار نمی‌کند یا کاملا به‌هم ریخته و اشتباه است."
+    },
+    {
+     "en": "hanging by a thread",
+     "ex": "Make sure you realize we're all just hanging by a thread.",
+     "fa": "به مویی بند بودن",
+     "note": "یعنی وضعیت خیلی شکننده است و هر لحظه ممکن است همه‌چیز از هم بپاشد."
+    },
+    {
+     "en": "over the top",
+     "ex": "I just think it's a little over the top.",
+     "fa": "اغراق‌آمیز، زیاده‌روی",
+     "note": "یعنی چیزی بیش از حد لازم افراطی، نمایشی یا اغراق‌شده است."
+    },
+    {
+     "en": "loosen up",
+     "ex": "You need to loosen up and have fun.",
+     "fa": "راحت گرفتن، از خشکی در آمدن",
+     "note": "یعنی کمتر سخت بگیری، آرام‌تر و راحت‌تر باشی و کمی خوش بگذرانی."
+    },
+    {
+     "en": "put a little boogie in it",
+     "ex": "Put a little boogie in it.",
+     "fa": "کمی شور و حال به رقص دادن",
+     "note": "عبارتی خودمانی یعنی با انرژی و شور بیشتری برقص و بدنت را تکان بده."
+    },
+    {
+     "en": "dancing queen",
+     "ex": "Who's a dancing queen, huh?",
+     "fa": "ملکه‌ی رقص",
+     "note": "به کسی می‌گویند که حسابی می‌رقصد و در رقص می‌درخشد؛ اینجا با لحن بازی و شوخی گفته می‌شود."
+    },
+    {
+     "en": "make a judgment call",
+     "ex": "I made a judgment call.",
+     "fa": "در لحظه خودت تصمیم گرفتن",
+     "note": "یعنی وقتی قانون یا دستور روشنی نیست، با قضاوت خودت در همان لحظه تصمیم بگیری."
+    },
+    {
+     "en": "a bad sign",
+     "ex": "Maybe that's a bad sign.",
+     "fa": "نشانه‌ی بد",
+     "note": "یعنی چیزی که خبر از یک مشکل یا اتفاق ناخوشایند در آینده می‌دهد."
+    },
+    {
+     "en": "not a big deal",
+     "ex": "Not a big deal.",
+     "fa": "چیز مهمی نیست",
+     "note": "یعنی موضوع کوچک است و لازم نیست نگرانش باشی یا بزرگش کنی."
+    },
+    {
+     "en": "it happens",
+     "ex": "It happens.",
+     "fa": "پیش می‌آید",
+     "note": "برای دلداری دادن می‌گویند؛ یعنی این اتفاق‌ها طبیعی است و برای همه پیش می‌آید."
+    },
+    {
+     "en": "take advantage of something",
+     "ex": "We should take advantage of it.",
+     "fa": "از فرصتی استفاده کردن",
+     "note": "یعنی از یک موقعیت خوب نهایت استفاده را ببری."
+    },
+    {
+     "en": "the first time around",
+     "ex": "I wasn't the greatest husband the first time around, but I'm trying to do better this time.",
+     "fa": "دفعه‌ی اول، بار اول",
+     "note": "یعنی در تجربه یا تلاش اول؛ اینجا درباره‌ی ازدواج اول صحبت می‌شود."
+    },
+    {
+     "en": "have it down pat",
+     "ex": "And maybe by my third marriage, I'll have it down pat.",
+     "fa": "کاملا یاد گرفتن و مسلط شدن",
+     "note": "یعنی کاری را آن‌قدر تمرین کرده‌ای که بی‌نقص و از حفظ انجامش می‌دهی."
+    },
+    {
+     "en": "mean to do something",
+     "ex": "We've been meaning to get to it for a while.",
+     "fa": "قصد داشتن کاری را انجام دادن",
+     "note": "یعنی مدت‌هاست قصد انجام کاری را داری ولی هنوز فرصت نشده است."
+    },
+    {
+     "en": "stay-at-home mom",
+     "ex": "the first day of school can be tough for a stay at home mom.",
+     "fa": "مادر خانه‌دار",
+     "note": "به مادری می‌گویند که بیرون کار نمی‌کند و تمام‌وقت در خانه از بچه‌ها مراقبت می‌کند."
+    },
+    {
+     "en": "the nest is empty",
+     "ex": "The nest is empty.",
+     "fa": "خانه خالی شده است",
+     "note": "کنایه از وقتی است که بچه‌ها از خانه رفته‌اند و پدر و مادر تنها مانده‌اند."
+    },
+    {
+     "en": "pay attention",
+     "ex": "And if you pay attention, women will tell you what they want by telling you the opposite of what they want.",
+     "fa": "دقت کردن، توجه کردن",
+     "note": "یعنی با حواس جمع به حرف یا کاری دقت کنی تا نکته‌اش را بفهمی."
+    },
+    {
+     "en": "look forward to",
+     "ex": "was sort of looking forward to a quiet day.",
+     "fa": "مشتاقانه منتظر بودن",
+     "note": "یعنی برای اتفاقی که در راه است خوشحال و مشتاق باشی."
+    },
+    {
+     "en": "keep up with someone",
+     "ex": "So, so I'm not sure you're going to be able to keep up with me.",
+     "fa": "هم‌پای کسی پیش رفتن",
+     "note": "یعنی بتوانی با سرعت یا سطح کسی همراه شوی و از او عقب نمانی."
+    },
+    {
+     "en": "game on",
+     "ex": "It was game on.",
+     "fa": "بازی شروع شد، رقابت جدی شد",
+     "note": "یعنی از این لحظه رقابت یا چالش رسما و جدی شروع شده است."
+    },
+    {
+     "en": "roll your eyes",
+     "ex": "You just want me to say it because you want me to roll my eyes.",
+     "fa": "چشم‌ها را از کلافگی چرخاندن",
+     "note": "حرکتی با چشم که نشان می‌دهد از حرف یا کاری کلافه یا بی‌حوصله شده‌ای."
+    },
+    {
+     "en": "don't give me that",
+     "ex": "Don't give me that.",
+     "fa": "این حرف‌ها را به من نزن",
+     "note": "یعنی بهانه یا حرفی را که می‌زنی باور نمی‌کنم و قبولش ندارم."
+    },
+    {
+     "en": "look up to someone",
+     "ex": "Jay, he looks up to you.",
+     "fa": "کسی را الگو و محترم دانستن",
+     "note": "یعنی برای کسی احترام زیادی قائلی و او را سرمشق خودت می‌دانی."
+    },
+    {
+     "en": "dodge a bullet",
+     "ex": "We dodged a bullet on this.",
+     "fa": "از یک دردسر به خیر گذشتن",
+     "note": "یعنی به شانس از یک اتفاق بد یا دردسر بزرگ جان سالم به در ببری."
+    },
+    {
+     "en": "be down this road before",
+     "ex": "I've been down this road before.",
+     "fa": "قبلا همین راه را رفته بودن",
+     "note": "یعنی قبلا دقیقا همین موقعیت را تجربه کرده‌ای و می‌دانی آخرش چه می‌شود."
+    },
+    {
+     "en": "keep your mouth shut",
+     "ex": "I kept my mouth shut.",
+     "fa": "دهانت را بستن، چیزی نگفتن",
+     "note": "یعنی عمدا سکوت کنی و نظرت را نگویی تا دردسر درست نشود."
+    },
+    {
+     "en": "get your butt kicked",
+     "ex": "He got his jaunty butt kicked.",
+     "fa": "حسابی کتک خوردن",
+     "note": "عبارتی خودمانی یعنی در دعوا یا رقابت بدجور شکست بخوری و کتک بخوری."
+    },
+    {
+     "en": "get picked on",
+     "ex": "I'm just saying it's no fun to see your kid get picked on every day, getting tormented just because he's different.",
+     "fa": "مورد آزار و دست‌انداختن قرار گرفتن",
+     "note": "یعنی دیگران مرتب سر به سرت بگذارند، مسخره‌ات کنند یا اذیتت کنند."
+    },
+    {
+     "en": "rip your heart out",
+     "ex": "Now I'm telling you, it rips your heart out.",
+     "fa": "دل آدم را به درد آوردن",
+     "note": "یعنی دیدن یا شنیدن چیزی آن‌قدر دردناک باشد که قلبت را فشرده کند."
+    },
+    {
+     "en": "once and for all",
+     "ex": "If only there was some way we could settle this once and for all, but how?",
+     "fa": "یک بار برای همیشه",
+     "note": "یعنی کاری را طوری تمام کنی که دیگر هیچ بحث و برگشتی در کار نباشد."
+    },
+    {
+     "en": "on call",
+     "ex": "I'm on call today.",
+     "fa": "گوش‌به‌زنگ و آماده‌ی خدمت بودن",
+     "note": "یعنی در ساعت مشخصی آماده‌ای که هر وقت لازم شد فوری سر کار حاضر شوی."
+    },
+    {
+     "en": "turn out",
+     "ex": "It didn't turn out so well.",
+     "fa": "از آب در آمدن، نتیجه دادن",
+     "note": "یعنی در پایان معلوم شود نتیجه‌ی یک کار خوب یا بد بوده است."
+    },
+    {
+     "en": "right around the corner",
+     "ex": "And then, when she's ready for solid food, there is a fantastic pha place right around the corner from her house.",
+     "fa": "همین نزدیکی‌ها",
+     "note": "یعنی جایی خیلی نزدیک است؛ یا اتفاقی خیلی زود قرار است بیفتد."
+    },
+    {
+     "en": "just to be sure",
+     "ex": "Uh, just to be sure, could you show me how hard Lily got hit?",
+     "fa": "محض اطمینان",
+     "note": "یعنی برای این‌که کاملا مطمئن شوی، یک بار دیگر بررسی می‌کنی."
+    },
+    {
+     "en": "be pulled out of class",
+     "ex": "If you were pulled out of class, it was definitely to identify a body.",
+     "fa": "از کلاس بیرون کشیده شدن",
+     "note": "یعنی وسط کلاس صدایت کنند و برای خبر یا کاری از کلاس بیرون ببرندت."
+    },
+    {
+     "en": "beat yourself up over something",
+     "ex": "Mitchell, how long are you going to beat yourself up over one mistake?",
+     "fa": "خودت را سر اشتباهی سرزنش کردن",
+     "note": "یعنی برای یک اشتباه مدام خودت را ملامت کنی و عذاب وجدان داشته باشی."
+    },
+    {
+     "en": "suck at something",
+     "ex": "I just think I suck at being a father.",
+     "fa": "در کاری افتضاح بودن",
+     "note": "عبارتی خودمانی و کمی تند یعنی در کاری خیلی بد و بی‌استعداد بودن."
+    },
+    {
+     "en": "light up",
+     "ex": "You walk into the room and she lights up.",
+     "fa": "صورتش از شادی برق زدن",
+     "note": "یعنی با دیدن کسی یا چیزی ناگهان خوشحال شوی و شادی در چهره‌ات دیده شود."
+    },
+    {
+     "en": "freak out",
+     "ex": "Come on, don't freak out.",
+     "fa": "هول کردن، وحشت کردن",
+     "note": "یعنی ناگهان خیلی مضطرب یا وحشت‌زده شوی و واکنش تندی نشان بدهی."
+    },
+    {
+     "en": "be born ready",
+     "ex": "I was born ready.",
+     "fa": "از اولش آماده بودن",
+     "note": "با اعتمادبه‌نفس و شوخی می‌گویند یعنی من ذاتا برای این چالش آماده‌ام."
+    },
+    {
+     "en": "could use something",
+     "ex": "But it just seemed like he could use a win today.",
+     "fa": "چیزی به آدم می‌چسبد، به آن نیاز داشتن",
+     "note": "یعنی چیزی واقعا به دردت می‌خورد و حالت را بهتر می‌کند."
+    },
+    {
+     "en": "bumps along the way",
+     "ex": "There may be some bumps along the way.",
+     "fa": "پستی‌وبلندی‌های مسیر",
+     "note": "کنایه از مشکل‌ها و سختی‌های کوچکی است که در مسیر هر کاری پیش می‌آید."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "چون دفترش را گم کرده بود",
+      "چون در تمام تابستان فقط درباره‌ی یک چوب جالب در دو روز نوشته بود",
+      "چون کامپیوترش خراب شده بود"
+     ],
+     "q": "دفتر خاطرات تابستانی لوک چرا ناتمام مانده بود؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "از پله افتاد و او را به خانه‌ی همسایه بردند",
+      "در ماشین به در خورد و او را پیش پزشک بردند",
+      "هنگام رقص سرش به چارچوب در خورد و او را پیش پزشک بردند"
+     ],
+     "q": "سر لی‌لی چطور آسیب دید و میچل و کامرون چه کار کردند؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "چون می‌خواستند از او حمایت کنند و نشان بدهند به او ایمان دارند",
+      "چون هوا سرد شده بود",
+      "چون مدیر مدرسه آن را خواسته بود"
+     ],
+     "q": "چرا جی و گلوریا پانچوی مانی را به مدرسه بردند؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "پانچو را از او گرفت",
+      "به مدیر مدرسه شکایت کرد",
+      "عمدا روی فلوت او پا گذاشت و آن را شکست"
+     ],
+     "q": "جی در مدرسه چه کار کرد تا مانی برای همکلاسی‌هایش موسیقی اجرا نکند؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "فیل واقعا از او سریع‌تر شده بود",
+      "شاید عمدا باخته بود تا فیل آن روز یک برد به دست بیاورد",
+      "مسابقه اصلا برگزار نشده بود"
+     ],
+     "q": "در پایان، کلر درباره‌ی مسابقه‌ی دو با فیل چه گفت؟"
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
