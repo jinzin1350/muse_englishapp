@@ -3690,6 +3690,680 @@
    ]
   },
   {
+   "slug": "s01e18-full",
+   "n": 18,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۸ — شب پرستاره",
+   "titleEn": "S1E18 · Starry Night (Full Episode)",
+   "situationFa": "قسمت کامل 18 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e18.mp3",
+    "transcript": "data/series/modern-family-s01e18.json",
+    "dur": 1280
+   },
+   "vocab": [
+    {
+     "en": "fundraiser",
+     "fa": "مراسم یا فعالیت جمع‌آوری پول برای مدرسه یا خیریه",
+     "ex": "She needs 40 cupcakes for her school fundraiser also due tomorrow."
+    },
+    {
+     "en": "micromanager",
+     "fa": "فرد ذره‌بین و کنترل‌گر؛ کسی که همه‌ی جزئیات کار دیگران را خودش کنترل می‌کند",
+     "ex": "I'm sorry, but I'm not a micromanager."
+    },
+    {
+     "en": "telescope",
+     "fa": "تلسکوپ، دوربین نجومی",
+     "ex": "You out here on the curb with your little telescope waiting for your dad?"
+    },
+    {
+     "en": "meteor shower",
+     "fa": "بارش شهابی؛ بارانی از شهاب‌های نورانی در آسمان شب",
+     "ex": "Tonight is the magnificent Lyrid meteor shower."
+    },
+    {
+     "en": "setback",
+     "fa": "عقب‌گرد، مانع و مشکل موقت در مسیر پیشرفت",
+     "ex": "The problem is I had a little minor setback that we had to overcome from a couple weeks ago."
+    },
+    {
+     "en": "spicy",
+     "fa": "تند، پر از فلفل و ادویه",
+     "ex": "They're too spicy."
+    },
+    {
+     "en": "screwdriver",
+     "fa": "پیچ‌گوشتی",
+     "ex": "I'm gonna go grab a screwdriver, but you run with this."
+    },
+    {
+     "en": "trunk",
+     "fa": "صندوق عقب ماشین",
+     "ex": "I think there's a blanket in the trunk."
+    }
+   ],
+   "idioms": [
+    {
+     "en": "throw on",
+     "fa": "سریع پوشیدن یا روی سر گذاشتن",
+     "note": "برای وقتی لباس یا هدست را سریع و بدون معطلی می‌پوشی یا روی سر می‌گذاری.",
+     "ex": "Throw on my wireless headphones and disappear into the nature channel."
+    },
+    {
+     "en": "in the blink of an eye",
+     "fa": "در یک چشم به هم زدن",
+     "note": "یعنی خیلی سریع، در کسری از ثانیه اتفاق می‌افتد.",
+     "ex": "The fascinating thing about nature is how in the blink of an eye it can go from a scene of total tranquil beauty to raw primal violence."
+    },
+    {
+     "en": "give it a spin",
+     "fa": "امتحانش کن",
+     "note": "یعنی یک بار چیزی را امتحان کن و ببین چطور است.",
+     "ex": "Give it a spin."
+    },
+    {
+     "en": "freak out",
+     "fa": "از کوره در رفتن، هول شدن",
+     "note": "وقتی کسی ناگهان خیلی نگران یا عصبانی می‌شود و واکنش تندی نشان می‌دهد.",
+     "ex": "Mom, why are you freaking out on every gun?"
+    },
+    {
+     "en": "point out",
+     "fa": "اشاره کردن، یادآوری کردن",
+     "note": "وقتی می‌خواهی توجه بقیه را به یک نکته جلب کنی.",
+     "ex": "I'd like to point out I completed all my assignments on my own and on time."
+    },
+    {
+     "en": "on one's own",
+     "fa": "به تنهایی، بدون کمک کسی",
+     "note": "یعنی کاری را خودت و بدون کمک دیگران انجام داده‌ای.",
+     "ex": "I'd like to point out I completed all my assignments on my own and on time."
+    },
+    {
+     "en": "on time",
+     "fa": "سر وقت، به‌موقع",
+     "note": "یعنی دقیقاً در زمان مقرر، نه دیرتر.",
+     "ex": "I'd like to point out I completed all my assignments on my own and on time."
+    },
+    {
+     "en": "stay on someone",
+     "fa": "بالای سر کسی ماندن و پیگیری کردن",
+     "note": "یعنی مدام کسی را زیر نظر بگیری و ولش نکنی تا کارش را تمام کند.",
+     "ex": "Okay, I need you to really stay on him."
+    },
+    {
+     "en": "smother someone",
+     "fa": "کسی را با توجه و کنترل زیاد خفه کردن",
+     "note": "وقتی آن‌قدر بالای سر بچه یا کسی هستی و کنترلش می‌کنی که احساس خفگی می‌کند.",
+     "ex": "Trust me, I can provide Luke with the tools and guidance he needs without smothering him."
+    },
+    {
+     "en": "wander off",
+     "fa": "حواس پرت شدن و دور شدن",
+     "note": "یعنی بدون توجه از موضوع یا از جایی دور شوی؛ اینجا یعنی حواست پرت شود و وسط حرف بروی.",
+     "ex": "I tell you, but you'd wander off before I got to the H."
+    },
+    {
+     "en": "have confidence in someone",
+     "fa": "به کسی اعتماد و اطمینان داشتن",
+     "note": "یعنی باور داشته باشی که کسی از پس کاری برمی‌آید.",
+     "ex": "I will, but you might have a little more confidence in him."
+    },
+    {
+     "en": "put it that way",
+     "fa": "این‌طوری بیان کردن",
+     "note": "وقتی می‌گویی قبول نداری موضوع آن‌طور که طرف گفته بیان شود.",
+     "ex": "Well, I wouldn't necessarily put it that way."
+    },
+    {
+     "en": "sucker",
+     "fa": "احمق، ساده‌لوح (توهین عامیانه)",
+     "note": "لفظ توهین‌آمیز و شوخی‌آمیز برای کسی که گول خورده یا بازنده شده؛ مانی برای دست انداختن میچل از آن استفاده می‌کند.",
+     "ex": "Suck on, sucker."
+    },
+    {
+     "en": "feel free to",
+     "fa": "راحت باش و ...",
+     "note": "اجازه و دعوت مؤدبانه برای انجام کاری؛ یعنی معذب نباش و انجامش بده.",
+     "ex": "Make sure your seat is exactly the way you want it and feel free to play with any of these controls up here."
+    },
+    {
+     "en": "make plans",
+     "fa": "برنامه ریختن، قرار گذاشتن",
+     "note": "یعنی برای انجام کاری با کسی از قبل برنامه و قرار بگذاری.",
+     "ex": "I mean, when Mitchell made plans with his father, I figured why not spend the evening with Gloria?"
+    },
+    {
+     "en": "on paper",
+     "fa": "روی کاغذ، در تئوری",
+     "note": "یعنی چیزی در ظاهر و تئوری درست به نظر می‌رسد، هرچند در عمل شاید فرق کند.",
+     "ex": "On paper, we should be good friends."
+    },
+    {
+     "en": "can't stand",
+     "fa": "طاقت نداشتن، نتوانستن تحمل کرد",
+     "note": "وقتی اصلاً نمی‌توانی چیزی یا کسی را تحمل کنی.",
+     "ex": "I cannot stand hanging out with his Ivy League friends."
+    },
+    {
+     "en": "hang out with",
+     "fa": "با کسی وقت گذراندن و گشتن",
+     "note": "یعنی بدون برنامه‌ی خاصی با دوستان وقت بگذرانی.",
+     "ex": "I cannot stand hanging out with his Ivy League friends."
+    },
+    {
+     "en": "be the worst",
+     "fa": "افتضاح بودن، بدترین بودن",
+     "note": "برای گفتن این‌که کسی یا چیزی واقعاً غیرقابل تحمل است.",
+     "ex": "They are the worst."
+    },
+    {
+     "en": "are you kidding me?",
+     "fa": "شوخی می‌کنی؟!",
+     "note": "برای نشان دادن تعجب یا ناباوری نسبت به چیزی که شنیده‌ای.",
+     "ex": "Are you kidding me?"
+    },
+    {
+     "en": "can't go two minutes without",
+     "fa": "نمی‌تواند دو دقیقه بدون ... بگذراند",
+     "note": "الگوی طعنه‌آمیزی برای کسی که مدام یک کار را تکرار می‌کند و نمی‌تواند ترکش کند.",
+     "ex": "Debbie can't go two minutes without talking about Columbia University and the little guy with the lazy eye from Harvard?"
+    },
+    {
+     "en": "go back to",
+     "fa": "برگشتن به",
+     "note": "یعنی به مکان یا وضعیت قبلی برگردی.",
+     "ex": "Honestly, I wish that tart would go back to Columbia and take her weird little brown friend with her."
+    },
+    {
+     "en": "get awkward",
+     "fa": "معذب و ناراحت‌کننده شدن فضا",
+     "note": "وقتی موقعیت اجتماعی ناراحت‌کننده و معذب‌کننده می‌شود.",
+     "ex": "You know how awkward I get when things get awkward."
+    },
+    {
+     "en": "get into (a place)",
+     "fa": "موفق شدن به گرفتن جا در جایی",
+     "note": "برای رستوران‌های شلوغ یعنی موفق شوی رزرو و جا بگیری و وارد شوی.",
+     "ex": "Make sure your seatbelt is securely fastened and your tray tables are in the upright position because I got us into Palazzo."
+    },
+    {
+     "en": "be in the mood for",
+     "fa": "حال و حوصله‌ی چیزی را داشتن",
+     "note": "وقتی دلت می‌خواهد یا حسش را داری که کاری را بکنی یا چیزی بخوری.",
+     "ex": "I don't know if I'm in the mood for something so fancy."
+    },
+    {
+     "en": "have in mind",
+     "fa": "در ذهن داشتن، مد نظر داشتن",
+     "note": "وقتی می‌پرسی طرف چه برنامه یا ایده‌ای در ذهنش دارد.",
+     "ex": "What did you have in mind?"
+    },
+    {
+     "en": "used to",
+     "fa": "قبلاً عادت داشتن",
+     "note": "برای کاری که در گذشته عادتت بود ولی حالا دیگر نیست.",
+     "ex": "How about a little Latin place that I always used to go?"
+    },
+    {
+     "en": "your people",
+     "fa": "«آدم‌های تو»، هم‌قوم و هم‌گروهت",
+     "note": "کامرون مدام این را به گلوریا می‌گوید و منظورش لاتین‌تبارها هستند؛ همین باعث سوءتفاهم و معذب شدن می‌شود.",
+     "ex": "I would love to see how your people eat."
+    },
+    {
+     "en": "put the cheese in the trap",
+     "fa": "پنیر گذاشتن در تله؛ با سیاست کسی را وادار به کاری کردن",
+     "note": "یعنی به‌جای دستور مستقیم، طوری شرایط را بچینی که طرف خودش کاری را که می‌خواهی انجام دهد؛ هیلی این را درباره‌ی مادرش می‌گوید.",
+     "ex": "You have to very carefully put the cheese in the trap."
+    },
+    {
+     "en": "feel sorry for",
+     "fa": "دل سوختن برای کسی",
+     "note": "یعنی برای کسی متأسف و دلسوز باشی.",
+     "ex": "Is it bad that I feel sorry for her?"
+    },
+    {
+     "en": "hear of someone",
+     "fa": "اسم کسی به گوش خوردن",
+     "note": "یعنی فقط اسم و آوازه‌ی کسی را شنیده باشی، نه این‌که او را از نزدیک بشناسی.",
+     "ex": "So pretend you're telling the story of his life to someone who has never heard of him."
+    },
+    {
+     "en": "stay on topic",
+     "fa": "از موضوع پرت نشدن",
+     "note": "یعنی بحث را روی همان موضوع اصلی نگه داری.",
+     "ex": "Okay, let's try to stay on topic."
+    },
+    {
+     "en": "I take it",
+     "fa": "این‌طور که پیداست، حدس می‌زنم",
+     "note": "وقتی از روی قرائن نتیجه می‌گیری و می‌گویی پس این‌طور است که فلان اتفاق افتاده.",
+     "ex": "I take it from your mocking tone that I am incorrect."
+    },
+    {
+     "en": "tag along",
+     "fa": "دنبال کسی راه افتادن و همراه شدن",
+     "note": "یعنی بدون دعوت رسمی، همراه گروه یا کسی بروی.",
+     "ex": "You sure mention one Miami tagging along?"
+    },
+    {
+     "en": "overthink",
+     "fa": "بیش از حد فکر کردن و سخت گرفتن",
+     "note": "وقتی به یک موضوع ساده آن‌قدر فکر می‌کنی که خودت را بی‌خود نگران می‌کنی.",
+     "ex": "Kiddo, you are overthinking this."
+    },
+    {
+     "en": "say the wrong thing",
+     "fa": "حرف اشتباه و نابجا زدن",
+     "note": "یعنی چیزی بگویی که طرف را ناراحت یا عصبانی کند.",
+     "ex": "I just don't want to say the wrong thing."
+    },
+    {
+     "en": "zing",
+     "fa": "تیکه انداختن، سر به سر گذاشتن",
+     "note": "شوخی‌های تیز و تیکه‌هایی که برادرها برای دست انداختن هم به کار می‌برند.",
+     "ex": "Man, my brother was zinging each other all the time."
+    },
+    {
+     "en": "of that nature",
+     "fa": "از این قبیل، از این دست",
+     "note": "یعنی چیزهایی شبیه همان که گفتی.",
+     "ex": "You know, things of that nature."
+    },
+    {
+     "en": "see the sights",
+     "fa": "جاهای دیدنی را گشتن",
+     "note": "یعنی برای تماشای مناظر و جاهای دیدنی بیرون بروی.",
+     "ex": "I'm gonna see the sights."
+    },
+    {
+     "en": "all it takes",
+     "fa": "تنها چیزی که لازم است",
+     "note": "یعنی فقط همین یک چیز کافی است تا نتیجه بگیری.",
+     "ex": "Luke, buddy, that's fantastic."
+    },
+    {
+     "en": "come up with",
+     "fa": "به ذهن رسیدن، ایده پیدا کردن",
+     "note": "وقتی خودت یک ایده یا راه‌حل تازه پیدا می‌کنی.",
+     "ex": "And the best part is you came up with that by yourself."
+    },
+    {
+     "en": "run with an idea",
+     "fa": "ایده را گرفتن و ادامه دادن",
+     "note": "یعنی یک ایده را قبول کنی و خودت جلو ببری و کاملش کنی.",
+     "ex": "I'm gonna go grab a screwdriver, but you run with this."
+    },
+    {
+     "en": "be used to",
+     "fa": "عادت داشتن به",
+     "note": "یعنی چیزی برایت عادی شده و دیگر اذیتت نمی‌کند؛ اینجا درباره‌ی تندی غذا.",
+     "ex": "Gloria's used to it."
+    },
+    {
+     "en": "spice someone under the table",
+     "fa": "در تند خوردن هر کسی را شکست دادن",
+     "note": "گلوریا با عبارت معروف «در نوشیدن کسی را شکست دادن» بازی می‌کند و می‌گوید در خوردن غذای تند هر کسی را شکست می‌دهد.",
+     "ex": "I can spice you under the table any day, their sweet thing."
+    },
+    {
+     "en": "air out",
+     "fa": "هوا دادن برای رفتن بو",
+     "note": "یعنی چیزی یا کسی را در هوای آزاد بگذاری تا بوی بدش برود.",
+     "ex": "You've got the air out first before I let you in that car."
+    },
+    {
+     "en": "get the stink out",
+     "fa": "بو را از بین بردن",
+     "note": "یعنی کاری کنی که بوی بد کاملاً از لباس یا ماشین برود.",
+     "ex": "I'll never get the stink out."
+    },
+    {
+     "en": "take off (clothes)",
+     "fa": "لباس را درآوردن",
+     "note": "برای درآوردن لباس؛ جی به میچل می‌گوید لباس‌های بودارش را دربیاورد.",
+     "ex": "Just take them off."
+    },
+    {
+     "en": "stink up",
+     "fa": "جایی را پر از بوی بد کردن",
+     "note": "یعنی با بوی بدت جایی مثل ماشین یا پتو را بوگندو کنی.",
+     "ex": "You're not worried I might stink up the blanket?"
+    },
+    {
+     "en": "cover up",
+     "fa": "پوشاندن",
+     "note": "یعنی روی چیزی را بپوشانی تا دیده یا کثیف نشود.",
+     "ex": "We just use it to cover up the seat for when Manny's all sweaty after his tango class."
+    },
+    {
+     "en": "figure out",
+     "fa": "فهمیدن، سر درآوردن",
+     "note": "یعنی بعد از مدتی متوجه یک موضوع شوی.",
+     "ex": "I figured out after the first month and I stayed for a whole year because the haircuts were fantastic."
+    },
+    {
+     "en": "make it worse",
+     "fa": "بدترش کردن",
+     "note": "یعنی با یک کار اوضاع را از قبل هم بدتر کنی؛ آب خوردن بعد از غذای تند سوزش دهان را بدتر می‌کند.",
+     "ex": "That does make it worse."
+    },
+    {
+     "en": "feel like I ate the sun",
+     "fa": "حس می‌کنم خورشید خورده‌ام",
+     "note": "اغراق خنده‌دار کامرون برای این‌که دهانش از تندی غذا دارد می‌سوزد.",
+     "ex": "Oh, I feel like I ate the sun."
+    },
+    {
+     "en": "the secret to",
+     "fa": "راز و فوت‌وفنِ ...",
+     "note": "یعنی نکته‌ی اصلی و فوت‌وفن برای خوب شدن یک کار.",
+     "ex": "And that is the secret to no lumps."
+    },
+    {
+     "en": "at the expense of",
+     "fa": "به قیمتِ، به هزینه‌ی",
+     "note": "یعنی یک چیز به بهای از دست رفتن چیز دیگری به دست می‌آید.",
+     "ex": "A tendency to act without regard to consequences often at the expense of personal safety."
+    },
+    {
+     "en": "stay on top of someone",
+     "fa": "بالای سر کسی بودن و مدام پیگیری کردن",
+     "note": "یعنی لحظه‌ای کسی را رها نکنی تا مطمئن شوی کارش را انجام می‌دهد.",
+     "ex": "For your information, your son is hard at work on an awesome thing."
+    },
+    {
+     "en": "for your information",
+     "fa": "جهت اطلاعت",
+     "note": "وقتی با کمی طعنه یک واقعیت را به طرف یادآوری می‌کنی.",
+     "ex": "Go fix that masterpiece."
+    },
+    {
+     "en": "hard at work",
+     "fa": "سخت مشغول کار",
+     "note": "یعنی کسی جدی و با تمرکز دارد کار می‌کند.",
+     "ex": "Go fix that masterpiece."
+    },
+    {
+     "en": "thanks to",
+     "fa": "به لطفِ، به خاطرِ",
+     "note": "برای گفتن دلیل یک اتفاق؛ اینجا کلر با طعنه آن را به کار می‌برد.",
+     "ex": "There's one thing that works with these kids and that is staying on top of them, which, thanks to you, my friend, I will now be able to do all my mom's..."
+    },
+    {
+     "en": "be supposed to",
+     "fa": "قرار بودن که ...",
+     "note": "یعنی وظیفه یا انتظاری هست که باید کاری را انجام بدهی.",
+     "ex": "You're supposed to be working."
+    },
+    {
+     "en": "clean up",
+     "fa": "تمیز کردن، جمع‌وجور کردن",
+     "note": "یعنی جایی را تمیز و مرتب کنی.",
+     "ex": "I'm going down to clean up the garage, then I'm coming back and I'm going to stand over you until this thing is done."
+    },
+    {
+     "en": "stand over someone",
+     "fa": "بالای سر کسی ایستادن و نظارت کردن",
+     "note": "یعنی کنار کسی بایستی و نظارت کنی تا کارش تمام شود.",
+     "ex": "I'm going down to clean up the garage, then I'm coming back and I'm going to stand over you until this thing is done."
+    },
+    {
+     "en": "end up",
+     "fa": "در نهایت شدن، سر از جایی درآوردن",
+     "note": "یعنی نتیجه‌ی نهایی یک ماجرا چیزی شود که شاید از اول قصدش را نداشتی.",
+     "ex": "And I wanted to have this awesome night between the two of us, where we end up best friends, having lunch, buying shoes."
+    },
+    {
+     "en": "blow it",
+     "fa": "خراب کردن، فرصت را سوزاندن",
+     "note": "یعنی یک فرصت یا موقعیت خوب را با اشتباه از دست بدهی.",
+     "ex": "I guess I just always feel like I'd blow it with you, Gloria."
+    },
+    {
+     "en": "have nothing to do with",
+     "fa": "هیچ ربطی نداشتن به",
+     "note": "یعنی کاملاً بی‌ارتباط بودن با یک موضوع یا شخص.",
+     "ex": "The restaurant had nothing to do with you."
+    },
+    {
+     "en": "get it",
+     "fa": "فهمیدن، مطلب را گرفتن",
+     "note": "«کاملاً می‌فهمم»؛ گلوریا به کامرون می‌گوید حسش را کاملاً درک می‌کند.",
+     "ex": "I totally get it."
+    },
+    {
+     "en": "I bet",
+     "fa": "شرط می‌بندم که ...",
+     "note": "برای نشان دادن اطمینان زیاد از یک حدس؛ یعنی مطمئنم که این‌طور است.",
+     "ex": "I bet you look fabulous in that dress."
+    },
+    {
+     "en": "caboose",
+     "fa": "باسن (عامیانه)",
+     "note": "لفظ عامیانه و شوخی برای باسن؛ جی وقتی میچل پیراهن گلوریا را پوشیده سر به سرش می‌گذارد.",
+     "ex": "Let's see the caboose."
+    },
+    {
+     "en": "mop up",
+     "fa": "با تی و دستمال پاک کردن",
+     "note": "یعنی مایع ریخته‌شده روی زمین را تمیز کنی.",
+     "ex": "I better go mop this up."
+    },
+    {
+     "en": "get out of hand",
+     "fa": "از کنترل خارج شدن",
+     "note": "وقتی اوضاع از دست در می‌رود و از حد معمول می‌گذرد.",
+     "ex": "if things got a little out of hand back there, but in our defense look at you."
+    },
+    {
+     "en": "in someone's defense",
+     "fa": "در دفاع از کسی",
+     "note": "وقتی می‌خواهی برای توجیه کار کسی دلیلی بیاوری.",
+     "ex": "if things got a little out of hand back there, but in our defense look at you."
+    },
+    {
+     "en": "be hard on",
+     "fa": "به کسی سخت گرفتن",
+     "note": "یعنی با کسی بیش از حد سخت‌گیر و بی‌گذشت باشی.",
+     "ex": "Don't be too hard on the kid."
+    },
+    {
+     "en": "egg someone on",
+     "fa": "کسی را تحریک و تشویق به ادامه کردن",
+     "note": "یعنی کسی را هیجان‌زده کنی تا کاری را که می‌کند ادامه دهد؛ جی اعتراف می‌کند مانی را تحریک می‌کرده.",
+     "ex": "I was agin' him on."
+    },
+    {
+     "en": "be mad at",
+     "fa": "از دست کسی عصبانی بودن",
+     "note": "یعنی از کسی دلخور و عصبانی باشی.",
+     "ex": "Gonna be mad, be mad at me."
+    },
+    {
+     "en": "be no good at",
+     "fa": "در کاری خوب نبودن",
+     "note": "یعنی در انجام کاری مهارت نداری.",
+     "ex": "Now, you know me on this, I'm no good at it."
+    },
+    {
+     "en": "invite someone along",
+     "fa": "کسی را همراه دعوت کردن",
+     "note": "یعنی از کسی بخواهی در یک برنامه همراهت بیاید.",
+     "ex": "That's the only reason I invited him along,"
+    },
+    {
+     "en": "be someone's thing",
+     "fa": "کار و علاقه‌ی مخصوص کسی بودن",
+     "note": "یعنی فعالیتی که بین دو نفر رسم و پیوند خاص خودشان است؛ جی می‌گوید ستاره‌شناسی «چیز» او و میچل است.",
+     "ex": "you know, because this astronomy stuff, that's our thing."
+    },
+    {
+     "en": "have the legs for something",
+     "fa": "پاهای مناسب چیزی را داشتن",
+     "note": "شوخی جی با میچل؛ یعنی پاهایت برای پوشیدن پیراهن زنانه مناسب است.",
+     "ex": "You actually got the legs for it."
+    },
+    {
+     "en": "do all right for oneself",
+     "fa": "کار و وضعت خوب پیش رفتن",
+     "note": "یعنی در زندگی یا یک موقعیت نتیجه‌ی خوبی بگیری.",
+     "ex": "You'll probably do all right for yourself."
+    },
+    {
+     "en": "come on",
+     "fa": "بابا! بی‌خیال!",
+     "note": "برای تشویق، اعتراض یا نشان دادن ناباوری؛ بسته به لحن معنی‌اش عوض می‌شود.",
+     "ex": "Come on."
+    },
+    {
+     "en": "big idiot",
+     "fa": "احمق گنده",
+     "note": "گاهی توهین است ولی بین دوستان نزدیک با محبت گفته می‌شود؛ گلوریا با محبت به کامرون می‌گوید.",
+     "ex": "You're my friend, you big idiot."
+    },
+    {
+     "en": "just so you know",
+     "fa": "فقط در جریان باشی",
+     "note": "وقتی می‌خواهی اطلاعی را از قبل به کسی بدهی.",
+     "ex": "Just so you know, I'm going back up to Luke's room and I'm not leaving until he's finished."
+    },
+    {
+     "en": "mean a lot to someone",
+     "fa": "خیلی ارزش و اهمیت داشتن برای کسی",
+     "note": "یعنی حرف یا کارت برای طرف خیلی مهم و باارزش است.",
+     "ex": "Well, that means a lot to me."
+    },
+    {
+     "en": "take after",
+     "fa": "به کسی رفتن، شبیه کسی بودن",
+     "note": "یعنی از نظر رفتار یا ظاهر شبیه یکی از اعضای خانواده بودن؛ کلر می‌گوید لوک بی‌تمرکزی‌اش را از او به ارث برده.",
+     "ex": "The hardest part is he kind of takes after me with all this."
+    },
+    {
+     "en": "a bajillion",
+     "fa": "یک عالمه (عدد اغراق‌آمیز)",
+     "note": "عدد ساختگی و خنده‌دار برای گفتن مقدار خیلی خیلی زیاد؛ لوک درباره‌ی قیمت نقاشی‌های ون‌گوگ می‌گوید.",
+     "ex": "And there's money because he's painting so for like a bajillion dollars. which is sad because he died broke."
+    },
+    {
+     "en": "broke",
+     "fa": "آس‌وپاس، بی‌پول",
+     "note": "یعنی کاملاً بی‌پول بودن؛ ون‌گوگ با این‌که نقاشی‌هایش حالا گران‌اند، بی‌پول از دنیا رفت.",
+     "ex": "And there's money because he's painting so for like a bajillion dollars. which is sad because he died broke."
+    },
+    {
+     "en": "couldn't be more proud",
+     "fa": "بیشتر از این نمی‌شود افتخار کرد",
+     "note": "یعنی نهایت افتخار و خوشحالی از کار کسی.",
+     "ex": "I really couldn't be more proud of you."
+    },
+    {
+     "en": "give someone credit",
+     "fa": "ارزش و توانایی کسی را قبول داشتن",
+     "note": "یعنی قبول کنی کسی بیشتر از آن‌چه فکر می‌کردی توانایی دارد و حقش را به او بدهی.",
+     "ex": "And I am so sorry I didn't give you more credit."
+    },
+    {
+     "en": "way to go",
+     "fa": "آفرین! دمت گرم!",
+     "note": "برای تشویق و تبریک گفتن وقتی کسی کارش را خوب انجام داده.",
+     "ex": "Way to go, buddy."
+    },
+    {
+     "en": "get picked on",
+     "fa": "مورد اذیت و دست‌انداختن قرار گرفتن",
+     "note": "یعنی بقیه مدام سر به سرت بگذارند و اذیتت کنند.",
+     "ex": "this by looking at me right now, but I used to get picked on at school too."
+    },
+    {
+     "en": "overnight",
+     "fa": "یک‌شبه",
+     "note": "یعنی ناگهان و در مدت خیلی کوتاه؛ مانی می‌گوید آدم‌ها یک‌شبه عاشق متفاوت بودن می‌شوند.",
+     "ex": "And then suddenly, almost overnight,"
+    },
+    {
+     "en": "count on",
+     "fa": "روی چیزی حساب کردن",
+     "note": "یعنی به اتفاق افتادن چیزی امید و اتکا داشته باشی.",
+     "ex": "Sort of counting on that."
+    },
+    {
+     "en": "pick on",
+     "fa": "سر به سر کسی گذاشتن و اذیت کردن",
+     "note": "یعنی مدام کسی را دست بیندازی یا آزار بدهی.",
+     "ex": "I'm sorry I was picking on you too much."
+    },
+    {
+     "en": "finish up",
+     "fa": "تمام کردن و جمع کردن",
+     "note": "یعنی بخش آخر یک فعالیت را تمام کنی.",
+     "ex": "OK, ladies, finish up your tea party."
+    },
+    {
+     "en": "check it out",
+     "fa": "این را ببین!",
+     "note": "وقتی می‌خواهی توجه کسی را به چیزی جالب جلب کنی.",
+     "ex": "Check it out."
+    },
+    {
+     "en": "you better",
+     "fa": "بهتر است که ...",
+     "note": "توصیه یا هشدار قوی؛ شکل کوتاه و عامیانه‌ی «بهتر است».",
+     "ex": "Mom, you better get down here."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا کلر از فیل خواست بالای سر لوک بماند و او را رها نکند؟",
+     "options": [
+      "چون لوک مریض بود و باید استراحت می‌کرد",
+      "چون لوک یک پروژه‌ی بزرگ مدرسه برای فردا داشت و هنوز شروعش نکرده بود",
+      "چون لوک می‌خواست تمام روز تلویزیون ببیند"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "هیلی برای جشن جمع‌آوری پول مدرسه به چه چیزی نیاز داشت؟",
+     "options": [
+      "۴۰ کاپ‌کیک",
+      "یک پوستر بزرگ",
+      "۱۰ جلد کتاب"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "چرا میچل مجبور شد پیراهن گلوریا را بپوشد؟",
+     "options": [
+      "چون لباس‌هایش را در خانه جا گذاشته بود",
+      "چون می‌خواست جی را بخنداند",
+      "چون یک اسکانک رویش اسپری کرده بود و لباس دیگری دم دست نبود"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "گلوریا چرا نمی‌خواست به رستوران مجلل پالازو برود؟",
+     "options": [
+      "چون غذای آنجا را دوست نداشت",
+      "چون صبح یک پیراهن خیلی گران‌قیمت خریده بود و از کار خودش ناراحت بود",
+      "چون کامرون را خوب نمی‌شناخت"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "لوک در پروژه‌اش برای نشان دادن گوش بریده‌ی ون‌گوگ از چه چیزی استفاده کرد؟",
+     "options": [
+      "گوش‌های آقای سیب‌زمینی",
+      "یک تکه مقوای رنگی",
+      "گوش‌های یک عروسک خرس"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
    "slug": "s01e19-full",
    "n": 19,
    "level": "B1",
