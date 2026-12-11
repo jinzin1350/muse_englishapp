@@ -2388,6 +2388,458 @@
    ]
   },
   {
+   "slug": "s01e07-full",
+   "n": 7,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۷ — ان گارد",
+   "titleEn": "S1E7 · En Garde (Full Episode)",
+   "situationFa": "قسمت کامل ۷ سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e07.mp3",
+    "transcript": "data/series/modern-family-s01e07.json",
+    "dur": 1249
+   },
+   "vocab": [
+    {
+     "en": "fencing",
+     "fa": "شمشیربازی",
+     "ex": "did you know that fencing goes back to the 12th century you know what's even nerdier than fencing knowing when it began I don't think you're a nerd Alec shut up dork alright that's my boy"
+    },
+    {
+     "en": "swordsman",
+     "fa": "شمشیرزن؛ استاد شمشیر",
+     "ex": "do you think now I'm proud of our little Zorro I mean I worked with him a little bit the kids got skills it's in his blood his father was a master swordsman he was an artist with his sword I mean the way he throws the sword I mean he was legendary you know this nice moment I'm having with your kind of reckon it"
+    },
+    {
+     "en": "trophy",
+     "fa": "جام؛ مدال و جایزه‌ی قهرمانی",
+     "ex": "you know I used to go to the house of my friends I'd see their kids trophies and he used to bug me you know because there was never a trophy in my house not until this one that's"
+    },
+    {
+     "en": "championship",
+     "fa": "مسابقه‌ی قهرمانی؛ فینال",
+     "ex": "round of applause for our winner Manny Delgado Manny now moves on to the championship will he'll be competing against Caroline Markham we'll see you all back here at 430 all right"
+    },
+    {
+     "en": "resentment",
+     "fa": "رنجش؛ کینه و دلخوری انباشته",
+     "ex": "seeing your dad so proud of Manny didn't stir up any resentment mm-hmm"
+    },
+    {
+     "en": "excellence",
+     "fa": "برتری؛ عالی بودن",
+     "ex": "be mean hailey stop making yourself such an easy target this feels right buddy I'm telling you this feels right what are you guys doing pursuing excellence we made a list of areas the boy might excel at and baseball love it yeah I read it only takes 10,000 hours to achieve excellence you've already got like what how many hours playing ball well I've played like one season's like two thousand hours yeah I can see why you ruled out math yeah of course I want Luke to be successful"
+    },
+    {
+     "en": "realtor",
+     "fa": "مشاور املاک",
+     "ex": "does it take to grade salesman it's no big secret you just follow the ABC's of salesmanship always be closing don't ever forget great home ideas just keep lurking mostly nearby often people question realtor sincerity take umbrage violators will oh and this is the great room although great hardly seems to do a room like this justice weird squiggly painting not included I actually love it I do too it's really beautiful all all custom built-ins and you'll notice just"
+    },
+    {
+     "en": "diabetic",
+     "fa": "دیابتی؛ مبتلا به دیابت",
+     "ex": "come we take you in the Caroline out of her ice cream we can't she's diabetic of course she is let's"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "lethal weapon",
+     "fa": "سلاح مرگبار؛ آدم یا چیزی بسیار خطرناک",
+     "note": "وقتی کسی با وجود بی‌دست‌وپایی خیلی خطرناک به نظر می‌رسد، به شوخی می‌گویند سلاح مرگبار است.",
+     "ex": "on defense I was like sure uncoordinated kid lethal weapon how can this go wrong what"
+    },
+    {
+     "en": "in his blood",
+     "fa": "توی خونش بودن؛ ذاتی و ارثی بودن یک استعداد",
+     "note": "یعنی یک توانایی از خانواده و ذات آدم می‌آید و انگار از اول همراهش بوده است.",
+     "ex": "do you think now I'm proud of our little Zorro I mean I worked with him a little bit the kids got skills it's in his blood his father was a master swordsman he was an artist with his sword I mean the way he throws the sword I mean he was legendary you know this nice moment I'm having with your kind of reckon it"
+    },
+    {
+     "en": "pride myself on",
+     "fa": "به چیزی افتخار کردن و خود را در آن ماهر دانستن",
+     "note": "یعنی آدم برای یک کار خاص به خودش می‌بالد و آن را نقطه‌ی قوت خودش می‌داند.",
+     "ex": "any monkey can shoot a home movie I pride myself on shooting home films you always just take things a little too far no I don't ok your nephew's first birthday that's not fair you brought a wind machine camera my vision was a wind machine who puts wheels on cribs"
+    },
+    {
+     "en": "take things too far",
+     "fa": "زیاده‌روی کردن؛ کار را از حد گذراندن",
+     "note": "یعنی یک کار ساده را بیش از اندازه بزرگ و افراطی کردن.",
+     "ex": "any monkey can shoot a home movie I pride myself on shooting home films you always just take things a little too far no I don't ok your nephew's first birthday that's not fair you brought a wind machine camera my vision was a wind machine who puts wheels on cribs"
+    },
+    {
+     "en": "bug me",
+     "fa": "اذیتم کردن؛ روی اعصابم بودن",
+     "note": "یعنی چیزی مدام ناراحت یا کلافه‌ات می‌کند.",
+     "ex": "you know I used to go to the house of my friends I'd see their kids trophies and he used to bug me you know because there was never a trophy in my house not until this one that's"
+    },
+    {
+     "en": "dropped the ball",
+     "fa": "فرصت را از دست دادن؛ خرابکاری کردن",
+     "note": "یعنی در یک کار مهم کوتاهی کردن و شانس موفقیت را از بین بردن.",
+     "ex": "dropped the ball a little bit on that one nice"
+    },
+    {
+     "en": "round of applause",
+     "fa": "یک دور دست زدن؛ تشویق جمعی",
+     "note": "وقتی مجری از همه می‌خواهد برای کسی دست بزنند و او را تشویق کنند.",
+     "ex": "round of applause for our winner Manny Delgado Manny now moves on to the championship will he'll be competing against Caroline Markham we'll see you all back here at 430 all right"
+    },
+    {
+     "en": "second chance",
+     "fa": "فرصت دوم",
+     "note": "یعنی بعد از یک تجربه‌ی ناموفق، دوباره شانس جبران و موفقیت پیدا کردن.",
+     "ex": "where she said well this means more to dad than it does to Manny yeah it's his chance to be a father of a champion well second chance we all know how the first time went"
+    },
+    {
+     "en": "get your panties in a bunch",
+     "fa": "بی‌خودی شلوغش کردن؛ زود جوش آوردن",
+     "note": "به شوخی یعنی برای یک موضوع کوچک بیش از حد ناراحت و حساس شدن.",
+     "ex": "well that took a while well she's been asleep for 20 minutes it just Took me some time to sneak out without waking her up like the first time you slept over here I had a meeting all right let's talk about why you got your panties in a bunch What's up with you and your sister nothing is up"
+    },
+    {
+     "en": "sneak out",
+     "fa": "یواشکی بیرون زدن؛ بی‌صدا خارج شدن",
+     "note": "یعنی بدون این‌که کسی بفهمد یا بیدار شود، آرام از یک جا بیرون رفتن.",
+     "ex": "well that took a while well she's been asleep for 20 minutes it just Took me some time to sneak out without waking her up like the first time you slept over here I had a meeting all right let's talk about why you got your panties in a bunch What's up with you and your sister nothing is up"
+    },
+    {
+     "en": "sleep over",
+     "fa": "شب را خانه‌ی کسی خوابیدن",
+     "note": "یعنی مهمان شبانه بودن و تا صبح در خانه‌ی شخص دیگری ماندن.",
+     "ex": "well that took a while well she's been asleep for 20 minutes it just Took me some time to sneak out without waking her up like the first time you slept over here I had a meeting all right let's talk about why you got your panties in a bunch What's up with you and your sister nothing is up"
+    },
+    {
+     "en": "What's up with you?",
+     "fa": "تو چت شده؟ چه مشکلی داری؟",
+     "note": "وقتی رفتار کسی عجیب است و می‌خواهیم بدانیم چه ناراحتی‌ای دارد.",
+     "ex": "well that took a while well she's been asleep for 20 minutes it just Took me some time to sneak out without waking her up like the first time you slept over here I had a meeting all right let's talk about why you got your panties in a bunch What's up with you and your sister nothing is up"
+    },
+    {
+     "en": "stir up resentment",
+     "fa": "کینه و دلخوری قدیمی را زنده کردن",
+     "note": "یعنی کاری یا حرفی باعث شود ناراحتی و رنجش گذشته دوباره سر باز کند.",
+     "ex": "seeing your dad so proud of Manny didn't stir up any resentment mm-hmm"
+    },
+    {
+     "en": "let your feelings out",
+     "fa": "احساساتت را بیرون ریختن؛ حرف دلت را زدن",
+     "note": "یعنی به جای نگه داشتن ناراحتی در دل، آن را بیان کردن.",
+     "ex": "okay fine you always do this instead of letting your feelings out you bury them and then they bubble up later in hurtful ways okay you know what yes all right listen I might still be holding a little resentment but that's"
+    },
+    {
+     "en": "bury your feelings",
+     "fa": "احساساتت را دفن کردن؛ توی خودت ریختن",
+     "note": "یعنی ناراحتی را نشان ندادن و در دل نگه داشتن.",
+     "ex": "okay fine you always do this instead of letting your feelings out you bury them and then they bubble up later in hurtful ways okay you know what yes all right listen I might still be holding a little resentment but that's"
+    },
+    {
+     "en": "bubble up",
+     "fa": "کم‌کم بالا آمدن و بیرون زدن",
+     "note": "درباره‌ی احساسات سرکوب‌شده یعنی بعد از مدتی ناگهان و به شکل دردناک بروز کردن.",
+     "ex": "okay fine you always do this instead of letting your feelings out you bury them and then they bubble up later in hurtful ways okay you know what yes all right listen I might still be holding a little resentment but that's"
+    },
+    {
+     "en": "not a good color on me",
+     "fa": "به من نمی‌آید؛ برای من خوب نیست",
+     "note": "به شکل استعاری یعنی یک رفتار یا حس، مثل حسادت و کوچکی، برازنده‌ی آدم نیست.",
+     "ex": "embarrassing and petty and it's not a good color on me it's like you in yellow you love me in my yellow shirt it makes you look like the sun bubbling hurtful bubbling now you know why I left early that morning Ha I knew you didn't have a"
+    },
+    {
+     "en": "easy target",
+     "fa": "هدف آسان؛ کسی که راحت دستش می‌اندازند",
+     "note": "یعنی کسی که با رفتارش کاری می‌کند دیگران راحت مسخره‌اش کنند یا به او حمله کنند.",
+     "ex": "be mean hailey stop making yourself such an easy target this feels right buddy I'm telling you this feels right what are you guys doing pursuing excellence we made a list of areas the boy might excel at and baseball love it yeah I read it only takes 10,000 hours to achieve excellence you've already got like what how many hours playing ball well I've played like one season's like two thousand hours yeah I can see why you ruled out math yeah of course I want Luke to be successful"
+    },
+    {
+     "en": "pursue excellence",
+     "fa": "دنبال بهترین بودن بودن؛ تعالی‌جویی",
+     "note": "یعنی تلاش کردن برای رسیدن به بالاترین سطح کیفیت و موفقیت.",
+     "ex": "be mean hailey stop making yourself such an easy target this feels right buddy I'm telling you this feels right what are you guys doing pursuing excellence we made a list of areas the boy might excel at and baseball love it yeah I read it only takes 10,000 hours to achieve excellence you've already got like what how many hours playing ball well I've played like one season's like two thousand hours yeah I can see why you ruled out math yeah of course I want Luke to be successful"
+    },
+    {
+     "en": "excel at",
+     "fa": "در کاری عالی بودن؛ درخشیدن در یک زمینه",
+     "note": "یعنی در یک مهارت یا موضوع از بقیه بهتر بودن.",
+     "ex": "be mean hailey stop making yourself such an easy target this feels right buddy I'm telling you this feels right what are you guys doing pursuing excellence we made a list of areas the boy might excel at and baseball love it yeah I read it only takes 10,000 hours to achieve excellence you've already got like what how many hours playing ball well I've played like one season's like two thousand hours yeah I can see why you ruled out math yeah of course I want Luke to be successful"
+    },
+    {
+     "en": "find his own way",
+     "fa": "راه خودش را پیدا کردن",
+     "note": "یعنی هر کس در زندگی مسیر و استعداد مخصوص خودش را کم‌کم کشف کند.",
+     "ex": "but I don't think that a parent can just force that I think you just have to have faith that the kids gonna find his own way"
+    },
+    {
+     "en": "have faith",
+     "fa": "ایمان و اعتماد داشتن",
+     "note": "یعنی باور داشتن که در نهایت کارها درست می‌شود.",
+     "ex": "but I don't think that a parent can just force that I think you just have to have faith that the kids gonna find his own way"
+    },
+    {
+     "en": "got a good feeling about this",
+     "fa": "حس خوبی به این کار دارم؛ دلم روشن است",
+     "note": "یعنی از اول حس می‌کنی یک کار نتیجه‌ی خوبی خواهد داشت.",
+     "ex": "got a good feeling about this this is gonna be your sport last year you said basketball was my sport look I've said a lot of things I wish I could take back but I can't what I can do is be the dad you need me to be to help you become masterful you want to be masterful I guess there is my killer okay our journey of 10,000 hours begins with a single pitch"
+    },
+    {
+     "en": "take back",
+     "fa": "پس گرفتن حرف؛ پشیمان شدن از گفته",
+     "note": "یعنی آرزو کنی کاش حرفی را نزده بودی و بتوانی آن را برگردانی.",
+     "ex": "got a good feeling about this this is gonna be your sport last year you said basketball was my sport look I've said a lot of things I wish I could take back but I can't what I can do is be the dad you need me to be to help you become masterful you want to be masterful I guess there is my killer okay our journey of 10,000 hours begins with a single pitch"
+    },
+    {
+     "en": "check this out",
+     "fa": "این را ببین؛ نگاه کن",
+     "note": "برای جلب توجه کسی به چیزی جالب یا مهم به کار می‌رود.",
+     "ex": "I think okay yes I was telling my grandmother how great was money today so that was an angry talk no silly that was happy talk I'm beginning to understand what there's so much conflict on your continent here check this out"
+    },
+    {
+     "en": "I'm not gonna lie",
+     "fa": "دروغ چرا؛ راستش را بخواهی",
+     "note": "قبل از گفتن یک حقیقت صریح و شاید کمی تلخ گفته می‌شود.",
+     "ex": "love it when you're so proud of money you know I'm not gonna lie seeing them out there slicing those kids the pieces you know it it gets to you I'm sorry to interrupt it's okay hey champ I got a little something for you and I have something for you here I'm"
+    },
+    {
+     "en": "gets to you",
+     "fa": "رویت اثر گذاشتن؛ احساساتی‌ات کردن",
+     "note": "یعنی چیزی از نظر روحی تو را تحت تأثیر قرار می‌دهد.",
+     "ex": "love it when you're so proud of money you know I'm not gonna lie seeing them out there slicing those kids the pieces you know it it gets to you I'm sorry to interrupt it's okay hey champ I got a little something for you and I have something for you here I'm"
+    },
+    {
+     "en": "butterflies",
+     "fa": "دلشوره و هیجان عصبی؛ پروانه در شکم",
+     "note": "حس لرزش و اضطراب قبل از یک مسابقه یا اتفاق مهم است.",
+     "ex": "wait wait you can't retire it's just not fun anymore what's probably just butterflies come on you're gonna be fine look he doesn't want to it's his decision how the hell it is he shouldn't be doing anything that makes him nervous puppy I support you I'm not nervous I just don't want to fight a girl what the failure woman would be a mark of my honor why because men are always so superior to woman"
+    },
+    {
+     "en": "no big secret",
+     "fa": "راز بزرگی نیست؛ فوت‌وفن خاصی ندارد",
+     "note": "یعنی موفقیت در یک کار، راه مخفی و پیچیده‌ای ندارد.",
+     "ex": "does it take to grade salesman it's no big secret you just follow the ABC's of salesmanship always be closing don't ever forget great home ideas just keep lurking mostly nearby often people question realtor sincerity take umbrage violators will oh and this is the great room although great hardly seems to do a room like this justice weird squiggly painting not included I actually love it I do too it's really beautiful all all custom built-ins and you'll notice just"
+    },
+    {
+     "en": "always be closing",
+     "fa": "همیشه در حال نهایی کردن فروش بودن",
+     "note": "شعار فروشنده‌ها یعنی همیشه باید مشتری را به بستن معامله برسانی.",
+     "ex": "does it take to grade salesman it's no big secret you just follow the ABC's of salesmanship always be closing don't ever forget great home ideas just keep lurking mostly nearby often people question realtor sincerity take umbrage violators will oh and this is the great room although great hardly seems to do a room like this justice weird squiggly painting not included I actually love it I do too it's really beautiful all all custom built-ins and you'll notice just"
+    },
+    {
+     "en": "take umbrage",
+     "fa": "به خود گرفتن؛ رنجیدن از حرفی",
+     "note": "یعنی از یک گفته یا رفتار برداشت توهین‌آمیز کردن و دلخور شدن.",
+     "ex": "does it take to grade salesman it's no big secret you just follow the ABC's of salesmanship always be closing don't ever forget great home ideas just keep lurking mostly nearby often people question realtor sincerity take umbrage violators will oh and this is the great room although great hardly seems to do a room like this justice weird squiggly painting not included I actually love it I do too it's really beautiful all all custom built-ins and you'll notice just"
+    },
+    {
+     "en": "do justice to",
+     "fa": "حق مطلب را ادا کردن",
+     "note": "یعنی زیبایی یا ارزش واقعی چیزی آن‌قدر زیاد است که یک توصیف ساده کافی نیست.",
+     "ex": "does it take to grade salesman it's no big secret you just follow the ABC's of salesmanship always be closing don't ever forget great home ideas just keep lurking mostly nearby often people question realtor sincerity take umbrage violators will oh and this is the great room although great hardly seems to do a room like this justice weird squiggly painting not included I actually love it I do too it's really beautiful all all custom built-ins and you'll notice just"
+    },
+    {
+     "en": "sell a coat to an Eskimo",
+     "fa": "حتی به اسکیمو هم کت فروختن؛ فروشنده‌ی فوق‌العاده بودن",
+     "note": "یعنی آن‌قدر در فروش ماهر بودن که چیزی را به کسی بفروشی که اصلاً به آن نیاز ندارد.",
+     "ex": "just tons of natural light so that's great did I need the sale yes was I worried no why because because why because I won't sell anything I don't believe in and when I believe you believe I can sell it for a coat to an Eskimo if I'm sorry it's a beautiful house but I'm just not sure how kid-friendly it is and we have two small children and these stairs this place is awesome not now Luke did you back yard it's got room for like 10 feet asses"
+    },
+    {
+     "en": "a natural at",
+     "fa": "استعداد ذاتی در کاری داشتن",
+     "note": "یعنی بدون آموزش زیاد، از اول در یک کار خیلی خوب بودن.",
+     "ex": "he's a natural at what at selling a titans of residential real estate that's right I'm talking to you sandy bruster skip Woosnam JJ McCubbin here those footsteps that's Luke Dunphy and he's gonna drink your milkshake"
+    },
+    {
+     "en": "drink your milkshake",
+     "fa": "همه‌ی سهمت را قاپیدن؛ در رقابت کاملاً بردن",
+     "note": "به شوخی و با اعتمادبه‌نفس یعنی در بازار و رقابت، حریف را کاملاً کنار زدن.",
+     "ex": "he's a natural at what at selling a titans of residential real estate that's right I'm talking to you sandy bruster skip Woosnam JJ McCubbin here those footsteps that's Luke Dunphy and he's gonna drink your milkshake"
+    },
+    {
+     "en": "rainmaker",
+     "fa": "آدم پول‌ساز؛ کسی که موفقیت و مشتری می‌آورد",
+     "note": "در کسب‌وکار به کسی می‌گویند که با توانایی‌اش درآمد و فرصت بزرگ می‌سازد.",
+     "ex": "that's amazing right incredible so the buyers coming back in an hour with her husband and I need him I am telling you that kid is a genius there's a rain maker why is your ipod in your mouth I'm charging it Alex so"
+    },
+    {
+     "en": "clear the air",
+     "fa": "فضا را صاف کردن؛ سوءتفاهم را برطرف کردن",
+     "note": "یعنی با حرف زدن صادقانه، دلخوری و تنش بین دو نفر را از بین بردن.",
+     "ex": "there's no part of you that wants to clear the air with your sister nope okay fine that's your family's way I'll respect that but you should know it's hard on the people who love you we feel the tension we hear the words that cut like knives hey guys about orange slices okay you know what I can't bear this Claire"
+    },
+    {
+     "en": "cut like knives",
+     "fa": "مثل چاقو بریدن؛ خیلی دردناک بودن حرف‌ها",
+     "note": "یعنی کلمات آن‌قدر تند و تلخ‌اند که انگار زخم می‌زنند.",
+     "ex": "there's no part of you that wants to clear the air with your sister nope okay fine that's your family's way I'll respect that but you should know it's hard on the people who love you we feel the tension we hear the words that cut like knives hey guys about orange slices okay you know what I can't bear this Claire"
+    },
+    {
+     "en": "can't bear this",
+     "fa": "تحملش را نداشتن؛ طاقت نیاوردن",
+     "note": "یعنی یک وضعیت ناراحت‌کننده آن‌قدر سخت است که دیگر نمی‌توانی ساکت بمانی.",
+     "ex": "there's no part of you that wants to clear the air with your sister nope okay fine that's your family's way I'll respect that but you should know it's hard on the people who love you we feel the tension we hear the words that cut like knives hey guys about orange slices okay you know what I can't bear this Claire"
+    },
+    {
+     "en": "work it out",
+     "fa": "حل‌وفصلش کردن؛ با حرف زدن درستش کردن",
+     "note": "یعنی دو نفر اختلافشان را با گفت‌وگو حل کنند.",
+     "ex": "Mitchell still resents you for quitting the figure skating team when you were kids ladies come inside with me please work it out come on thanks camp is he serious is that what your little jab was about this morning nope yes yes yes I guess I'm still angry but you know you stole my moment Claire yeah 21 years ago no but it doesn't matter to you because you had your own moments you had cheerleading and high school plays and making out with the quarterback you made out with him to yeah but we had to keep it a secret."
+    },
+    {
+     "en": "steal my moment",
+     "fa": "لحظه‌ی مهمم را دزدیدن؛ فرصت درخششم را گرفتن",
+     "note": "یعنی کسی باعث شود لحظه‌ی خاص و افتخارآمیز تو از بین برود.",
+     "ex": "Mitchell still resents you for quitting the figure skating team when you were kids ladies come inside with me please work it out come on thanks camp is he serious is that what your little jab was about this morning nope yes yes yes I guess I'm still angry but you know you stole my moment Claire yeah 21 years ago no but it doesn't matter to you because you had your own moments you had cheerleading and high school plays and making out with the quarterback you made out with him to yeah but we had to keep it a secret."
+    },
+    {
+     "en": "make out with",
+     "fa": "بوس و بغل عاشقانه داشتن با کسی",
+     "note": "در نوجوانی و روابط عاشقانه یعنی با کسی حسابی گرم گرفتن و بوسیدن.",
+     "ex": "Mitchell still resents you for quitting the figure skating team when you were kids ladies come inside with me please work it out come on thanks camp is he serious is that what your little jab was about this morning nope yes yes yes I guess I'm still angry but you know you stole my moment Claire yeah 21 years ago no but it doesn't matter to you because you had your own moments you had cheerleading and high school plays and making out with the quarterback you made out with him to yeah but we had to keep it a secret."
+    },
+    {
+     "en": "forgive and move on",
+     "fa": "بخشیدن و رد شدن؛ ادامه دادن",
+     "note": "یعنی کینه را کنار گذاشتن و زندگی را بدون ماندن در گذشته ادامه دادن.",
+     "ex": "forgive me and move on."
+    },
+    {
+     "en": "stay focused, stay loose",
+     "fa": "تمرکزت را حفظ کن و راحت باش",
+     "note": "توصیه‌ی مربی قبل از مسابقه یعنی هم حواست جمع باشد و هم بدنت خشک و عصبی نباشد.",
+     "ex": "focused stay loose and stay angry who's the toughest who's"
+    },
+    {
+     "en": "till the cows come home",
+     "fa": "تا ابد؛ ساعت‌ها و بی‌پایان",
+     "note": "یعنی می‌توانم درباره‌ی یک موضوع آن‌قدر حرف بزنم که تمامی ندارد.",
+     "ex": "boys are enjoying themselves yeah I can talk about crown moldings and recessed lighting till the cows come home but nothing compares to that sound right there"
+    },
+    {
+     "en": "nothing compares to",
+     "fa": "هیچ‌چیز به پای آن نمی‌رسد",
+     "note": "یعنی یک حس یا تجربه از همه‌چیز بهتر و خاص‌تر است.",
+     "ex": "boys are enjoying themselves yeah I can talk about crown moldings and recessed lighting till the cows come home but nothing compares to that sound right there"
+    },
+    {
+     "en": "expect no mercy",
+     "fa": "انتظار رحم نداشته باش",
+     "note": "هشدار رقابتی یعنی حریف با تمام قدرت می‌آید و کوتاه نمی‌آید.",
+     "ex": "maybe I can pull the fire on expect no mercy bring it on big boy"
+    },
+    {
+     "en": "bring it on",
+     "fa": "بفرما جلو؛ آماده‌ام، بیا ببینیم چه کاره‌ای",
+     "note": "برای قبول چالش با اعتمادبه‌نفس و کمی کل‌کل گفته می‌شود.",
+     "ex": "maybe I can pull the fire on expect no mercy bring it on big boy"
+    },
+    {
+     "en": "let's face it",
+     "fa": "بیا واقع‌بین باشیم؛ قبول کنیم که",
+     "note": "قبل از گفتن یک حقیقت روشن که شاید گفتنش سخت باشد می‌آید.",
+     "ex": "all right this is going to sound a little gay but when when you and I skated together you weren't the mean older sister and I wasn't the clingy little brother we were we were a team and let's face it we've kind of grown apart in the past few years and in with mom and dad's divorce we were on opposing sides and I I just I miss being on your team little"
+    },
+    {
+     "en": "grow apart",
+     "fa": "کم‌کم از هم دور شدن",
+     "note": "یعنی رابطه‌ی دو نفر در طول زمان سرد و فاصله‌دار شود.",
+     "ex": "all right this is going to sound a little gay but when when you and I skated together you weren't the mean older sister and I wasn't the clingy little brother we were we were a team and let's face it we've kind of grown apart in the past few years and in with mom and dad's divorce we were on opposing sides and I I just I miss being on your team little"
+    },
+    {
+     "en": "on opposing sides",
+     "fa": "در دو طرف مخالف بودن",
+     "note": "یعنی در یک اختلاف، هر کس طرف یک گروه یا نظر متفاوت باشد.",
+     "ex": "all right this is going to sound a little gay but when when you and I skated together you weren't the mean older sister and I wasn't the clingy little brother we were we were a team and let's face it we've kind of grown apart in the past few years and in with mom and dad's divorce we were on opposing sides and I I just I miss being on your team little"
+    },
+    {
+     "en": "put a stop to this",
+     "fa": "به این وضع پایان دادن؛ جلویش را گرفتن",
+     "note": "یعنی دیگر اجازه ندادن یک کار اشتباه یا خطرناک ادامه پیدا کند.",
+     "ex": "got to put a stop to this that's"
+    },
+    {
+     "en": "such a pill",
+     "fa": "آدم کلافه‌کننده و غرغرو؛ دردسر کوچک",
+     "note": "به کسی می‌گویند که با رفتارش خودش و دیگران را اذیت می‌کند و بابتش عذر می‌خواهد.",
+     "ex": "a pill okay I'm actually always felt very guilty for quitting I know how much you love figure skating I never really love skating what"
+    },
+    {
+     "en": "win or lose",
+     "fa": "برد یا باخت؛ چه ببری چه ببازی",
+     "note": "یعنی نتیجه هر چه باشد، اصل ماجرا تلاش و تجربه است.",
+     "ex": "tell our kids it doesn't matter if you win or lose but let's be honest winning feels pretty great there's nothing like that golden moment in the sun I"
+    },
+    {
+     "en": "let's be honest",
+     "fa": "بیا صادق باشیم؛ راستش را بگوییم",
+     "note": "برای گفتن حقیقتی که همه در دل می‌دانند به کار می‌رود.",
+     "ex": "tell our kids it doesn't matter if you win or lose but let's be honest winning feels pretty great there's nothing like that golden moment in the sun I"
+    },
+    {
+     "en": "golden moment in the sun",
+     "fa": "لحظه‌ی طلایی افتخار",
+     "note": "یعنی آن لحظه‌ی کوتاه و شیرین که در مرکز توجه و موفقیت هستی.",
+     "ex": "tell our kids it doesn't matter if you win or lose but let's be honest winning feels pretty great there's nothing like that golden moment in the sun I"
+    },
+    {
+     "en": "push too hard",
+     "fa": "بیش از حد فشار آوردن",
+     "note": "یعنی برای رسیدن به موفقیت، به بچه یا کسی بیش از توانش سخت گرفتن.",
+     "ex": "sometimes we push too hard and that leads to a lot of resentment and guilt so how much is too much here's where I come out guilt fades hardware is forever"
+    },
+    {
+     "en": "guilt fades, hardware is forever",
+     "fa": "گناه و عذاب وجدان می‌رود، مدال می‌ماند",
+     "note": "شوخی پایانی قسمت یعنی احساس گناه موقتی است اما جام و مدال قهرمانی همیشگی است.",
+     "ex": "sometimes we push too hard and that leads to a lot of resentment and guilt so how much is too much here's where I come out guilt fades hardware is forever"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا مانی اول می‌خواهد از شمشیربازی کناره‌گیری کند و به فینال نرود؟",
+     "options": [
+      "چون شمشیرش شکسته است",
+      "چون نمی‌خواهد با یک دختر مسابقه بدهد",
+      "چون از مربی‌اش می‌ترسد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "میچل و کلر در کودکی در چه رشته‌ای هم‌تیمی بودند و اسم تیمشان چه بود؟",
+     "options": [
+      "اسکیت نمایشی روی یخ، «فایر اند نایس»",
+      "شمشیربازی، «زورو»",
+      "بیس‌بال، «قهرمان‌ها»"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "کلر چرا واقعاً تیم اسکیت را ترک کرده بود؟",
+     "options": [
+      "چون عاشق کوارتربک شده بود",
+      "چون می‌خواست میچل را عصبانی کند",
+      "چون بزرگ‌تر و سنگین‌تر شده بود و می‌ترسید میچل نتواند او را بلند کند و جلوی همه تحقیر شود"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "استعداد غیرمنتظره‌ی لوک در این قسمت چیست؟",
+     "options": [
+      "شمشیربازی",
+      "فروش خانه و املاک",
+      "اسکیت روی یخ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "حریف مانی در فینال، کارولین، چه ویژگی خاصی دارد؟",
+     "options": [
+      "دیابتی است و پرستارش همراهش است",
+      "خواهر مانی است",
+      "قبلاً قهرمان المپیک بوده است"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
    "slug": "s01e08-full",
    "n": 8,
    "level": "B1",
@@ -3366,6 +3818,356 @@
       "می‌گوید دیگر هیچ‌وقت جشن تولد نمی‌خواهد"
      ],
      "q": "لوک در بیمارستان درباره گچ دستش چه نظری دارد؟"
+    }
+   ]
+  },
+  {
+   "slug": "s01e10-full",
+   "n": 10,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۰ — جمع کردن تزئینات",
+   "titleEn": "S1E10 · Undeck the Halls (Full Episode)",
+   "situationFa": "قسمت کامل ۱۰ سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e10.mp3",
+    "transcript": "data/series/modern-family-s01e10.json",
+    "dur": 1301
+   },
+   "vocab": [
+    {
+     "en": "ornament",
+     "ex": "And there's the ornament you sent us.",
+     "fa": "تزئین، آویز تزئینی درخت کریسمس"
+    },
+    {
+     "en": "stockings",
+     "ex": "stockings hung by the chimney by Claire.",
+     "fa": "جوراب‌های کریسمس"
+    },
+    {
+     "en": "chimney",
+     "ex": "At least a baby can fit through a chimney.",
+     "fa": "دودکش"
+    },
+    {
+     "en": "caroling",
+     "ex": "Three years ago, I formed a caroling group.",
+     "fa": "آوازخوانی گروهی کریسمس"
+    },
+    {
+     "en": "confession",
+     "ex": "Scott, I have a confession to make.",
+     "fa": "اعتراف"
+    },
+    {
+     "en": "fireworks",
+     "ex": "Like fireworks.",
+     "fa": "آتش‌بازی"
+    },
+    {
+     "en": "forgiveness",
+     "ex": "Forgiveness.",
+     "fa": "بخشش"
+    },
+    {
+     "en": "magnifying glass",
+     "ex": "It's like a magnifying glass.",
+     "fa": "ذره‌بین"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "hurry up",
+     "ex": "Come on, Phil, hurry up.",
+     "fa": "عجله کن",
+     "note": "برای گفتن اینکه کسی سریع‌تر کاری را انجام بدهد به کار می‌رود."
+    },
+    {
+     "en": "sinking fast",
+     "ex": "Mom is sinking fast.",
+     "fa": "داره سریع از حال می‌ره",
+     "note": "یعنی وضعیت جسمی یا روحی کسی به سرعت بدتر می‌شود."
+    },
+    {
+     "en": "What the hell is that?",
+     "ex": "What the hell is that?",
+     "fa": "این دیگه چیه؟",
+     "note": "حرفی از روی تعجب و عصبانیت وقتی چیزی غیرمنتظره می‌بینیم."
+    },
+    {
+     "en": "shoplift",
+     "ex": "Did you shop lift your Christmas presents, too?",
+     "fa": "از مغازه دزدی کردن",
+     "note": "یعنی بدون پرداخت پول چیزی را از فروشگاه برداشتن."
+    },
+    {
+     "en": "Are you kidding me?",
+     "ex": "Are you kidding me with this line?",
+     "fa": "شوخی می‌کنی؟ داری مسخره‌ام می‌کنی؟",
+     "note": "وقتی از چیزی خیلی تعجب می‌کنیم یا باورمان نمی‌شود می‌گوییم."
+    },
+    {
+     "en": "cheer up",
+     "ex": "Oh, would you cheer",
+     "fa": "روحیه‌ات رو بهتر کن، غصه نخور",
+     "note": "برای دلداری دادن و بهتر کردن حال کسی گفته می‌شود."
+    },
+    {
+     "en": "get in the holiday spirit",
+     "ex": "Somebody needs to get in the holiday.",
+     "fa": "حال‌وهوای تعطیلات گرفتن",
+     "note": "یعنی شاد شدن و همراه شدن با فضای جشن و تعطیلات."
+    },
+    {
+     "en": "stage a coup",
+     "ex": "staged a little coup.",
+     "fa": "کودتا کردن، قدرت را تصاحب کردن",
+     "note": "یعنی به طور ناگهانی و برنامه‌ریزی‌شده رهبری یک گروه را از کسی گرفتن."
+    },
+    {
+     "en": "kick someone out",
+     "ex": "they kicked Cameron out of the group.",
+     "fa": "کسی را بیرون انداختن، اخراج کردن",
+     "note": "یعنی کسی را مجبور به ترک یک گروه یا مکان کردن."
+    },
+    {
+     "en": "toss out",
+     "ex": "I mean, what's with them tossing out candy canes after every carol?",
+     "fa": "بیرون انداختن، پرت کردن",
+     "note": "یعنی چیزی را با بی‌خیالی پرت کردن یا دور انداختن."
+    },
+    {
+     "en": "toss back",
+     "ex": "I think you made that clear when you tossed them back.",
+     "fa": "برگرداندن و پرت کردن",
+     "note": "یعنی چیزی را که به سمتت پرت شده دوباره به سمت طرف مقابل پرت کنی."
+    },
+    {
+     "en": "come forward",
+     "ex": "If whoever is responsible doesn't come forward, your father and I are just going to have to punish all three of you.",
+     "fa": "جلو آمدن و اعتراف کردن",
+     "note": "یعنی خودت داوطلبانه حقیقت را بگویی یا مسئولیت کاری را بپذیری."
+    },
+    {
+     "en": "lit up a cigarette",
+     "ex": "I guess it came home after a tough day, lit up a cigarette, and then it burned  itself.",
+     "fa": "سیگار روشن کرد",
+     "note": "روشن کردن سیگار برای کشیدن آن."
+    },
+    {
+     "en": "follow through",
+     "ex": "Phil's problem is follow through.",
+     "fa": "حرف یا تهدید را تا آخر عملی کردن",
+     "note": "یعنی کاری را که گفته‌ای انجام می‌دهی واقعاً تا پایان انجام بدهی."
+    },
+    {
+     "en": "take down the tree",
+     "ex": "To take down the tree.",
+     "fa": "درخت کریسمس را جمع کردن",
+     "note": "یعنی تزئینات و درخت کریسمس را باز کردن و برداشتن."
+    },
+    {
+     "en": "last chance",
+     "ex": "This is your last chance.",
+     "fa": "آخرین فرصت",
+     "note": "آخرین موقعیتی که برای انجام کاری یا گفتن حقیقت داری."
+    },
+    {
+     "en": "take responsibility",
+     "ex": "just take responsibility.",
+     "fa": "مسئولیت را قبول کردن",
+     "note": "یعنی بپذیری که یک کار اشتباه کار تو بوده است."
+    },
+    {
+     "en": "give someone a hand",
+     "ex": "Let me give you a hand with that.",
+     "fa": "به کسی کمک کردن",
+     "note": "یعنی در انجام یک کار فیزیکی یا سخت به کسی کمک کنی."
+    },
+    {
+     "en": "get canned",
+     "ex": "Just got canned.",
+     "fa": "اخراج شدن",
+     "note": "حرف عامیانه برای از دست دادن شغل و اخراج شدن از کار."
+    },
+    {
+     "en": "for your troubles",
+     "ex": "Please, let me give you a little something for your troubles.",
+     "fa": "برای زحمتت، بابت دردسرت",
+     "note": "وقتی برای جبران زحمت یا دردسری که برای کسی ایجاد کرده‌ای چیزی می‌دهی می‌گویی."
+    },
+    {
+     "en": "come over",
+     "ex": "Why don't you come over our place for dinner tonight?",
+     "fa": "به خانه کسی آمدن",
+     "note": "یعنی برای دیدار یا مهمانی به خانه کسی رفتن."
+    },
+    {
+     "en": "sharp (for time)",
+     "ex": "Tonight, 9 o'clock sharp, we open one present each.",
+     "fa": "دقیقاً سر ساعت",
+     "note": "بعد از ساعت می‌آید و یعنی دقیقاً همان موقع، نه دیرتر."
+    },
+    {
+     "en": "stay up",
+     "ex": "In Colombia, they open presents at midnight and stay up till morning.",
+     "fa": "بیدار ماندن",
+     "note": "یعنی تا دیر وقت نخوابیدن و بیدار ماندن."
+    },
+    {
+     "en": "pick up odd jobs",
+     "ex": "Now I go from town to town picking up odd jobs.",
+     "fa": "کارهای موقت و پراکنده انجام دادن",
+     "note": "یعنی کارهای کوچک و موقتی مختلف برای گذران زندگی انجام دادن."
+    },
+    {
+     "en": "You know the drill",
+     "ex": "You know the drill.",
+     "fa": "خودت می‌دونی چکار باید کرد، روالش رو بلدی",
+     "note": "یعنی طرف مقابل از قبل می‌داند چه کارهایی باید به ترتیب انجام شود."
+    },
+    {
+     "en": "keep a tradition alive",
+     "ex": "Still keeping traditions alive, huh?",
+     "fa": "یک سنت را زنده نگه داشتن",
+     "note": "یعنی کاری سنتی را هر سال ادامه دادن تا فراموش نشود."
+    },
+    {
+     "en": "make someone's day",
+     "ex": "You guys made my day.",
+     "fa": "روز کسی را ساختن، خیلی خوشحالش کردن",
+     "note": "یعنی با یک کار خوب کسی را خیلی خوشحال کنی."
+    },
+    {
+     "en": "be square",
+     "ex": "I think we're square.",
+     "fa": "بی‌حساب شدن، تسویه بودن",
+     "note": "یعنی دیگر هیچ‌کدام به دیگری بدهکار نیستید و حساب پاک شده است."
+    },
+    {
+     "en": "back down",
+     "ex": "will it really be so bad to back down?",
+     "fa": "عقب‌نشینی کردن، کوتاه آمدن",
+     "note": "یعنی از موضع یا تهدید خودت دست بکشی و تسلیم شوی."
+    },
+    {
+     "en": "be a pushover",
+     "ex": "You're the one who always says I shouldn't be such a pushover with the kids.",
+     "fa": "آدم زود تسلیم‌شونده بودن",
+     "note": "کسی که راحت تحت تأثیر قرار می‌گیرد و نمی‌تواند نه بگوید یا محکم بایستد."
+    },
+    {
+     "en": "make your stand",
+     "ex": "So this is where you decide to make your stand.",
+     "fa": "موضع محکم گرفتن، ایستادگی کردن",
+     "note": "یعنی تصمیم بگیری در یک موضوع کوتاه نیایی و محکم بایستی."
+    },
+    {
+     "en": "rat someone out",
+     "ex": "Whoever did it will come forward, or the other two ll rat them out.",
+     "fa": "کسی را لو دادن",
+     "note": "یعنی راز یا خطای کسی را به دیگران، مخصوصاً به بزرگ‌ترها، گفتن."
+    },
+    {
+     "en": "Watch your back",
+     "ex": "Watch your back.",
+     "fa": "مواظب خودت باش، حواست پشت سرت باشه",
+     "note": "هشدار یا تهدید به این معنی که ممکن است کسی به تو آسیب بزند."
+    },
+    {
+     "en": "be grounded",
+     "ex": "Starting December 26, you are grounded for a full week, and that includes New Year's Eve.",
+     "fa": "تنبیه خانگی شدن، ممنوع‌الخروج از خانه شدن",
+     "note": "تنبیهی برای بچه‌ها که برای مدتی حق بیرون رفتن یا تفریح ندارند."
+    },
+    {
+     "en": "back on",
+     "ex": "Christmas is back on!",
+     "fa": "دوباره برقرار شدن، دوباره شروع شدن",
+     "note": "وقتی چیزی که لغو شده بود دوباره انجام می‌شود می‌گویند دوباره برقرار است."
+    },
+    {
+     "en": "overstay your welcome",
+     "ex": "I don't want to overstay my welcome.",
+     "fa": "بیش از حد ماندن و مزاحم شدن",
+     "note": "یعنی آن‌قدر در خانه کسی بمانی که دیگر حضورت خوشایند نباشد."
+    },
+    {
+     "en": "rub someone's nose in it",
+     "ex": "I mean, it is one thing to kick me out of the group to rub my nose in it.",
+     "fa": "چیزی را به رخ کسی کشیدن و تحقیرش کردن",
+     "note": "یعنی اشتباه یا شکست کسی را مدام به او یادآوری کنی تا بیشتر اذیت شود."
+    },
+    {
+     "en": "get even",
+     "ex": "It feels good to get even.",
+     "fa": "تلافی کردن، انتقام گرفتن",
+     "note": "یعنی در مقابل کاری که کسی با تو کرده همان کار را با او بکنی تا حساب برابر شود."
+    },
+    {
+     "en": "take the blame",
+     "ex": "Alex, why did you take the blame?",
+     "fa": "تقصیر را به گردن گرفتن",
+     "note": "یعنی مسئولیت یک اشتباه را بپذیری، حتی اگر کار تو نبوده باشد."
+    },
+    {
+     "en": "shoot your mouth off",
+     "ex": "Actually, honey, you did kind of shoot your mouth off.",
+     "fa": "دهان را باز کردن و بی‌فکر حرف زدن",
+     "note": "یعنی بدون فکر و با تندی حرف‌هایی بزنی که بعداً پشیمان شوی."
+    },
+    {
+     "en": "make up for something",
+     "ex": "And people... make mistakes and they make up for those mistakes by taking their family to Italy.",
+     "fa": "جبران کردن",
+     "note": "یعنی با یک کار خوب اشتباه یا کمبود قبلی را جبران کنی."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "options": [
+      "چون روی مبل جای سوختگی سیگار پیدا می‌کنند و هیچ‌کدام از بچه‌ها اعتراف نمی‌کند",
+      "چون درخت کریسمس می‌افتد و می‌شکند",
+      "چون بچه‌ها هدیه‌ها را زود باز می‌کنند"
+     ],
+     "q": "چرا فیل و کلر تهدید می‌کنند که کریسمس را لغو می‌کنند؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "چون دیر سر کار می‌آمد",
+      "چون بعضی‌ها شکایت کردند که به اندازه کافی چاق نیست",
+      "چون آواز خواندنش خوب نبود"
+     ],
+     "q": "اسکات، مردی که نقش بابانوئل را بازی می‌کرد، چرا اخراج شد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "خوردن شام در نیمه‌شب",
+      "پوشیدن لباس نو در کریسمس",
+      "باز کردن هدیه‌ها در نیمه‌شب و آتش‌بازی"
+     ],
+     "q": "جی با کدام سنت کلمبیایی گلوریا و مانی بیشتر مخالفت می‌کند؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "اعتراف دروغ می‌کند که خودش سیگار کشیده و مبل را سوزانده است",
+      "مبل جدیدی برای خانواده می‌خرد",
+      "به پدر و مادرش می‌گوید که لوک مقصر است"
+     ],
+     "q": "الکس در نهایت چه کار می‌کند تا کریسمس نجات پیدا کند؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "لوک با کبریت بازی کرده بود",
+      "نور خورشید از تزئین شیشه‌ای درخت مثل ذره‌بین رد شده و مبل را سوزانده بود",
+      "هیچ‌وقت مشخص نمی‌شود"
+     ],
+     "q": "در پایان مشخص می‌شود علت واقعی سوختگی مبل چه بوده است؟"
     }
    ]
   },
@@ -4488,6 +5290,470 @@
       "هیلی را"
      ],
      "q": "آخر قسمت، کلر نیمه‌شب چه کسی را بیدار کرد تا کار با تلویزیون را یادش بدهد؟"
+    }
+   ]
+  },
+  {
+   "slug": "s01e14-full",
+   "n": 14,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۴ — فرود روی ماه",
+   "titleEn": "S1E14 · Moon Landing (Full Episode)",
+   "situationFa": "قسمت کامل ۱۴ سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e14.mp3",
+    "transcript": "data/series/modern-family-s01e14.json",
+    "dur": 1299
+   },
+   "vocab": [
+    {
+     "en": "cubicle",
+     "fa": "اتاقک اداری کوچک",
+     "ex": "I had a little cubicle and I wore my tennis shoes to work and changed into my work pumps."
+    },
+    {
+     "en": "veteran",
+     "fa": "کهنه‌کار، باتجربه",
+     "ex": "There he is, the steely grizzled veteran ready to do battle with the plucky upstart."
+    },
+    {
+     "en": "upstart",
+     "fa": "تازه‌به‌دوران‌رسیده، رقیب جوان و تازه‌کار",
+     "ex": "There he is, the steely grizzled veteran ready to do battle with the plucky upstart."
+    },
+    {
+     "en": "considerate",
+     "fa": "ملاحظه‌کار، با فکر دیگران",
+     "ex": "I don't know, maybe it's because of Lily, but I've definitely become more considerate."
+    },
+    {
+     "en": "witness",
+     "fa": "شاهد",
+     "ex": "Were there any witnesses?"
+    },
+    {
+     "en": "criticism",
+     "fa": "انتقاد",
+     "ex": "She can't take criticism about her driving."
+    },
+    {
+     "en": "stranded",
+     "fa": "گیرافتاده، بدون راه برگشت مانده",
+     "ex": "Well, you're going to be stranded."
+    },
+    {
+     "en": "petty",
+     "fa": "کوته‌نظر، خرده‌گیر و تلافی‌جو",
+     "ex": "They could have been petty."
+    }
+   ],
+   "idioms": [
+    {
+     "en": "make a big deal about it",
+     "fa": "بزرگش کردن، سر و صدا راه انداختن",
+     "note": "وقتی کسی نمی‌خواهد موضوعی بیش از حد جدی یا پرحاشیه شود این را می‌گوید.",
+     "ex": "Okay, nobody make a big deal about it, but I just broke up with Dylan."
+    },
+    {
+     "en": "break up with someone",
+     "fa": "با کسی به هم زدن، رابطه را تمام کردن",
+     "note": "برای پایان دادن به یک رابطه عاطفی به کار می‌رود.",
+     "ex": "Okay, nobody make a big deal about it, but I just broke up with Dylan."
+    },
+    {
+     "en": "have a clue",
+     "fa": "سر درآوردن، فهمیدن موضوع",
+     "note": "وقتی کسی هیچ درکی از یک موضوع ندارد این تعبیر برعکس آن هم زیاد استفاده می‌شود.",
+     "ex": "I just, I need to date someone who has a clue."
+    },
+    {
+     "en": "jump in the shower",
+     "fa": "سریع دوش گرفتن",
+     "note": "به شکل محاوره‌ای یعنی فوری رفتن زیر دوش.",
+     "ex": "I'm gonna jump in the shower and be late."
+    },
+    {
+     "en": "I will have you know",
+     "fa": "بدان و آگاه باش",
+     "note": "برای تأکید جدی روی نکته‌ای که طرف مقابل نمی‌داند گفته می‌شود.",
+     "ex": "I will have you know that I had quite the little career going."
+    },
+    {
+     "en": "make a splash",
+     "fa": "سر و صدا کردن، درخشیدن و جلب توجه کردن",
+     "note": "وقتی کسی با کاری خیلی زود معروف یا موفق می‌شود.",
+     "ex": "I was making quite a splash."
+    },
+    {
+     "en": "a bundle of joy",
+     "fa": "بچه ناز و دوست‌داشتنی",
+     "note": "تعبیر محبت‌آمیز برای نوزاد یا بچه کوچک.",
+     "ex": "Five months later, we were four months away from having this little bundle of joy."
+    },
+    {
+     "en": "help someone out",
+     "fa": "به کسی کمک کردن، دست کسی را گرفتن",
+     "note": "کمک کردن برای حل یک مشکل مشخص.",
+     "ex": "Gloria got into a little car accident, so my dad  asked me to help her out."
+    },
+    {
+     "en": "do battle with someone",
+     "fa": "با کسی نبرد کردن، شاخ‌به‌شاخ شدن",
+     "note": "برای رقابت سخت و جدی، حتی در ورزش، به کار می‌رود.",
+     "ex": "There he is, the steely grizzled veteran ready to do battle with the plucky upstart."
+    },
+    {
+     "en": "brute force",
+     "fa": "زور بازو، قدرت خام",
+     "note": "قدرت بدون ظرافت و تکنیک.",
+     "ex": "Speed versus grace, brute force versus..."
+    },
+    {
+     "en": "in a row",
+     "fa": "پشت سر هم، پیاپی",
+     "note": "وقتی چیزی چند بار بدون وقفه تکرار شود.",
+     "ex": "Cloud Champ, two years in a row."
+    },
+    {
+     "en": "get together",
+     "fa": "دور هم جمع شدن، قرار گذاشتن برای دیدار",
+     "note": "برای هماهنگ شدن دو نفر برای انجام کاری با هم.",
+     "ex": "So naturally, Jay and I have been trying for months to get together to bang the old hollow rubber ball around."
+    },
+    {
+     "en": "avoid something like the plague",
+     "fa": "مثل طاعون از چیزی فرار کردن",
+     "note": "یعنی به شدت از چیزی دوری کردن.",
+     "ex": "I have been avoiding this day like the plague."
+    },
+    {
+     "en": "not take kindly to something",
+     "fa": "از چیزی خوشش نیامدن و ناراحت شدن",
+     "note": "واکنش منفی و جدی به یک رفتار یا حرف.",
+     "ex": "I don't take kindly to it when someone told me it's my bus bench."
+    },
+    {
+     "en": "back out of a deal",
+     "fa": "از معامله کنار کشیدن، زیر قول زدن",
+     "note": "وقتی کسی قبل از نهایی شدن از توافق عقب می‌کشد.",
+     "ex": "The Patterson's want to back out of the deal."
+    },
+    {
+     "en": "get cold feet",
+     "fa": "پشیمان شدن از ترس، جا زدن در لحظه آخر",
+     "note": "ترس ناگهانی درست قبل از انجام یک کار مهم.",
+     "ex": "The wife's getting cold feet."
+    },
+    {
+     "en": "handle it",
+     "fa": "رسیدگی کردن، درستش کردن",
+     "note": "مسئولیت حل یک مشکل را به عهده گرفتن.",
+     "ex": "I'll handle it."
+    },
+    {
+     "en": "thanks for the heads up",
+     "fa": "ممنون که از قبل خبر دادی",
+     "note": "تشکر برای هشدار یا اطلاع قبلی.",
+     "ex": "Thanks for the heads up."
+    },
+    {
+     "en": "do me a favor",
+     "fa": "لطفا این کار را برایم بکن",
+     "note": "درخواست محاوره‌ای برای انجام یک لطف.",
+     "ex": "Do me a favor."
+    },
+    {
+     "en": "mop the floor with someone",
+     "fa": "کسی را در رقابت له کردن",
+     "note": "در مسابقه طرف مقابل را با اختلاف زیاد شکست دادن.",
+     "ex": "The only thing I'm icturing is how clean the floor is going to be when I'm done mopping it with you."
+    },
+    {
+     "en": "trash talk",
+     "fa": "کری خواندن، رجزخوانی",
+     "note": "حرف‌های تحریک‌آمیز قبل یا حین مسابقه.",
+     "ex": "It's going to take a little more than some lame trash talk to get me out of my..."
+    },
+    {
+     "en": "what the hell",
+     "fa": "این دیگر چه بود، چه غلطی",
+     "note": "برای تعجب یا عصبانیت شدید گفته می‌شود.",
+     "ex": "God, what the hell was that?"
+    },
+    {
+     "en": "moon landing",
+     "fa": "برخورد باسن‌ها در رختکن",
+     "note": "تعبیر شوخی‌آمیزی که در این قسمت برای برخورد اتفاقی دو نفر در رختکن ساخته می‌شود و عنوان قسمت هم از همین است.",
+     "ex": "All the time you've spent in the locker room, this can't be your first moon landing."
+    },
+    {
+     "en": "get off easy",
+     "fa": "قسر در رفتن، ارزان تمام شدن",
+     "note": "وقتی تنبیه یا پیامد یک اتفاق کمتر از حد انتظار است.",
+     "ex": "You got off easy."
+    },
+    {
+     "en": "turn something around",
+     "fa": "اوضاع را برگرداندن، ورق را عوض کردن",
+     "note": "یک وضعیت بد را به وضعیت خوب تبدیل کردن.",
+     "ex": "See if we can't turn this thing around."
+    },
+    {
+     "en": "go out for a ride",
+     "fa": "رفتن برای گشت و سواری",
+     "note": "بیرون رفتن برای تفریح با دوچرخه یا وسیله دیگر.",
+     "ex": "Why don't you go out for a nice bike ride?"
+    },
+    {
+     "en": "dig something out",
+     "fa": "چیزی را از جایی بیرون کشیدن",
+     "note": "پیدا کردن و بیرون آوردن چیزی قدیمی از انباری یا کمد.",
+     "ex": "I dug it out of the halloween stuff to see what people think."
+    },
+    {
+     "en": "come back in a big way",
+     "fa": "با قدرت برگشتن، دوباره مد شدن",
+     "note": "وقتی چیزی قدیمی دوباره خیلی محبوب می‌شود.",
+     "ex": "I'm betting these babies are coming back in a big way."
+    },
+    {
+     "en": "buy low, sell high",
+     "fa": "ارزان بخر، گران بفروش",
+     "note": "قاعده معروف خرید و فروش و سرمایه‌گذاری.",
+     "ex": "Buy low, sell high."
+    },
+    {
+     "en": "shut down",
+     "fa": "قطع کردن، بستن",
+     "note": "قطع کردن یک خدمت مثل آب یا برق برای تعمیرات.",
+     "ex": "We're doing work next door in Nick Domain, so we're going to have to shut down your water."
+    },
+    {
+     "en": "it hit me",
+     "fa": "ناگهان فهمیدم، یکهو به ذهنم رسید",
+     "note": "درک ناگهانی یک حقیقت.",
+     "ex": "And just then it hit me."
+    },
+    {
+     "en": "life in the trenches",
+     "fa": "زندگی در خط مقدم کار، سختی‌های روزمره کار",
+     "note": "اشاره به سختی‌های واقعی و روزمره یک شغل.",
+     "ex": "So how's life in the trenches?"
+    },
+    {
+     "en": "make life miserable for someone",
+     "fa": "زندگی را برای کسی جهنم کردن",
+     "note": "کار کسی را بسیار سخت و آزاردهنده کردن.",
+     "ex": "You know, you still got the bastards on the 23rd floor making life miserable for all the people I see doing the work."
+    },
+    {
+     "en": "no big deal",
+     "fa": "مهم نیست، چیز خاصی نیست",
+     "note": "کوچک نشان دادن یک موضوع برای کم کردن نگرانی.",
+     "ex": "It's no big deal."
+    },
+    {
+     "en": "out of nowhere",
+     "fa": "از ناکجاآباد، کاملا ناگهانی",
+     "note": "ظاهر شدن ناگهانی و بدون هشدار.",
+     "ex": "And boom, out of nowhere, he hits me."
+    },
+    {
+     "en": "cut someone off",
+     "fa": "جلوی کسی پیچیدن در رانندگی",
+     "note": "در رانندگی ناگهان وارد مسیر خودروی دیگر شدن.",
+     "ex": "Okay, so he cut you off?"
+    },
+    {
+     "en": "let someone in",
+     "fa": "در رانندگی راه دادن به کسی",
+     "note": "اجازه دادن به خودروی دیگر برای وارد شدن به مسیر.",
+     "ex": "Like, I used to never let people in, and now I do."
+    },
+    {
+     "en": "something is up",
+     "fa": "یک خبرهایی هست، چیزی مشکوک است",
+     "note": "حس کردن اینکه اتفاقی پنهانی در جریان است.",
+     "ex": "Now she'll know something's up."
+    },
+    {
+     "en": "speak up",
+     "fa": "حرف زدن، نظر دادن",
+     "note": "وقتی کسی سکوتش را می‌شکند و چیزی می‌گوید.",
+     "ex": "Manny, why did she speak up?"
+    },
+    {
+     "en": "be thrown by something",
+     "fa": "از چیزی جا خوردن و تمرکز را از دست دادن",
+     "note": "غافلگیر و آشفته شدن به خاطر یک اتفاق.",
+     "ex": "Your average, but I was a little thrown by you touching me, which is unnatural."
+    },
+    {
+     "en": "go up against someone",
+     "fa": "در برابر کسی قرار گرفتن، با کسی رقابت کردن",
+     "note": "وارد مسابقه یا درگیری مستقیم با کسی شدن.",
+     "ex": "Do you want to go up against me again?"
+    },
+    {
+     "en": "throw someone to the wolves",
+     "fa": "کسی را قربانی کردن، کسی را سپر بلا کردن",
+     "note": "کسی را تنها در یک موقعیت سخت رها کردن تا خودش آسیب ببیند.",
+     "ex": "Here I am thinking that my dad actually respects me as a lawyer, and really you're just throwing me to the wolves."
+    },
+    {
+     "en": "stand up to someone",
+     "fa": "جلوی کسی ایستادن، از کسی نترسیدن",
+     "note": "با شجاعت در برابر فردی قدرتمند یا ترسناک مقاومت کردن.",
+     "ex": "Okay, Dad, it doesn't bother you in the least that your gay son's the only one tough enough to stand up to your wife."
+    },
+    {
+     "en": "in the least",
+     "fa": "اصلا، حتی ذره‌ای",
+     "note": "برای تأکید در جمله‌های منفی به کار می‌رود.",
+     "ex": "Okay, Dad, it doesn't bother you in the least that your gay son's the only one tough enough to stand up to your wife."
+    },
+    {
+     "en": "be up for something",
+     "fa": "نامزد یا در نوبت چیزی بودن",
+     "note": "در انتظار گرفتن یک شغل یا فرصت بودن.",
+     "ex": "I'm up for the Paris job."
+    },
+    {
+     "en": "what are friends for",
+     "fa": "دوستان برای همین روزها هستند",
+     "note": "وقتی کسی می‌خواهد نشان دهد کمک به دوست وظیفه طبیعی اوست.",
+     "ex": "What are friends for?"
+    },
+    {
+     "en": "be there for someone",
+     "fa": "پشت کسی بودن، در سختی کنار کسی بودن",
+     "note": "حمایت عاطفی از کسی در روزهای سخت.",
+     "ex": "If not to be there for you, you get bad news."
+    },
+    {
+     "en": "take the high road",
+     "fa": "بزرگواری کردن، راه اخلاقی‌تر را انتخاب کردن",
+     "note": "به جای تلافی یا رفتار پست، رفتار شریف را انتخاب کردن.",
+     "ex": "But there's a little thing called taking the high road."
+    },
+    {
+     "en": "keep someone up all night",
+     "fa": "کسی را تمام شب بیدار نگه داشتن",
+     "note": "فکری که اجازه خوابیدن نمی‌دهد.",
+     "ex": "It would have kept me up all night."
+    },
+    {
+     "en": "check it out",
+     "fa": "ببینش، نگاهش کن",
+     "note": "دعوت محاوره‌ای برای دیدن چیزی جالب.",
+     "ex": "Check it out."
+    },
+    {
+     "en": "go over something one more time",
+     "fa": "یک بار دیگر چیزی را مرور کردن",
+     "note": "دوباره بررسی کردن جزئیات یک موضوع.",
+     "ex": "Maybe we should go over the accident one more time?"
+    },
+    {
+     "en": "make sure",
+     "fa": "مطمئن شدن",
+     "note": "برای اطمینان کامل از درستی یک موضوع.",
+     "ex": "Uh, yeah, I just want to make sure we're 100% clear on exactly what happened."
+    },
+    {
+     "en": "get a little wonky",
+     "fa": "کمی به هم ریختن، از حالت عادی خارج شدن",
+     "note": "وقتی اوضاع کمی عجیب و ناپایدار می‌شود.",
+     "ex": "And it seems like things have gotten a little wonky."
+    },
+    {
+     "en": "thanks for stopping by",
+     "fa": "ممنون که سر زدی",
+     "note": "تشکر از کسی که برای دیدار کوتاه آمده است.",
+     "ex": "Thanks for stopping by."
+    },
+    {
+     "en": "hot shot",
+     "fa": "آدم مهم و پرادعا",
+     "note": "به شکل طعنه‌آمیز برای کسی که خودش را خیلی قبول دارد.",
+     "ex": "Not talking so much now, are you, hot shot?"
+    },
+    {
+     "en": "wash away",
+     "fa": "شستن و از بین بردن",
+     "note": "از بین بردن یک حس یا اثر بد.",
+     "ex": "But it's not going to wash away the shame of that 15-7 beat down."
+    },
+    {
+     "en": "could do this all day",
+     "fa": "می‌توانم تمام روز ادامه دهم",
+     "note": "یعنی کاری آن‌قدر راحت یا لذت‌بخش است که خسته‌کننده نیست.",
+     "ex": "I could do this all day."
+    },
+    {
+     "en": "might as well",
+     "fa": "حالا که این‌طور است، بهتر است",
+     "note": "پیشنهاد منطقی وقتی راه بهتری وجود ندارد.",
+     "ex": "Might as well be in a place"
+    },
+    {
+     "en": "be willing to bet",
+     "fa": "حاضر بودن شرط ببندد، مطمئن بودن",
+     "note": "اطمینان زیاد از درست بودن یک حدس.",
+     "ex": "I'd be willing to bet she's just composing herself, taking a nice, long, peaceful walk in the park."
+    },
+    {
+     "en": "make someone pay",
+     "fa": "کاری کردن که کسی تاوان بدهد",
+     "note": "تلافی کردن یا مجازات کردن کسی برای رفتارش.",
+     "ex": "They really could have made me pay, but they didn't."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "هیلی چرا با دیلن به هم زد؟",
+     "options": [
+      "چون دیلن را بی‌فکر و دست‌وپاچلفتی می‌دانست و هر بار سرش به در گاراژ می‌خورد",
+      "چون دیلن به شهر دیگری نقل مکان کرده بود",
+      "چون خانواده‌اش او را مجبور کردند"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "کلر بعد از ۱۵ سال با چه کسی قرار ملاقات داشت و قبلا کجا با هم کار می‌کردند؟",
+     "options": [
+      "با دوستش در یک فروشگاه لباس",
+      "با هم‌اتاقی دانشگاهش",
+      "با دوست قدیمی‌اش والری که در هتل‌های استارکرست همکارش بود"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "چرا میچل داشت به گلوریا در ماجرای تصادف کمک می‌کرد؟",
+     "options": [
+      "چون خودش شاهد تصادف بود",
+      "چون پدرش جی از او خواسته بود به عنوان وکیل به گلوریا کمک کند",
+      "چون گلوریا ماشین او را قرض گرفته بود"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "منظور کامرون از «فرود روی ماه» در رختکن چه بود؟",
+     "options": [
+      "برخورد اتفاقی باسن‌های جی و کامرون به هم در رختکن",
+      "سفر واقعی به ماه",
+      "نام یک حرکت در بازی راکت‌بال"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "در پایان، گلوریا درباره رانندگی خودش چه چیزی را پذیرفت؟",
+     "options": [
+      "اینکه دیگر هرگز رانندگی نخواهد کرد",
+      "اینکه همیشه حق با او بوده است",
+      "اینکه شاید تصادف کمی تقصیر خودش هم بوده باشد"
+     ],
+     "answer": 2
     }
    ]
   },
