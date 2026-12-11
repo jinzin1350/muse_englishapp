@@ -5544,6 +5544,548 @@
      "q": "کم و میچل از طریق مانیتور بچه چه چیزی دربارهٔ همسایه‌ها، جیک و دبی، فهمیدند؟"
     }
    ]
+  },
+  {
+   "slug": "s01e20-full",
+   "n": 20,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۲۰ — نیمکت‌نشین",
+   "titleEn": "S1E20 · Benched (Full Episode)",
+   "situationFa": "قسمت کامل 20 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e20.mp3",
+    "transcript": "data/series/modern-family-s01e20.json",
+    "dur": 1267
+   },
+   "vocab": [
+    {
+     "en": "barbecue",
+     "ex": "He loves to say that happy barbecue since Mitchell is between jobs",
+     "fa": "کباب‌پزی؛ مهمونی کباب"
+    },
+    {
+     "en": "fortune",
+     "ex": "We're saving a fortune",
+     "fa": "ثروت؛ مقدار زیادی پول"
+    },
+    {
+     "en": "slacker",
+     "ex": "You don't you don't ski I have cargo pants And I don't work at the docks God I feel like such a slacker.",
+     "fa": "آدم تنبل و کم‌کار"
+    },
+    {
+     "en": "referee",
+     "ex": "Gentlemen, I talked to the referee.",
+     "fa": "داور"
+    },
+    {
+     "en": "encouragement",
+     "ex": "But your words of encouragement",
+     "fa": "تشویق؛ دلگرمی"
+    },
+    {
+     "en": "teenager",
+     "ex": "And just like that, my baby girl became a teenager.",
+     "fa": "نوجوان"
+    },
+    {
+     "en": "scoreboard",
+     "ex": "Because according to the scoreboard, the only thing you got is four points.",
+     "fa": "تابلوی امتیاز"
+    },
+    {
+     "en": "crisis",
+     "ex": "You're good in crisis.",
+     "fa": "بحران"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "leave me alone",
+     "ex": "Hey Jay, leave me alone.",
+     "fa": "تنهام بذار",
+     "note": "یعنی مزاحمم نشو و بگذار به کارم برسم."
+    },
+    {
+     "en": "hang on",
+     "ex": "No, I'm sorry, but that cow has suffered long enough Whoa, wait, hang on Dennis ready in five minutes cause one says to practice layups They're deceptively hard a curious mix of dancing strength.",
+     "fa": "صبر کن؛ یه لحظه وایسا",
+     "note": "برای گفتن صبر کن یا یک لحظه توجه کن به کار می‌رود."
+    },
+    {
+     "en": "suffered long enough",
+     "ex": "No, I'm sorry, but that cow has suffered long enough Whoa, wait, hang on Dennis ready in five minutes cause one says to practice layups They're deceptively hard a curious mix of dancing strength.",
+     "fa": "به اندازه‌ی کافی رنج کشیده",
+     "note": "یعنی مدت زیادی سختی کشیده و دیگر بس است."
+    },
+    {
+     "en": "deceptively hard",
+     "ex": "No, I'm sorry, but that cow has suffered long enough Whoa, wait, hang on Dennis ready in five minutes cause one says to practice layups They're deceptively hard a curious mix of dancing strength.",
+     "fa": "سخت‌تر از چیزی که به نظر می‌رسد",
+     "note": "کاری که ظاهرش آسان است ولی در عمل دشوار است."
+    },
+    {
+     "en": "ride someone hard",
+     "ex": "Oh, one of the kids would have taken that guy out and a coach is supposed to ride the kids hard Phil help me out here He's a mean man.",
+     "fa": "به کسی سخت گرفتن",
+     "note": "مربی یا رئیس که فشار زیادی می‌آورد و سخت‌گیر است."
+    },
+    {
+     "en": "help me out",
+     "ex": "Oh, one of the kids would have taken that guy out and a coach is supposed to ride the kids hard Phil help me out here He's a mean man.",
+     "fa": "کمکم کن؛ هوامو داشته باش",
+     "note": "درخواست کمک یا حمایت در یک موقعیت."
+    },
+    {
+     "en": "cool it",
+     "ex": "Pardon the language Gloria Gloria he better cool it or I'm gonna introduce him to the captain and to Neil.",
+     "fa": "آروم بگیر؛ کوتاه بیا",
+     "note": "به کسی که عصبانی یا تند شده می‌گویند آرام شود."
+    },
+    {
+     "en": "between jobs",
+     "ex": "He loves to say that happy barbecue since Mitchell is between jobs",
+     "fa": "فعلاً بیکار؛ بین دو شغل",
+     "note": "تعبیر مؤدبانه برای کسی که شغل قبلی را از دست داده و هنوز شغل جدیدی ندارد."
+    },
+    {
+     "en": "save a fortune",
+     "ex": "We're saving a fortune",
+     "fa": "کلی پول پس‌انداز کردن",
+     "note": "مقدار زیادی پول ذخیره کردن، معمولاً با تخفیف یا خرید ارزان."
+    },
+    {
+     "en": "a ton of money",
+     "ex": "How is spending a ton of money on greeting cards saving us a fortune it's math It's really not look it up",
+     "fa": "یه عالمه پول",
+     "note": "مقدار بسیار زیادی پول، به‌صورت محاوره‌ای."
+    },
+    {
+     "en": "look it up",
+     "ex": "How is spending a ton of money on greeting cards saving us a fortune it's math It's really not look it up",
+     "fa": "برو نگاهش کن؛ سرچش کن",
+     "note": "یعنی خودت بررسی کن تا مطمئن شوی."
+    },
+    {
+     "en": "bring home the bacon",
+     "ex": "I'm I'm really not looking for anything right now, but yeah, that's right with me bringing home the bacon Mitchell doesn't have to rush into anything.",
+     "fa": "نان‌آور خانه بودن؛ خرج خانه را درآوردن",
+     "note": "اصطلاح قدیمی برای کسی که درآمد اصلی خانواده را تأمین می‌کند."
+    },
+    {
+     "en": "rush into anything",
+     "ex": "I'm I'm really not looking for anything right now, but yeah, that's right with me bringing home the bacon Mitchell doesn't have to rush into anything.",
+     "fa": "عجولانه وارد چیزی شدن",
+     "note": "بدون فکر و با عجله تصمیم گرفتن یا کاری را شروع کردن."
+    },
+    {
+     "en": "no biggie",
+     "ex": "I know how it feels up and sick as knows where it doesn't belong no biggie It's just JB and Jay",
+     "fa": "مهم نیست؛ چیزی نیست",
+     "note": "محاوره‌ای برای اینکه بگویی موضوع کوچکی است و ناراحت نیستی."
+    },
+    {
+     "en": "feel like a slacker",
+     "ex": "You don't you don't ski I have cargo pants And I don't work at the docks God I feel like such a slacker.",
+     "fa": "حس تنبل و بی‌عرضه بودن داشتن",
+     "note": "وقتی در مقایسه با دیگران احساس می‌کنی کم‌کار و بی‌انگیزه‌ای."
+    },
+    {
+     "en": "take time off",
+     "ex": "I mean, you know I sort of promised myself and you that I take a little time off and you are loving your time off totally I",
+     "fa": "مرخصی گرفتن؛ مدتی استراحت کردن",
+     "note": "مدتی از کار فاصله گرفتن برای استراحت یا رسیدگی به زندگی."
+    },
+    {
+     "en": "losing my mind",
+     "ex": "Am losing my mind",
+     "fa": "دارم دیوونه می‌شم",
+     "note": "از فشار یا تکرار یک وضعیت به ستوه آمدن."
+    },
+    {
+     "en": "more than life itself",
+     "ex": "As much as I love Lily which is you know more than life itself.",
+     "fa": "بیشتر از جانم؛ از خود زندگی بیشتر",
+     "note": "برای تأکید بر عشق یا اهمیت فوق‌العاده‌ی کسی یا چیزی."
+    },
+    {
+     "en": "not cut out to be",
+     "ex": "Not cut out to be a stay-at-home dad.",
+     "fa": "برای چیزی ساخته نشدن؛ به دردش نخوردن",
+     "note": "یعنی شخصیت یا توانایی لازم برای یک نقش یا شغل را نداشتن."
+    },
+    {
+     "en": "stay-at-home dad",
+     "ex": "Not cut out to be a stay-at-home dad.",
+     "fa": "پدر خانه‌دار",
+     "note": "پدری که سر کار نمی‌رود و در خانه از بچه‌ها مراقبت می‌کند."
+    },
+    {
+     "en": "get someone off your back",
+     "ex": "No, maybe just to get your dad off your back.",
+     "fa": "کسی را از سرت باز کردن",
+     "note": "کاری کنی که دیگر کسی مدام پیگیر و منتقدت نباشد."
+    },
+    {
+     "en": "in a dark space",
+     "ex": "I am loving our life I am in a really dark space Being away from my lily is literally torture and I can't pressure Mitchell But I really really Really just wanted to get a job so I can go back to being a stay-at-home dad slash trophy wife",
+     "fa": "در وضعیت روحی بدی بودن",
+     "note": "از نظر روحی افسرده، ناراحت یا تحت فشار بودن."
+    },
+    {
+     "en": "light a fire under someone",
+     "ex": "Just trying to light a fire.",
+     "fa": "به کسی انگیزه و فشار دادن تا تندتر کار کند",
+     "note": "با داد و تندی کسی را وادار به تلاش بیشتر کردن؛ اینجا کوتاه‌شده‌اش آمده است."
+    },
+    {
+     "en": "a little get-together",
+     "ex": "So Charlie Bingham just invited us over to his beach house for a little get-together.",
+     "fa": "یه دورهمی کوچیک",
+     "note": "مهمانی یا جمع دوستانه‌ی غیررسمی و کوچک."
+    },
+    {
+     "en": "check with someone",
+     "ex": "I said I'd check with you.",
+     "fa": "با کسی هماهنگ کردن؛ نظر کسی را پرسیدن",
+     "note": "قبل از تصمیم، با طرف مقابل مشورت کردن."
+    },
+    {
+     "en": "hear someone out",
+     "ex": "Well, I think it'd be rude not to hear him out.",
+     "fa": "حرف کسی را کامل شنیدن",
+     "note": "بدون قطع کردن، تا آخر به صحبت‌های کسی گوش دادن."
+    },
+    {
+     "en": "I'm on it",
+     "ex": "I'm on it.",
+     "fa": "دارم انجامش می‌دم؛ با منه",
+     "note": "یعنی مسئولیت کار را قبول کردم و همین حالا پیگیرش هستم."
+    },
+    {
+     "en": "counterproductive",
+     "ex": "Look, we appreciate your passion, but some of us are worried that the yelling is getting counterproductive.",
+     "fa": "نتیجه‌ی عکس دادن",
+     "note": "کاری که به‌جای کمک، نتیجه را بدتر می‌کند؛ اینجا داد زدن مربی."
+    },
+    {
+     "en": "I got this",
+     "ex": "I got this.",
+     "fa": "از پسش برمیام؛ با منه",
+     "note": "اعتمادبه‌نفس برای گفتن اینکه خودم موضوع را حل می‌کنم."
+    },
+    {
+     "en": "a bad attitude",
+     "ex": "What you got is a bad attitude.",
+     "fa": "رفتار بد؛ اخلاق تند و منفی",
+     "note": "نگرش یا رفتار نامناسب و پرخاشگرانه."
+    },
+    {
+     "en": "I swear to God",
+     "ex": "Because if I hear you call one of these kids stupid again, I swear to God, I'll throw a shoe at your head.",
+     "fa": "به خدا قسم",
+     "note": "برای تأکید جدی بر تهدید یا وعده به کار می‌رود."
+    },
+    {
+     "en": "screw it",
+     "ex": "Screw it.",
+     "fa": "بی‌خیالش؛ گور باباش",
+     "note": "محاوره‌ای و کمی تند برای رها کردن یک موقعیت."
+    },
+    {
+     "en": "focus on what's important",
+     "ex": "Let's focus on what's important.",
+     "fa": "روی چیز مهم تمرکز کن",
+     "note": "حواس را از حاشیه‌ها به هدف اصلی برگرداندن."
+    },
+    {
+     "en": "that's what I'm talking about",
+     "ex": "That's what I'm talking about.",
+     "fa": "آفرین، همینه که می‌گم",
+     "note": "وقتی از عملکرد یا حرف کسی راضی هستی و تأییدش می‌کنی."
+    },
+    {
+     "en": "round up",
+     "ex": "Now, you think you can round us up some waters?",
+     "fa": "جمع کردن؛ فراهم کردن",
+     "note": "آدم‌ها یا وسایل را از جاهای مختلف گرد هم آوردن."
+    },
+    {
+     "en": "hit them hard",
+     "ex": "And I want you to hit them hard.",
+     "fa": "محکم بهشون بزن؛ سخت بازی کن",
+     "note": "در ورزش یعنی با قدرت و جدیت بازی کردن."
+    },
+    {
+     "en": "push someone around",
+     "ex": "Father-in-laws are tough because you can't let them push you around and you also have to show them respect.",
+     "fa": "به کسی زور گفتن",
+     "note": "با قدرت یا موقعیت، کسی را تحت فشار و دستور خود نگه داشتن."
+    },
+    {
+     "en": "walking a tightrope",
+     "ex": "It's like walking a tightrope.",
+     "fa": "روی لبه‌ی تیغ راه رفتن",
+     "note": "در موقعیتی حساس بودن که هر اشتباهی تعادل را به هم می‌زند."
+    },
+    {
+     "en": "take off",
+     "ex": "Honey, I'm gonna take off.",
+     "fa": "رفتن؛ راه افتادن",
+     "note": "محل را ترک کردن و رفتن."
+    },
+    {
+     "en": "make it up to you",
+     "ex": "And I am going to make it up to you tonight.",
+     "fa": "جبرانش می‌کنم",
+     "note": "برای جبران یک کوتاهی یا ناراحتی، کار خوبی برای کسی کردن."
+    },
+    {
+     "en": "last minute",
+     "ex": "I know it's last minute.",
+     "fa": "لحظه‌ی آخر",
+     "note": "درست نزدیک به زمان انجام کار، بدون برنامه‌ریزی قبلی."
+    },
+    {
+     "en": "stick around",
+     "ex": "We'll probably just stick around for a few minutes.",
+     "fa": "همین دور و بر موندن",
+     "note": "نرفتن و مدتی در یک جا ماندن."
+    },
+    {
+     "en": "get used to",
+     "ex": "I think she's getting used to being away from you now that you have the new job.",
+     "fa": "عادت کردن به",
+     "note": "به‌تدریج با یک وضعیت جدید خو گرفتن."
+    },
+    {
+     "en": "make fun of me",
+     "ex": "encouraged the other kids to make fun of me.",
+     "fa": "مسخره‌ام کردن",
+     "note": "کسی را دست انداختن و به او خندیدن."
+    },
+    {
+     "en": "go ahead and",
+     "ex": "So we just went ahead and parked in that round thingy in the driveway.",
+     "fa": "همین‌طوری انجام دادن؛ بدون معطلی",
+     "note": "برای گفتن اینکه کاری بدون مکث یا اجازه‌ی اضافه انجام شده است."
+    },
+    {
+     "en": "pardon the get-up",
+     "ex": "Pardon the get up.",
+     "fa": "ببخشید با این سر و وضع",
+     "note": "عذرخواهی مؤدبانه برای لباس یا ظاهر نامرتب."
+    },
+    {
+     "en": "killer waves",
+     "ex": "Killer waves today.",
+     "fa": "موج‌های فوق‌العاده",
+     "note": "در محاوره، کلمه‌ی کیلر یعنی عالی و بی‌نظیر."
+    },
+    {
+     "en": "a hell of a",
+     "ex": "She makes a hell of a margarita moment.",
+     "fa": "یه ...ی حسابی؛ فوق‌العاده",
+     "note": "برای تأکید شدید بر کیفیت یا مقدار چیزی."
+    },
+    {
+     "en": "when the stakes are high",
+     "ex": "But when the stakes are high,",
+     "fa": "وقتی موضوع خیلی مهم و حساسه",
+     "note": "وقتی نتیجه اهمیت زیادی دارد و فشار بالاست."
+    },
+    {
+     "en": "get tense",
+     "ex": "I get a little tense.",
+     "fa": "مضطرب و گرفته شدن",
+     "note": "از فشار موقعیت، عصبی و ناآرام شدن."
+    },
+    {
+     "en": "end up",
+     "ex": "James Thurber would laugh, and then I would end up leaving crying.",
+     "fa": "سر از جایی درآوردن؛ در نهایت",
+     "note": "نتیجه‌ی نهایی یک سلسله اتفاق‌ها."
+    },
+    {
+     "en": "get this over with",
+     "ex": "Just get this over with.",
+     "fa": "زودتر تمومش کردن",
+     "note": "کاری ناخوشایند را سریع انجام دادن تا تمام شود."
+    },
+    {
+     "en": "just like that",
+     "ex": "And just like that, my baby girl became a teenager.",
+     "fa": "به همین سادگی؛ یهو و در یک لحظه",
+     "note": "تغییری که ناگهان و بدون مقدمه اتفاق می‌افتد."
+    },
+    {
+     "en": "first off",
+     "ex": "So, first off, I'm a fan.",
+     "fa": "اول از همه",
+     "note": "برای شروع فهرست حرف‌ها یا نکته‌ها."
+    },
+    {
+     "en": "top of your class",
+     "ex": "Top of your class at Cornell and Columbia Law.",
+     "fa": "شاگرد اول کلاس",
+     "note": "بهترین دانش‌آموز یا دانشجوی یک دوره بودن."
+    },
+    {
+     "en": "pick and roll",
+     "ex": "Don't forget the pick and roll.",
+     "fa": "پیک اند رول",
+     "note": "حرکت تاکتیکی معروف بسکتبال با سد کردن و چرخیدن به سمت سبد."
+    },
+    {
+     "en": "keep the hustle",
+     "ex": "Keep the hustle, keep the hustle.",
+     "fa": "تلاش و دوندگی رو نگه دار",
+     "note": "در ورزش یعنی پرانرژی و پرتلاش بازی کردن."
+    },
+    {
+     "en": "freshen up",
+     "ex": "Yeah, I'm just going to freshen this up.",
+     "fa": "تازه کردن؛ دوباره پر کردن",
+     "note": "اینجا یعنی نوشیدنی را تازه یا پر کردن؛ برای مرتب کردن ظاهر هم می‌آید."
+    },
+    {
+     "en": "make a fortune",
+     "ex": "Look, I've made a fortune.",
+     "fa": "ثروت کلانی به هم زدن",
+     "note": "پول بسیار زیادی به دست آوردن."
+    },
+    {
+     "en": "in or out",
+     "ex": "So, in or out.",
+     "fa": "هستی یا نه؛ قبول می‌کنی یا نه",
+     "note": "سؤال مستقیم برای گرفتن تصمیم نهایی."
+    },
+    {
+     "en": "talk it over",
+     "ex": "Talk it over.",
+     "fa": "با هم درباره‌اش حرف زدن و مشورت کردن",
+     "note": "قبل از تصمیم، موضوع را با کسی در میان گذاشتن."
+    },
+    {
+     "en": "a major life decision",
+     "ex": "It's a major life decision.",
+     "fa": "یه تصمیم بزرگ زندگی",
+     "note": "تصمیمی که مسیر زندگی را عوض می‌کند، مثل قبول یک شغل مهم."
+    },
+    {
+     "en": "feel sorry for myself",
+     "ex": "I don't know about you, but I'm not going to stand here nd feel sorry for myself.",
+     "fa": "برای خودم دلسوزی کردن",
+     "note": "در ناراحتی خود غرق شدن و مدام حسرت خوردن."
+    },
+    {
+     "en": "take over",
+     "ex": "You got to take over.",
+     "fa": "به دست گرفتن؛ جای کسی را گرفتن",
+     "note": "مسئولیت یا کنترل کاری را از دیگری تحویل گرفتن."
+    },
+    {
+     "en": "about to lose it",
+     "ex": "I'm about to lose it out there.",
+     "fa": "نزدیک بودن به از کوره در رفتن",
+     "note": "در آستانه‌ی از دست دادن کنترل و عصبانی شدن."
+    },
+    {
+     "en": "push someone aside",
+     "ex": "You pushed me aside.",
+     "fa": "کسی را کنار زدن",
+     "note": "نادیده گرفتن و نقش کسی را گرفتن."
+    },
+    {
+     "en": "take charge",
+     "ex": "I'm used to taking charge.",
+     "fa": "کنترل اوضاع را به دست گرفتن",
+     "note": "رهبری کردن و مسئولیت تصمیم‌ها را پذیرفتن."
+    },
+    {
+     "en": "from the get-go",
+     "ex": "I should have let your coach from the get-go.",
+     "fa": "از همان اول؛ از ابتدا",
+     "note": "از شروع کار یا ماجرا."
+    },
+    {
+     "en": "for God's sake",
+     "ex": "For God's sake.",
+     "fa": "برای رضای خدا؛ آخه",
+     "note": "برای نشان دادن کلافگی یا تأکید شدید."
+    },
+    {
+     "en": "go out like a champ",
+     "ex": "to go out like a champ?",
+     "fa": "مثل یه قهرمان تموم کردن",
+     "note": "با سربلندی و بهترین عملکرد کار را به پایان رساندن."
+    },
+    {
+     "en": "bring it in",
+     "ex": "Hey, hey, bring it in.",
+     "fa": "جمع شید دور هم",
+     "note": "در ورزش برای حلقه زدن تیم دور مربی گفته می‌شود."
+    },
+    {
+     "en": "hand-eye coordination",
+     "ex": "Unless he has absolutely no hand-eye coordination.",
+     "fa": "هماهنگی دست و چشم",
+     "note": "توانایی هماهنگ کردن حرکت دست با چیزی که چشم می‌بیند."
+    },
+    {
+     "en": "on the same team",
+     "ex": "on the same team.",
+     "fa": "در یک تیم بودن؛ هم‌هدف بودن",
+     "note": "یعنی طرف یکدیگر بودن و هدف مشترک داشتن."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "options": [
+      "چون مربی مدام سر بچه‌ها داد می‌زند و به آن‌ها می‌گوید احمق",
+      "چون مربی دیر به بازی رسیده بود",
+      "چون مربی به جی گفته بود مربیگری بلد نیست"
+     ],
+     "q": "چرا جی با مربی لوک درگیر می‌شود؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "مربی جدید تیم لوک است",
+      "صاحب یک شرکت موفق است و برای کار حقوقی به میچل پیشنهاد شغل می‌دهد",
+      "همسایه‌ی جدید جی است"
+     ],
+     "q": "چارلی بینگهام کیست و چه پیشنهادی به میچل می‌دهد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "چون از لی‌لی خسته شده است",
+      "چون می‌خواهد به شهر دیگری نقل مکان کنند",
+      "چون دلش برای وقت گذراندن با لی‌لی تنگ شده و می‌خواهد دوباره پدر خانه‌دار باشد"
+     ],
+     "q": "چرا کامرون در دلش می‌خواهد میچل شغل را قبول کند؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "می‌خواهد گلوریا برایش کفش بخرد",
+      "می‌خواهد گلوریا به بازی بعدی نیاید چون تشویق‌هایش باعث مسخره شدنش می‌شود",
+      "می‌خواهد گلوریا مربی تیم شود"
+     ],
+     "q": "مانی از گلوریا چه درخواستی درباره‌ی بازی بعدی دارد؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "کنترل تیم را به فیل می‌سپارد و قبول می‌کند از اول باید همین کار را می‌کرد",
+      "خودش تا آخر بازی مربی می‌ماند",
+      "تیم را از مسابقه بیرون می‌کشد"
+     ],
+     "q": "در پایان، جی درباره‌ی مربیگری چه تصمیمی می‌گیرد؟"
+    }
+   ]
   }
  ]
 }
