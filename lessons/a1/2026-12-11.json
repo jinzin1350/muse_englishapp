@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-11",
+ "theme": "travel & transport",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "flight",
+   "pos": "noun",
+   "meaning": "A journey by plane.",
+   "example": "Our flight leaves at 7 AM.",
+   "example_fa": "پرواز ما ساعت هفت صبح حرکت می‌کند.",
+   "pronunciation": "FLITE",
+   "persian": "پرواز",
+   "photo": "media/a1/2026-12-11/photos/flight.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/flight.mp3"
+  },
+  {
+   "word": "go on holiday",
+   "pos": "phrase",
+   "meaning": "To travel away from home for a vacation.",
+   "example": "We go on holiday every summer.",
+   "example_fa": "ما هر تابستان به تعطیلات می‌رویم.",
+   "pronunciation": "goh on HOL-uh-day",
+   "persian": "به تعطیلات رفتن",
+   "photo": "media/a1/2026-12-11/photos/go-on-holiday.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/go-on-holiday.mp3"
+  },
+  {
+   "word": "have a great time",
+   "pos": "phrase",
+   "meaning": "To enjoy yourself very much.",
+   "example": "I hope you have a great time!",
+   "example_fa": "امیدوارم خیلی بهت خوش بگذره!",
+   "pronunciation": "hav uh GRAYT TYM",
+   "persian": "خیلی خوش گذراندن",
+   "photo": "media/a1/2026-12-11/photos/have-a-great-time.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/have-a-great-time.mp3"
+  },
+  {
+   "word": "have a holiday",
+   "pos": "phrase",
+   "meaning": "Take a break from work or school.",
+   "example": "We will have a holiday next month.",
+   "example_fa": "ما ماه آینده تعطیلات خواهیم داشت.",
+   "pronunciation": "hav uh HOL-uh-day",
+   "persian": "به تعطیلات رفتن",
+   "photo": "media/a1/2026-12-11/photos/have-a-holiday.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/have-a-holiday.mp3"
+  },
+  {
+   "word": "holiday",
+   "pos": "noun",
+   "meaning": "A time when you do not work or study.",
+   "example": "We are going on holiday next week.",
+   "example_fa": "ما هفتهٔ آینده به تعطیلات می‌رویم.",
+   "pronunciation": "HOL-uh-day",
+   "persian": "تعطیلات",
+   "photo": "media/a1/2026-12-11/photos/holiday.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/holiday.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-11/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Travel and Transport",
+  "audio": "media/a1/2026-12-11/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-11/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-11/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Happy Holiday Trip",
+  "audio": "media/a1/2026-12-11/shadowing.mp3",
+  "transcript": "media/a1/2026-12-11/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-11/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-11/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-11/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'flight' mean?",
+   "options": [
+    "Take a break from work or school.",
+    "A journey by plane.",
+    "A time when you do not work or study.",
+    "To travel away from home for a vacation."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'go on holiday' mean?",
+   "options": [
+    "A journey by plane.",
+    "A time when you do not work or study.",
+    "To travel away from home for a vacation.",
+    "To enjoy yourself very much."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'have a great time' mean?",
+   "options": [
+    "To enjoy yourself very much.",
+    "Take a break from work or school.",
+    "A journey by plane.",
+    "A time when you do not work or study."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'have a holiday' mean?",
+   "options": [
+    "Take a break from work or school.",
+    "To enjoy yourself very much.",
+    "To travel away from home for a vacation.",
+    "A time when you do not work or study."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'holiday' mean?",
+   "options": [
+    "To enjoy yourself very much.",
+    "A time when you do not work or study.",
+    "To travel away from home for a vacation.",
+    "A journey by plane."
+   ],
+   "answer": 1
+  }
+ ]
+}

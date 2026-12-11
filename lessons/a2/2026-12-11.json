@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-11",
+ "theme": "work & career",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "appointment",
+   "pos": "noun",
+   "meaning": "A planned meeting time with someone.",
+   "example": "I have an appointment with the doctor at 3 PM.",
+   "example_fa": "من ساعت سه بعدازظهر با دکتر قرار ملاقات دارم.",
+   "pronunciation": "uh-POYNT-munt",
+   "persian": "قرار ملاقات",
+   "photo": "media/a2/2026-12-11/photos/appointment.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/appointment.mp3"
+  },
+  {
+   "word": "arrange",
+   "pos": "verb",
+   "meaning": "To plan or organize something.",
+   "example": "I need to arrange a meeting for next week.",
+   "example_fa": "باید برای هفتهٔ آینده یک جلسه ترتیب بدهم.",
+   "pronunciation": "uh-RAYNJ",
+   "persian": "ترتیب دادن، تنظیم کردن",
+   "photo": "media/a2/2026-12-11/photos/arrange.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/arrange.mp3"
+  },
+  {
+   "word": "arrangement",
+   "pos": "noun",
+   "meaning": "A plan or agreement made for something.",
+   "example": "We made an arrangement to meet on Friday.",
+   "example_fa": "ما قرار گذاشتیم که جمعه همدیگر را ملاقات کنیم.",
+   "pronunciation": "uh-RAYNJ-munt",
+   "persian": "ترتیب، تنظیم، توافق",
+   "photo": "media/a2/2026-12-11/photos/arrangement.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/arrangement.mp3"
+  },
+  {
+   "word": "attend",
+   "pos": "verb",
+   "meaning": "To go to an event or place.",
+   "example": "I will attend the meeting tomorrow.",
+   "example_fa": "من فردا در جلسه شرکت خواهم کرد.",
+   "pronunciation": "uh-TEND",
+   "persian": "شرکت کردن، حضور یافتن",
+   "photo": "media/a2/2026-12-11/photos/attend.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/attend.mp3"
+  },
+  {
+   "word": "attendance",
+   "pos": "noun",
+   "meaning": "The act of being present at a place.",
+   "example": "Good attendance is important for students.",
+   "example_fa": "حضور منظم برای دانش‌آموزان مهم است.",
+   "pronunciation": "uh-TEND-unss",
+   "persian": "حضور، شرکت",
+   "photo": "media/a2/2026-12-11/photos/attendance.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/attendance.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-11/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Work and Career",
+  "audio": "media/a2/2026-12-11/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-11/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-11/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Sara's Busy Week at Work",
+  "audio": "media/a2/2026-12-11/shadowing.mp3",
+  "transcript": "media/a2/2026-12-11/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-11/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-11/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-11/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'appointment' mean?",
+   "options": [
+    "A plan or agreement made for something.",
+    "To go to an event or place.",
+    "To plan or organize something.",
+    "A planned meeting time with someone."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'arrange' mean?",
+   "options": [
+    "A plan or agreement made for something.",
+    "To plan or organize something.",
+    "To go to an event or place.",
+    "A planned meeting time with someone."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'arrangement' mean?",
+   "options": [
+    "To go to an event or place.",
+    "A planned meeting time with someone.",
+    "To plan or organize something.",
+    "A plan or agreement made for something."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'attend' mean?",
+   "options": [
+    "A plan or agreement made for something.",
+    "A planned meeting time with someone.",
+    "To plan or organize something.",
+    "To go to an event or place."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'attendance' mean?",
+   "options": [
+    "The act of being present at a place.",
+    "A planned meeting time with someone.",
+    "To plan or organize something.",
+    "A plan or agreement made for something."
+   ],
+   "answer": 0
+  }
+ ]
+}
