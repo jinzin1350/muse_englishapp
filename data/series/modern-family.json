@@ -820,6 +820,470 @@
    ]
   },
   {
+   "slug": "s01e03-full",
+   "n": 3,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۳ — بیا با من پرواز کن",
+   "titleEn": "S1E3 · Come Fly with Me (Full Episode)",
+   "situationFa": "قسمت کامل 3 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e03.mp3",
+    "transcript": "data/series/modern-family-s01e03.json",
+    "dur": 1272
+   },
+   "vocab": [
+    {
+     "en": "snob",
+     "ex": "Mitchell is a snob.",
+     "fa": "آدم ازخودراضی و فیس‌دار"
+    },
+    {
+     "en": "discerning",
+     "ex": "I'm discerning.",
+     "fa": "خوش‌سلیقه و نکته‌سنج"
+    },
+    {
+     "en": "diapers",
+     "ex": "We're just going to buy some diapers.",
+     "fa": "پوشک بچه"
+    },
+    {
+     "en": "coffin",
+     "ex": "And they sell coffins.",
+     "fa": "تابوت"
+    },
+    {
+     "en": "aisle",
+     "ex": "I'm in the applesauce aisle.",
+     "fa": "راهروی فروشگاه"
+    },
+    {
+     "en": "painkiller",
+     "ex": "It's a painkiller.",
+     "fa": "داروی مسکن"
+    },
+    {
+     "en": "hostile",
+     "ex": "I was never hostile, though.",
+     "fa": "خصمانه، پرخاشگر"
+    },
+    {
+     "en": "poachers",
+     "ex": "The enemy is poachers.",
+     "fa": "شکارچیان غیرقانونی"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "take out the garbage",
+     "ex": "And I thought you were going to take out the garbage.",
+     "fa": "زباله‌ها را بیرون بردن",
+     "note": "برای بیرون گذاشتن زباله از خانه به کار می‌رود و از آن کارهای روزمره‌ای است که مدام در خانه تکرار می‌شود."
+    },
+    {
+     "en": "come up",
+     "ex": "Riley Morton coming up now, Kelly at second, started the inning with a double, and things like an hour ago.",
+     "fa": "نوبتش رسیدن، در راه بودن",
+     "note": "در مسابقه و برنامه یعنی نوبت کسی رسیده یا دارد وارد صحنه می‌شود؛ در مکالمه روزمره برای پیش آمدن یک موضوع هم به کار می‌رود."
+    },
+    {
+     "en": "just in time",
+     "ex": "You're just in time to catch the end of the game.",
+     "fa": "دقیقاً به‌موقع، سر وقت",
+     "note": "یعنی در آخرین لحظه مناسب رسیدن؛ نه خیلی زود و نه دیر."
+    },
+    {
+     "en": "catch someone up",
+     "ex": "I'll catch you up.",
+     "fa": "کسی را در جریان گذاشتن",
+     "note": "یعنی خلاصه اتفاق‌هایی را که کسی از دست داده برایش تعریف کنی تا او هم به بقیه برسد."
+    },
+    {
+     "en": "I don't bite",
+     "ex": "I don't bite.",
+     "fa": "نترس، کاریت ندارم",
+     "note": "جمله‌ای شوخی‌آمیز برای آرام کردن کسی که خجالت می‌کشد یا می‌ترسد نزدیک شود؛ یعنی من خطرناک نیستم."
+    },
+    {
+     "en": "stuck",
+     "ex": "He's been stuck on second base forever, and I'm pretty sure he's going to try and steal third, which is just a terrible, terrible idea.",
+     "fa": "گیر کرده، متوقف مانده",
+     "note": "برای کسی یا چیزی که در یک جا یا یک وضعیت مانده و جلو نمی‌رود."
+    },
+    {
+     "en": "hang out",
+     "ex": "Teenage boy doesn't want to hang out with his girlfriend's dad.",
+     "fa": "وقت گذراندن، دور هم بودن",
+     "note": "یعنی بدون برنامه خاصی با کسی وقت گذراندن و خوش بودن؛ از پرکاربردترین عبارت‌های مکالمه روزمره است."
+    },
+    {
+     "en": "take it to the next level",
+     "ex": "I'm all about taking it to the next level.",
+     "fa": "به مرحله بعد بردن",
+     "note": "یعنی یک رابطه یا یک کار را جدی‌تر، عمیق‌تر و پیشرفته‌تر کردن."
+    },
+    {
+     "en": "keep it real",
+     "ex": "I thought you were all about keeping it real.",
+     "fa": "خودت بودن، بی‌تظاهر ماندن",
+     "note": "اصطلاحی عامیانه یعنی نقش بازی نکن و همان‌طور که واقعاً هستی رفتار کن."
+    },
+    {
+     "en": "all about something",
+     "ex": "I'm all about taking it to the next level.",
+     "fa": "کاملاً طرفدار چیزی بودن",
+     "note": "یعنی همه فکر و تمرکز آدم روی یک چیز است و خیلی به آن اهمیت می‌دهد."
+    },
+    {
+     "en": "walk on eggshells",
+     "ex": "We've been married for 16 years and you still walk on eggshells around him.",
+     "fa": "با احتیاط کامل رفتار کردن",
+     "note": "یعنی دور کسی آن‌قدر با ملاحظه رفتار کردن که مبادا ناراحت یا عصبانی شود؛ درست مثل راه رفتن روی پوست تخم‌مرغ."
+    },
+    {
+     "en": "Are you kidding?",
+     "ex": "Are you kidding?",
+     "fa": "شوخی می‌کنی؟",
+     "note": "برای نشان دادن تعجب و ناباوری گفته می‌شود؛ یعنی واقعاً داری جدی می‌گویی؟"
+    },
+    {
+     "en": "buds",
+     "ex": "Jay and I are total buds.",
+     "fa": "رفیق‌های صمیمی",
+     "note": "شکل کوتاه و خودمانی واژه رفیق است و برای دوست‌های خیلی نزدیک به کار می‌رود."
+    },
+    {
+     "en": "take over",
+     "ex": "You use strategy to expand territories and take over the world.",
+     "fa": "تصرف کردن، کنترل را به دست گرفتن",
+     "note": "یعنی کنترل یک جا یا یک کار را کامل در دست گرفتن؛ در این بازی یعنی قلمروهای دنیا را یکی‌یکی گرفتن."
+    },
+    {
+     "en": "it's going to kill you",
+     "ex": "It's going to kill you to look like a girl for one afternoon?",
+     "fa": "مگر می‌میری اگر...؟",
+     "note": "اغراقی شوخی‌آمیز است؛ یعنی انجام یک کار ساده آن‌قدرها هم سخت و دردناک نیست که این‌همه مقاومت می‌کنی."
+    },
+    {
+     "en": "non-negotiable",
+     "ex": "It's non-negotiable.",
+     "fa": "غیرقابل مذاکره، قطعی",
+     "note": "یعنی تصمیم نهایی گرفته شده و بحث و چانه‌زنی درباره‌اش هیچ فایده‌ای ندارد."
+    },
+    {
+     "en": "send a message",
+     "ex": "No, that sends an ugly message",
+     "fa": "پیام خاصی را رساندن",
+     "note": "اینجا پیام واقعی فرستاده نمی‌شود؛ یعنی یک رفتار یا انتخاب، برداشت و مفهوم خاصی را به دیگران منتقل می‌کند."
+    },
+    {
+     "en": "for God's sake",
+     "ex": "for God's sake, sit here.",
+     "fa": "برای رضای خدا، تو را به خدا",
+     "note": "برای تأکید، التماس یا نشان دادن کلافگی وسط جمله می‌آید."
+    },
+    {
+     "en": "someone's thing",
+     "ex": "That's a really nice offer, but that's not really her thing.",
+     "fa": "کار یا سلیقه مخصوص کسی",
+     "note": "یعنی چیزی که کسی به آن علاقه دارد یا سبک خاص خودش است؛ وقتی می‌گوییم این کارِ من نیست یعنی با سلیقه و روحیه‌ام جور نیست."
+    },
+    {
+     "en": "turn everything into a fight",
+     "ex": "I mean, she has to turn everything into a fight.",
+     "fa": "هر چیزی را به دعوا تبدیل کردن",
+     "note": "یعنی از هر بحث ساده و کوچکی یک دعوا و درگیری بزرگ ساختن."
+    },
+    {
+     "en": "stuck in the same place",
+     "ex": "thing about me and Jay is our relationship's always been stuck in that primal place where it started.",
+     "fa": "در همان نقطه اول گیر کردن",
+     "note": "درباره رابطه یا وضعیتی که هیچ پیشرفتی نکرده و دقیقاً مثل روز اولش مانده است."
+    },
+    {
+     "en": "along comes someone",
+     "ex": "Then along comes this younger, stronger gorilla swinging in, beating his chest.",
+     "fa": "ناگهان سر و کله کسی پیدا شدن",
+     "note": "برای وقتی گفته می‌شود که کسی ناگهان وارد صحنه می‌شود و اوضاع را عوض می‌کند."
+    },
+    {
+     "en": "a few months back",
+     "ex": "Do you remember when we adopted that baby a few months back?",
+     "fa": "چند ماه پیش",
+     "note": "یعنی چند ماه قبل؛ راهی خودمانی برای اشاره به گذشته نه‌چندان دور."
+    },
+    {
+     "en": "on your way out",
+     "ex": "Hey, if you're on your way out, can you grab the garbage?",
+     "fa": "وقتی داری بیرون می‌روی",
+     "note": "یعنی در مسیر خروجت، همان موقع که داری از خانه یا جایی بیرون می‌روی."
+    },
+    {
+     "en": "grab",
+     "ex": "Just grab two more.",
+     "fa": "برداشتن، سریع گرفتن",
+     "note": "در مکالمه روزمره یعنی چیزی را برداشتن یا سریع تهیه کردن؛ خیلی خودمانی و پرکاربرد است."
+    },
+    {
+     "en": "jumpy",
+     "ex": "He's a little jumpy.",
+     "fa": "مضطرب و زودپَر",
+     "note": "کسی که عصبی و ناآرام است و با کوچک‌ترین چیزی از جا می‌پرد یا واکنش تند نشان می‌دهد."
+    },
+    {
+     "en": "past all that",
+     "ex": "We were past all that.",
+     "fa": "از آن مرحله گذشته بودن",
+     "note": "یعنی دیگر آن مشکل یا رفتار قدیمی را پشت سر گذاشته‌ایم و تمام شده است."
+    },
+    {
+     "en": "give up",
+     "ex": "to be fair, he had just given up smoking.",
+     "fa": "دست کشیدن، ترک کردن",
+     "note": "یعنی یک عادت یا یک تلاش را رها کردن؛ در این قسمت هم برای ترک سیگار آمده است."
+    },
+    {
+     "en": "run over",
+     "ex": "Once he ran over my foot with his car,",
+     "fa": "با ماشین از روی کسی یا چیزی رد شدن",
+     "note": "یعنی با خودرو کسی یا چیزی را زیر گرفتن؛ در این قسمت جی یک بار پای فیل را با ماشین زیر گرفته است."
+    },
+    {
+     "en": "quit smoking",
+     "ex": "I had just quit smoking.",
+     "fa": "سیگار را ترک کردن",
+     "note": "یعنی یک عادت را برای همیشه کنار گذاشتن؛ جی بهانه می‌آورد که تازه سیگار را ترک کرده بود و اعصابش خرد بود."
+    },
+    {
+     "en": "to be fair",
+     "ex": "to be fair, he had just given up smoking.",
+     "fa": "انصافاً، برای انصاف",
+     "note": "وقتی می‌خواهی منصفانه حرف بزنی و روی دیگر ماجرا را هم در نظر بگیری گفته می‌شود."
+    },
+    {
+     "en": "without missing a beat",
+     "ex": "and without missing a beat, Cam says, Casablanca.",
+     "fa": "بدون لحظه‌ای مکث",
+     "note": "یعنی فوراً و بدون این‌که رشته کلام از دست برود واکنش نشان دادن یا ادامه دادن."
+    },
+    {
+     "en": "roll your eyes",
+     "ex": "As long as you're bringing the mule to the market, I feel you're rolling your eyes at me.",
+     "fa": "چشم غره رفتن، چشم‌ها را چرخاندن",
+     "note": "حرکتی با چشم برای نشان دادن کلافگی، بی‌حوصلگی یا این‌که حرف طرف را قبول نداری."
+    },
+    {
+     "en": "get out of here",
+     "ex": "Can we just please get the diapers and get out of here?",
+     "fa": "از اینجا رفتن، بیرون زدن",
+     "note": "یعنی یک جا را ترک کردن؛ گاهی هم از روی تعجب به معنای «برو بابا» گفته می‌شود."
+    },
+    {
+     "en": "stop by",
+     "ex": "Fine, but I want to stop by the wine section first.",
+     "fa": "سر راه سر زدن",
+     "note": "یعنی در مسیرت برای مدت کوتاهی جایی توقف کردن و زود رد شدن."
+    },
+    {
+     "en": "smell like heaven",
+     "ex": "Those cookies smell like heaven.",
+     "fa": "بوی بهشت دادن",
+     "note": "اغراقی برای وقتی که بوی چیزی فوق‌العاده خوب و دل‌نشین است."
+    },
+    {
+     "en": "come out of",
+     "ex": "He won't come out of his box.",
+     "fa": "بیرون آمدن از",
+     "note": "اینجا لوک حاضر نیست از جعبه‌اش بیرون بیاید؛ یعنی از جایی که در آن پناه گرفته خارج نمی‌شود."
+    },
+    {
+     "en": "freak out",
+     "ex": "I won't freak out.",
+     "fa": "از کوره در رفتن، وحشت کردن",
+     "note": "یعنی ناگهان خیلی عصبانی، مضطرب یا هیجان‌زده شدن و کنترل خود را از دست دادن."
+    },
+    {
+     "en": "shoot",
+     "ex": "Shoot.",
+     "fa": "بگو، بپرس",
+     "note": "در مکالمه یعنی حرفت را بزن یا سؤالت را بپرس؛ انگار می‌گوید شلیک کن ولی منظورش شروع کردن به حرف زدن است."
+    },
+    {
+     "en": "sleep with someone",
+     "ex": "How many men have you slept with?",
+     "fa": "با کسی رابطه داشتن",
+     "note": "کنایه‌ای مؤدبانه برای رابطه داشتن با کسی است و در این قسمت الکس دقیقاً همین سؤال شخصی را از گلوریا می‌پرسد."
+    },
+    {
+     "en": "loopy",
+     "ex": "He's a little loopy.",
+     "fa": "منگ و گیج",
+     "note": "حالت کسی که بر اثر دارو یا خستگی گیج شده و نامتعادل حرف می‌زند؛ فیل بعد از خوردن مسکن همین‌طور شده است."
+    },
+    {
+     "en": "on purpose",
+     "ex": "You did it on purpose.",
+     "fa": "عمداً، از قصد",
+     "note": "یعنی کاری را آگاهانه و با نیت قبلی انجام دادن، نه اتفاقی و تصادفی."
+    },
+    {
+     "en": "thread the needle",
+     "ex": "We were threading the needle and somebody moved.",
+     "fa": "نخ کردن سوزن",
+     "note": "در اصل یعنی نخ را از سوراخ سوزن رد کردن؛ در این قسمت اسم حرکتی است که هواپیمای مدل باید دقیقاً از وسط یک حلقه رد شود."
+    },
+    {
+     "en": "try too hard",
+     "ex": "It's just that sometimes he tries too hard, you know, and it's just kind of irritating.",
+     "fa": "بیش از حد تلاش کردن",
+     "note": "یعنی آن‌قدر برای جلب توجه یا راضی کردن دیگران تلاش کنی که نتیجه‌اش عکس شود و آزاردهنده به نظر برسد."
+    },
+    {
+     "en": "make zero effort",
+     "ex": "OK, maybe he tries too hard because you make zero effort with him.",
+     "fa": "هیچ تلاشی نکردن",
+     "note": "یعنی حتی کوچک‌ترین قدمی برای یک کار یا یک رابطه برنداشتن."
+    },
+    {
+     "en": "let it go",
+     "ex": "Let it go.",
+     "fa": "بی‌خیال شدن، رها کردن",
+     "note": "یعنی یک موضوع ناراحت‌کننده را دیگر دنبال نکردن و فراموشش کردن."
+    },
+    {
+     "en": "hard on someone",
+     "ex": "Was my mom hard on me growing up?",
+     "fa": "به کسی سخت گرفتن",
+     "note": "یعنی با کسی سخت‌گیر و پرتوقع رفتار کردن و مدام از او ایراد گرفتن."
+    },
+    {
+     "en": "not the end of the world",
+     "ex": "And if you don't want to wear a dress to the wedding, it's not the end of the world.",
+     "fa": "آخر دنیا که نیست",
+     "note": "یعنی اتفاق ناخوشایندی افتاده ولی فاجعه نیست و قابل تحمل است."
+    },
+    {
+     "en": "fight someone on something",
+     "ex": "Alex, why are you fighting me on this?",
+     "fa": "سر یک موضوع با کسی کلنجار رفتن",
+     "note": "یعنی درباره یک موضوع مدام با کسی مخالفت و بحث کردن و کوتاه نیامدن."
+    },
+    {
+     "en": "dress up",
+     "ex": "It doesn't matter if I dress up.",
+     "fa": "لباس شیک و مجلسی پوشیدن",
+     "note": "یعنی برای یک مناسبت خاص، لباس مرتب و رسمی پوشیدن و به خود رسیدن."
+    },
+    {
+     "en": "get in here",
+     "ex": "Get in here.",
+     "fa": "بیا تو، بیا اینجا",
+     "note": "دعوتی صمیمی و پرانرژی برای وارد شدن یا به جمع پیوستن؛ جی در پایان با همین جمله کم را به آغوش می‌کشد."
+    },
+    {
+     "en": "thank God",
+     "ex": "thank God you're here.",
+     "fa": "خدا را شکر",
+     "note": "برای نشان دادن آسودگی و خوشحالی از رسیدن کمک یا رفع یک نگرانی گفته می‌شود."
+    },
+    {
+     "en": "it wasn't my fault",
+     "ex": "It wasn't my fault.",
+     "fa": "تقصیر من نبود",
+     "note": "برای دفاع از خود وقتی گفته می‌شود که کسی تو را مقصر یک اتفاق می‌داند."
+    },
+    {
+     "en": "getting old",
+     "ex": "Yeah, I must be getting old.",
+     "fa": "پیر شدن",
+     "note": "اینجا جی با شوخی و کنایه می‌گوید لابد دارم پیر می‌شوم که در نشانه‌گیری با هواپیما خطا کردم."
+    },
+    {
+     "en": "admit it",
+     "ex": "Why don't you just admit it?",
+     "fa": "قبول کن، اعتراف کن",
+     "note": "یعنی حقیقتی را که داری انکار می‌کنی سرانجام بپذیر و به زبان بیاور."
+    },
+    {
+     "en": "take a chance",
+     "ex": "He took a chance.",
+     "fa": "شانست را امتحان کردن، ریسک کردن",
+     "note": "یعنی با وجود نامعلوم بودن نتیجه، دل را به دریا زدن و یک کار را انجام دادن."
+    },
+    {
+     "en": "from birth to death",
+     "ex": "You can literally buy everything you need from birth to death.",
+     "fa": "از تولد تا مرگ",
+     "note": "یعنی همه مراحل زندگی؛ در این قسمت درباره فروشگاهی است که از شیر خشک و پوشک بچه تا تابوت همه‌چیز می‌فروشد."
+    },
+    {
+     "en": "how'd it go",
+     "ex": "Hey, how'd it go?",
+     "fa": "چطور پیش رفت؟",
+     "note": "سؤالی خودمانی برای پرسیدن نتیجه یک کار، ملاقات یا اتفاقی که برای کسی افتاده است."
+    },
+    {
+     "en": "risk your life",
+     "ex": "Whether you are risking your life or flying little planes from a safe distance.",
+     "fa": "جانت را به خطر انداختن",
+     "note": "یعنی کاری آن‌قدر خطرناک انجام دادن که ممکن است به قیمت جانت تمام شود."
+    },
+    {
+     "en": "no way",
+     "ex": "No way.",
+     "fa": "اصلاً، امکان ندارد",
+     "note": "برای رد کردن قاطع یک پیشنهاد یا نشان دادن ناباوری شدید گفته می‌شود."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 2,
+     "options": [
+      "مبل و وسایل خانه",
+      "لباس برای مهمانی",
+      "پوشک برای لی‌لی"
+     ],
+     "q": "میچل و کمرون برای خرید چه چیزی به فروشگاه کاستکو رفتند؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "هواپیما در آسمان گم شد",
+      "هواپیما به صورت فیل برخورد کرد",
+      "فیل کنترل هواپیما را گرفت و آن را شکست"
+     ],
+     "q": "وقتی جی داشت حرکت «نخ کردن سوزن» را با هواپیمای مدل انجام می‌داد، چه اتفاقی افتاد؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "نمی‌خواست شبیه هیلی و دوستانش به نظر برسد و خودش را «دختر باهوش» خانواده می‌دانست",
+      "هیچ لباسی اندازه‌اش پیدا نمی‌شد",
+      "از رفتن به عروسی متنفر بود"
+     ],
+     "q": "الکس چرا حاضر نبود برای عروسی لباس مجلسی بپوشد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "شطرنج",
+      "مونوپولی",
+      "بازی «امپراتوری» که در آن با استراتژی قلمروها را تصرف می‌کنی"
+     ],
+     "q": "مانی چه بازی‌ای را برای بازی کردن با لوک آورده بود؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "گفت دیگر به خانه‌شان نیاید",
+      "گفت که او را دوست دارد",
+      "گفت تصادف هواپیما تقصیر فیل بوده و از او عذرخواهی نکرد"
+     ],
+     "q": "در پایان قسمت، جی سرانجام به فیل چه گفت؟"
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
@@ -3222,6 +3686,506 @@
       "می‌گوید گلوریا لاک‌پشت را کشته است"
      ],
      "q": "در پایان قسمت، جی به مانی چه اعترافی می‌کند؟"
+    }
+   ]
+  },
+  {
+   "slug": "s01e19-full",
+   "n": 19,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۱۹ — تغییر دهنده‌ی بازی",
+   "titleEn": "S1E19 · Game Changer (Full Episode)",
+   "situationFa": "قسمت کامل 19 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e19.mp3",
+    "transcript": "data/series/modern-family-s01e19.json",
+    "dur": 1298
+   },
+   "vocab": [
+    {
+     "en": "early adopter",
+     "ex": "That's like the worst thing you ould say to an early adopter.",
+     "fa": "کسی که همیشه زودتر از همه محصولات و فناوری‌های تازه را می‌خرد"
+    },
+    {
+     "en": "self-defense",
+     "ex": "Dad, I just want to learn a little self-defense, you know?",
+     "fa": "دفاع شخصی"
+    },
+    {
+     "en": "momentum",
+     "ex": "I used your momentum",
+     "fa": "نیروی حرکت و شتاب بدن در حال حرکت"
+    },
+    {
+     "en": "opponent",
+     "ex": "You know, chances are your opponent's going to be overconfident.",
+     "fa": "حریف، طرف مقابل در مسابقه یا دعوا"
+    },
+    {
+     "en": "vulnerable",
+     "ex": "See, now you could have protected that with that, but now you're vulnerable to that.",
+     "fa": "آسیب‌پذیر، بی‌دفاع"
+    },
+    {
+     "en": "sacrifice",
+     "ex": "Why would I sacrifice my queen for your ponje?",
+     "fa": "قربانی کردن، فدا کردن"
+    },
+    {
+     "en": "misunderstanding",
+     "ex": "There is a couple in this neighborhood that is about to get a divorce for a simple misunderstanding.",
+     "fa": "سوءتفاهم، بدفهمی"
+    },
+    {
+     "en": "deep-seated",
+     "ex": "I don't have any deep-seated anger.",
+     "fa": "عمیق و ریشه‌دار (احساس یا باور)"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "hit the sack",
+     "ex": "Well, gotta hit the sack big Saturday tomorrow.",
+     "fa": "رفتن به رختخواب و خوابیدن",
+     "note": "اصطلاح عامیانه برای وقتی که کسی خسته است و می‌خواهد برود بخوابد."
+    },
+    {
+     "en": "all rolled into one",
+     "ex": "It's a movie theater, a library and a music store all rolled into one awesome pad.",
+     "fa": "همه با هم در یک چیز جمع شده",
+     "note": "وقتی یک وسیله یا مکان چند کار مختلف را هم‌زمان انجام می‌دهد، از این عبارت استفاده می‌شود."
+    },
+    {
+     "en": "hang on",
+     "ex": "Wait, honey, hang on.",
+     "fa": "صبر کن، یک لحظه وایسا",
+     "note": "برای متوقف کردن موقت کسی یا حرفش به کار می‌رود؛ یعنی صبر کن، هنوز حرفم تمام نشده."
+    },
+    {
+     "en": "forget about it",
+     "ex": "I have to be there at six or forget about it and then I'm out by ten.",
+     "fa": "بی‌خیالش شو، اصلاً فراموشش کن",
+     "note": "یعنی دیگر امیدی به آن کار نیست یا ارزش فکر کردن ندارد؛ با لحن ناامیدی گفته می‌شود."
+    },
+    {
+     "en": "in spite of",
+     "ex": "Well, in spite of you calling it a toy, this is shaping up to op the top the best birthday I ever had.",
+     "fa": "با وجودِ، علی‌رغمِ",
+     "note": "برای نشان دادن تضاد به کار می‌رود؛ یعنی با این‌که فلان اتفاق هست، باز هم نتیجه چیز دیگری است."
+    },
+    {
+     "en": "shape up",
+     "ex": "Well, in spite of you calling it a toy, this is shaping up to op the top the best birthday I ever had.",
+     "fa": "در حال جور شدن و شکل گرفتن بودن",
+     "note": "وقتی اوضاع یا یک برنامه کم‌کم به سمتی می‌رود که انتظارش می‌رود، می‌گویند دارد شکل می‌گیرد."
+    },
+    {
+     "en": "take one in the groin",
+     "ex": "Then my best friend Jeff Sweeney stepped in and took one in the groin.",
+     "fa": "ضربه خوردن به کشالهٔ ران",
+     "note": "عبارتی محاوره‌ای برای وقتی که توپ یا ضربه‌ای به ناحیهٔ حساس پایین‌تنهٔ یک مرد می‌خورد."
+    },
+    {
+     "en": "fool someone",
+     "ex": "If I can fool you, then your teachers can fool you either.",
+     "fa": "کسی را گول زدن و فریب دادن",
+     "note": "یعنی کاری کنی طرف مقابل چیزی را باور کند که درست نیست."
+    },
+    {
+     "en": "as a matter of fact",
+     "ex": "As a matter of fact, before I wrap this thing, let's say we take it for a spin.",
+     "fa": "در واقع، راستش را بخواهی",
+     "note": "در شروع جمله برای تأکید روی یک واقعیت یا اضافه کردن اطلاعاتی مهم به کار می‌رود."
+    },
+    {
+     "en": "take something for a spin",
+     "ex": "As a matter of fact, before I wrap this thing, let's say we take it for a spin.",
+     "fa": "چیزی را امتحانی استفاده کردن",
+     "note": "یعنی یک وسیله یا چیز تازه را برای مدت کوتاهی امتحان کنی تا ببینی چطور است."
+    },
+    {
+     "en": "come on",
+     "ex": "Come on, Manny, I'll teach you.",
+     "fa": "بجنب، بی‌خیال، یالا",
+     "note": "بسته به لحن می‌تواند تشویق، اعتراض یا تعجب باشد؛ این‌جا برای راه انداختن و تشویق کسی گفته شده."
+    },
+    {
+     "en": "let's see what you've got",
+     "ex": "Let's see what you got.",
+     "fa": "ببینیم چه‌کاره‌ای، نشون بده چی داری",
+     "note": "چالشی دوستانه برای این‌که کسی توانایی‌اش را نشان بدهد."
+    },
+    {
+     "en": "I got this",
+     "ex": "I got this.",
+     "fa": "من از پسش برمیام، بسپرش به من",
+     "note": "وقتی کسی با اعتمادبه‌نفس می‌گوید خودش کار را انجام می‌دهد و نیازی به کمک نیست."
+    },
+    {
+     "en": "bummed",
+     "ex": "So was I bummed to get up at five o'clock in the morning and wait in line?",
+     "fa": "دمغ، ناراحت و بی‌حوصله",
+     "note": "صفت عامیانه برای حالتی که از یک اتفاق یا کار ناخوشایند ناراحت و توی ذوقت خورده است."
+    },
+    {
+     "en": "wait in line",
+     "ex": "So was I bummed to get up at five o'clock in the morning and wait in line?",
+     "fa": "توی صف ایستادن و منتظر ماندن",
+     "note": "برای وقتی که باید پشت سر بقیه بایستی تا نوبتت برسد، مثلاً جلوی فروشگاه."
+    },
+    {
+     "en": "what do you say",
+     "ex": "Hey, what do you say we play again?",
+     "fa": "نظرت چیست، موافقی؟",
+     "note": "راهی مؤدبانه و دوستانه برای پیشنهاد دادن یک کار و پرسیدن نظر طرف مقابل."
+    },
+    {
+     "en": "I'm good",
+     "ex": "I'm good.",
+     "fa": "نه ممنون، من خوبم",
+     "note": "در جواب پیشنهاد کمک یا چیزی، یعنی لازم ندارم و با همین وضع راحتم؛ رد کردن مؤدبانه است."
+    },
+    {
+     "en": "light a fire",
+     "ex": "Now we're lighting a fire.",
+     "fa": "شور و انگیزه ایجاد کردن",
+     "note": "یعنی کاری کنی کسی پرانرژی و مشتاق شود و با جدیت شروع کند."
+    },
+    {
+     "en": "game on",
+     "ex": "Game on.",
+     "fa": "بازی شروع شد، بزن بریم",
+     "note": "وقتی یک رقابت یا چالش رسماً شروع می‌شود و همه آماده‌اند، این عبارت گفته می‌شود."
+    },
+    {
+     "en": "open up",
+     "ex": "Now, remember, try to open up the middle of the board.",
+     "fa": "باز کردن و فضا دادن",
+     "note": "فعل عبارتی به معنی باز کردن؛ این‌جا در شطرنج یعنی وسط صفحه را باز و خلوت کردن."
+    },
+    {
+     "en": "find out",
+     "ex": "So she called his boss and found out that he didn't.",
+     "fa": "فهمیدن، پی بردن به چیزی",
+     "note": "یعنی بعد از پرس‌وجو یا اتفاقی، از یک حقیقت باخبر شدن."
+    },
+    {
+     "en": "busted",
+     "ex": "Busted!",
+     "fa": "مچش گرفته شد، لو رفت",
+     "note": "وقتی کسی وسط کار اشتباه یا دروغش گیر می‌افتد، با هیجان این کلمه گفته می‌شود."
+    },
+    {
+     "en": "file for divorce",
+     "ex": "So she spent all morning on the phone crying and crying and crying to her mother, and said if Jake has to work late one more time, she's filing for divorce.",
+     "fa": "درخواست رسمی طلاق دادن",
+     "note": "یعنی رسماً از دادگاه تقاضای پایان دادن به ازدواج را کردن."
+    },
+    {
+     "en": "work late",
+     "ex": "Okay, Jake told Debbie that he had to work late.",
+     "fa": "تا دیروقت سر کار ماندن",
+     "note": "یعنی بیشتر از ساعت معمول کاری ماندن و دیرتر به خانه برگشتن."
+    },
+    {
+     "en": "a tasty dish",
+     "ex": "I give you that tasty dish and all you give me is a, huh?",
+     "fa": "خبر داغ و غیبت شنیدنی",
+     "note": "در گفت‌وگوی عامیانه به شایعه یا خبر جنجالی دربارهٔ زندگی دیگران گفته می‌شود که تعریف کردنش لذت دارد."
+    },
+    {
+     "en": "freeze",
+     "ex": "I froze and I thought Lily was in danger and I froze.",
+     "fa": "از ترس خشک شدن و نتوانستن حرکت کردن",
+     "note": "وقتی کسی از ترس یا شوک برای چند لحظه هیچ واکنشی نشان نمی‌دهد، می‌گویند خشکش زد."
+    },
+    {
+     "en": "spring into action",
+     "ex": "No, you sprung right into action.",
+     "fa": "فوراً دست به کار شدن",
+     "note": "یعنی بدون معطلی و با انرژی وارد عمل شدن، مخصوصاً در موقعیت اضطراری."
+    },
+    {
+     "en": "it's go time",
+     "ex": "You even have the cool, it's go time line.",
+     "fa": "وقت عمل است، لحظهٔ شروع رسیده",
+     "note": "جمله‌ای پرانرژی که درست قبل از شروع یک کار مهم یا هیجانی گفته می‌شود."
+    },
+    {
+     "en": "kick some ass",
+     "ex": "Just once, I would love to be the guy with no fear who can stand up and I don't know, you know, kick some ass.",
+     "fa": "حسابی ترکاندن، حساب کسی را رسیدن",
+     "note": "عبارت خیلی عامیانه؛ یعنی در دعوا یا رقابت کسی را شکست دادن و قدرت نشان دادن."
+    },
+    {
+     "en": "a class act",
+     "ex": "Those guys are a class act.",
+     "fa": "آدم حسابی و باکلاس",
+     "note": "تعریف از کسی که رفتارش شیک، باادب و تحسین‌برانگیز است."
+    },
+    {
+     "en": "let me guess",
+     "ex": "Let me guess, one waffle in between two pieces of French toast wrapped in a pancake.",
+     "fa": "بگذار حدس بزنم",
+     "note": "وقتی جواب برایت تقریباً معلوم است و با کمی طعنه یا شوخی حدست را می‌گویی."
+    },
+    {
+     "en": "nailed it",
+     "ex": "Nailed it.",
+     "fa": "دقیق درست گفتی، درست زدی به هدف",
+     "note": "وقتی کسی کاری را بی‌نقص انجام می‌دهد یا حدسش کاملاً درست از آب درمی‌آید."
+    },
+    {
+     "en": "bring it in",
+     "ex": "Bring it in here, muggies.",
+     "fa": "بیا بغلم",
+     "note": "دعوتی صمیمی برای بغل کردن؛ معمولاً با باز کردن دست‌ها گفته می‌شود."
+    },
+    {
+     "en": "bad boys",
+     "ex": "Let's see how these bad boys taste.",
+     "fa": "این‌ها، این چیزها (با لحن صمیمی و شوخی)",
+     "note": "در محاوره برای اشاره به اشیا یا غذاها با لحنی خودمانی و کمی لاف‌زنانه به کار می‌رود."
+    },
+    {
+     "en": "all out",
+     "ex": "I got to the store and they were all out.",
+     "fa": "کاملاً تمام شده، دیگر موجود نیست",
+     "note": "وقتی جنس یک فروشگاه تمام شده و دیگر از آن ندارند، می‌گویند همه‌اش رفته است."
+    },
+    {
+     "en": "put together",
+     "ex": "She put together a whole party for me.",
+     "fa": "ترتیب دادن و برگزار کردن",
+     "note": "یعنی یک مراسم یا برنامه را از صفر برنامه‌ریزی و آماده کردن."
+    },
+    {
+     "en": "make up for",
+     "ex": "Does that really make up for knocking an ipad?",
+     "fa": "جبران کردن",
+     "note": "یعنی با یک کار خوب، یک اتفاق بد یا کمبود قبلی را تلافی کردن."
+    },
+    {
+     "en": "right around the corner",
+     "ex": "Oh, yeah, it's right around the corner.",
+     "fa": "همین نزدیکی، دو قدم آن‌طرف‌تر",
+     "note": "هم برای فاصلهٔ خیلی کم مکانی به کار می‌رود و هم برای چیزی که به‌زودی اتفاق می‌افتد."
+    },
+    {
+     "en": "have an affair",
+     "ex": "He's the one that's having an affair.",
+     "fa": "رابطهٔ پنهانی داشتن",
+     "note": "یعنی در حالی که همسر داری، مخفیانه با شخص دیگری رابطهٔ عاشقانه داشته باشی."
+    },
+    {
+     "en": "cheat on someone",
+     "ex": "Yeah, you could not cheat on her.",
+     "fa": "به همسر یا شریک عاطفی خیانت کردن",
+     "note": "یعنی پنهانی با شخص دیگری رابطه داشتن و به تعهد عاطفی‌ات پایبند نبودن."
+    },
+    {
+     "en": "have it backwards",
+     "ex": "Lily, I had it backwards.",
+     "fa": "مطلب را برعکس فهمیدن",
+     "note": "وقتی کسی قضیه‌ای را دقیقاً وارونه برداشت کرده باشد، می‌گویند برعکسش را فهمیده است."
+    },
+    {
+     "en": "get a running start",
+     "ex": "Get a running start and come at me.",
+     "fa": "دورخیز کردن",
+     "note": "یعنی قبل از پریدن یا حمله کردن، چند قدم بدوی تا سرعت و قدرت بیشتری بگیری."
+    },
+    {
+     "en": "come at me",
+     "ex": "Get a running start and come at me.",
+     "fa": "به من حمله کن، بیا طرفم",
+     "note": "دعوت یا تحریک به حمله؛ در تمرین رزمی یعنی واقعاً به سمتم حمله کن."
+    },
+    {
+     "en": "make the first move",
+     "ex": "See, the beauty of this is you don't have to make the first move.",
+     "fa": "قدم اول را برداشتن، اول شروع کردن",
+     "note": "یعنی در یک موقعیت منتظر نمانی و خودت آغازکنندهٔ کار باشی."
+    },
+    {
+     "en": "sucker someone into something",
+     "ex": "Basically, he's being suckered into thinking a",
+     "fa": "کسی را گول زدن و به کاری واداشتن",
+     "note": "یعنی با فریب، طرف را به دام انداختن تا کاری را که نمی‌خواهد انجام بدهد یا چیزی را باور کند."
+    },
+    {
+     "en": "hustle someone",
+     "ex": "little bastard after he hustled me.",
+     "fa": "سر کسی کلاه گذاشتن، با کلک بردن",
+     "note": "یعنی وانمود کنی ضعیفی تا حریف را گول بزنی و در بازی یا معامله از او ببری."
+    },
+    {
+     "en": "atta boy",
+     "ex": "Atta boy.",
+     "fa": "آفرین پسر، دمت گرم",
+     "note": "تشویقی صمیمی برای وقتی که یک مرد یا پسر کاری را خوب انجام داده است."
+    },
+    {
+     "en": "strike out",
+     "ex": "Haley, I just struck out again.",
+     "fa": "ناموفق بودن، دست خالی برگشتن",
+     "note": "از بیسبال آمده؛ یعنی تلاش کردی ولی به نتیجه نرسیدی و شانست را از دست دادی."
+    },
+    {
+     "en": "let someone win",
+     "ex": "I thought you promised you were  going to let him win.",
+     "fa": "عمداً به کسی باختن تا او برنده شود",
+     "note": "یعنی با این‌که می‌توانی ببری، خودت را به باختن بزنی تا طرف مقابل خوشحال شود."
+    },
+    {
+     "en": "take a bite out of",
+     "ex": "Look, did you take a bite out of your father's cake?",
+     "fa": "از چیزی یک گاز زدن",
+     "note": "یعنی تکه‌ای از یک خوراکی را با دندان کندن و خوردن."
+    },
+    {
+     "en": "running around",
+     "ex": "Your poor father, all this running around, and he's going to think nobody cares about him on his birthday.",
+     "fa": "این‌طرف و آن‌طرف دویدن و دوندگی کردن",
+     "note": "یعنی برای انجام یک کار، حسابی در رفت‌وآمد و تلاش و تقلا بودن."
+    },
+    {
+     "en": "work out",
+     "ex": "But maybe we could work out some sort of super secretive spy signal where if you scratch your left ear, you know, maybe they live on the left.",
+     "fa": "جور کردن، ترتیب دادن و حل کردن",
+     "note": "یعنی برای یک مسئله راه‌حلی پیدا کردن و نقشه‌ای چیدن تا کار انجام شود."
+    },
+    {
+     "en": "this conversation never happened",
+     "ex": "this conversation never happened.",
+     "fa": "این حرف‌ها بین خودمان بماند، انگار هیچ‌وقت چنین صحبتی نشده",
+     "note": "جمله‌ای برای وقتی که می‌خواهی یک گفت‌وگوی محرمانه کاملاً مخفی بماند و انکار شود."
+    },
+    {
+     "en": "cut the line",
+     "ex": "You can't cut the line.",
+     "fa": "توی صف جلو زدن",
+     "note": "یعنی بدون نوبت و به ناحق، جلوی کسانی که منتظرند وارد صف شوی."
+    },
+    {
+     "en": "calm down",
+     "ex": "Calm down, Gingerbread.",
+     "fa": "آرام باش، خونسردی‌ات را حفظ کن",
+     "note": "برای آرام کردن کسی که عصبانی یا هیجان‌زده شده است گفته می‌شود."
+    },
+    {
+     "en": "leave someone no choice",
+     "ex": "Then you leave me no choice.",
+     "fa": "راه دیگری برای کسی باقی نگذاشتن",
+     "note": "یعنی طرف را مجبور کنی فقط همان یک کاری را که می‌خواهی انجام بدهد."
+    },
+    {
+     "en": "break up a fight",
+     "ex": "See, folks, just break this up.",
+     "fa": "دعوا را جدا کردن و تمام کردن",
+     "note": "یعنی بین دو نفری که درگیر شده‌اند وارد شوی و آن‌ها را از هم جدا کنی."
+    },
+    {
+     "en": "out of line",
+     "ex": "You three out of line.",
+     "fa": "بیرون از صف؛ (با ایهام) از حد گذشته",
+     "note": "هم معنی واقعی بیرون ماندن از صف را می‌دهد و هم یعنی رفتار کسی از حد و مرز گذشته است."
+    },
+    {
+     "en": "when it comes right down to it",
+     "ex": "I guess when it comes right down to it, we're all just Jeff Sweeney taking a fast ball to the plums.",
+     "fa": "وقتی به اصل مطلب برسی، در واقع",
+     "note": "برای رسیدن به ته قضیه و گفتن حقیقت اصلی یک موضوع به کار می‌رود."
+    },
+    {
+     "en": "blow out",
+     "ex": "Do you want to blow out the candle?",
+     "fa": "فوت کردن و خاموش کردن",
+     "note": "فعل عبارتی برای خاموش کردن شمع یا شعله با فوت کردن."
+    },
+    {
+     "en": "bunk with someone",
+     "ex": "I don't bunk with Cam.",
+     "fa": "با کسی هم‌اتاق و هم‌خانه بودن",
+     "note": "عبارت عامیانه برای شریک بودن در یک اتاق یا جای خواب با شخص دیگر."
+    },
+    {
+     "en": "for your information",
+     "ex": "For your information, Dad, we were actually doing a little construction at the house.",
+     "fa": "جهت اطلاعت، بد نیست بدانی",
+     "note": "وقتی با کمی لحن جدی یا دفاعی می‌خواهی اطلاعاتی را به کسی برسانی که ظاهراً نمی‌داند."
+    },
+    {
+     "en": "work out for someone",
+     "ex": "How'd that work out for you?",
+     "fa": "برای کسی نتیجه دادن و خوب پیش رفتن",
+     "note": "یعنی در نهایت اوضاع به نفع کسی تمام شدن؛ این‌جا با طعنه پرسیده شده که نتیجه‌اش چه شد."
+    },
+    {
+     "en": "a big hit",
+     "ex": "So, are you a big hit?",
+     "fa": "آدم موفق و محبوب، کسی که همه دوستش دارند",
+     "note": "برای کسی یا چیزی که در یک جمع خیلی موفق و پرطرفدار می‌شود به کار می‌رود."
+    },
+    {
+     "en": "lame",
+     "ex": "This was the lame gift I got, Phil.",
+     "fa": "ضعیف، بی‌مزه و ناامیدکننده",
+     "note": "صفت عامیانه برای چیزی که کیفیتش پایین است و آدم را توی ذوق می‌زند، مثلاً یک هدیهٔ بد."
+    },
+    {
+     "en": "fall asleep",
+     "ex": "I fell asleep.",
+     "fa": "خواب رفتن، خوابش بردن",
+     "note": "یعنی به خواب رفتن، مخصوصاً وقتی ناخواسته و وسط یک کار خوابمان می‌برد."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "صفحهٔ شطرنج چوب رز",
+      "آی‌پدی که دقیقاً روز تولدش عرضه می‌شد",
+      "مهمانی در سالن بولینگ"
+     ],
+     "q": "فیل برای تولدش بیشتر از همه منتظر چه چیزی بود؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "کارت اعتباری‌اش را گم کرده بود",
+      "فروشگاه اشتباهی رفت",
+      "روی پله‌ها خوابش برد و وقتی به فروشگاه رسید، آی‌پدها تمام شده بودند"
+     ],
+     "q": "چرا کلر نتوانست آی‌پد را برای فیل بگیرد؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "مانی جی را کیش‌ومات کرد و معلوم شد از اول داشته کلک می‌زده",
+      "جی به‌راحتی مانی را برد",
+      "بازی به‌خاطر مهمانی ناتمام ماند"
+     ],
+     "q": "نتیجهٔ بازی شطرنج جی و مانی چه شد؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "چون با کم دعوایش شده بود",
+      "چون وقتی فکر کرد لی‌لی در خطر است خشکش زد و ترسید نتواند از خانواده‌اش محافظت کند",
+      "چون برای شغل جدیدش به آن نیاز داشت"
+     ],
+     "q": "میچل چرا از پدرش خواست به او دفاع شخصی یاد بدهد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "آن‌ها دارند از آن محله اسباب‌کشی می‌کنند",
+      "آن‌ها تازه بچه‌دار شده‌اند",
+      "جیک دارد به دبی خیانت می‌کند و دبی می‌خواهد درخواست طلاق بدهد"
+     ],
+     "q": "کم و میچل از طریق مانیتور بچه چه چیزی دربارهٔ همسایه‌ها، جیک و دبی، فهمیدند؟"
     }
    ]
   }
