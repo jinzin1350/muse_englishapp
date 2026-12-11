@@ -1284,6 +1284,320 @@
    ]
   },
   {
+   "slug": "s01e04-full",
+   "n": 4,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۴ — حادثه",
+   "titleEn": "S1E4 · The Incident (Full Episode)",
+   "situationFa": "قسمت کامل 4 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e04.mp3",
+    "transcript": "data/series/modern-family-s01e04.json",
+    "dur": 1301
+   },
+   "vocab": [
+    {
+     "en": "slumber party",
+     "ex": "It was a slumber party and not a gang fight I just want him to fit in",
+     "fa": "مهمانی شبانه‌ی خواب، دورهمی شب‌مانی بچه‌ها"
+    },
+    {
+     "en": "scone",
+     "ex": "Well, that is a scone.",
+     "fa": "اسکون، نوعی نان شیرینی بریتانیایی"
+    },
+    {
+     "en": "incident",
+     "ex": "And I've learned that the only way I can move to the next level of my awakening is if we all can somehow get past the incident.",
+     "fa": "حادثه، اتفاق ناگوار"
+    },
+    {
+     "en": "closure",
+     "ex": "I need closure.",
+     "fa": "بسته شدن پرونده‌ی ذهنی، آرامش بعد از حل یک موضوع تلخ"
+    },
+    {
+     "en": "forgiveness",
+     "ex": "That's why I need everyone's forgiveness.",
+     "fa": "بخشش، عفو"
+    },
+    {
+     "en": "revenge",
+     "ex": "Revenge.",
+     "fa": "انتقام"
+    },
+    {
+     "en": "concert",
+     "ex": "She won't even let me go to a concert.",
+     "fa": "کنسرت"
+    },
+    {
+     "en": "apologize",
+     "ex": "Maybe you could pave the way so that I can apologize.",
+     "fa": "عذرخواهی کردن"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "fit in",
+     "ex": "It was a slumber party and not a gang fight I just want him to fit in",
+     "fa": "جا افتادن، پذیرفته شدن در جمع",
+     "note": "وقتی کسی تلاش می‌کند مثل بقیه رفتار کند تا در یک گروه یا جمع پذیرفته شود و احساس غریبه بودن نکند."
+    },
+    {
+     "en": "a bad sign",
+     "ex": "Oh, God, that's a bad sign.",
+     "fa": "نشانه‌ی بد، علامت شوم",
+     "note": "وقتی اتفاقی می‌افتد که حس می‌کنیم نشانه‌ی بدشانسی یا شروع یک دردسر است."
+    },
+    {
+     "en": "in town",
+     "ex": "Hi, I didn't know you were in town.",
+     "fa": "در شهر بودن، به شهر آمدن",
+     "note": "برای کسی به کار می‌رود که معمولاً اینجا زندگی نمی‌کند ولی موقتاً به این شهر آمده است."
+    },
+    {
+     "en": "to recap",
+     "ex": "So, to recap, I gave her a gorgeous pair of diamond earrings, and she gave me a hint.",
+     "fa": "خلاصه بگم، جمع‌بندی کنم",
+     "note": "عبارتی برای خلاصه کردن حرف‌های قبلی و گفتن دوباره‌ی نکته‌ی اصلی به شکل کوتاه."
+    },
+    {
+     "en": "get past something",
+     "ex": "And I've learned that the only way I can move to the next level of my awakening is if we all can somehow get past the incident.",
+     "fa": "از چیزی گذشتن، پشت سر گذاشتن",
+     "note": "یعنی یک اتفاق تلخ یا اختلاف را فراموش کردن و دیگر اجازه ندادن روی زندگی اثر بگذارد."
+    },
+    {
+     "en": "move on",
+     "ex": "Of course I've moved on.",
+     "fa": "گذشتن و ادامه دادن زندگی",
+     "note": "بعد از یک جدایی یا اتفاق ناراحت‌کننده، دیگر به گذشته نچسبیدن و زندگی را ادامه دادن."
+    },
+    {
+     "en": "full of herself",
+     "ex": "Somebody's full of herself.",
+     "fa": "از خود راضی، پرمدعا",
+     "note": "برای کسی که بیش از حد به خودش افتخار می‌کند و فکر می‌کند خیلی مهم یا جذاب است."
+    },
+    {
+     "en": "make a toast",
+     "ex": "I would like to make a toast.",
+     "fa": "به سلامتی کسی نوشیدن و سخن گفتن",
+     "note": "در مهمانی یا عروسی، ایستادن و چند جمله‌ی خوب درباره‌ی یک نفر گفتن و به افتخارش نوشیدن."
+    },
+    {
+     "en": "totally wasted",
+     "ex": "Yeah, Nana got totally wasted.",
+     "fa": "کاملاً مست",
+     "note": "اصطلاح عامیانه برای کسی که آن‌قدر مشروب خورده که کاملاً مست شده است."
+    },
+    {
+     "en": "run off with someone",
+     "ex": "35 years we were together and he couldn't wait 10 minutes to run off with Charles.",
+     "fa": "با کسی فرار کردن و رفتن",
+     "note": "ناگهانی و بدون توضیح، شریک یا خانواده را ترک کردن و با شخص دیگری رفتن."
+    },
+    {
+     "en": "step in",
+     "ex": "Can I step in here?",
+     "fa": "دخالت کردن، وارد بحث شدن",
+     "note": "وقتی وسط یک بحث یا دعوا وارد می‌شویم تا کمک کنیم یا اوضاع را آرام کنیم."
+    },
+    {
+     "en": "get your heart broken",
+     "ex": "about is you getting your heart broken when Dylan goes off to college next year.",
+     "fa": "دل شکستن، ضربه‌ی عاطفی خوردن",
+     "note": "وقتی رابطه‌ی عاشقانه تمام می‌شود و شخص از نظر احساسی خیلی ناراحت و آسیب‌دیده می‌شود."
+    },
+    {
+     "en": "go off to college",
+     "ex": "about is you getting your heart broken when Dylan goes off to college next year.",
+     "fa": "برای دانشگاه رفتن",
+     "note": "ترک کردن خانه و رفتن به شهر یا محل دیگری برای شروع تحصیل در دانشگاه."
+    },
+    {
+     "en": "go on tour",
+     "ex": "They're going on tour.",
+     "fa": "به تور رفتن",
+     "note": "برای خواننده‌ها و گروه‌های موسیقی یعنی سفر کردن به شهرهای مختلف برای اجرا."
+    },
+    {
+     "en": "calm down",
+     "ex": "OK, now everybody, calm down.",
+     "fa": "آرام شدن، آروم بگیر",
+     "note": "عبارت پرکاربرد برای آرام کردن کسی که عصبانی، هیجان‌زده یا مضطرب است."
+    },
+    {
+     "en": "fall asleep",
+     "ex": "I was the first one to fall asleep.",
+     "fa": "خواب رفتن، به خواب رفتن",
+     "note": "یعنی کم‌کم خوابمان ببرد، نه اینکه عمداً تصمیم بگیریم بخوابیم."
+    },
+    {
+     "en": "pull pranks",
+     "ex": "Guys pull pranks like that all the time.",
+     "fa": "شوخی عملی کردن، سر به سر گذاشتن",
+     "note": "شوخی‌های عملی و گاهی آزاردهنده مثل نقاشی کردن روی صورت کسی هنگام خواب."
+    },
+    {
+     "en": "give as good as you get",
+     "ex": "You just got to show them you're willing to give as good as you get.",
+     "fa": "همان‌طور جواب دادن، کم نیاوردن",
+     "note": "یعنی در برابر شوخی یا رفتار دیگران، همان اندازه مقابله به مثل کردن و دست‌کم نگرفتن خود."
+    },
+    {
+     "en": "Did not see that coming",
+     "ex": "Did not see that coming.",
+     "fa": "اصلاً انتظارش را نداشتم",
+     "note": "وقتی اتفاقی کاملاً غیرمنتظره می‌افتد و از شنیدن یا دیدن آن غافلگیر می‌شویم."
+    },
+    {
+     "en": "don't get me wrong",
+     "ex": "Oh, don't get me wrong.",
+     "fa": "اشتباه برداشت نکن، منظورم را بد نفهم",
+     "note": "قبل از توضیح بیشتر گفته می‌شود تا طرف مقابل حرف ما را اشتباه متوجه نشود."
+    },
+    {
+     "en": "pave the way",
+     "ex": "Maybe you could pave the way so that I can apologize.",
+     "fa": "زمینه را آماده کردن، راه را هموار کردن",
+     "note": "قبل از یک کار اصلی، مقدمات را فراهم کردن تا آن کار راحت‌تر انجام شود."
+    },
+    {
+     "en": "count on someone",
+     "ex": "Oh, I knew I could count on you.",
+     "fa": "روی کسی حساب کردن",
+     "note": "یعنی به کسی اعتماد داشتن و مطمئن بودن که در موقع نیاز کمک می‌کند."
+    },
+    {
+     "en": "messed up",
+     "ex": "That fish would look at Mitchell's relationship with his mother and say, That's messed up.",
+     "fa": "به‌هم‌ریخته، خراب و عجیب",
+     "note": "برای رابطه یا وضعیتی که سالم و عادی نیست و پر از مشکل است به کار می‌رود."
+    },
+    {
+     "en": "smooth everything over",
+     "ex": "So anyway, mom really wants to smooth everything over with dad and Gloria.",
+     "fa": "همه‌چیز را درست و آرام کردن",
+     "note": "بعد از دعوا یا سوءتفاهم، تلاش کردن تا اختلاف‌ها حل شود و رابطه دوباره خوب شود."
+    },
+    {
+     "en": "all grown up",
+     "ex": "You're all grown up.",
+     "fa": "کاملاً بزرگ شده",
+     "note": "وقتی کسی را بعد از مدت‌ها می‌بینیم و از بزرگ شدنش تعجب و خوشحالی می‌کنیم."
+    },
+    {
+     "en": "karma is a funny thing",
+     "ex": "Oh, karma is a funny thing.",
+     "fa": "کارما چیز عجیبی است",
+     "note": "یعنی همان بلایی که قبلاً سر دیگران آمده، حالا به شکل جالبی سر خود آدم می‌آید."
+    },
+    {
+     "en": "live happily ever after",
+     "ex": "And she and Chaz can live happily ever after.",
+     "fa": "تا آخر عمر به خوبی و خوشی زندگی کردن",
+     "note": "عبارت قصه‌ها برای پایانی خوش که دو نفر بعد از ازدواج برای همیشه با خوشبختی زندگی می‌کنند."
+    },
+    {
+     "en": "get even with someone",
+     "ex": "Oh, I might have told him to get even with some kids.",
+     "fa": "تلافی کردن، حساب را صاف کردن",
+     "note": "در برابر کاری که کسی با ما کرده، همان کار یا بدتر را با او انجام دادن."
+    },
+    {
+     "en": "never go for that in a million years",
+     "ex": "Oh, Gloria will never go for that in a million years.",
+     "fa": "محال است قبول کند، عمراً راضی شود",
+     "note": "تأکید خیلی قوی که یک نفر تحت هیچ شرایطی یک پیشنهاد را قبول نخواهد کرد."
+    },
+    {
+     "en": "pull a fast one on someone",
+     "ex": "But Gloria would never forgive me if I pulled a fast one on her.",
+     "fa": "کسی را دور زدن، سر کسی کلاه گذاشتن",
+     "note": "با یک نقشه‌ی مخفی و زیرکانه کسی را فریب دادن یا غافلگیر کردن."
+    },
+    {
+     "en": "make fun of someone",
+     "ex": "Don't make fun of me.",
+     "fa": "کسی را مسخره کردن",
+     "note": "خندیدن به ظاهر یا رفتار کسی به شکلی که او ناراحت یا خجالت‌زده شود."
+    },
+    {
+     "en": "grow apart",
+     "ex": "We grew apart for years.",
+     "fa": "کم‌کم از هم دور شدن",
+     "note": "وقتی دو نفر در یک رابطه به مرور زمان علایق و احساسشان عوض می‌شود و دیگر نزدیک نیستند."
+    },
+    {
+     "en": "reach out",
+     "ex": "You're reaching out, trying to hold on to something awesome.",
+     "fa": "دست دراز کردن برای آشتی، تلاش برای ارتباط",
+     "note": "تلاش کردن برای نزدیک شدن دوباره به کسی یا نگه داشتن یک رابطه‌ی مهم."
+    },
+    {
+     "en": "hold on to something",
+     "ex": "You're reaching out, trying to hold on to something awesome.",
+     "fa": "چیزی را محکم نگه داشتن، رها نکردن",
+     "note": "تلاش برای از دست ندادن یک شخص، رابطه یا چیز باارزش، حتی وقتی نگه داشتنش سخت است."
+    },
+    {
+     "en": "a chance in hell",
+     "ex": "have a chance in hell.",
+     "fa": "حتی یک ذره شانس",
+     "note": "معمولاً در جمله‌ی منفی می‌آید و یعنی هیچ شانسی برای موفقیت وجود ندارد."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "options": [
+      "می‌خواهد برای اتفاق عروسی جی و گلوریا عذرخواهی کند و بخشیده شود",
+      "می‌خواهد خانه‌اش را بفروشد",
+      "می‌خواهد از لی‌لی برای همیشه نگهداری کند"
+     ],
+     "q": "مادر میچل و کلر، دیدی، چرا به شهر برگشته است؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "زود مراسم را ترک کرد و به خانه رفت",
+      "مست شد، سخنرانی کرد و سعی کرد گلوریا را ببوسد",
+      "برای همه آهنگ خواند و رقصید"
+     ],
+     "q": "دیدی در عروسی جی و گلوریا چه کار کرد؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "می‌خواهد یک ماشین بخرد",
+      "می‌خواهد در مدرسه‌ی جدید ثبت‌نام کند",
+      "می‌خواهد با دیلن به کنسرت برود و شب آنجا بماند"
+     ],
+     "q": "هیلی از پدر و مادرش چه اجازه‌ای می‌خواهد؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "دوستانش کفش‌هایش را گم کرده‌اند",
+      "دوستانش وقتی خواب بود روی صورتش نقاشی کرده و خندیده‌اند",
+      "دوستانش او را به مهمانی دعوت نکرده‌اند"
+     ],
+     "q": "مانی بعد از مهمانی شبانه چرا به دنبال انتقام است؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "او را می‌بخشد",
+      "از خانه بیرونش می‌کند",
+      "می‌گوید دیگر هرگز او را نمی‌بیند"
+     ],
+     "q": "در پایان شام، گلوریا چه تصمیمی درباره‌ی دیدی می‌گیرد؟"
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
