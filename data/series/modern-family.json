@@ -2732,6 +2732,644 @@
    ]
   },
   {
+   "slug": "s01e09-full",
+   "n": 9,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۹ — فیزبو",
+   "titleEn": "S1E9 · Fizbo (Full Episode)",
+   "situationFa": "قسمت کامل ۹ سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e09.mp3",
+    "transcript": "data/series/modern-family-s01e09.json",
+    "dur": 1252
+   },
+   "vocab": [
+    {
+     "en": "paramedics",
+     "ex": "We're lucky though, the paramedics said it could have been a lot worse.",
+     "fa": "امدادگران، تکنسین‌های اورژانس"
+    },
+    {
+     "en": "improvise",
+     "ex": "You know, one year we forgot completely and we had to improvise a cake at the stuffing.",
+     "fa": "بداهه درست کردن، با هر چه هست ساختن"
+    },
+    {
+     "en": "crossbow",
+     "ex": "Is that a crossbow?",
+     "fa": "کمان زنبورکی، تیر و کمان مکانیکی"
+    },
+    {
+     "en": "reptile",
+     "ex": "I want the most dangerous reptile you've got.",
+     "fa": "خزنده"
+    },
+    {
+     "en": "scorpion",
+     "ex": "No, I placed a scorpion and I need to find it.",
+     "fa": "عقرب"
+    },
+    {
+     "en": "uninhibited",
+     "ex": "I think it's weird that we both chose people who are so uninhibited.",
+     "fa": "بی‌پروا، بدون رودربایستی"
+    },
+    {
+     "en": "gentrified",
+     "ex": "I regularly drive through neighborhoods that ive only recently been gentrified.",
+     "fa": "نوسازی و گران‌شده (محله)"
+    },
+    {
+     "en": "sophisticated",
+     "ex": "Don't far too sophisticated to get sucked in by a single lady with tons of cool tattoos.",
+     "fa": "باکلاس، پیچیده و سطح بالا"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "coming up",
+     "ex": "Big day's coming up.",
+     "fa": "در راه بودن، نزدیک بودن",
+     "note": "وقتی رویداد یا روزی نزدیک است و به‌زودی می‌رسد."
+    },
+    {
+     "en": "big dog",
+     "ex": "What do you want for your birthday, big dog?",
+     "fa": "رفیق، پسر شجاع",
+     "note": "خطاب صمیمی و شوخ‌طبعانه به یک پسر یا مرد، مثل رفیق."
+    },
+    {
+     "en": "I'm good",
+     "ex": "It's okay, I'm good.",
+     "fa": "من خوبم، لازم ندارم",
+     "note": "برای رد کردن مؤدبانه پیشنهاد یا گفتن این‌که چیزی لازم نیست."
+    },
+    {
+     "en": "the limit",
+     "ex": "This guy's the limit.",
+     "fa": "دیگر شورش را درآورده، حد ندارد",
+     "note": "درباره کسی که رفتارش از حد گذشته و آدم را کلافه یا متعجب می‌کند."
+    },
+    {
+     "en": "dream big",
+     "ex": "Dream big, my boy.",
+     "fa": "بزرگ آرزو کن، بلندپرواز باش",
+     "note": "تشویق به داشتن آرزوها و هدف‌های بزرگ و نترسیدن از خواستن بیشتر."
+    },
+    {
+     "en": "could use something",
+     "ex": "Well, I guess I could use the belt.",
+     "fa": "به چیزی نیاز داشتن، به کار آدم آمدن",
+     "note": "وقتی چیزی برای آدم مفید است و داشتنش بد نیست."
+    },
+    {
+     "en": "get lost in the shuffle",
+     "ex": "Every year Luke's birthday falls right around Thanksgiving and so it gets lost in the holiday shuffle.",
+     "fa": "در شلوغی گم شدن، فراموش شدن",
+     "note": "وقتی چیزی در میان شلوغی و رویدادهای دیگر نادیده گرفته و فراموش می‌شود."
+    },
+    {
+     "en": "by the way",
+     "ex": "Which, by the way, he was fine with.",
+     "fa": "راستی، ضمناً",
+     "note": "برای اضافه کردن نکته‌ای جانبی در میان صحبت."
+    },
+    {
+     "en": "be fine with something",
+     "ex": "Which, by the way, he was fine with.",
+     "fa": "با چیزی مشکلی نداشتن، راضی بودن",
+     "note": "وقتی کسی از چیزی ناراحت نیست و آن را می‌پذیرد."
+    },
+    {
+     "en": "get it right",
+     "ex": "We can't get it right.",
+     "fa": "درست انجام دادن، از پسش برآمدن",
+     "note": "انجام دادن کاری به شکل درست و بدون اشتباه."
+    },
+    {
+     "en": "blow something out",
+     "ex": "We should blow this out and throw Luke the best birthday party of all time.",
+     "fa": "باشکوه برگزار کردن، سنگ تمام گذاشتن",
+     "note": "برگزاری یک مهمانی یا مراسم به شکل بزرگ و پرهزینه و مفصل."
+    },
+    {
+     "en": "a whole bunch of",
+     "ex": "We'll order a whole bunch of pizza and set up an arts and crafts table.",
+     "fa": "یک عالمه، مقدار زیادی",
+     "note": "مقدار زیاد و نامشخص از چیزی، در گفتار روزمره."
+    },
+    {
+     "en": "set up",
+     "ex": "We'll order a whole bunch of pizza and set up an arts and crafts table.",
+     "fa": "برپا کردن، آماده کردن",
+     "note": "آماده و نصب کردن چیزی برای استفاده یا یک رویداد."
+    },
+    {
+     "en": "party favor",
+     "ex": "You know, everybody gathers around and they make stuff and then bam, they got their own party favor.",
+     "fa": "یادگاری مهمانی",
+     "note": "هدیه کوچکی که مهمان‌ها از یک مهمانی به یادگار با خود می‌برند."
+    },
+    {
+     "en": "fall asleep while someone is talking",
+     "ex": "Sorry, I fell asleep while you were describing the most boring party ever.",
+     "fa": "از شدت خسته‌کنندگی خواب آدم بردن",
+     "note": "طعنه برای این‌که حرف یا کاری آن‌قدر کسل‌کننده است که آدم خوابش می‌برد."
+    },
+    {
+     "en": "get something back to someone",
+     "ex": "I'll get it back to you right after the party.",
+     "fa": "چیزی را به کسی برگرداندن",
+     "note": "پس دادن چیزی قرض‌گرفته‌شده به صاحبش."
+    },
+    {
+     "en": "I beg you",
+     "ex": "I beg you.",
+     "fa": "التماست می‌کنم، خواهش می‌کنم",
+     "note": "درخواست با اصرار و التماس زیاد."
+    },
+    {
+     "en": "let it go",
+     "ex": "Let it go.",
+     "fa": "بی‌خیال شو، رهایش کن",
+     "note": "دست کشیدن از موضوعی و ادامه ندادن بحث یا ناراحتی."
+    },
+    {
+     "en": "Who hurt you?",
+     "ex": "Who hurt you?",
+     "fa": "کی اذیتت کرده؟ چی شده این‌قدر تلخی؟",
+     "note": "طعنه به کسی که رفتار یا نظرش بیش از حد تلخ و منفی است."
+    },
+    {
+     "en": "Are you kidding?",
+     "ex": "Are you kidding?",
+     "fa": "شوخی می‌کنی؟ جدی می‌گی؟",
+     "note": "برای نشان دادن تعجب یا ناباوری نسبت به حرفی که شنیده شده."
+    },
+    {
+     "en": "times have changed",
+     "ex": "Times have changed.",
+     "fa": "زمانه عوض شده",
+     "note": "وقتی شرایط و رسم‌های امروز با گذشته فرق کرده است."
+    },
+    {
+     "en": "you'll be fine",
+     "ex": "You'll be fine.",
+     "fa": "چیزی نمی‌شود، خوب می‌شوی",
+     "note": "برای دلداری و آرام کردن کسی که نگران است."
+    },
+    {
+     "en": "how's it going?",
+     "ex": "Hey, pal, how's it going?",
+     "fa": "چه خبر؟ اوضاع چطوره؟",
+     "note": "سلام و احوال‌پرسی غیررسمی و روزمره."
+    },
+    {
+     "en": "a little thrown",
+     "ex": "Well, I'm a little thrown.",
+     "fa": "کمی جا خورده، غافلگیر شده",
+     "note": "وقتی کسی از حرف یا اتفاقی غافلگیر و کمی دستپاچه شده است."
+    },
+    {
+     "en": "have a point",
+     "ex": "He has a point.",
+     "fa": "حرف درستی زدن، نکته درستی گفتن",
+     "note": "وقتی استدلال یا حرف کسی منطقی و قابل قبول است."
+    },
+    {
+     "en": "get someone's attention",
+     "ex": "I've tried everything to get her attention.",
+     "fa": "توجه کسی را جلب کردن",
+     "note": "کاری کردن که کسی متوجه آدم شود و به او توجه کند."
+    },
+    {
+     "en": "here's the deal",
+     "ex": "Here's the deal.",
+     "fa": "قضیه این است، اصل ماجرا این است",
+     "note": "برای شروع توضیح اصل موضوع یا پیشنهاد اصلی."
+    },
+    {
+     "en": "go for something",
+     "ex": "Girls don't go for all that romantic stuff.",
+     "fa": "به چیزی علاقه داشتن، دنبال چیزی بودن",
+     "note": "ترجیح دادن و جذب شدن به یک نوع آدم یا چیز."
+    },
+    {
+     "en": "step it up a notch",
+     "ex": "Seriously, jungle Tanya, I need you to step it up a notch.",
+     "fa": "یک پله بالاتر بردن، جدی‌تر کردن",
+     "note": "افزایش سطح یا شدت یک کار به اندازه‌ای محسوس."
+    },
+    {
+     "en": "back to square one",
+     "ex": "Well, then we're back to square one, aren't we?",
+     "fa": "برگشتن سر خانه اول",
+     "note": "وقتی همه تلاش‌ها بی‌نتیجه می‌ماند و باید از صفر شروع کرد."
+    },
+    {
+     "en": "can't get someone out of my mind",
+     "ex": "I couldn't get Luke out of my mind.",
+     "fa": "نمی‌توانم از فکرم بیرونش کنم",
+     "note": "وقتی فکر کسی یا چیزی مدام در ذهن آدم می‌چرخد."
+    },
+    {
+     "en": "bigger than promises",
+     "ex": "I know I made a promise to Mitchell, but some things are bigger than promises.",
+     "fa": "مهم‌تر از قول و قرارها",
+     "note": "وقتی موضوعی آن‌قدر مهم است که حتی قول داده‌شده هم در برابرش کنار می‌رود."
+    },
+    {
+     "en": "blame yourself",
+     "ex": "No, don't blame yourself.",
+     "fa": "خودت را سرزنش کردن",
+     "note": "مقصر دانستن خود برای اتفاقی که افتاده است."
+    },
+    {
+     "en": "see it coming",
+     "ex": "Who could have possibly seen it coming?",
+     "fa": "پیش‌بینی کردن، حدس زدن اتفاقی",
+     "note": "از قبل فهمیدن یا انتظار داشتن که اتفاقی خواهد افتاد."
+    },
+    {
+     "en": "just so you know",
+     "ex": "Mom, just so you know, Dylan cannot have mayonnaise.",
+     "fa": "فقط برای این‌که بدانی، جهت اطلاع",
+     "note": "برای گفتن اطلاعی که طرف مقابل بهتر است در جریانش باشد."
+    },
+    {
+     "en": "super hot",
+     "ex": "I'm sure gonna meet someone super hot at computer camp.",
+     "fa": "خیلی جذاب",
+     "note": "در گفتار عامیانه یعنی بسیار زیبا و جذاب."
+    },
+    {
+     "en": "figure out",
+     "ex": "I finally figured out what we're gonna be making.",
+     "fa": "فهمیدن، راهش را پیدا کردن",
+     "note": "با فکر کردن به جواب یا راه حل یک مسئله رسیدن."
+    },
+    {
+     "en": "I'm teasing / I'm kidding",
+     "ex": "I'm teasing.",
+     "fa": "شوخی می‌کنم، سر به سرت می‌گذارم",
+     "note": "برای روشن کردن این‌که حرف گفته‌شده جدی نبوده و شوخی است."
+    },
+    {
+     "en": "have a blast",
+     "ex": "At first, we thought it was really stupid, and then we had a blast.",
+     "fa": "خیلی خوش گذشتن، کیف کردن",
+     "note": "اوقات بسیار شاد و لذت‌بخشی داشتن."
+    },
+    {
+     "en": "hole in one",
+     "ex": "Hole in one, Mrs.",
+     "fa": "تک‌ضرب به هدف زدن",
+     "note": "در اصل اصطلاح گلف است و برای موفقیت کامل و یک‌باره به کار می‌رود."
+    },
+    {
+     "en": "don't be mad",
+     "ex": "Don't be mad.",
+     "fa": "عصبانی نشو، ناراحت نشو",
+     "note": "برای آرام کردن کسی پیش از گفتن خبری که ممکن است ناراحتش کند."
+    },
+    {
+     "en": "as a matter of fact",
+     "ex": "As a matter of fact, by the time I was a teenager, if I wasn't in school or fishing, I was clowning.",
+     "fa": "در واقع، راستش را بخواهی",
+     "note": "برای تأکید یا اضافه کردن واقعیتی که شاید غافلگیرکننده باشد."
+    },
+    {
+     "en": "by the time",
+     "ex": "As a matter of fact, by the time I was a teenager, if I wasn't in school or fishing, I was clowning.",
+     "fa": "تا وقتی که، تا زمانی که",
+     "note": "برای اشاره به نقطه زمانی رسیدن یک اتفاق نسبت به اتفاق دیگر."
+    },
+    {
+     "en": "at least we agree on something",
+     "ex": "Well, at least we agree on something.",
+     "fa": "دست‌کم سر یک چیز توافق داریم",
+     "note": "طعنه یا شوخی وقتی دو نفر تقریباً هیچ توافقی ندارند جز یک مورد."
+    },
+    {
+     "en": "lesson learned",
+     "ex": "Lesson learned.",
+     "fa": "درس گرفتم، تجربه شد",
+     "note": "وقتی از یک اشتباه یا اتفاق، نکته‌ای آموخته می‌شود."
+    },
+    {
+     "en": "rope an area off",
+     "ex": "Let's go ahead and rope this area off.",
+     "fa": "دور جایی را طناب کشیدن و بستن",
+     "note": "جدا و ممنوع کردن یک محدوده با طناب یا مانع."
+    },
+    {
+     "en": "it's your day",
+     "ex": "It's your day.",
+     "fa": "امروز روز توست",
+     "note": "وقتی در یک روز خاص، شخص اصلی و مرکز توجه یک نفر است."
+    },
+    {
+     "en": "get low on supplies",
+     "ex": "Honey, let me know if you get low on supplies.",
+     "fa": "مواد و وسایل رو به تمام شدن بودن",
+     "note": "وقتی موجودی وسایل یا خوراکی‌ها کم شده و دارد تمام می‌شود."
+    },
+    {
+     "en": "make a quick run",
+     "ex": "I'll make a quick run back to the 1950s for you.",
+     "fa": "سریع رفتن و برگشتن برای کاری",
+     "note": "رفتن کوتاه و سریع به جایی برای آوردن یا انجام کاری."
+    },
+    {
+     "en": "the complete package",
+     "ex": "She's a complete package.",
+     "fa": "همه‌چیزتمام، کامل کامل",
+     "note": "درباره کسی که همه ویژگی‌های خوب را با هم دارد."
+    },
+    {
+     "en": "a decent human being",
+     "ex": "I just let you might want to know in case you want to be a decent human being and apologize.",
+     "fa": "یک انسان شریف و درستکار",
+     "note": "کسی که رفتار درست و انسانی دارد و به دیگران احترام می‌گذارد."
+    },
+    {
+     "en": "do the smart thing",
+     "ex": "So do the smart thing.",
+     "fa": "کار عاقلانه را کردن",
+     "note": "انتخاب بهترین و منطقی‌ترین کار در یک موقعیت."
+    },
+    {
+     "en": "shut your hole",
+     "ex": "Shut your hole.",
+     "fa": "دهانت را ببند",
+     "note": "گفتاری بسیار بی‌ادبانه برای ساکت کردن کسی، فقط در دعوا شنیده می‌شود."
+    },
+    {
+     "en": "what the hell",
+     "ex": "What the hell?",
+     "fa": "این دیگر چیست، چه خبر است",
+     "note": "برای نشان دادن تعجب شدید، عصبانیت یا ناباوری."
+    },
+    {
+     "en": "twist someone like a balloon animal",
+     "ex": "I'm the ass-kicking clown that ould twist you like a balloon animal.",
+     "fa": "کسی را مثل حیوان بادکنکی پیچاندن",
+     "note": "تهدید اغراق‌آمیز و طنزآمیز به کتک زدن و درهم پیچیدن کسی."
+    },
+    {
+     "en": "we're done here",
+     "ex": "We're done here.",
+     "fa": "حرفمان تمام شد، دیگر بحثی نیست",
+     "note": "برای پایان دادن قاطع به یک گفتگو یا بحث."
+    },
+    {
+     "en": "it turns out",
+     "ex": "It turns out I'm not the funny guy.",
+     "fa": "معلوم می‌شود که، در نهایت روشن می‌شود",
+     "note": "برای گفتن نتیجه یا واقعیتی که بعداً آشکار شده است."
+    },
+    {
+     "en": "no matter what",
+     "ex": "I always love you, no matter what.",
+     "fa": "هر چه بشود، در هر شرایطی",
+     "note": "بدون توجه به شرایط و اتفاق‌هایی که ممکن است بیفتد."
+    },
+    {
+     "en": "won't know what hit her",
+     "ex": "She won't know what hit er.",
+     "fa": "نمی‌فهمد از کجا خورد",
+     "note": "وقتی کسی آن‌قدر غافلگیر می‌شود که نمی‌فهمد چه اتفاقی افتاده است."
+    },
+    {
+     "en": "gloat",
+     "ex": "Came over here to gloat.",
+     "fa": "پز دادن، از بدبختی دیگری کیف کردن",
+     "note": "با غرور و لذت از موفقیت خود یا شکست دیگری حرف زدن."
+    },
+    {
+     "en": "give someone a big hand",
+     "ex": "All right, let's all give Luke a big hand for being so",
+     "fa": "برای کسی حسابی دست زدن و تشویقش کردن",
+     "note": "دعوت از جمع برای تشویق پرشور یک نفر."
+    },
+    {
+     "en": "slip away",
+     "ex": "So I was thinking maybe we ould go slip away.",
+     "fa": "جیم شدن، بی‌سر و صدا رفتن",
+     "note": "ترک کردن جایی بدون جلب توجه دیگران."
+    },
+    {
+     "en": "hell yes",
+     "ex": "Hells yes.",
+     "fa": "معلومه که آره، صد درصد",
+     "note": "موافقت پرشور و پرانرژی با یک پیشنهاد."
+    },
+    {
+     "en": "get sucked in by",
+     "ex": "Don't far too sophisticated to get sucked in by a single lady with tons of cool tattoos.",
+     "fa": "گول خوردن و جذب چیزی شدن",
+     "note": "بدون این‌که آدم بخواهد، درگیر یا شیفته چیزی یا کسی شدن."
+    },
+    {
+     "en": "hit the road",
+     "ex": "guys, hit the road.",
+     "fa": "راه افتادن، رفتن",
+     "note": "دستور یا پیشنهاد برای ترک کردن جایی و راه افتادن."
+    },
+    {
+     "en": "stat",
+     "ex": "Come on, stat.",
+     "fa": "فوری، همین الان",
+     "note": "اصطلاح پزشکی به معنی انجام فوری کار، که در گفتار روزمره هم برای عجله به کار می‌رود."
+    },
+    {
+     "en": "pretty much",
+     "ex": "So, yeah, I'm pretty much not afraid of anything.",
+     "fa": "تقریباً، در اصل",
+     "note": "برای گفتن این‌که چیزی تقریباً یا در عمل درست است."
+    },
+    {
+     "en": "have an image to maintain",
+     "ex": "Never shared that with the fam, so do ive an image to maintain.",
+     "fa": "باید پرستیژم را حفظ کنم",
+     "note": "وقتی کسی باید تصویری را که دیگران از او دارند نگه دارد."
+    },
+    {
+     "en": "join the club",
+     "ex": "Well, join the club.",
+     "fa": "به جمع ما خوش آمدی، من هم همین‌طورم",
+     "note": "وقتی کسی تجربه یا مشکلی مشابه دیگران دارد و تنها نیست."
+    },
+    {
+     "en": "come on strong",
+     "ex": "Look, I came on strong with that whole funny guy bit.",
+     "fa": "زیادی پررنگ جلو آمدن، زیاده‌روی در شروع",
+     "note": "وقتی کسی در برخورد اول بیش از حد پرانرژی یا تحمیل‌کننده رفتار می‌کند."
+    },
+    {
+     "en": "give me a break",
+     "ex": "Give me a break.",
+     "fa": "بی‌خیال، رحم کن، بس کن",
+     "note": "برای اعتراض به حرف یا خواسته‌ای غیرمنطقی یا برای درخواست فرصت."
+    },
+    {
+     "en": "messing with you",
+     "ex": "I was just messing with you before, but seriously, he's still talking to her?",
+     "fa": "سر به سر گذاشتن، دست انداختن",
+     "note": "شوخی کردن با کسی یا اذیت کردنش به شوخی."
+    },
+    {
+     "en": "own it",
+     "ex": "Own it.",
+     "fa": "با اعتماد به نفس قبولش کن، مال خودت بدانش",
+     "note": "پذیرفتن یک ویژگی یا شباهت با اعتماد به نفس و بدون خجالت."
+    },
+    {
+     "en": "get out (escape)",
+     "ex": "Hey, jungle lady, I think one of your bugs got out.",
+     "fa": "فرار کردن، بیرون آمدن",
+     "note": "وقتی حیوان یا چیزی از محفظه‌اش بیرون می‌آید و آزاد می‌شود."
+    },
+    {
+     "en": "these things happen",
+     "ex": "These things happen, right?",
+     "fa": "این چیزها پیش می‌آید",
+     "note": "برای آرام کردن کسی بعد از یک اتفاق ناگوار و گفتن این‌که طبیعی است."
+    },
+    {
+     "en": "no matter how careful you are",
+     "ex": "No matter how careful you are.",
+     "fa": "هر چقدر هم مراقب باشی",
+     "note": "حتی با بیشترین دقت و احتیاط هم بعضی اتفاق‌ها اجتناب‌ناپذیر است."
+    },
+    {
+     "en": "that's what I'm afraid of",
+     "ex": "That's what I'm afraid of.",
+     "fa": "دقیقاً از همین می‌ترسم",
+     "note": "وقتی دلیل نگرانی کسی دقیقاً همان چیزی است که طرف مقابل گفته."
+    },
+    {
+     "en": "lame",
+     "ex": "It's really lame.",
+     "fa": "لوس، ضایع، بی‌مزه",
+     "note": "در گفتار عامیانه یعنی خسته‌کننده، بی‌کیفیت یا مایه خجالت."
+    },
+    {
+     "en": "the life of the party",
+     "ex": "They are the life of the party.",
+     "fa": "روح مهمانی، مجلس‌گرم‌کن",
+     "note": "کسی که با انرژی و شوخ‌طبعی‌اش مهمانی را شاد و پرهیجان می‌کند."
+    },
+    {
+     "en": "tank something",
+     "ex": "I ould have totally tanked this party.",
+     "fa": "چیزی را خراب کردن، به فنا دادن",
+     "note": "شکست خوردن یا خراب کردن کامل یک کار یا رویداد."
+    },
+    {
+     "en": "get my butt kicked",
+     "ex": "And I would have gotten my butt kicked at a gas station.",
+     "fa": "حسابی کتک خوردن",
+     "note": "در گفتار عامیانه یعنی بدجور شکست خوردن یا کتک خوردن."
+    },
+    {
+     "en": "a real bad ass",
+     "ex": "It turns out fizzbo is a real bad ass.",
+     "fa": "یک آدم حسابی خفن و نترس",
+     "note": "در گفتار عامیانه یعنی کسی بسیار سرسخت، شجاع و ترسناک برای دیگران."
+    },
+    {
+     "en": "too close",
+     "ex": "Too close.",
+     "fa": "خیلی نزدیک بود، نزدیک بود اتفاق بیفتد",
+     "note": "وقتی خطر یا اتفاق بدی به فاصله بسیار کمی رخ نمی‌دهد."
+    },
+    {
+     "en": "a man of action",
+     "ex": "Danny Delgado is a man of action. 燒,",
+     "fa": "مرد عمل",
+     "note": "کسی که به جای حرف زدن، دست به کار می‌شود."
+    },
+    {
+     "en": "be right back",
+     "ex": "Be right back.",
+     "fa": "الان برمی‌گردم",
+     "note": "برای گفتن این‌که آدم برای مدت کوتاهی می‌رود و زود برمی‌گردد."
+    },
+    {
+     "en": "busted",
+     "ex": "How's that busted flipper?",
+     "fa": "داغون، شکسته و خراب",
+     "note": "در گفتار عامیانه برای چیزی یا عضوی که آسیب دیده و از کار افتاده."
+    },
+    {
+     "en": "a chain reaction of disasters",
+     "ex": "If you'd ask me before the party if I wanted there to be a chain reaction of disasters that  Led to Luke breaking his arm, I probably would have said no.",
+     "fa": "زنجیره‌ای از فاجعه‌ها",
+     "note": "وقتی یک اتفاق بد پشت سر هم اتفاق‌های بد دیگری را به دنبال می‌آورد."
+    },
+    {
+     "en": "one way or another",
+     "ex": "But one way or another, Luke was the center of attention on his birthday, and the whole family was together.",
+     "fa": "به هر حال، از یک راهی",
+     "note": "به هر شکل ممکن و در نهایت، هر طور که شده."
+    },
+    {
+     "en": "the center of attention",
+     "ex": "But one way or another, Luke was the center of attention on his birthday, and the whole family was together.",
+     "fa": "مرکز توجه",
+     "note": "کسی که در یک جمع همه نگاه‌ها و توجه‌ها به اوست."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 0,
+     "options": [
+      "چون نزدیک روز شکرگزاری است و در شلوغی تعطیلات گم می‌شود",
+      "چون لوک دوست ندارد جشن بگیرد",
+      "چون خانواده‌اش هر سال به سفر می‌روند"
+     ],
+     "q": "چرا تولد لوک معمولاً فراموش می‌شود و به چشم نمی‌آید؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "یک بازی ویدیویی آموزشی",
+      "یک کمان زنبورکی",
+      "یک کارت هدیه"
+     ],
+     "q": "جی برای تولد لوک چه هدیه‌ای خریده است؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "دلقک مهمانی که از یک شرکت اجاره شده است",
+      "همسایه جدید خانواده",
+      "شخصیت دلقکی کامرون که از نوجوانی آن را بازی می‌کرده است"
+     ],
+     "q": "فیزبو کیست؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "چون کسی به میز صنایع دستی او نمی‌آید",
+      "چون شوخی‌هایش برای بیانکا جواب نمی‌دهد و معلوم می‌شود آدم بامزه‌ای نیست",
+      "چون هدیه‌اش را گم کرده است"
+     ],
+     "q": "چرا مانی در مهمانی ناراحت می‌شود؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "می‌گوید این بهترین تولد عمرش بوده و همیشه دلش گچ گرفتن می‌خواسته است",
+      "می‌گوید از گچ متنفر است و می‌خواهد زود بازش کنند",
+      "می‌گوید دیگر هیچ‌وقت جشن تولد نمی‌خواهد"
+     ],
+     "q": "لوک در بیمارستان درباره گچ دستش چه نظری دارد؟"
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
