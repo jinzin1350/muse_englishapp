@@ -1598,6 +1598,374 @@
    ]
   },
   {
+   "slug": "s01e05-full",
+   "n": 5,
+   "level": "B1",
+   "titleFa": "قسمت کامل ۵ — جوینده‌ی زغال",
+   "titleEn": "S1E5 · Coal Digger (Full Episode)",
+   "situationFa": "قسمت کامل 5 سریال مدرن فمیلی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/modern-family/s01e05.mp3",
+    "transcript": "data/series/modern-family-s01e05.json",
+    "dur": 1262
+   },
+   "vocab": [
+    {
+     "en": "barbecue",
+     "fa": "باربیکیو، مهمانیِ کباب‌پزی در حیاط",
+     "ex": "The whole family is coming over for the barbecue."
+    },
+    {
+     "en": "menace",
+     "fa": "دردسرساز، آدم یا بچه‌ی خطرناک و اذیت‌کن",
+     "ex": "Kid's a menace."
+    },
+    {
+     "en": "playground",
+     "fa": "زمین بازیِ مدرسه یا پارک",
+     "ex": "Well, apparently there was some name calling and shoving on the playground."
+    },
+    {
+     "en": "defensive",
+     "fa": "در حالت دفاعی، زودرنج و آماده‌ی دفاع از خود",
+     "ex": "So, you don't have to be so defensive."
+    },
+    {
+     "en": "tension",
+     "fa": "تنش، دلخوری و فشار بین آدم‌ها",
+     "ex": "There's tension between you two."
+    },
+    {
+     "en": "embarrass",
+     "fa": "خجالت‌زده کردن، شرمنده کردن",
+     "ex": "You embarrassed me in front of everyone downstairs."
+    },
+    {
+     "en": "seduce",
+     "fa": "اغوا کردن، فریب دادن برای رابطه",
+     "ex": "Obviously, I'm trying to seduce him for his money, because that's what I do, right?"
+    },
+    {
+     "en": "loyal",
+     "fa": "وفادار",
+     "ex": "Then, trust me, she'll be the most loyal friend you've ever had."
+    }
+   ],
+   "idioms": [
+    {
+     "en": "get together",
+     "fa": "دور هم جمع شدن، با هم وقت گذراندن",
+     "note": "وقتی می‌خواهیم با دوستان یا خانواده دور هم جمع شویم و وقت بگذرانیم از این عبارت استفاده می‌کنیم.",
+     "ex": "Oh and Gloria, if you want to get together with the girls later, I could just, you know, watch the football game or something."
+    },
+    {
+     "en": "come over",
+     "fa": "به خانه‌ی کسی آمدن، سر زدن",
+     "note": "وقتی کسی برای مهمانی یا دیدار به خانه‌ی ما می‌آید می‌گوییم به خانه‌مان آمده است.",
+     "ex": "The whole family is coming over for the barbecue."
+    },
+    {
+     "en": "give me a break",
+     "fa": "راحتم بگذار، بی‌خیال شو، دست از سرم بردار",
+     "note": "برای نشان دادن کلافگی یا وقتی حرف یا درخواست کسی را باورنکردنی می‌دانیم به کار می‌رود.",
+     "ex": "Give me a break."
+    },
+    {
+     "en": "come up with",
+     "fa": "به ذهن رسیدن، پیدا کردنِ یک ایده یا بهانه",
+     "note": "وقتی ایده، جواب یا بهانه‌ای به ذهنمان می‌رسد از این فعل عبارتی استفاده می‌کنیم.",
+     "ex": "I'd be more worried that you couldn't come up with a single book title."
+    },
+    {
+     "en": "book smart / street smart",
+     "fa": "باهوشِ کتابی / باهوشِ خیابانی و زرنگِ زندگی",
+     "note": "اولی یعنی در درس و کتاب باهوش بودن و دومی یعنی در زندگی واقعی و برخورد با آدم‌ها زرنگ و کاربلد بودن.",
+     "ex": "Well, there's book smart and then there's street smart."
+    },
+    {
+     "en": "are you kidding me?",
+     "fa": "شوخی می‌کنی؟ جدی می‌گی؟",
+     "note": "برای نشان دادن تعجب یا ناباوری نسبت به حرف کسی گفته می‌شود.",
+     "ex": "Are you kidding me?"
+    },
+    {
+     "en": "catch up on",
+     "fa": "جبران کردنِ کارهای عقب‌افتاده، رسیدن به کارها",
+     "note": "وقتی کار یا فعالیتی عقب افتاده و می‌خواهیم آن را جبران کنیم از این عبارت استفاده می‌کنیم.",
+     "ex": "Maybe catch up on your scrapbooking."
+    },
+    {
+     "en": "prove a point",
+     "fa": "ثابت کردنِ حرف خود، نشان دادن اینکه حق با ماست",
+     "note": "وقتی کاری می‌کنیم فقط برای اینکه ثابت کنیم حرفمان درست بوده است.",
+     "ex": "Don't do the double question to prove a point thing."
+    },
+    {
+     "en": "get in a fight",
+     "fa": "دعوا کردن، درگیر دعوا شدن",
+     "note": "وقتی کسی وارد دعوای فیزیکی یا لفظی با دیگری می‌شود.",
+     "ex": "Luke got in a fight."
+    },
+    {
+     "en": "fight back",
+     "fa": "مقابله کردن، دفاع کردن و جواب دعوا را دادن",
+     "note": "وقتی کسی در برابر حمله‌ی دیگری از خودش دفاع می‌کند و مقابله می‌کند.",
+     "ex": "You probably jumped on Luke and Luke just fought back."
+    },
+    {
+     "en": "knucklehead",
+     "fa": "کله‌پوک، آدمِ خل‌وچل و بی‌فکر",
+     "note": "لقبی دوستانه یا سرزنش‌آمیز برای کسی که کار احمقانه‌ای کرده است.",
+     "ex": "These two knuckleheads were fighting each other."
+    },
+    {
+     "en": "name-calling",
+     "fa": "فحش دادن و اسم‌های زشت روی هم گذاشتن",
+     "note": "وقتی بچه‌ها یا آدم‌ها همدیگر را با اسم‌های توهین‌آمیز صدا می‌زنند.",
+     "ex": "Well, apparently there was some name calling and shoving on the playground."
+    },
+    {
+     "en": "work (something) out",
+     "fa": "حل‌وفصل کردن، مشکل را با گفت‌وگو حل کردن",
+     "note": "وقتی اختلافی را با صحبت کردن حل می‌کنیم از این فعل عبارتی استفاده می‌کنیم.",
+     "ex": "So it's probably best if you work this out at home so the boys can go back to class."
+    },
+    {
+     "en": "make a bigger deal (out of something)",
+     "fa": "یک موضوع را بزرگ‌تر از آنچه هست کردن، شلوغش کردن",
+     "note": "وقتی مسئله‌ی کوچکی را بی‌جهت بزرگ و مهم جلوه می‌دهیم.",
+     "ex": "If we cancel, it'll just make this a bigger deal than it is."
+    },
+    {
+     "en": "get along",
+     "fa": "با هم کنار آمدن، رابطه‌ی خوب داشتن",
+     "note": "وقتی دو نفر با هم سازگارند و دعوا ندارند می‌گوییم با هم کنار می‌آیند.",
+     "ex": "I just hate it when my two girls aren't getting along."
+    },
+    {
+     "en": "sweep (something) under the rug",
+     "fa": "لاپوشانی کردن، مشکل را پنهان کردن و رویش سرپوش گذاشتن",
+     "note": "وقتی مشکلی را عمداً نادیده می‌گیریم و پنهانش می‌کنیم تا حل‌نشده بماند.",
+     "ex": "Just sweep it under the rug."
+    },
+    {
+     "en": "talk (something) out",
+     "fa": "با گفت‌وگو حل کردن، حرف زدن و مشکل را باز کردن",
+     "note": "وقتی دو نفر می‌نشینند و درباره‌ی اختلافشان کامل صحبت می‌کنند تا حل شود.",
+     "ex": "I think you two need to talk it out."
+    },
+    {
+     "en": "whose side are you on?",
+     "fa": "تو طرفِ کی هستی؟",
+     "note": "وقتی می‌خواهیم بدانیم کسی در یک اختلاف از چه کسی حمایت می‌کند.",
+     "ex": "Whose side are you on?"
+    },
+    {
+     "en": "baby steps",
+     "fa": "قدم‌های کوچک و آهسته، شروعِ تدریجی",
+     "note": "وقتی کاری را خیلی آهسته و با قدم‌های کوچک شروع می‌کنیم.",
+     "ex": "I'm taking baby steps here, all right?"
+    },
+    {
+     "en": "look forward to (something)",
+     "fa": "مشتاقانه منتظر چیزی بودن",
+     "note": "وقتی از آمدن یک اتفاق خوشحالیم و بی‌صبرانه منتظرش هستیم.",
+     "ex": "I'm actually, I'm really looking forward to it."
+    },
+    {
+     "en": "the elephant in the room",
+     "fa": "مشکلِ واضحی که همه می‌بینند ولی کسی درباره‌اش حرف نمی‌زند",
+     "note": "موضوع ناراحت‌کننده و آشکاری که همه از صحبت کردن درباره‌اش طفره می‌روند.",
+     "ex": "I think we should address the elephant in the room."
+    },
+    {
+     "en": "huddle up",
+     "fa": "دور هم حلقه زدن، جمع شدن دور هم",
+     "note": "در ورزش و زندگی یعنی همه دور هم جمع شوند تا حرف مهمی زده شود.",
+     "ex": "Come on, huddle up."
+    },
+    {
+     "en": "in light of (something)",
+     "fa": "با توجه به، به خاطرِ",
+     "note": "وقتی به دلیل یک اتفاق یا واقعیت، تصمیم یا حرفی را بیان می‌کنیم.",
+     "ex": "Now, in light of what happened at school today, do you have any feelings you'd like to express?"
+    },
+    {
+     "en": "take a deep breath",
+     "fa": "یک نفس عمیق کشیدن",
+     "note": "برای آرام شدن در لحظه‌ی تنش و عصبانیت گفته می‌شود.",
+     "ex": "Everybody, take a deep breath."
+    },
+    {
+     "en": "study up (on something)",
+     "fa": "خوب مطالعه کردن و آماده شدن درباره‌ی موضوعی",
+     "note": "وقتی برای یاد گرفتن یک موضوع وقت می‌گذاریم و درباره‌اش می‌خوانیم.",
+     "ex": "He's been studying up."
+    },
+    {
+     "en": "gold digger",
+     "fa": "زن یا مردی که به خاطر پول با کسی رابطه دارد، پول‌پرستِ رابطه",
+     "note": "لقبی توهین‌آمیز برای کسی که فقط به خاطر ثروت طرف مقابل با اوست؛ در قسمت، لوک آن را اشتباهاً کول دیگر شنیده بود.",
+     "ex": "A gold digger."
+    },
+    {
+     "en": "coal digger",
+     "fa": "حفارِ زغال‌سنگ؛ در قسمت، شنیدنِ اشتباهِ عبارت قبلی",
+     "note": "این کلمه معنای اصطلاحی ندارد و شوخی قسمت از اشتباه شنیدن آن به جای عبارت قبلی ساخته شده است.",
+     "ex": "He said you were a coal digger."
+    },
+    {
+     "en": "move on",
+     "fa": "رد شدن و ادامه دادن، از موضوعی گذشتن",
+     "note": "وقتی از بحث یا اتفاقی می‌گذریم و سراغ موضوع بعدی می‌رویم.",
+     "ex": "OK, I think we can move on."
+    },
+    {
+     "en": "nice going",
+     "fa": "آفرین به تو؛ طعنه برای خرابکاری",
+     "note": "بیشتر به طعنه وقتی کسی کار را خراب کرده است گفته می‌شود.",
+     "ex": "Nice going."
+    },
+    {
+     "en": "stand up",
+     "fa": "ایستادگی کردن، بلند شدن و حرف خود را زدن",
+     "note": "در این‌جا یعنی شجاعت داشتن و حرفی را که باید زده شود بیان کردن.",
+     "ex": "Or does it make me a brave person, one who is courageous enough to stand up and say something behind someone's back to"
+    },
+    {
+     "en": "pissed",
+     "fa": "خیلی عصبانی و کلافه",
+     "note": "کلمه‌ای عامیانه و کمی تند برای عصبانی بودن است.",
+     "ex": "Well, she's pissed."
+    },
+    {
+     "en": "part of the problem / part of the solution",
+     "fa": "بخشی از مشکل / بخشی از راه‌حل بودن",
+     "note": "یعنی یا داریم به حل مشکل کمک می‌کنیم یا خودمان داریم مشکل را بدتر می‌کنیم.",
+     "ex": "Claire likes to say you can be part of the problem or part of the"
+    },
+    {
+     "en": "feel terrible",
+     "fa": "احساس خیلی بد و عذاب وجدان داشتن",
+     "note": "وقتی از کاری پشیمانیم و حس خیلی بدی داریم.",
+     "ex": "Listen, Claire feels terrible."
+    },
+    {
+     "en": "go for (somebody)",
+     "fa": "کسی را از نظر عاطفی پسندیدن و سراغش رفتن",
+     "note": "وقتی کسی از نظر ظاهری یا شخصیتی برایمان جذاب است و او را انتخاب می‌کنیم.",
+     "ex": "Your sister said that Gloria would never go for anybody who looked like me."
+    },
+    {
+     "en": "check (somebody) out",
+     "fa": "برانداز کردن، از سر تا پا نگاه کردن",
+     "note": "وقتی کسی را با دقت و از روی جذابیت نگاه می‌کنیم.",
+     "ex": "I would check me out."
+    },
+    {
+     "en": "for the record",
+     "fa": "برای ثبت و روشن شدن موضوع، رسماً می‌گویم که",
+     "note": "قبل از گفتن حرفی مهم و صریح برای تأکید و شفافیت به کار می‌رود.",
+     "ex": "But for the record, I think you're smoking hot, really."
+    },
+    {
+     "en": "smoking hot",
+     "fa": "خیلی جذاب و داغ؛ عامیانه برای بسیار جذاب بودن",
+     "note": "تعریفی عامیانه و اغراق‌آمیز از جذابیت ظاهری یک نفر است.",
+     "ex": "But for the record, I think you're smoking hot, really."
+    },
+    {
+     "en": "the whole kit and caboodle",
+     "fa": "همه‌چیز، کل ماجرا از اول تا آخر",
+     "note": "عبارتی عامیانه یعنی تمام وسایل و همه‌ی چیزهای مربوط به یک موضوع با هم.",
+     "ex": "The whole kit and caboodle, I think."
+    },
+    {
+     "en": "get used to (something)",
+     "fa": "به چیزی عادت کردن",
+     "note": "وقتی کم‌کم با شرایط جدید کنار می‌آییم و برایمان عادی می‌شود.",
+     "ex": "But I'm getting used to it."
+    },
+    {
+     "en": "so we're even",
+     "fa": "تا با هم بی‌حساب و برابر شویم",
+     "note": "وقتی کاری می‌کنیم تا لطف یا اشتباه طرف مقابل جبران شود و حسابمان برابر شود.",
+     "ex": "Just embarrass myself so we're even?"
+    },
+    {
+     "en": "go jump in the lake",
+     "fa": "برو گمشو؛ برو خودت را توی آب بینداز",
+     "note": "دستوری طعنه‌آمیز برای رد کردن درخواست کسی؛ در قسمت به شکل واقعی پریدن در استخر برمی‌گردد.",
+     "ex": "Oh, you mean go jump in the lake, right?"
+    },
+    {
+     "en": "the oldest trick in the book",
+     "fa": "قدیمی‌ترین حقه و کلکِ ممکن",
+     "note": "حقه‌ای بسیار معروف و تکراری که همه آن را می‌شناسند.",
+     "ex": "That's the oldest trick in the book."
+    },
+    {
+     "en": "teaching moment",
+     "fa": "لحظه‌ی آموزنده، فرصتی برای درس دادن و یاد گرفتن",
+     "note": "موقعیتی در دل یک اتفاق که می‌شود از آن درس مهمی گرفت.",
+     "ex": "is funny, but this is also a teaching moment."
+    },
+    {
+     "en": "get blamed",
+     "fa": "سرزنش شدن، تقصیر به گردن کسی افتادن",
+     "note": "وقتی دیگران ما را مقصر یک اشتباه می‌دانند و سرزنشمان می‌کنند.",
+     "ex": "And I always got blamed for a quarterback's clumsy hands."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا لوک و مانی در مدرسه با هم دعوا کردند؟",
+     "options": [
+      "سر یک بازی فوتبال با هم درگیر شدند",
+      "مانی مدام لوک را «برادرزاده‌اش» صدا می‌زد و لوک از این موضوع ناراحت بود",
+      "سر ناهارشان با هم دعوا کردند"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "کلر قبلاً درباره‌ی گلوریا چه حرفی زده بود که لوک آن را اشتباه شنیده بود؟",
+     "options": [
+      "گفته بود گلوریا آشپز بدی است",
+      "گفته بود گلوریا تنبل است",
+      "گفته بود گلوریا یک «گلد دیگر» است، یعنی به خاطر پول با جی ازدواج کرده"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "فیل برای حل تنش بین کلر و گلوریا چه کار کرد؟",
+     "options": [
+      "آن‌ها را دور هم جمع کرد تا احساساتشان را بیان کنند و با هم حرف بزنند",
+      "مهمانی باربیکیو را لغو کرد",
+      "از جی خواست فوتبال را خاموش کند"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "میچل برای راضی کردن جی درباره‌ی فوتبال چه کار کرده بود؟",
+     "options": [
+      "برای تیم اوهایو بلیت خریده بود",
+      "درباره‌ی فوتبال مطالعه کرده بود و نگران مصدومیت بازیکنی به نام های‌تاور بود",
+      "یک پیراهن فوتبال پوشیده بود"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "گلوریا در پایان برای بخشیدن کلر چه شرطی گذاشت؟",
+     "options": [
+      "کلر باید از جی هم عذرخواهی کند",
+      "کلر باید جلوی همه برقصد",
+      "کلر باید با لباس بپرد داخل استخر تا معلوم شود واقعاً متأسف است"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
    "slug": "s01e11-full",
    "n": 11,
    "level": "B1",
