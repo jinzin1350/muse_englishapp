@@ -16453,7 +16453,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121801';
+var APP_VERSION = '202612121805';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19516,28 +19516,43 @@ async function tchPaintSched(v, t) {
     if (!byDay[k]) { byDay[k] = []; days.push(k); }
     byDay[k].push(iso);
   });
-  if (!tchM.sel.day || !byDay[tchM.sel.day]) tchM.sel.day = days[0];
+  /* One grouped list: every day that has open times, with its times right
+     under it — a single tap on a time picks day + time together (the old
+     two-step day-row/time-row picker was not user-friendly, Alireza
+     2026-12-12). */
+  var todayK = tchDayKey(new Date().toISOString());
+  var tomorrowK = tchDayKey(new Date(Date.now() + 86400000).toISOString());
+  function tchDayTitle(k, firstIso) {
+    var rel = k === todayK ? tchT('Today', 'امروز') : (k === tomorrowK ? tchT('Tomorrow', 'فردا') : '');
+    var lbl = tchDayLabel(firstIso);
+    return rel ? (rel + ' · ' + lbl) : lbl;
+  }
+  function tchBookLabel() {
+    if (!tchM.sel.slot) return '📅 ' + tchT('First pick a time above', 'اول یه ساعت انتخاب کن');
+    return '📅 ' + tchT('Book this class', 'رزرو این کلاس') + ' — ' + tchWhenLabel(tchM.sel.slot);
+  }
   host.innerHTML =
-    '<div class="tchm-days">' + days.map(function (k) {
-      return '<button class="tchm-day' + (tchM.sel.day === k ? ' on' : '') + '" data-day="' + k + '">' + esc(tchDayLabel(byDay[k][0])) + '</button>';
+    '<div class="tchm-days2">' + days.map(function (k) {
+      return '<div class="tchm-day2' + (tchM.sel.slot && byDay[k].indexOf(tchM.sel.slot) >= 0 ? ' has-on' : '') + '">' +
+        '<div class="tchm-day2-h">' + esc(tchDayTitle(k, byDay[k][0])) + '</div>' +
+        '<div class="tchm-times">' + byDay[k].map(function (iso) {
+          return '<button class="tchm-time' + (tchM.sel.slot === iso ? ' on' : '') + '" data-slot="' + iso + '">' + esc(tchTimeLabel(iso)) + '</button>';
+        }).join('') + '</div></div>';
     }).join('') + '</div>' +
-    '<div class="tchm-times">' + byDay[tchM.sel.day].map(function (iso) {
-      return '<button class="tchm-time' + (tchM.sel.slot === iso ? ' on' : '') + '" data-slot="' + iso + '">' + esc(tchTimeLabel(iso)) + '</button>';
-    }).join('') + '</div>' +
-    '<button class="btn btn-orange btn-block tchm2-book" id="tchm-book" style="margin-top:1rem"' + (tchM.sel.slot ? '' : ' disabled') + '>📅 ' +
-      esc(tchT('Book this class', 'رزرو این کلاس')) + '</button>' +
+    '<button class="btn btn-orange btn-block tchm2-book" id="tchm-book" style="margin-top:1rem"' + (tchM.sel.slot ? '' : ' disabled') + '>' + esc(tchBookLabel()) + '</button>' +
     '<p class="muted" style="text-align:center;margin-top:.6rem;font-size:.88rem">' +
       esc(tchT('Free cancellation or reschedule up to 48 hours before the class.',
         'تا ۴۸ ساعت قبل از کلاس، لغو یا جابه‌جایی رایگانه.')) + '</p>';
-  host.querySelectorAll('[data-day]').forEach(function (b) {
-    b.addEventListener('click', function () { tchM.sel.day = b.getAttribute('data-day'); tchM.sel.slot = null; tchPaintSched(v, t); });
-  });
   host.querySelectorAll('[data-slot]').forEach(function (b) {
     b.addEventListener('click', function () {
       tchM.sel.slot = b.getAttribute('data-slot');
+      tchM.sel.day = tchDayKey(tchM.sel.slot);
       host.querySelectorAll('[data-slot]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      host.querySelectorAll('.tchm-day2').forEach(function (sec) {
+        sec.classList.toggle('has-on', !!sec.querySelector('[data-slot].on'));
+      });
       var bk = host.querySelector('#tchm-book');
-      if (bk) bk.disabled = false;
+      if (bk) { bk.disabled = false; bk.innerHTML = esc(tchBookLabel()); }
     });
   });
   var bk = host.querySelector('#tchm-book');

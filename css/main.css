@@ -6314,3 +6314,11 @@ html.askm-on,html.askm-on body{overflow:hidden}
 #class-promo .cp-cta{flex:none;background:linear-gradient(135deg,#ffa51a,#f35b0b);color:#fff;font-weight:800;
   border-radius:999px;padding:.12rem .7rem;font-size:.78rem;box-shadow:0 2px 8px rgba(243,91,11,.4)}
 @media (min-width:1024px){ body.logged-in #class-promo{margin-left:216px} }
+
+/* ===== Booking picker v2 — grouped day sections (2026-12-12) ===== */
+.tchm-days2{display:flex;flex-direction:column;gap:.65rem}
+.tchm-day2{background:#fff;border:1.5px solid #eaf0fc;border-radius:18px;padding:.65rem .8rem .8rem;
+  box-shadow:0 4px 14px rgba(42,55,97,.05)}
+.tchm-day2.has-on{border-color:#f68b1f;background:#fffaf3}
+.tchm-day2-h{font-weight:800;color:#112551;font-size:.95rem}
+.tchm-day2 .tchm-times{margin-top:.5rem}
