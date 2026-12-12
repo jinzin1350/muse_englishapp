@@ -13,9 +13,19 @@ export async function onRequest(context) {
   const path = Array.isArray(params.path) ? params.path.join('/') : (params.path || '');
   const url = new URL(request.url);
 
+  /* 2026-12-12: read-only, and only the headers audio playback needs
+     (no cookies or auth tokens go to the bucket). */
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  const fwd = new Headers();
+  ['range', 'if-none-match', 'if-modified-since', 'if-range', 'accept', 'accept-encoding'].forEach(function (h) {
+    const v = request.headers.get(h);
+    if (v) fwd.set(h, v);
+  });
   const resp = await fetch(UPSTREAM + path + url.search, {
     method: request.method,
-    headers: request.headers
+    headers: fwd
   });
 
   const outHeaders = new Headers(resp.headers);

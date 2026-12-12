@@ -5,3 +5,9 @@
 # automatically from Cloudflare Pages.)
 https://muse-englishapp.pages.dev/*
   X-Robots-Tag: noindex
+
+# Basic hardening (2026-12-12): no MIME sniffing, and only the site's origin
+# is sent as the referrer to other sites.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
