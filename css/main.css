@@ -6322,3 +6322,17 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .tchm-day2.has-on{border-color:#f68b1f;background:#fffaf3}
 .tchm-day2-h{font-weight:800;color:#112551;font-size:.95rem}
 .tchm-day2 .tchm-times{margin-top:.5rem}
+
+/* ===== Student testimonials slider (2026-12-12) ===== */
+.tchr-sec{margin-top:1.2rem}
+.tchr-viewport{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tchr-track{display:flex;gap:.7rem;width:max-content;animation:tchr-slide 36s linear infinite;padding:.2rem 0}
+.tchr-viewport:hover .tchr-track,.tchr-viewport:active .tchr-track{animation-play-state:paused}
+@keyframes tchr-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tchr-card{direction:rtl;text-align:right;background:#fff;border:1.5px solid #eaf0fc;border-radius:18px;
+  box-shadow:0 4px 14px rgba(42,55,97,.05);padding:.8rem .9rem;width:250px;flex:none}
+.tchr-stars{color:#f68b1f;letter-spacing:2px;font-size:.95rem}
+.tchr-text{margin:.45rem 0 .55rem;color:#33415e;line-height:1.7;font-size:.93rem}
+.tchr-name{font-weight:800;color:#112551;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){.tchr-track{animation:none}}

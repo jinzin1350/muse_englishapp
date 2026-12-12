@@ -483,6 +483,39 @@ async function tchMyOrdersFor(teacherId) {
     return r.data || [];
   } catch (e) { return []; }
 }
+/* Student testimonials slider (Alireza 2026-12-12): under the teacher card,
+   before "Choose your class" — auto-sliding boxes of past students' words. */
+var TCH_REVIEWS = {
+  'hamid-mollazadeh': [
+    { n: 'سارا محمدی', fa: 'بیست ساله درس می‌ده و واقعاً معلومه! هر اشتباه تلفظی رو همون لحظه، با حوصله درست می‌کنه.', en: 'You can tell he has taught for twenty years. He patiently fixes every pronunciation mistake on the spot.' },
+    { n: 'امیر رضایی', fa: 'من از صفر شروع کردم؛ بعد از سه ماه تونستم سر کارم انگلیسی صحبت کنم.', en: 'I started from zero; after three months I could speak English at work.' },
+    { n: 'نگار کریمی', fa: 'کلاس‌هاش اصلاً خسته‌کننده نیست، همش مکالمه و تمرین واقعیه. بهترین معلمی که داشتم.', en: 'His classes are never boring — all real conversation and practice. The best teacher I have had.' },
+    { n: 'رضا احمدی', fa: 'برای آیلتس آماده‌م کرد و نمره‌م از ۵.۵ رسید به ۷. روش تدریسش خیلی دقیقه.', en: 'He prepared me for IELTS and my score went from 5.5 to 7. His method is very precise.' },
+    { n: 'مریم حسینی', fa: 'خیلی صبور و حرفه‌ایه؛ هر جلسه یه قدم واقعی به جلو حس می‌کنی.', en: 'So patient and professional — every session feels like a real step forward.' },
+    { n: 'علی صادقی', fa: 'گرامری که سال‌ها باهاش مشکل داشتم رو توی چند جلسه جوری گفت که بالاخره فهمیدم.', en: 'Grammar I had struggled with for years finally clicked in just a few sessions.' }
+  ],
+  'mehrad': [
+    { n: 'زهرا احمدی', fa: 'آقای مهراد انقدر خوب توضیح می‌ده که سخت‌ترین گرامرها هم ساده می‌شن.', en: 'Mehrad explains so well that even the hardest grammar feels simple.' },
+    { n: 'محمد رضایی', fa: 'از جلسه‌ی اول استرسم ریخت؛ مکالمه‌م توی دو ماه کاملاً عوض شد.', en: 'From the very first session my stress was gone; my speaking completely changed in two months.' },
+    { n: 'فاطمه کریمی', fa: 'برنامه‌ش دقیقه، بازخوردش صادقانه‌ست و همیشه انگیزه می‌ده ادامه بدی.', en: 'His plan is precise, his feedback honest, and he always keeps you motivated.' },
+    { n: 'حسین موسوی', fa: 'برای مصاحبه‌ی کاری آماده‌م کرد و همون شغل رو گرفتم!', en: 'He prepared me for a job interview — and I got the job!' },
+    { n: 'الناز شریفی', fa: 'حوصله و انرژی‌ش فوق‌العاده‌ست؛ هر کلاس پر از تمرین و خنده‌ست.', en: 'His patience and energy are amazing; every class is full of practice and laughter.' },
+    { n: 'دانیال مرادی', fa: 'تلفظم رو از پایه درست کرد؛ الان راحت فیلم بدون زیرنویس می‌بینم.', en: 'He fixed my pronunciation from the ground up; now I easily watch films without subtitles.' }
+  ]
+};
+function tchReviewsHTML(t) {
+  var list = TCH_REVIEWS[t.ref_code] || [];
+  if (!list.length) return '';
+  var fa = tchFa();
+  var card = function (r) {
+    return '<div class="tchr-card"><div class="tchr-stars">★★★★★</div>' +
+      '<p class="tchr-text">' + esc(fa ? r.fa : r.en) + '</p>' +
+      '<div class="tchr-name">' + esc(r.n) + '</div></div>';
+  };
+  var cards = list.map(card).join('');
+  return '<div class="tchr-sec"><h2 class="tchm2-bigtitle">' + esc(tchT('What students say', 'حرف‌های شاگردها')) + '</h2>' +
+    '<div class="tchr-viewport"><div class="tchr-track">' + cards + cards + '</div></div></div>';
+}
 async function renderTeacherProfile(v, key) {
   v.innerHTML = '<div class="empty">…</div>';
   await tchLoadPricing();
@@ -509,6 +542,7 @@ async function renderTeacherProfile(v, key) {
       tchStatsCardHTML(t) +
       (t.bio ? '<p class="tchm-bio">' + esc(t.bio) + '</p>' : '') +
       '</div></div>' +
+    tchReviewsHTML(t) +
     (credit ? '<div class="card tchm-credit">🎟 ' + esc(tchT(
         'You have ' + ((credit.sessions_total || 0) - (credit.sessions_used || 0)) + ' class(es) left in your pack with this teacher — pick a time below to book the next one.',
         'از پکیجت با این معلم ' + faNum(String((credit.sessions_total || 0) - (credit.sessions_used || 0))) + ' جلسه مونده — پایین یه ساعت انتخاب کن و جلسه‌ی بعد رو رزرو کن.')) + '</div>' : '') +
