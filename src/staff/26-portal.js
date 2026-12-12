@@ -129,7 +129,10 @@ async function twLogout() {
 /* ---------------- workspace shell ---------------- */
 
 function twRenderWorkspace(v) {
-  if (!state.twSection) state.twSection = 'overview';
+  if (!state.twSection) {
+    var h = (window.location.hash || '').replace('#', '');
+    state.twSection = TW_SECTIONS.some(function (s) { return s[0] === h; }) ? h : 'overview';
+  }
   var t = state.teacher || {};
   var em = (state.user && state.user.email) || '';
   var isAdmin = !!(state.user && state.user.isAdmin);
