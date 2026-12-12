@@ -1,7 +1,6 @@
-/* OneSignal web push service worker (v16). Keep this file at the site root.
-   It also carries the app's PWA offline cache (OneSignal's documented
-   custom-worker pattern): a single root-scope worker, so push keeps working. */
-importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
+/* App root service worker: PWA offline cache. (OneSignal removed 2026-12-12
+   on Alireza's order - this file used to import the OneSignal SDK worker;
+   push now runs on the own Web Push worker at /push/sw.js.) */
 
 const CACHE = 'engapp-v4';
 const CORE = [

@@ -187,39 +187,9 @@ function initSupabase() {
   } catch (e) { return null; }
 }
 
-function initOneSignal() {
-  try {
-    const id = APP_CONFIG.ONESIGNAL_APP_ID;
-    if (!id || id.indexOf('YOUR-ONESIGNAL') !== -1) return;
-    if (window.__osInitPushed) return; // push init only once
-    window.__osInitPushed = true;
-    // Create the deferred queue ourselves (the documented pattern): the SDK
-    // drains it whenever its bundle finishes loading, so there is no race with
-    // DOMContentLoaded.
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async function (OneSignal) {
-      try {
-        try { window.__osLogs.push('INIT-CALLBACK-START'); } catch (e) {}
-        await OneSignal.init({ appId: id });
-        window.__osInitDone = true;
-        try { window.__osLogs.push('INIT-OK'); } catch (e) {}
-      }
-      catch (e) {
-        window.__osInitError = (e && e.message) || String(e);
-        try { window.__osLogs.push('INIT-ERR: ' + window.__osInitError); } catch (e2) {}
-        console.warn('[push] OneSignal init failed:', e);
-      }
-    });
-  } catch (e) { /* push optional */ }
-}
-
-
 /* promptPush, syncPushState, identifyPushUser, logoutPushUser and pushSubscribed moved to
    09c-push.js on 2026-12-12 (own Web Push; OneSignal no longer takes new subscribers). */
-function oneSignalReady() {
-  const id = APP_CONFIG.ONESIGNAL_APP_ID;
-  return id && id.indexOf('YOUR-ONESIGNAL') === -1 && typeof window.OneSignalDeferred !== 'undefined';
-}
+function oneSignalReady() { return false; } /* OneSignal removed 2026-12-12 (Alireza) - always false so 09c-push.js skips its legacy OneSignal branches. */
 /* ---------------- soft push prompt (Alireza, 2026-11-12) ----------------
    A friendly in-app ask BEFORE the browser permission dialog: shown once,
    right after the learner saves their very first word — the moment review
@@ -16465,7 +16435,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121857';
+var APP_VERSION = '202612121904';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16493,7 +16463,6 @@ async function init() {
   initPwaPrompt();
   initHeartbeat();
   initSupabase();
-  initOneSignal();
   syncPushState();
   playerUI();
   /* The splash stays until the first content is on screen (min ~900ms so it

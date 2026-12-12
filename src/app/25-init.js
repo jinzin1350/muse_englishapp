@@ -30,7 +30,6 @@ async function init() {
   initPwaPrompt();
   initHeartbeat();
   initSupabase();
-  initOneSignal();
   syncPushState();
   playerUI();
   /* The splash stays until the first content is on screen (min ~900ms so it

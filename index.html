@@ -316,50 +316,7 @@ html:not(.app-mode) #splash{display:none!important}
   <!-- Supabase JS client (auth + database) -->
   <!-- 2026-11-18: supabase-js v2.119.0 self-hosted (jsdelivr is unreliable from Iran) -->
   <script defer src="/js/vendor/supabase.min.js"></script>
-  <!-- Capture OneSignal SDK console output for diagnostics (runs before the SDK) -->
-  <script>
-  window.__osLogs = [];
-  (function () {
-    ['log', 'info', 'warn', 'error', 'debug'].forEach(function (m) {
-      try {
-        var orig = console[m].bind(console);
-        console[m] = function () {
-          try {
-            var msg = Array.prototype.map.call(arguments, function (a) {
-              try { return typeof a === 'string' ? a : JSON.stringify(a); } catch (e) { return String(a); }
-            }).join(' ').slice(0, 220);
-            if (/onesignal|duplicate init|skipping|incompatible|service worker|push/i.test(msg)) {
-              window.__osLogs.push(msg);
-              if (window.__osLogs.length > 30) window.__osLogs.shift();
-            }
-          } catch (e) {}
-          return orig.apply(null, arguments);
-        };
-      } catch (e) {}
-    });
-  })();
-  </script>
-  <!-- OneSignal Web Push SDK — loaded dynamically AFTER DOMContentLoaded (2026-11-28).
-       A static defer tag here blocked DOMContentLoaded, and with it the whole app
-       boot (26-boot.js inits on DOMContentLoaded), wherever cdn.onesignal.com is
-       unreachable — in Iran it is filtered and the connection hangs, so the app
-       sat on the splash screen and looked like the site did not open without a
-       VPN. The app queues OneSignal calls in window.OneSignalDeferred and treats
-       push as optional, so a late or never-arriving SDK is safe. -->
-  <script>
-  (function () {
-    function loadOS() {
-      try {
-        var s = document.createElement('script');
-        s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
-        s.async = true;
-        document.head.appendChild(s);
-      } catch (e) {}
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadOS);
-    else loadOS();
-  })();
-  </script>
+  <!-- OneSignal removed 2026-12-12 (Alireza): own Web Push only (09c-push.js). -->
   <!-- Hotjar Tracking Code for https://muse-englishapp.pages.dev/ -->
   <!-- HOTJAR_AUTH_GATE (2026-11-24): after Google sign-in the page opens with the login tokens in the
        address (#access_token=...&refresh_token=...). Hotjar saved those addresses in its recordings, so
@@ -548,7 +505,7 @@ setTimeout(function () {
 
   <script src="/js/config.js?v=c670a09d"></script>
   <script defer src="/js/fa-ui.js?v=5ade40e0"></script>
-  <script defer src="/js/main.js?v=e2875f4f"></script>
+  <script defer src="/js/main.js?v=d893cc50"></script>
 
 <script>
 document.addEventListener('click', function(e) {
