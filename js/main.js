@@ -3546,6 +3546,7 @@ function show(view, arg) {
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
   classPromoSync();  /* class promo bar (src/app/28-teachers.js) */
+  notifCampMaybe();  /* 2-day notification campaign popup (src/app/28-notif-campaign.js) */
 }
 
 /* ---------------- chrome (headers / profile menu / nav) ---------------- */
@@ -16453,7 +16454,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121805';
+var APP_VERSION = '202612121819';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18955,6 +18956,79 @@ function seriesCardHTML() {
     '<span class="scnc-art"><img src="media/series/friends-hero.webp?v=3" alt="" loading="lazy"></span>' +
     '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">🎬 انگلیسی با سریال</b></span>' +
     '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
+}
+/* ---------------- notification campaign popup (Alireza, 2026-12-12) ----------------
+   Two-day campaign (until 2026-12-15 00:00 Toronto): a ONE-TIME popup on app
+   open for every signed-in learner whose notifications are not on yet, so
+   they enable them — instead of an inbox blast. Reuses the existing push
+   stack (09c-push.js promptPush) and the existing modal shell; showing it
+   also marks the soft prompt (01-scores-saved-sync.js) as asked, so nobody
+   gets asked twice. After the window it never shows again. */
+var NOTIFCAMP_KEY = 'muse_notifcamp_202612';
+var NOTIFCAMP_END = Date.parse('2026-12-15T05:00:00Z'); /* Dec 15, 00:00 America/Toronto */
+var _ncScheduled = false;
+
+function notifCampMaybe() {
+  try {
+    if (_ncScheduled) return;
+    if (Date.now() > NOTIFCAMP_END) return;
+    if (!state.user || state.user.demo) return;
+    if (localStorage.getItem(NOTIFCAMP_KEY) === '1') return;
+    if (typeof pushReady !== 'function' || typeof pushSubscribed !== 'function') return;
+    if (!pushReady() || pushSubscribed()) return;
+    if (!('Notification' in window) || Notification.permission !== 'default') return;
+    var hdr = document.getElementById('app-header');
+    if (hdr && hdr.classList.contains('hidden')) return;      /* landing / onboarding gate */
+    if (document.body.classList.contains('duo-playing')) return; /* never mid-quiz */
+    _ncScheduled = true;
+    notifCampTryShow(0);
+  } catch (e) {}
+}
+
+function notifCampTryShow(tries) {
+  setTimeout(function () {
+    try {
+      if (localStorage.getItem(NOTIFCAMP_KEY) === '1') return;
+      if (document.getElementById('app-modal')) {           /* another modal is up — wait */
+        if (tries < 4) notifCampTryShow(tries + 1);
+        return;
+      }
+      if (document.body.classList.contains('duo-playing')) {
+        if (tries < 4) notifCampTryShow(tries + 1);
+        return;
+      }
+      localStorage.setItem(NOTIFCAMP_KEY, '1');
+      try { localStorage.setItem(PUSH_SOFT_KEY, '1'); } catch (e) {}  /* don't ask twice */
+      notifCampShow();
+    } catch (e) {}
+  }, tries === 0 ? 1500 : 2000);
+}
+
+function notifCampShow() {
+  var fa = false;
+  try { fa = uiLang() === 'fa'; } catch (e) {}
+  var html = (fa ? '<div dir="rtl" style="text-align:right">' : '<div>') +
+    '<div class="modal-ico">🔔</div>' +
+    (fa
+      ? '<h2>یادت می‌ندازیم!</h2>' +
+        '<p class="muted">از امروز Muse English یادت می‌ندازه: درس صبح، استریک و مرور لغت‌ها</p>' +
+        '<button class="btn btn-orange btn-block" id="nc-yes" style="padding:0.95rem 1rem;font-size:1.05rem;border-radius:14px;margin-top:0.8rem">روشن کن</button>' +
+        '<button class="btn btn-block" id="nc-no" style="background:#FFF8EE;border:1.5px solid #EBD5B8;color:#8C5A28;font-weight:700;padding:0.9rem 1rem;font-size:1rem;border-radius:14px;margin-top:0.6rem;box-shadow:0 2px 8px rgba(160,110,40,.10);cursor:pointer">بعداً</button></div>'
+      : '<h2>We\u2019ll remind you!</h2>' +
+        '<p class="muted">From today, Muse English reminds you about your morning lesson, your streak and your word reviews.</p>' +
+        '<button class="btn btn-orange btn-block" id="nc-yes" style="padding:0.95rem 1rem;font-size:1.05rem;border-radius:14px;margin-top:0.8rem">Turn on</button>' +
+        '<button class="btn btn-block" id="nc-no" style="background:#FFF8EE;border:1.5px solid #EBD5B8;color:#8C5A28;font-weight:700;padding:0.9rem 1rem;font-size:1rem;border-radius:14px;margin-top:0.6rem;box-shadow:0 2px 8px rgba(160,110,40,.10);cursor:pointer">Later</button></div>');
+  var ov = showModal(html);
+  try { trackEvent('notifcamp_show', {}); } catch (e) {}
+  ov.querySelector('#nc-yes').addEventListener('click', function () {
+    try { trackEvent('notifcamp_yes', {}); } catch (e) {}
+    closeModal();
+    promptPush(null);
+  });
+  ov.querySelector('#nc-no').addEventListener('click', function () {
+    try { trackEvent('notifcamp_no', {}); } catch (e) {}
+    closeModal();
+  });
 }
 /* Teacher Class Marketplace — Phase 1 (2026-12-11, Alireza's decisions).
    Learner side: #/teachers (list), #/teachers/<id> (profile + booking),
