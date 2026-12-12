@@ -34,7 +34,7 @@ function apUsageTop3(hours) {
 function apUsageHourLbl(h) { return (h < 10 ? '0' : '') + h + ':00'; }
 function apUsageBars(hours, peak) {
   var max = Math.max.apply(null, hours.concat([1]));
-  var s = '<div dir="ltr" style="display:flex;align-items:flex-end;gap:1px;height:26px;min-width:150px">';
+  var s = '<div dir="ltr" style="display:flex;align-items:flex-end;gap:1px;height:30px;min-width:200px">';
   for (var h = 0; h < 24; h++) {
     var pct = Math.round(100 * (hours[h] || 0) / max);
     s += '<div title="' + apUsageHourLbl(h) + ' — ' + (hours[h] || 0) + '" style="flex:1;height:' + Math.max(8, pct) + '%;border-radius:2px 2px 0 0;background:' + (h === peak ? '#e8590c' : '#d8cfc0') + '"></div>';
@@ -60,9 +60,12 @@ function apUsagePaint(host) {
   var peakAll = 0;
   for (h = 1; h < 24; h++) if (totHours[h] > totHours[peakAll]) peakAll = h;
   var maxAll = Math.max.apply(null, totHours.concat([1]));
-  var chart = '<div dir="ltr" style="display:flex;align-items:flex-end;gap:2px;height:64px;margin:.4rem 0 .2rem">';
+  /* full-width layout (Claude, 2026-12-12, Alireza: use the whole screen): tall chart beside the KPIs, CSS .ap-uh-* */
+  var chart = '<div class="ap-uh-bars" dir="ltr">';
   for (h = 0; h < 24; h++) {
-    chart += '<div style="flex:1;text-align:center"><div title="' + apUsageHourLbl(h) + ' — ' + totHours[h] + '" style="height:' + Math.max(3, Math.round(56 * totHours[h] / maxAll)) + 'px;border-radius:3px 3px 0 0;background:' + (h === peakAll ? '#e8590c' : '#cdbfa9') + '"></div><div class="muted" style="font-size:.6rem">' + (h % 3 === 0 ? h : '') + '</div></div>';
+    chart += '<div class="ap-uh-col"><div class="ap-uh-barbox"><div class="ap-uh-bar' + (h === peakAll ? ' peak' : '') + '" title="' + apUsageHourLbl(h) + ' — ' + totHours[h] +
+      '" style="height:' + Math.max(1.5, Math.round(1000 * totHours[h] / maxAll) / 10) + '%"></div></div>' +
+      '<div class="ap-uh-lbl' + (h % 3 === 0 ? ' ap-uh-lbl3' : '') + '">' + h + '</div></div>';
   }
   chart += '</div>';
   var whenFmt = function (s) {
@@ -84,20 +87,20 @@ function apUsagePaint(host) {
       '<td>' + (x.days || 0) + '</td>' +
       '<td>' + (peak != null ? '<b>' + apUsageHourLbl(peak) + '</b>' : '–') + '</td>' +
       '<td>' + (top.length ? top.map(apUsageHourLbl).join(' · ') + ' <span class="muted">(' + share + '%)</span>' : '–') + '</td>' +
-      '<td>' + apUsageBars(hours, peak) + '</td>' +
+      '<td class="ap-uh-shape">' + apUsageBars(hours, peak) + '</td>' +
       '<td>' + esc(whenFmt(x.last_at)) + '</td></tr>';
   }).join('');
   host.innerHTML =
-    '<div class="ap-kpis">' +
+    '<div class="ap-uh-top"><div class="ap-kpis">' +
       apKpi('Learners with activity', String(withData), rows.length + ' learners in the list') +
       apKpi('Clear habitual pattern', String(clear), '≥10 actions and top-3 hours ≥ 50% of their activity') +
       apKpi('Busiest hour overall', apUsageHourLbl(peakAll), 'across all learners, their local time') +
       apKpi('Evening share (17–23)', (totActs ? Math.round(100 * evening / totActs) : 0) + '%', 'of all activity, local time') +
     '</div>' +
-    '<div class="card" style="margin-bottom:.9rem"><h3>All learners by hour (their local time)</h3>' + chart + '</div>' +
+    '<div class="card ap-uh-chart"><h3>All learners by hour (their local time)</h3>' + chart + '</div></div>' +
     '<div class="card"><h3>Per learner</h3>' +
     '<input id="ap-usage-q" type="search" placeholder="Search name or email…" style="width:100%;padding:.5rem .7rem;border:1px solid var(--line,#ddd);border-radius:10px;margin-bottom:.6rem">' +
-    '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Learner</th><th>Timezone</th><th>Actions</th><th>Active days</th><th>Peak</th><th>Top hours</th><th>Day shape</th><th>Last active</th></tr></thead>' +
+    '<div class="ap-tablewrap"><table class="ap-table ap-uh-table"><thead><tr><th>Learner</th><th>Timezone</th><th>Actions</th><th>Active days</th><th>Peak</th><th>Top hours</th><th>Day shape</th><th>Last active</th></tr></thead>' +
     '<tbody id="ap-usage-body">' + bodyRows + '</tbody></table></div>' +
     '<p class="muted" style="margin-top:.6rem">Hours are the learner\'s local time (their profile timezone; Asia/Tehran when unset). ' +
     'Activity counts app events + points awards, all time.</p></div>';
