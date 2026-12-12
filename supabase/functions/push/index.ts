@@ -12,7 +12,8 @@
 //              {kind: 'nudge', messages: [{user_id, title, body, url?}], ttl_hours?}
 //              or {kind, user_ids: [...], title, body, url?} for one message to many learners.
 //              Every active device of each learner gets it; each device send is a push_log row (kind as given).
-//              The same kind + title + body to the same learner within 12 h is skipped (safe to retry).
+//              The same kind + title + body already accepted (or still sending) for that learner in the
+//              last 12 h is skipped as duplicate, so a retry is safe; a send that failed can be retried.
 //              Answers per message: status sent | no_device | failed | duplicate, so the caller can
 //              mark its queue row done or fall back (e.g. in-app inbox) for no_device.
 //
@@ -210,7 +211,8 @@ async function sendTargeted(body: any): Promise<[unknown, number]> {
   for (const part of chunks(ids, 100)) {
     const inList = `in.(${part.join(',')})`;
     subs.push(...await rest(`push_subscriptions?select=id,user_id,endpoint,p256dh,auth&disabled_at=is.null&user_id=${inList}`));
-    recent.push(...await rest(`push_log?select=user_id,title,body&kind=eq.${kind}&created_at=gte.${since}&user_id=${inList}`));
+    recent.push(...await rest(`push_log?select=user_id,title,body&kind=eq.${kind}&created_at=gte.${since}&user_id=${inList}` +
+      '&or=(status.is.null,and(status.gte.200,status.lt.300))'));   // failed sends don't block a retry
   }
   const key = (u: string, t: string, b: string) => u + '\u0001' + t + '\u0001' + b;
   const seen = new Set(recent.map((r) => key(r.user_id, r.title || '', r.body || '')));
