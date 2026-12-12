@@ -846,7 +846,7 @@ function asComposeDone() {
   closeModal();
   var twc = document.getElementById('tw-content');
   if (twc && (state.twSection === 'compose' || state.twSection === 'assignments' || state.twSection === 'assignment-detail')) {
-    state.twAssignments = null; /* invalidate portal cache */
+    state.th = null; state.twAssignments = null; /* invalidate portal cache */
     twShowSection('assignments');
   } else {
     loadTeacherAssignments();

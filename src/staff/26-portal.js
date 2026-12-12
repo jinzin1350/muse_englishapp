@@ -131,17 +131,17 @@ async function twLogout() {
 function twRenderWorkspace(v) {
   if (!state.twSection) {
     var h = (window.location.hash || '').replace('#', '');
-    state.twSection = TW_SECTIONS.some(function (s) { return s[0] === h; }) ? h : 'overview';
+    state.twSection = (TW_SECTIONS.some(function (s) { return s[0] === h; }) || TH_PAGES[h]) && h !== 'student' && h !== 'hw-group' ? h : 'overview';
   }
   var t = state.teacher || {};
   var em = (state.user && state.user.email) || '';
   var isAdmin = !!(state.user && state.user.isAdmin);
   v.innerHTML =
-    '<div class="tw-work">' +
+    '<div class="tw-work" dir="rtl" lang="fa">' +
     '<aside class="tw-side">' +
-      '<div class="tw-brandrow tw-brandrow-side"><span class="tw-apple">🍎</span><span><b>Muse English</b><small>for Teachers</small></span></div>' +
-      (isAdmin ? '<div class="tw-switchwrap"><label for="tw-teacher-switch">👁 Viewing</label>' +
-        '<select id="tw-teacher-switch" class="tw-select"><option value="">Loading teachers…</option></select></div>' : '') +
+      '<div class="tw-brandrow tw-brandrow-side"><span class="tw-apple">🍎</span><span><b>Muse English</b><small>پنل معلم</small></span></div>' +
+      (isAdmin ? '<div class="tw-switchwrap"><label for="tw-teacher-switch">👁 پنل کدام معلم</label>' +
+        '<select id="tw-teacher-switch" class="tw-select"><option value="">در حال بارگذاری…</option></select></div>' : '') +
       '<nav class="tw-nav">' + TW_SECTIONS.map(function (s) {
         return '<button class="tw-navbtn' + (state.twSection === s[0] ? ' on' : '') + '" data-twsec="' + s[0] + '">' +
           '<span class="tw-navico">' + s[1] + '</span>' + s[2] + '</button>';
@@ -149,9 +149,9 @@ function twRenderWorkspace(v) {
       '<div class="tw-side-foot">' +
         '<div class="tw-me">' + twAvatar(t.display_name || em, 'tw-av-lg') +
           '<span class="tw-me-txt"><b>' + esc(t.display_name || (isAdmin ? 'Admin' : 'Teacher')) + '</b><small>' + esc(em) + '</small></span></div>' +
-        '<button class="tw-footlink" data-twsec="settings"><span>⚙️</span> Settings</button>' +
-        '<a class="tw-footlink" href="/"><span>⬈</span> Learner app</a>' +
-        '<button class="tw-footlink" data-action="tw-logout"><span>⎋</span> Log out</button>' +
+        '<button class="tw-footlink" data-twsec="settings"><span>⚙️</span> تنظیمات</button>' +
+        '<a class="tw-footlink" href="/"><span>⬈</span> اپ شاگرد</a>' +
+        '<button class="tw-footlink" data-action="tw-logout"><span>⎋</span> خروج</button>' +
       '</div>' +
     '</aside>' +
     '<main class="tw-main"><div id="tw-viewbanner"></div><div class="tw-main-in" id="tw-content"></div></main>' +
@@ -198,12 +198,12 @@ async function twInitTeacherSwitch() {
     twSetViewTeacher(others[0]);
     return;
   }
-  sel.innerHTML = (state.teacher ? '<option value="">My dashboard</option>' : '') +
+  sel.innerHTML = (state.teacher ? '<option value="">پنل خودم</option>' : '') +
     others.map(function (x) {
       return '<option value="' + x.user_id + '"' +
         (state.twViewTeacher && state.twViewTeacher.user_id === x.user_id ? ' selected' : '') + '>' +
         esc(x.display_name) + '</option>';
-    }).join('') || '<option value="">No teachers yet</option>';
+    }).join('') || '<option value="">هنوز معلمی نیست</option>';
   sel.addEventListener('change', function () {
     var picked = others.filter(function (x) { return x.user_id === sel.value; })[0] || null;
     twSetViewTeacher(picked);
@@ -214,7 +214,7 @@ function twSetViewTeacher(t) {
   /* Reuse the legacy view-as-teacher plumbing: tchViewId() then resolves to
      the viewed teacher, and action buttons hide in the student detail. */
   state.viewTeacher = t ? { user_id: t.user_id, display_name: t.display_name, ref_code: t.ref_code } : null;
-  state.twStudents = null; state.twPtest = null; state.twAssignments = null;
+  state.twStudents = null; state.twPtest = null; state.twAssignments = null; state.th = null;
   state.twSection = 'overview';
   twRenderWorkspace(document.getElementById('view'));
 }
@@ -223,13 +223,13 @@ function twPaintViewBanner() {
   if (!host) return;
   if (twReadOnly()) {
     var t = state.twViewTeacher;
-    host.innerHTML = '<div class="tw-viewbanner">👁 You’re viewing <b>' + esc(t.display_name) +
-      '’s dashboard</b> — read-only. <button class="tw-btn tw-btn-sm tw-btn-white" id="tw-backmine">Back to my dashboard</button></div>';
+    host.innerHTML = '<div class="tw-viewbanner">👁 داری پنل <b>' + esc(t.display_name) +
+      '</b> را می‌بینی (فقط دیدن). <button class="tw-btn tw-btn-sm tw-btn-white" id="tw-backmine">برگشت به پنل خودم</button></div>';
     document.getElementById('tw-backmine').addEventListener('click', function () { twSetViewTeacher(null); });
   } else if (state.twViewTeacher && state.user && state.user.isAdmin) {
     var t2 = state.twViewTeacher;
-    host.innerHTML = '<div class="tw-viewbanner" style="background:#E8F5E9">✏️ You’re acting as <b>' + esc(t2.display_name) +
-      '</b> (admin). <button class="tw-btn tw-btn-sm tw-btn-white" id="tw-backmine2">Back to my dashboard</button></div>';
+    host.innerHTML = '<div class="tw-viewbanner" style="background:#E8F5E9">✏️ داری به‌جای <b>' + esc(t2.display_name) +
+      '</b> کار می‌کنی (ادمین). <button class="tw-btn tw-btn-sm tw-btn-white" id="tw-backmine2">برگشت به پنل خودم</button></div>';
     document.getElementById('tw-backmine2').addEventListener('click', function () { twSetViewTeacher(null); });
   } else host.innerHTML = '';
 }
@@ -237,8 +237,7 @@ function twPaintViewBanner() {
 function twShowSection(name) {
   state.twSection = name;
   /* Detail pages keep the parent nav highlighted. */
-  var navName = (name === 'assignment-detail' || name === 'class-report') ? 'assignments'
-    : (name === 'student-report') ? 'students' : name;
+  var navName = TH_NAV_OF[name] || name;
   Array.prototype.forEach.call(document.querySelectorAll('[data-twsec]'), function (b) {
     b.classList.toggle('on', b.getAttribute('data-twsec') === navName);
   });
@@ -246,6 +245,9 @@ function twShowSection(name) {
   if (!c) return;
   window.scrollTo(0, 0);
   twPaintViewBanner();
+  /* Persian teacher hub (src/staff/24-teacher-hub.js) draws the main pages;
+     the rest keep their English pages. */
+  if (thRoute(name, c)) return;
   if (name === 'overview') twPageOverview(c);
   else if (name === 'students') twPageStudents(c);
   else if (name === 'daily') twPageDaily(c);

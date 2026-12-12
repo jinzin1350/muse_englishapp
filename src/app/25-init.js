@@ -87,14 +87,15 @@ function hideSplash() {
 function isTeachersPath() { return /^\/teachers(\/|$)/.test(window.location.pathname); }
 
 var TW_SECTIONS = [
-  ['overview', '📊', 'Overview'],
-  ['students', '👥', 'Students'],
-  ['daily', '📅', 'Daily study'],
-  ['assignments', '✈️', 'Assignments'],
-  ['placement', '📝', 'Placement tests'],
-  ['ielts', '🎓', 'IELTS Speaking'],
-  ['classes', '🗓', 'Classes'],
-  ['links', '🔗', 'Invite & links']
+  ['overview', '🏠', 'خانه'],
+  ['students', '👥', 'شاگردها'],
+  ['homework', '📝', 'مشق‌ها'],
+  ['reports', '📊', 'گزارش‌ها'],
+  ['activity', '⚡', 'فعالیت‌ها'],
+  ['placement', '🧭', 'تعیین سطح'],
+  ['ielts', '🎓', 'آیلتس اسپیکینگ'],
+  ['classes', '🗓', 'کلاس‌ها'],
+  ['links', '🔗', 'لینک دعوت']
 ];
 
 var TW_LEVEL_LABEL = { a1: 'Beginner', a2: 'Elementary', b1: 'Intermediate', b2: 'Upper-Intermediate', c1: 'Advanced', c2: 'Proficient' };
