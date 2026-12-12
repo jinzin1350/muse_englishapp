@@ -30,10 +30,10 @@ function tchIran() { return vipIsIranPhone(state.user && state.user.phone); }
 
 function tchProductLabel(key) {
   switch (key) {
-    case 'trial': return tchT('Trial session · 15 min', 'جلسه‌ی آشنایی · ۱۵ دقیقه');
-    case 'pack4': return tchT('Pack of 4 classes · save 10%', 'پکیج ۴ جلسه‌ای · ۱۰٪ تخفیف');
-    case 'pack8': return tchT('Pack of 8 classes · save 20%', 'پکیج ۸ جلسه‌ای · ۲۰٪ تخفیف');
-    default: return tchT('Private class · 50 min', 'کلاس خصوصی · ۵۰ دقیقه');
+    case 'trial': return tchT('Trial session - 15 min', 'جلسه‌ی آشنایی - ۱۵ دقیقه');
+    case 'pack4': return tchT('Pack of 4 classes - save 10%', 'پکیج ۴ جلسه‌ای - ۱۰٪ تخفیف');
+    case 'pack8': return tchT('Pack of 8 classes - save 20%', 'پکیج ۸ جلسه‌ای - ۲۰٪ تخفیف');
+    default: return tchT('Private class - 50 min', 'کلاس خصوصی - ۵۰ دقیقه');
   }
 }
 function tchFmtNum(n) {
@@ -54,7 +54,27 @@ function tchPerSessionNote(key) {
   var per = tchIran() ? Math.round(p.irr / p.sessions) : (p.cad / p.sessions / 100);
   var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
     : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
-  return tchT('= ' + s + ' per class', '= هر جلسه ' + s);
+  return tchT(s + ' per class', 'هر جلسه = ' + s);
+}
+
+/* Display stats Alireza set for the launch (2026-12-11): Mehrad's student
+   count is his real linked-learner count (420 on 2026-12-11); the
+   satisfaction percentages and Hamid's count are his dictated launch numbers. */
+var TCH_STATS = {
+  'mehrad': { students: 420, satisfaction: 95 },
+  'hamid-mollazadeh': { students: 150, satisfaction: 98 }
+};
+function tchStatsLine(t) {
+  var s = TCH_STATS[t.ref_code || ''];
+  if (!s) return '';
+  return tchT('👥 ' + tchFmtNum(s.students) + ' learners · ⭐ ' + s.satisfaction + '% satisfaction',
+    '👥 ' + tchFmtNum(s.students) + ' زبان‌آموز · ⭐ ' + faNum(String(s.satisfaction)) + '٪ رضایت');
+}
+function tchStatsCardHTML(t) {
+  var s = TCH_STATS[t.ref_code || ''];
+  if (!s) return '';
+  return '<span class="tchm2-line">👥 ' + esc(tchT(tchFmtNum(s.students) + ' learners', tchFmtNum(s.students) + ' زبان‌آموز')) + '</span>' +
+    '<span class="tchm2-line">⭐ ' + esc(tchT(s.satisfaction + '% satisfaction', faNum(String(s.satisfaction)) + '٪ رضایت')) + '</span>';
 }
 
 /* ---------------- teachers data ---------------- */
@@ -237,62 +257,54 @@ function tchSoonHTML() {
 }
 async function renderTeachersMarket(v, arg) {
   if (arg) { renderTeacherProfile(v, arg); return; }
-  v.innerHTML = '<h1>' + esc(tchT('Private classes with a teacher', 'کلاس خصوصی با معلم')) + '</h1>' +
-    '<p class="muted">' + esc(tchT('Pick a teacher, choose a time, and meet online. Your first session can be a short, cheap trial.',
-      'معلمت رو انتخاب کن، ساعت رو بردار و آنلاین کلاس داشته باش. جلسه‌ی اول می‌تونه یه آشنایی کوتاه و ارزون باشه.')) + '</p>' +
-    '<div id="tchm-list"><div class="empty">…</div></div>';
+  var fa = tchFa();
+  var icoPeople = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+  var icoVideo = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>';
+  var icoCal = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+  var seeAll = esc(tchT('See all', 'مشاهده همه')) + (fa ? ' ‹' : ' ›');
+  v.innerHTML =
+    '<div class="tchm2-hero">' +
+      '<div class="tchm2-hero-txt">' +
+        '<h1 class="tchm2-title">' + (fa
+          ? 'کلاس خصوصی<br>با <span class="tchm2-acc">معلم</span>'
+          : 'Private classes<br>with a <span class="tchm2-acc">teacher</span>') + '</h1>' +
+        '<p class="tchm2-sub">' + esc(tchT('Learn English faster with professional teachers — live online, matched to your level.',
+          'با معلمان حرفه‌ای، آنلاین و متناسب با سطح خودت انگلیسی را سریع‌تر یاد بگیر')) + '</p>' +
+      '</div>' +
+      '<img class="tchm2-hero-img" src="/media/teachers-hero.webp" alt="" loading="lazy">' +
+    '</div>' +
+    '<div class="tchm2-feats">' +
+      '<div class="tchm2-feat"><span class="tchm2-fico f1">' + icoPeople + '</span>' + esc(tchT('Professional teachers', 'معلمان حرفه‌ای')) + '</div>' +
+      '<div class="tchm2-feat"><span class="tchm2-fico f2">' + icoVideo + '</span>' + esc(tchT('Live & online', 'آنلاین و زنده')) + '</div>' +
+      '<div class="tchm2-feat"><span class="tchm2-fico f3">' + icoCal + '</span>' + esc(tchT('Pick your time', 'زمان دلخواه')) + '</div>' +
+    '</div>' +
+    '<div class="tchm2-sec"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
+      '<a class="tchm2-all" href="#/teachers">' + seeAll + '</a></div>' +
+    '<div id="tchm-list"><div class="empty">…</div></div>' +
+    '<div class="tchm2-sec"><h2>' + esc(tchT('My classes', 'کلاس‌های من')) + '</h2>' +
+      '<a class="tchm2-all" href="#/my-classes">' + seeAll + '</a></div>' +
+    '<div id="tchm-mine-mini"><div class="empty">…</div></div>' +
+    '<div class="tchm2-sup" id="tchm-sup-card" role="button" tabindex="0">' +
+      '<span class="tchm2-sup-ico">💬</span>' +
+      '<span class="tchm2-sup-txt"><b>' + esc(tchT('Have a question?', 'سوال داری؟')) + '</b>' +
+      '<small>' + esc(tchT('Our support team is ready to help you', 'تیم پشتیبانی آماده پاسخگویی به توست')) + '</small></span>' +
+      '<span class="tchm2-sup-go" aria-hidden="true">›</span></div>' +
+    '<div class="card plain" id="tchm-sup-form" hidden style="margin-top:.6rem">' +
+      '<textarea id="tchm-sup-input" dir="auto" rows="3" maxlength="2000" style="width:100%;box-sizing:border-box" placeholder="' + esc(tchT('Write your question…', 'سؤالت رو بنویس…')) + '"></textarea>' +
+      '<div class="form-error" id="tchm-sup-error" role="alert"></div>' +
+      '<button class="btn btn-orange btn-block" id="tchm-sup-send">' + esc(tchT('Send to support', 'ارسال به پشتیبانی')) + '</button>' +
+      '<div id="tchm-sup-done"></div></div>';
   trackEvent('class_list_view', {});
-  var list = await tchLoadTeachers();
-  var host = v.querySelector('#tchm-list');
-  if (!host) return;
-  if (!list.length) { host.innerHTML = tchSoonHTML(); return; }
-  /* Next-opening hint per teacher (availability + real bookings). */
-  var hints = {};
-  try {
-    var ids = list.map(function (t) { return t.id; }).filter(Boolean);
-    if (ids.length && sb) {
-      var av = await sb.from('teacher_availability').select('*').in('teacher_id', ids).eq('active', true);
-      if (!av.error) {
-        var tk = await sb.from('bookings').select('teacher_id,starts_at,duration_min')
-          .in('teacher_id', ids).in('status', ['pending_payment', 'booked'])
-          .gte('starts_at', new Date().toISOString())
-          .lte('starts_at', new Date(Date.now() + 16 * 86400000).toISOString());
-        var takenBy = {};
-        (tk.error ? [] : (tk.data || [])).forEach(function (b) {
-          (takenBy[b.teacher_id] = takenBy[b.teacher_id] || []).push(b);
-        });
-        list.forEach(function (t) {
-          var rows = (av.data || []).filter(function (r) { return r.teacher_id === t.id; });
-          var slots = tchGenSlots(rows, takenBy[t.id] || [], 50, 14);
-          if (slots.length) hints[t.id] = slots[0];
-        });
-      }
-    }
-  } catch (e) {}
-  host.innerHTML = list.map(function (t) {
-    var sub = t.specialty ? esc(t.specialty) : (t.bio ? esc(t.bio) : '');
-    var meta = '';
-    if (t.experience_years) meta += '<span>🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</span>';
-    if (t.student_count) meta += '<span>👥 ' + esc(tchT(String(t.student_count) + ' learners', String(t.student_count) + ' زبان‌آموز')) + '</span>';
-    var hint = hints[t.id]
-      ? '<div class="tchm-hint">🗓 ' + esc(tchT('Next opening: ', 'اولین وقت خالی: ')) + esc(tchWhenLabel(hints[t.id])) + '</div>' : '';
-    return '<a class="tchm-card" href="#/teachers/' + esc(tchTeacherKey(t)) + '">' +
-      tchPhotoHTML(t, 'tchm-ava') +
-      '<span class="tchm-info"><b class="tchm-name">' + esc(t.display_name || '') + '</b>' +
-      (sub ? '<span class="tchm-sub">' + sub + '</span>' : '') +
-      (meta ? '<span class="tchm-meta">' + meta + '</span>' : '') + hint +
-      '<span class="tchm-from">' + esc(tchT('Trial from ', 'آشنایی از ')) + tchPriceHTML('trial') + '</span></span>' +
-      '<span class="tchm-go" aria-hidden="true">›</span></a>';
-  }).join('') +
-  '<p class="muted" style="text-align:center;margin-top:1rem"><a class="link" href="#/my-classes">' +
-    esc(tchT('My classes', 'کلاس‌های من')) + '</a></p>' +
-  '<div class="card plain" style="margin-top:1rem">' +
-    '<div style="font-weight:700;margin-bottom:0.4rem">💬 ' + esc(tchT('Questions about classes?', 'درباره‌ی کلاس‌ها سؤالی داری؟')) + '</div>' +
-    '<p class="muted" style="margin-top:0">' + esc(tchT('Ask here — support replies right here in the app.', 'همین‌جا بپرس؛ پشتیبانی توی خود اپ جواب می‌ده.')) + '</p>' +
-    '<textarea id="tchm-sup-input" dir="auto" rows="3" maxlength="2000" style="width:100%;box-sizing:border-box" placeholder="' + esc(tchT('Write your question…', 'سؤالت رو بنویس…')) + '"></textarea>' +
-    '<div class="form-error" id="tchm-sup-error" role="alert"></div>' +
-    '<button class="btn btn-orange btn-block" id="tchm-sup-send">' + esc(tchT('Send to support', 'ارسال به پشتیبانی')) + '</button>' +
-    '<div id="tchm-sup-done"></div></div>';
+  /* Support card: tap to reveal the ask form (sends into Support). */
+  var supCard = v.querySelector('#tchm-sup-card');
+  var supForm = v.querySelector('#tchm-sup-form');
+  function supOpen() {
+    if (supForm) { supForm.hidden = false; var i = v.querySelector('#tchm-sup-input'); if (i) i.focus(); }
+  }
+  if (supCard) {
+    supCard.addEventListener('click', supOpen);
+    supCard.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); supOpen(); } });
+  }
   var supBtn = v.querySelector('#tchm-sup-send');
   if (supBtn) supBtn.addEventListener('click', async function () {
     var inp = v.querySelector('#tchm-sup-input');
@@ -314,6 +326,83 @@ async function renderTeachersMarket(v, arg) {
     }
     supBtn.disabled = false;
   });
+  /* Teacher cards. */
+  var list = await tchLoadTeachers();
+  var host = v.querySelector('#tchm-list');
+  if (!host) return;
+  if (!list.length) { host.innerHTML = tchSoonHTML(); }
+  else {
+    /* Next-opening hint per teacher (availability + real bookings). */
+    var hints = {};
+    try {
+      var ids = list.map(function (t) { return t.id; }).filter(Boolean);
+      if (ids.length && sb) {
+        var av = await sb.from('teacher_availability').select('*').in('teacher_id', ids).eq('active', true);
+        if (!av.error) {
+          var tk = await sb.from('bookings').select('teacher_id,starts_at,duration_min')
+            .in('teacher_id', ids).in('status', ['pending_payment', 'booked'])
+            .gte('starts_at', new Date().toISOString())
+            .lte('starts_at', new Date(Date.now() + 16 * 86400000).toISOString());
+          var takenBy = {};
+          (tk.error ? [] : (tk.data || [])).forEach(function (b) {
+            (takenBy[b.teacher_id] = takenBy[b.teacher_id] || []).push(b);
+          });
+          list.forEach(function (t) {
+            var rows = (av.data || []).filter(function (r) { return r.teacher_id === t.id; });
+            var slots = tchGenSlots(rows, takenBy[t.id] || [], 50, 14);
+            if (slots.length) hints[t.id] = slots[0];
+          });
+        }
+      }
+    } catch (e) {}
+    host.innerHTML = list.map(function (t) {
+      return '<a class="tchm2-card" href="#/teachers/' + esc(tchTeacherKey(t)) + '">' +
+        '<span class="tchm2-ava-wrap">' + tchPhotoHTML(t, 'tchm2-ava') + '<span class="tchm2-dot"></span></span>' +
+        '<span class="tchm2-info"><b class="tchm2-name">' + esc(t.display_name || '') + '</b>' +
+        (t.experience_years ? '<span class="tchm2-line">🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</span>' : '') +
+        tchStatsCardHTML(t) +
+        (hints[t.id] ? '<span class="tchm2-hint">🗓 ' + esc(tchT('Next opening: ', 'اولین وقت خالی: ')) + esc(tchWhenLabel(hints[t.id])) + '</span>' : '') +
+        '</span>' +
+        '<span class="tchm2-price"><b>' + tchPriceHTML('trial') + '</b><small>' + esc(tchT('per session', 'از جلسه')) + '</small></span>' +
+        '<span class="tchm2-go" aria-hidden="true">›</span></a>';
+    }).join('');
+  }
+  /* My classes (mini): next up to 2 upcoming, else the empty state. */
+  var mini = v.querySelector('#tchm-mine-mini');
+  if (mini) {
+    var mineEmptyHTML = '<div class="card tchm2-mine-empty">' +
+      '<div class="tchm2-mine-row1"><span class="tchm2-mine-ico">' + icoCal + '</span>' +
+      '<span class="tchm2-mine-txt"><b>' + esc(tchT('No classes booked yet', 'هیچ کلاسی ثبت نشده است')) + '</b>' +
+      '<span class="muted">' + esc(tchT('Book your first class right now', 'همین حالا اولین کلاس خود را رزرو کنید')) + '</span></span></div>' +
+      '<button class="btn btn-orange btn-block" id="tchm-book-new" style="margin-top:.8rem">+ ' + esc(tchT('Book a new class', 'رزرو کلاس جدید')) + '</button></div>';
+    var wireBookNew = function () {
+      var bn = v.querySelector('#tchm-book-new');
+      if (bn) bn.addEventListener('click', function () {
+        var l = v.querySelector('#tchm-list');
+        if (l) l.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    };
+    var ups = null;
+    if (sb && state.user && !state.user.demo) {
+      try {
+        var br = await sb.from('bookings').select('*').eq('learner_id', state.user.id)
+          .in('status', ['booked', 'pending_payment'])
+          .gte('starts_at', new Date(Date.now() - 3600000).toISOString())
+          .order('starts_at', { ascending: true }).limit(2);
+        if (!br.error) ups = br.data || [];
+      } catch (e) {}
+    }
+    if (ups && ups.length) {
+      var tName = {};
+      list.forEach(function (t) { tName[t.id] = t.display_name; });
+      mini.innerHTML = ups.map(function (b) {
+        return '<div class="card tchm2-mine-row"><b>' + esc(tName[b.teacher_id] || '') + '</b>' +
+          '<span class="muted">' + esc(tchWhenLabel(b.starts_at)) + '</span>' +
+          '<span class="tchm-status tchm-st-' + esc(b.status) + '">' + esc(tchStatusLabel(b.status)) + '</span></div>';
+      }).join('');
+    } else { mini.innerHTML = mineEmptyHTML; wireBookNew(); }
+  }
 }
 
 /* ---------------- #/teachers/<id> profile + booking ---------------- */
@@ -330,7 +419,7 @@ async function renderTeacherProfile(v, key) {
   v.innerHTML = '<div class="empty">…</div>';
   var list = await tchLoadTeachers();
   var t = tchFindTeacher(key);
-  if (!t) { v.innerHTML = '<a class="link" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' + tchSoonHTML(); return; }
+  if (!t) { v.innerHTML = '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' + tchSoonHTML(); return; }
   trackEvent('class_teacher_view', { teacher: t.ref_code || t.id });
   /* Package credit with this teacher? */
   var orders = (sb && state.user && !state.user.demo) ? await tchMyOrdersFor(t.id) : [];
@@ -343,27 +432,28 @@ async function renderTeacherProfile(v, key) {
   tchM.sel = { teacherId: t.id, product: credit ? 'package' : 'single', orderId: credit ? credit.id : null, day: null, slot: null, slots: [] };
   var sub = t.specialty ? esc(t.specialty) : '';
   v.innerHTML =
-    '<a class="link" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' +
-    '<div class="card tchm-head">' + tchPhotoHTML(t, 'tchm-photo') +
-      '<div><h1 style="margin:.1rem 0">' + esc(t.display_name || '') + '</h1>' +
+    '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' +
+    '<div class="tchm2-head">' + tchPhotoHTML(t, 'tchm2-photo') +
+      '<div class="tchm2-head-info"><h1 class="tchm2-head-name">' + esc(t.display_name || '') + '</h1>' +
       (sub ? '<div class="tchm-sub">' + sub + '</div>' : '') +
       (t.experience_years ? '<div class="muted">🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</div>' : '') +
+      tchStatsCardHTML(t) +
       (t.bio ? '<p class="tchm-bio">' + esc(t.bio) + '</p>' : '') +
       '</div></div>' +
     (credit ? '<div class="card tchm-credit">🎟 ' + esc(tchT(
         'You have ' + ((credit.sessions_total || 0) - (credit.sessions_used || 0)) + ' class(es) left in your pack with this teacher — pick a time below to book the next one.',
         'از پکیجت با این معلم ' + faNum(String((credit.sessions_total || 0) - (credit.sessions_used || 0))) + ' جلسه مونده — پایین یه ساعت انتخاب کن و جلسه‌ی بعد رو رزرو کن.')) + '</div>' : '') +
-    '<div class="section-title"><h2>' + esc(tchT('Choose your class', 'کلاست رو انتخاب کن')) + '</h2></div>' +
+    '<h2 class="tchm2-bigtitle">' + esc(tchT('Choose your class', 'کلاست رو انتخاب کن')) + '</h2>' +
     '<div id="tchm-products">' +
     (credit
-      ? '<button class="tchm-prod on" data-prod="package"><b>' + esc(tchT('Next pack session · 50 min', 'جلسه‌ی بعدی پکیج · ۵۰ دقیقه')) + '</b><span>' + esc(tchT('Already paid', 'پرداخت شده')) + '</span></button>'
+      ? '<button class="tchm2-prod on" data-prod="package"><span class="tchm2-radio" aria-hidden="true">✓</span><span class="tchm2-prod-main"><b>' + esc(tchT('Next pack session - 50 min', 'جلسه‌ی بعدی پکیج - ۵۰ دقیقه')) + '</b><small>' + esc(tchT('Already paid', 'پرداخت شده')) + '</small></span><span class="tchm2-prod-price">' + esc(tchT('Paid', 'پرداخت شده')) + '</span></button>'
       : CLASS_PRODUCT_ORDER.map(function (k) {
-          return '<button class="tchm-prod' + (tchM.sel.product === k ? ' on' : '') + '" data-prod="' + k + '"><b>' +
-            esc(tchProductLabel(k)) + '</b><span>' + tchPriceHTML(k) + '</span>' +
-            (tchPerSessionNote(k) ? '<small>' + esc(tchPerSessionNote(k)) + '</small>' : '') + '</button>';
+          return '<button class="tchm2-prod' + (tchM.sel.product === k ? ' on' : '') + '" data-prod="' + k + '"><span class="tchm2-radio" aria-hidden="true">✓</span><span class="tchm2-prod-main"><b>' +
+            esc(tchProductLabel(k)) + '</b>' +
+            (tchPerSessionNote(k) ? '<small>' + esc(tchPerSessionNote(k)) + '</small>' : '') + '</span><span class="tchm2-prod-price">' + tchPriceHTML(k) + '</span></button>';
         }).join('')) +
     '</div>' +
-    '<div class="section-title"><h2>' + esc(tchT('Pick a time', 'ساعت رو انتخاب کن')) + '</h2></div>' +
+    '<div class="tchm2-sec"><h2>' + esc(tchT('Pick a time', 'ساعت رو انتخاب کن')) + '</h2></div>' +
     '<p class="muted" style="margin-top:0">' + esc(tchT('Times are shown in your timezone.', 'ساعت‌ها به وقت خودت نشون داده می‌شن.')) + '</p>' +
     '<div id="tchm-sched"><div class="empty">…</div></div>' +
     '<div id="tchm-result"></div>';
@@ -407,8 +497,8 @@ async function tchPaintSched(v, t) {
     '<div class="tchm-times">' + byDay[tchM.sel.day].map(function (iso) {
       return '<button class="tchm-time' + (tchM.sel.slot === iso ? ' on' : '') + '" data-slot="' + iso + '">' + esc(tchTimeLabel(iso)) + '</button>';
     }).join('') + '</div>' +
-    '<button class="btn btn-orange btn-block" id="tchm-book" style="margin-top:1rem"' + (tchM.sel.slot ? '' : ' disabled') + '>' +
-      esc(tchM.sel.orderId ? tchT('Book this session', 'رزرو این جلسه') : tchT('Continue to payment', 'ادامه و پرداخت')) + '</button>' +
+    '<button class="btn btn-orange btn-block tchm2-book" id="tchm-book" style="margin-top:1rem"' + (tchM.sel.slot ? '' : ' disabled') + '>📅 ' +
+      esc(tchT('Book this class', 'رزرو این کلاس')) + '</button>' +
     '<p class="muted" style="text-align:center;margin-top:.6rem;font-size:.88rem">' +
       esc(tchT('Free cancellation or reschedule up to 48 hours before the class.',
         'تا ۴۸ ساعت قبل از کلاس، لغو یا جابه‌جایی رایگانه.')) + '</p>';

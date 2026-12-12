@@ -6127,3 +6127,66 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .tchm-st-pending_payment{color:#C77F0A}
 .tchm-st-cancelled,.tchm-st-learner_noshow,.tchm-st-teacher_noshow{color:#C0392B}
 .tw-input{padding:.5rem .7rem;border:1.5px solid #E7DFCE;border-radius:10px;font:inherit;background:#fff;min-width:0}
+/* Teachers marketplace v2 — Alireza's mockup design (2026-12-11). */
+.tchm2-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FFFBF4,#FFEDD9);border-radius:24px;padding:18px 16px 8px;overflow:hidden}
+.tchm2-hero-txt{flex:1;min-width:0;padding-bottom:10px}
+.tchm2-title{margin:0;font-size:clamp(1.45rem,6.2vw,2rem);line-height:1.35;font-weight:800;color:#17275E}
+.tchm2-acc{color:#F97316}
+.tchm2-sub{margin:.55rem 0 0;line-height:1.9;color:#5B6478;font-size:.95rem}
+.tchm2-hero-img{flex:none;width:46%;max-width:230px;aspect-ratio:4/4.7;object-fit:cover;object-position:top center;border-radius:48% 52% 55% 45%/58% 54% 46% 42%;align-self:flex-end}
+.tchm2-feats{display:flex;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(23,39,94,.08);margin:-12px 10px 0;position:relative;padding:12px 4px}
+.tchm2-feat{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.85rem;font-weight:600;color:#26314F;text-align:center}
+.tchm2-feat + .tchm2-feat{border-inline-start:1px solid #F3E9DC}
+.tchm2-fico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tchm2-fico.f1{background:#FFF1E2;color:#F68B1F}
+.tchm2-fico.f2{background:#EFEBFF;color:#7C5CFC}
+.tchm2-fico.f3{background:#E7F0FF;color:#3B82F6}
+.tchm2-sec{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
+.tchm2-sec h2{margin:0;font-size:1.12rem;font-weight:800;color:#17275E;border-inline-start:4px solid #F97316;padding-inline-start:8px}
+.tchm2-all{color:#F97316;font-weight:700;font-size:.9rem;text-decoration:none}
+.tchm2-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(23,39,94,.06);padding:14px;margin:0 0 10px;text-decoration:none;color:inherit}
+.tchm2-card:active{transform:scale(.99)}
+.tchm2-ava-wrap{position:relative;flex:none}
+.tchm2-ava{width:64px;height:64px;border-radius:50%;object-fit:cover;display:flex}
+.tchm2-dot{position:absolute;bottom:2px;inset-inline-end:2px;width:13px;height:13px;border-radius:50%;background:#22C55E;border:2.5px solid #fff}
+.tchm2-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tchm2-name{font-size:1.05rem;color:#17275E}
+.tchm2-line{font-size:.88rem;color:var(--muted,#6B7280)}
+.tchm2-hint{font-size:.85rem;color:#1F9D74;font-weight:600}
+.tchm2-price{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;background:#FFF3E6;color:#E8590C;border-radius:14px;padding:8px 10px;line-height:1.25}
+.tchm2-price b{font-size:1rem}
+.tchm2-price small{font-size:.68rem;color:#C77F0A}
+.tchm2-go{flex:none;font-size:1.5rem;color:#D8C7B2}
+.tchm2-mine-empty{padding:16px}
+.tchm2-mine-row1{display:flex;align-items:center;gap:12px}
+.tchm2-mine-ico{flex:none;width:52px;height:52px;border-radius:50%;background:#FFF1E2;color:#F68B1F;display:flex;align-items:center;justify-content:center}
+.tchm2-mine-txt{display:flex;flex-direction:column;gap:2px}
+.tchm2-mine-row{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.tchm2-mine-row .muted{flex:1}
+.tchm2-sup{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#F4F1FF,#ECE9FF);border-radius:20px;padding:14px;margin-top:22px;cursor:pointer}
+.tchm2-sup-ico{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 3px 10px rgba(80,60,180,.12)}
+.tchm2-sup-txt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tchm2-sup-txt b{color:#17275E;font-size:1rem}
+.tchm2-sup-txt small{color:#6B7280;font-size:.85rem}
+.tchm2-sup-go{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#17275E;display:flex;align-items:center;justify-content:center;font-size:1.15rem;box-shadow:0 3px 10px rgba(80,60,180,.12)}
+/* Teacher profile page v2 — Alireza's mockup design (2026-12-11). */
+.tchm2-back{display:inline-block;color:#F97316;font-weight:700;text-decoration:none;margin:0 0 10px}
+.tchm2-head{display:flex;gap:16px;align-items:center;background:#fff;border-radius:22px;box-shadow:0 6px 20px rgba(23,39,94,.06);padding:16px;border-inline-end:5px solid #F97316;margin:0 0 6px}
+.tchm2-photo{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;display:flex}
+.tchm2-head-info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.tchm2-head-name{margin:0;font-size:1.55rem;font-weight:800;color:#17275E}
+.tchm2-bigtitle{margin:20px 0 12px;font-size:1.55rem;font-weight:800;color:#17275E;position:relative;display:inline-block;padding-bottom:8px}
+.tchm2-bigtitle::after{content:'';position:absolute;bottom:0;inset-inline-start:0;width:92px;height:5px;border-radius:99px;background:#FBBF24}
+.tchm2-prod{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:2px solid transparent;box-shadow:0 6px 20px rgba(23,39,94,.06);border-radius:18px;padding:14px;font:inherit;cursor:pointer;text-align:start;margin:0 0 10px;color:inherit}
+.tchm2-prod:active{transform:scale(.99)}
+.tchm2-radio{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #D9DEE8;color:transparent;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800}
+.tchm2-prod-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid #F3E9DC;padding-inline-end:12px}
+.tchm2-prod-main b{font-size:1rem;color:#17275E}
+.tchm2-prod-main small{color:var(--muted,#6B7280);font-size:.85rem}
+.tchm2-prod-price{flex:none;background:#FFF1E2;color:#E8590C;font-weight:800;padding:.55rem .8rem;border-radius:12px}
+.tchm2-prod.on{border-color:#F97316;background:linear-gradient(135deg,#FFF9F1,#FFEFDD)}
+.tchm2-prod.on .tchm2-radio{background:#F97316;border-color:#F97316;color:#fff}
+.tchm2-prod.on .tchm2-prod-price{background:#F97316;color:#fff}
+.tchm2-book{padding:1rem;font-size:1.05rem;font-weight:800;border-radius:16px;background:linear-gradient(135deg,#FB923C,#F97316);box-shadow:0 10px 24px rgba(249,115,22,.35)}
+.tchm-day{border-radius:14px;box-shadow:0 2px 8px rgba(23,39,94,.04)}
+.tchm-time{border-radius:12px}
