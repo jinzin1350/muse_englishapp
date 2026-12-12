@@ -263,6 +263,7 @@ function show(view, arg) {
   else if (view === 'my-classes') renderMyClasses(v);           /* class marketplace: src/app/28-teachers.js */
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
+  classPromoSync();  /* class promo bar (src/app/28-teachers.js) */
 }
 
 /* ---------------- chrome (headers / profile menu / nav) ---------------- */

@@ -6035,11 +6035,6 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .ap-rt-table small{color:var(--muted,#6B7280);font-weight:400;}
 .ap-rt-barcell{min-width:90px;}
 .ap-rt-barcell .ap-qf-bar{height:10px;}
-/* /manage/push (Claude, 2026-12-12) */
-.ap-push-l{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;margin:0 0 10px;flex:1;min-width:0;}
-.ap-push-l input,.ap-push-l textarea,.ap-push-l select{font:inherit;font-weight:400;padding:.55rem .65rem;border:1px solid #e5e0d4;border-radius:10px;background:#fff;width:100%;box-sizing:border-box;}
-.ap-push-l textarea{resize:vertical;}
-.ap-push-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;}
 .ap-rt-note{margin-top:8px;font-size:13px;}
 
 /* ============ Podcast & shadowing library (src/app/18c-library.js, Claude 2026-11-25) ============ */
@@ -6255,3 +6250,16 @@ html.askm-on,html.askm-on body{overflow:hidden}
   .tchm3-price b{font-size:.92rem}
   .tchm3-title{font-size:1.3rem}
 }
+
+/* ===== Class promo bar (global, always on — 2026-12-12) ===== */
+#class-promo{position:sticky;top:66px;z-index:40;display:flex;align-items:center;gap:.5rem;
+  padding:.45rem .8rem;text-decoration:none;color:#fff;
+  background:linear-gradient(90deg,#13254d,#1d3468 60%,#13254d);
+  border-bottom:1px solid rgba(255,255,255,.14);font-size:.78rem;line-height:1.5}
+#class-promo.hidden{display:none}
+#class-promo .cp-ico{font-size:1rem;flex:none}
+#class-promo .cp-price{font-weight:800;color:#ffb35c}
+#class-promo .cp-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#class-promo .cp-cta{flex:none;background:linear-gradient(135deg,#ffa51a,#f35b0b);color:#fff;font-weight:800;
+  border-radius:999px;padding:.12rem .7rem;font-size:.78rem;box-shadow:0 2px 8px rgba(243,91,11,.4)}
+@media (min-width:1024px){ body.logged-in #class-promo{margin-left:216px} }

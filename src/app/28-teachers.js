@@ -786,3 +786,48 @@ function teacherClassCardHTML() {
     '<span class="scnc-txt"><b class="scnc-t" dir="rtl" lang="fa">🎓 کلاس خصوصی با معلم</b></span>' +
     '<span class="scnc-go" aria-hidden="true">' + SCNC_GO + '</span>' + SCNC_WAVE + '</a>';
 }
+
+/* ---------------- global class promo bar (#class-promo in index.html) ----------------
+   Always visible while signed in (Alireza 2026-12-12: no dismiss button —
+   the bar must always be there so learners see it). Text/price follow the
+   UI language and the profile-phone pricing region, like the rest of the
+   marketplace. Painted from show() in 06-router-chrome.js. */
+var classPromoKickDone = false;
+function classPromoSync() {
+  classPromoPaint();
+  if (!classPromoKickDone) {
+    classPromoKickDone = true;
+    try { tchLoadPricing().then(function () { classPromoPaint(); }); } catch (e) {}
+  }
+}
+function classPromoPaint() {
+  var bar = document.getElementById('class-promo');
+  if (!bar) return;
+  var show = false;
+  try { show = !!(state && state.user); } catch (e) { show = false; }
+  var hdr = document.getElementById('app-header');
+  if (show && hdr && hdr.classList.contains('hidden')) show = false;
+  if (!show) { bar.classList.add('hidden'); return; }
+  var fp = tchFromPrice(null);
+  var priceStr;
+  if (tchIran()) { priceStr = fp.unit ? (fp.amt + ' ' + fp.unit) : fp.amt; }
+  else {
+    var pp = tchAmt('pack8', null);
+    var per = (pp.cad || 0) / 8 / 100;
+    priceStr = (per % 1 === 0 ? String(per) : per.toFixed(2)) + ' CAD $';
+  }
+  var priceHTML = '<bdi class="cp-price">' + esc(priceStr) + '</bdi>';
+  var fa = tchFa();
+  bar.setAttribute('dir', fa ? 'rtl' : 'ltr');
+  var txt = fa
+    ? esc('از جلسه‌ای ') + priceHTML + esc(' — کلاس خصوصی با معلم')
+    : esc('Private online classes with a teacher — from ') + priceHTML + esc(' per session');
+  bar.innerHTML = '<span class="cp-ico" aria-hidden="true">🎓</span>' +
+    '<span class="cp-txt">' + txt + '</span>' +
+    '<span class="cp-cta">' + esc(tchT('Book', 'رزرو کن')) + (fa ? ' ‹' : ' ›') + '</span>';
+  bar.classList.remove('hidden');
+  if (!bar.dataset.wired) {
+    bar.dataset.wired = '1';
+    bar.addEventListener('click', function () { try { trackEvent('class_promo_tap', {}); } catch (e) {} });
+  }
+}
