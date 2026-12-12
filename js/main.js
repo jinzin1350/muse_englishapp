@@ -227,15 +227,18 @@ function oneSignalReady() {
    "Yes" here, which keeps acceptance high and never burns the browser
    prompt on a cold ask. The manual Enable buttons (Home card, Profile)
    still go straight to promptPush. */
+/* 2026-12-12: new key with the own push system, so everyone not yet on it is asked once more
+   (in-app first; the browser dialog only after "Yes", and none at all if they had already allowed). */
+var PUSH_SOFT_KEY = 'el_push_soft_asked2';
 function maybeSoftPushPrompt(kind) {
   try {
     if (!state.user || state.user.demo || state.user.isAdmin) return;
     if (!pushReady() || pushSubscribed()) return;
     if (!('Notification' in window) || Notification.permission === 'denied') return;
-    if (localStorage.getItem('el_push_soft_asked') === '1') return;
+    if (localStorage.getItem(PUSH_SOFT_KEY) === '1') return;
     if (kind === 'quiz') { scheduleQuizSoftPrompt(0); return; }
     if (((state.savedWords || []).length) !== 1) return;
-    localStorage.setItem('el_push_soft_asked', '1');
+    localStorage.setItem(PUSH_SOFT_KEY, '1');
     setTimeout(function () { showSoftPushPrompt('save'); }, 400);
   } catch (e) {}
 }
@@ -244,9 +247,9 @@ function maybeSoftPushPrompt(kind) {
 function scheduleQuizSoftPrompt(tries) {
   setTimeout(function () {
     try {
-      if (localStorage.getItem('el_push_soft_asked') === '1') return;
+      if (localStorage.getItem(PUSH_SOFT_KEY) === '1') return;
       if (document.getElementById('app-modal')) { if (tries < 3) scheduleQuizSoftPrompt(tries + 1); return; }
-      localStorage.setItem('el_push_soft_asked', '1');
+      localStorage.setItem(PUSH_SOFT_KEY, '1');
       showSoftPushPrompt('quiz');
     } catch (e) {}
   }, 1500);
@@ -4336,7 +4339,7 @@ async function verifyFromSignin(email) {
 
    Learners who already allowed notifications (OneSignal era) are moved over silently on their
    next sign-in: the permission belongs to the site, so subscribing again shows no prompt.
-   Events: push_on {via: button|silent}, push_fail {err, via}, push_test. */
+   Events: push_on {via: button|silent}, push_fail {err, via}, push_test, push_state (once a day per device). */
 
 const PUSH_ON_LS = 'el_push_v2';          // '1' = this browser has our subscription
 const PUSH_SYNC_LS = 'el_push_sync';      // '<user id>|<day>' = already synced today
@@ -4503,8 +4506,27 @@ async function pushTest(btn) {
 
 /* After sign-in (identifyPushUser): if this browser already allows notifications, make sure our
    subscription exists and belongs to this learner. Once a day; silent; never prompts. */
+/* Once a day per device: what this device can do (permission, support, which system it is on), so
+   the admin can see why a learner gets no notifications. Event push_state. */
+function pushLogState() {
+  try {
+    if (!state.user || state.user.demo) return;
+    const mark = state.user.id + '|' + todayStr();
+    if (localStorage.getItem('el_push_state') === mark) return;
+    localStorage.setItem('el_push_state', mark);
+    trackEvent('push_state', {
+      perm: typeof Notification === 'undefined' ? 'none' : Notification.permission,
+      ready: pushReady() ? 1 : 0,
+      ours: pushSubscribed() ? 1 : 0,
+      onesignal: localStorage.getItem('el_push_opted_in') === '1' ? 1 : 0,
+      standalone: pwaIsStandalone() ? 1 : 0
+    });
+  } catch (e) {}
+}
+
 async function pushSyncSilent() {
   try {
+    pushLogState();
     if (!pushReady() || !state.user || state.user.demo || !sb) return;
     if (Notification.permission !== 'granted') { if (pushSubscribed() || localStorage.getItem(PUSH_ON_LS)) pushMarkOn(false); return; }
     const mark = state.user.id + '|' + todayStr();
@@ -16423,7 +16445,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121608';
+var APP_VERSION = '202612121628';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

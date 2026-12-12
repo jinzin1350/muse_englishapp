@@ -13,7 +13,7 @@
 
    Learners who already allowed notifications (OneSignal era) are moved over silently on their
    next sign-in: the permission belongs to the site, so subscribing again shows no prompt.
-   Events: push_on {via: button|silent}, push_fail {err, via}, push_test. */
+   Events: push_on {via: button|silent}, push_fail {err, via}, push_test, push_state (once a day per device). */
 
 const PUSH_ON_LS = 'el_push_v2';          // '1' = this browser has our subscription
 const PUSH_SYNC_LS = 'el_push_sync';      // '<user id>|<day>' = already synced today
@@ -180,8 +180,27 @@ async function pushTest(btn) {
 
 /* After sign-in (identifyPushUser): if this browser already allows notifications, make sure our
    subscription exists and belongs to this learner. Once a day; silent; never prompts. */
+/* Once a day per device: what this device can do (permission, support, which system it is on), so
+   the admin can see why a learner gets no notifications. Event push_state. */
+function pushLogState() {
+  try {
+    if (!state.user || state.user.demo) return;
+    const mark = state.user.id + '|' + todayStr();
+    if (localStorage.getItem('el_push_state') === mark) return;
+    localStorage.setItem('el_push_state', mark);
+    trackEvent('push_state', {
+      perm: typeof Notification === 'undefined' ? 'none' : Notification.permission,
+      ready: pushReady() ? 1 : 0,
+      ours: pushSubscribed() ? 1 : 0,
+      onesignal: localStorage.getItem('el_push_opted_in') === '1' ? 1 : 0,
+      standalone: pwaIsStandalone() ? 1 : 0
+    });
+  } catch (e) {}
+}
+
 async function pushSyncSilent() {
   try {
+    pushLogState();
     if (!pushReady() || !state.user || state.user.demo || !sb) return;
     if (Notification.permission !== 'granted') { if (pushSubscribed() || localStorage.getItem(PUSH_ON_LS)) pushMarkOn(false); return; }
     const mark = state.user.id + '|' + todayStr();

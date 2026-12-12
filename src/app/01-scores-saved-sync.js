@@ -5,15 +5,18 @@
    "Yes" here, which keeps acceptance high and never burns the browser
    prompt on a cold ask. The manual Enable buttons (Home card, Profile)
    still go straight to promptPush. */
+/* 2026-12-12: new key with the own push system, so everyone not yet on it is asked once more
+   (in-app first; the browser dialog only after "Yes", and none at all if they had already allowed). */
+var PUSH_SOFT_KEY = 'el_push_soft_asked2';
 function maybeSoftPushPrompt(kind) {
   try {
     if (!state.user || state.user.demo || state.user.isAdmin) return;
     if (!pushReady() || pushSubscribed()) return;
     if (!('Notification' in window) || Notification.permission === 'denied') return;
-    if (localStorage.getItem('el_push_soft_asked') === '1') return;
+    if (localStorage.getItem(PUSH_SOFT_KEY) === '1') return;
     if (kind === 'quiz') { scheduleQuizSoftPrompt(0); return; }
     if (((state.savedWords || []).length) !== 1) return;
-    localStorage.setItem('el_push_soft_asked', '1');
+    localStorage.setItem(PUSH_SOFT_KEY, '1');
     setTimeout(function () { showSoftPushPrompt('save'); }, 400);
   } catch (e) {}
 }
@@ -22,9 +25,9 @@ function maybeSoftPushPrompt(kind) {
 function scheduleQuizSoftPrompt(tries) {
   setTimeout(function () {
     try {
-      if (localStorage.getItem('el_push_soft_asked') === '1') return;
+      if (localStorage.getItem(PUSH_SOFT_KEY) === '1') return;
       if (document.getElementById('app-modal')) { if (tries < 3) scheduleQuizSoftPrompt(tries + 1); return; }
-      localStorage.setItem('el_push_soft_asked', '1');
+      localStorage.setItem(PUSH_SOFT_KEY, '1');
       showSoftPushPrompt('quiz');
     } catch (e) {}
   }, 1500);
