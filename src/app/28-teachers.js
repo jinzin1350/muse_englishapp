@@ -109,6 +109,8 @@ async function tchLoadTeachers() {
     }
   }
   list = (list || []).map(tchNormalizeTeacher).filter(function (t) { return t.id || t.ref_code; });
+  /* Marketplace launch (Alireza, 2026-12-11): only Mehrad and Hamid sell classes for now. */
+  list = list.filter(function (t) { return t.ref_code === 'mehrad' || t.ref_code === 'hamid-mollazadeh'; });
   /* Mehrad is pinned first (the founding teacher), then by name. */
   list.sort(function (a, b) {
     var am = a.ref_code === 'mehrad' ? 0 : 1, bm = b.ref_code === 'mehrad' ? 0 : 1;
@@ -283,7 +285,35 @@ async function renderTeachersMarket(v, arg) {
       '<span class="tchm-go" aria-hidden="true">›</span></a>';
   }).join('') +
   '<p class="muted" style="text-align:center;margin-top:1rem"><a class="link" href="#/my-classes">' +
-    esc(tchT('My classes', 'کلاس‌های من')) + '</a></p>';
+    esc(tchT('My classes', 'کلاس‌های من')) + '</a></p>' +
+  '<div class="card plain" style="margin-top:1rem">' +
+    '<div style="font-weight:700;margin-bottom:0.4rem">💬 ' + esc(tchT('Questions about classes?', 'درباره‌ی کلاس‌ها سؤالی داری؟')) + '</div>' +
+    '<p class="muted" style="margin-top:0">' + esc(tchT('Ask here — support replies right here in the app.', 'همین‌جا بپرس؛ پشتیبانی توی خود اپ جواب می‌ده.')) + '</p>' +
+    '<textarea id="tchm-sup-input" dir="auto" rows="3" maxlength="2000" style="width:100%;box-sizing:border-box" placeholder="' + esc(tchT('Write your question…', 'سؤالت رو بنویس…')) + '"></textarea>' +
+    '<div class="form-error" id="tchm-sup-error" role="alert"></div>' +
+    '<button class="btn btn-orange btn-block" id="tchm-sup-send">' + esc(tchT('Send to support', 'ارسال به پشتیبانی')) + '</button>' +
+    '<div id="tchm-sup-done"></div></div>';
+  var supBtn = v.querySelector('#tchm-sup-send');
+  if (supBtn) supBtn.addEventListener('click', async function () {
+    var inp = v.querySelector('#tchm-sup-input');
+    var err = v.querySelector('#tchm-sup-error');
+    var body = ((inp && inp.value) || '').trim();
+    if (!body) { if (err) err.textContent = tchT('Write your question first.', 'اول سؤالت رو بنویس.'); return; }
+    supBtn.disabled = true;
+    var ok = false;
+    try { var rr = await sb.rpc('send_support_message', { p_body: body }); ok = !rr.error && rr.data === true; } catch (e) { ok = false; }
+    if (ok) {
+      var done = v.querySelector('#tchm-sup-done');
+      if (done) done.innerHTML = '<p style="margin:0.8rem 0 0">✅ ' + esc(tchT('Sent! The reply will appear in Support.', 'رسید! جواب توی بخش پشتیبانی میاد.')) +
+        ' <a class="link" href="#/support">' + esc(tchT('Open Support', 'رفتن به پشتیبانی')) + '</a></p>';
+      if (inp) inp.value = '';
+      if (err) err.textContent = '';
+      if (typeof paintSupportBadges === 'function') paintSupportBadges();
+    } else {
+      if (err) err.textContent = tchT('Could not send — check your connection and try again.', 'ارسال نشد؛ اتصالت رو چک کن و دوباره تلاش کن.');
+    }
+    supBtn.disabled = false;
+  });
 }
 
 /* ---------------- #/teachers/<id> profile + booking ---------------- */
