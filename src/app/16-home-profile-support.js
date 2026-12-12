@@ -167,9 +167,9 @@ function paintHome(v, mistakes, attempts) {
   '</div></a>';
 
   // 4 — Notifications: only after meaningful engagement (first quiz done), never automatic
-  if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
+  if (pushReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
-      '<p class="muted">You’re on a roll — get a short notification when each new lesson is ready.</p>' +
+      '<p class="muted">You’re on a roll — get a daily reminder for your lesson and your word review.</p>' +
       '<p class="muted" id="push-status" role="status"></p>' +
       '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button></div>';
   }
@@ -570,9 +570,9 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += scenarioCardsHTML();
   html += teacherClassCardHTML();   /* class marketplace card: src/app/28-teachers.js */
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
-  if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
+  if (pushReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
-      '<p class="muted">You\u2019re on a roll — get a short notification when each new lesson is ready.</p>' +
+      '<p class="muted">You’re on a roll — get a daily reminder for your lesson and your word review.</p>' +
       '<p class="muted" id="push-status" role="status"></p>' +
       '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button></div>';
   }
@@ -623,11 +623,12 @@ function renderProfile(v) {
 
   '<div class="section-title"><h2>Notifications</h2></div>' +
   '<div class="card plain">' +
-    '<p class="muted" style="margin-top:0">Get a short notification when your daily lesson is ready. We’ll only ask for permission if you tap the button below.</p>' +
+    '<p class="muted" style="margin-top:0">Get reminders for your daily lesson, your streak and your word review. We’ll only ask for permission if you tap the button below.</p>' +
     '<p class="muted" id="push-status" role="status">' + (subscribed ? '✓ Notifications are on for this device.' : '') + '</p>' +
-    (oneSignalReady() && !u.demo && !subscribed
+    (pushReady() && !u.demo && !subscribed
       ? '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button>'
-      : (!oneSignalReady() ? '<p class="muted">Push is not configured on this site yet.</p>' : '')) +
+      : (pushReady() && !u.demo ? '<button class="btn btn-sm btn-ghost" data-action="test-push">Send a test notification</button>'
+        : (!pushReady() ? '<p class="muted">' + esc(pushUnavailableText()) + '</p>' : ''))) +
   '</div>' +
 
   (u.isAdmin ? '<div class="section-title"><h2>Admin</h2></div>' +

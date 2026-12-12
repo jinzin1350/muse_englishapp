@@ -8,7 +8,7 @@
 function maybeSoftPushPrompt(kind) {
   try {
     if (!state.user || state.user.demo || state.user.isAdmin) return;
-    if (!oneSignalReady() || pushSubscribed()) return;
+    if (!pushReady() || pushSubscribed()) return;
     if (!('Notification' in window) || Notification.permission === 'denied') return;
     if (localStorage.getItem('el_push_soft_asked') === '1') return;
     if (kind === 'quiz') { scheduleQuizSoftPrompt(0); return; }

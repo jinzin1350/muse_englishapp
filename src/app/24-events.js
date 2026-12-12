@@ -193,6 +193,7 @@ function bindEvents() {
       });
     }
     else if (a === 'enable-push') promptPush(t);
+    else if (a === 'test-push') pushTest(t);
     else if (a === 'ch-period') { state.challengePeriod = t.getAttribute('data-p'); renderChallenge($('#view')); }
     else if (a === 'choose-nickname') {
       ensureNickname().then(function () { if (state.view === 'challenge') renderChallenge($('#view')); });

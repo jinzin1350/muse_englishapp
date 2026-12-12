@@ -861,6 +861,7 @@ function closeTutorialUI() {
 
 async function doLogout() {
   if (!quizGuardOk()) return;
+  await pushBeforeLogout();   /* while still signed in: this device stops getting this learner's reminders */
   try { if (sb) await sb.auth.signOut(); } catch (e) {}
   logoutPushUser();
   state.user = null; state.lessons = []; state.lesson = null;
