@@ -23,7 +23,7 @@ self.addEventListener('push', function (e) {
   var opts = {
     body: d.b || '',
     icon: '/icons/icon-192.png',
-    badge: '/icons/badge-96.png',
+    badge: '/icons/badge-mascot-96.png',   // white mascot silhouette: Android tints it for the small icon
     tag: d.tag || 'muse',
     dir: 'rtl',
     lang: 'fa',

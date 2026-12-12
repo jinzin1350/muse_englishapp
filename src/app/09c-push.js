@@ -228,6 +228,11 @@ async function pushSyncSilent() {
 
 /* Boot: keep the local flag honest (permission can be revoked in browser settings). */
 function syncPushState() {
+  try {   // let an updated push worker (new icon, new handling) take over without waiting a day
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration('/push/').then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {});
+    }
+  } catch (e) {}
   try {
     if (typeof Notification !== 'undefined' && Notification.permission !== 'granted' && localStorage.getItem(PUSH_ON_LS)) pushMarkOn(false);
     else state.pushOptedIn = pushSubscribed();
