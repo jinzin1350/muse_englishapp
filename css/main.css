@@ -6077,6 +6077,8 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .ap-push-sec{margin:1.7rem 0 0;}
 .ap-push-sec > h2{font-size:1.12rem;margin:0 0 .35rem;}
 .ap-push-rule{margin:0 0 .9rem;max-width:70ch;}
+.ap-push-compare{margin:.7rem 0 0;padding:.6rem .8rem;border-radius:10px;background:#faf3e6;font-size:.9rem;}
+.ap-push-compare small{color:#8a8272;}
 .ap-push-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem;}
 .ap-push-step{display:grid;grid-template-columns:86px minmax(0,1fr);gap:.9rem;align-items:stretch;}
 .ap-push-when{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:.7rem .3rem;text-align:center;}

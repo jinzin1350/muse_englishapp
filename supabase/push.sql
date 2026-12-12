@@ -54,6 +54,8 @@ create unique index if not exists push_log_once_a_day on public.push_log (sub_id
 create index if not exists push_log_created on public.push_log (created_at);
 create index if not exists push_log_user_day on public.push_log (user_id, local_day);
 alter table public.push_log enable row level security;
+-- review only: personal = at the learner's own busiest hour, fixed = 19:00 slot (migration push_personal_review)
+alter table public.push_log add column if not exists mode text;
 
 -- ---------------------------------------------------------------- app (signed-in learner)
 
@@ -126,23 +128,45 @@ language sql security definer set search_path = public as $$
                 and (coalesce(ds.lessons_opened, 0) > 0 or coalesce(ds.quizzes_completed, 0) > 0)) as did_today,
       (select count(*) from saved_words w where w.user_id = c.user_id and w.srs_due is not null and w.srs_due <= c.lday)::int as due_words
     from c
+  ), p as (
+    -- own_hour: start of the learner's busiest local hour (only worked out when a review is due)
+    select d.*, case when pk.peak between 7 and 23 then pk.peak end as own_hour
+    from d left join lateral (
+      select max(h.hr) filter (where h.rk = 1) as peak
+      from (select a.hr, count(*) as cnt, row_number() over (order by count(*) desc, a.hr) as rk
+            from (select extract(hour from e.created_at at time zone d.zone)::int as hr from app_events e
+                    where d.due_words >= 1 and e.user_id = d.user_id and e.created_at > now() - interval '60 days'
+                  union all
+                  select extract(hour from sc.created_at at time zone d.zone)::int from scores sc
+                    where d.due_words >= 1 and sc.user_id = d.user_id and sc.created_at > now() - interval '60 days') a
+            group by a.hr) h
+      having sum(h.cnt) >= 10 and 2 * sum(h.cnt) filter (where h.rk <= 3) >= sum(h.cnt)
+    ) pk on true
   ), cand as (
-    select sub_id, user_id, 'lesson'::text as kind, lday, level, current_streak, due_words, display_name from d
+    select sub_id, user_id, 'lesson'::text as kind, lday, level, current_streak, due_words, display_name, null::text as mode from p
       where lh between 8 and 9 and coalesce(level, '') not in ('', 'pending') and not did_today
     union all
-    select sub_id, user_id, 'streak', lday, level, current_streak, due_words, display_name from d
+    select sub_id, user_id, 'streak', lday, level, current_streak, due_words, display_name, null from p
       where lh = 18 and current_streak >= 1 and last_streak_date = lday - 1 and not did_today
     union all
-    select sub_id, user_id, 'review', lday, level, current_streak, due_words, display_name from d
-      where lh between 19 and 20 and due_words >= 1
-        and not exists (select 1 from push_log pl where pl.user_id = d.user_id and pl.kind = 'streak' and pl.local_day = d.lday)
-  ), todo as (
+    select sub_id, user_id, 'review', lday, level, current_streak, due_words, display_name,
+           case when own_hour is not null then 'personal' else 'fixed' end from p
+      where due_words >= 1
+        and (case when own_hour is not null then lh = own_hour else lh between 19 and 20 end)
+        and not exists (select 1 from push_log pl where pl.user_id = p.user_id and pl.kind = 'streak' and pl.local_day = p.lday)
+  ), capped as (
+    -- at most two scheduled reminders a learner a day
     select cand.* from cand
-    where not exists (select 1 from push_log pl where pl.sub_id = cand.sub_id and pl.kind = cand.kind and pl.local_day = cand.lday)
+    where (select count(distinct pl.kind) from push_log pl
+            where pl.user_id = cand.user_id and pl.local_day = cand.lday
+              and pl.kind in ('lesson', 'streak', 'review') and pl.kind <> cand.kind) < 2
+  ), todo as (
+    select capped.* from capped
+    where not exists (select 1 from push_log pl where pl.sub_id = capped.sub_id and pl.kind = capped.kind and pl.local_day = capped.lday)
     limit greatest(1, least(p_limit, 2000))
   ), ins as (
-    insert into push_log (sub_id, user_id, kind, local_day)
-    select sub_id, user_id, kind, lday from todo
+    insert into push_log (sub_id, user_id, kind, local_day, mode)
+    select sub_id, user_id, kind, lday, mode from todo
     on conflict (sub_id, kind, local_day) where local_day is not null do nothing
     returning id, sub_id, kind
   )
@@ -210,6 +234,7 @@ $$;
 
 -- ---------------------------------------------------------------- admin
 
+-- word reviews split by mode (review_personal / review_fixed) so the open rates sit side by side
 create or replace function public.push_admin_stats(p_days int default 14)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare v jsonb;
@@ -239,7 +264,8 @@ begin
                         (select service, count(*) n from subs where disabled_at is null group by 1) z))
       from subs),
     'sends', (select coalesce(jsonb_agg(row_to_json(z) order by z.day desc, z.kind), '[]'::jsonb) from (
-        select (created_at at time zone 'Asia/Tehran')::date as day, kind, ir,
+        select (created_at at time zone 'Asia/Tehran')::date as day,
+          case when kind = 'review' and mode is not null then 'review_' || mode else kind end as kind, ir,
           count(*) as claimed,
           count(*) filter (where status between 200 and 299) as accepted,
           count(*) filter (where sent_at is not null and (status is null or status not between 200 and 299)) as failed,

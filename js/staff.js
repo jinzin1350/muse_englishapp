@@ -3292,15 +3292,26 @@ async function apRenderRetention(v) {
    Data: rpc push_admin_stats (admin only); templates and sends via the `push` edge function (/sb).
    Styles: the "/manage/push" block in css/main.css (self-contained: no .tw-mode variables). */
 var AP_PUSH_KINDS = { lesson: 'Daily lesson', streak: 'Streak', review: 'Word review', welcome: 'Welcome', test: 'Test', broadcast: 'Sent from this page',
-  nudge: 'Teacher reminder', targeted_test: 'Targeted test' };
+  nudge: 'Teacher reminder', targeted_test: 'Targeted test',
+  review_personal: 'Word review · own hour', review_fixed: 'Word review · 19:00' };
 var AP_PUSH_SLOT = {
   '08:00': { label: 'Morning', cls: 'am' },
   '18:00': { label: 'Evening', cls: 'pm' },
   '19:00': { label: 'Evening', cls: 'pm2' },
   'on':    { label: 'Turning on', cls: 'on', big: '✓' },
   'test':  { label: 'On request', cls: 'test', big: '🔔' },
-  'teacher': { label: 'Teacher taps یادآوری', cls: 'on', big: '👩‍🏫' }
+  'teacher': { label: 'Teacher taps یادآوری', cls: 'on', big: '👩‍🏫' },
+  'own':   { label: 'Their usual hour', cls: 'pm2', big: '🕐' }
 };
+
+/* Word review sent at the learner's own hour vs the 19:00 slot (push_log.mode), opened of delivered, whole window. */
+function apPushReviewCompare(rows) {
+  var t = { review_personal: { d: 0, c: 0 }, review_fixed: { d: 0, c: 0 } };
+  rows.forEach(function (x) { if (t[x.kind]) { t[x.kind].d += x.delivered || 0; t[x.kind].c += x.clicked || 0; } });
+  if (!t.review_personal.d && !t.review_fixed.d) return '';
+  var one = function (lbl, x) { return '<b>' + lbl + '</b> ' + apPushPct(x.c, x.d) + ' <small>(' + x.c + ' of ' + x.d + ')</small>'; };
+  return '<p class="ap-push-compare">Word review opened — ' + one('own hour', t.review_personal) + ' · ' + one('19:00', t.review_fixed) + '</p>';
+}
 
 function apPushPct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }
 
@@ -3342,7 +3353,8 @@ async function apRenderPush(v) {
 
     '<section class="ap-push-sec"><h2>What learners get</h2>' +
       '<p class="muted ap-push-rule">At most two a day: the morning lesson, then either the streak reminder or the word review. ' +
-      'Nothing is sent to a learner who already studied that day, except the word review.</p>' +
+      'Nothing is sent to a learner who already studied that day, except the word review. ' +
+      'Learners with a clear daily habit get the word review at their own usual hour instead of 19:00.</p>' +
       '<div id="ap-push-tpl"><div class="empty">Loading the messages…</div></div></section>' +
 
     '<section class="ap-push-sec"><h2>Send a notification</h2>' +
@@ -3454,7 +3466,7 @@ async function apPushStats(v) {
         return '<tr><td>' + esc(g.day) + '</td><td>' + esc(AP_PUSH_KINDS[g.kind] || g.kind) + '</td>' + cell(g.ir) + cell(g.out) + '</tr>';
       }).join('') + '</tbody></table></div>' +
       '<p class="muted ap-rt-note">Accepted: the push service (Google, Apple, Mozilla) took it. Delivered: the device confirmed it arrived (of accepted). ' +
-      'Opened: tapped (of delivered).</p></div>';
+      'Opened: tapped (of delivered).</p>' + apPushReviewCompare(rows) + '</div>';
   }
 
   var fails = d.sub_fail || [];

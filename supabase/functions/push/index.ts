@@ -2,7 +2,8 @@
 //
 // Actions (POST JSON {action, ...}):
 //   scheduled  from pg_cron every 15 min (header x-push-cron = vault push_cron_secret):
-//              lesson 08-10, streak 18-19, review 19-21 by each learner's clock (push_claim_due)
+//              lesson 08-10, streak 18-19, review by each learner's clock (push_claim_due); the review goes at
+//              the learner's own busiest hour when they have a clear habit (push_log.mode personal), else 19-21
 //   welcome    signed-in learner, right after subscribing: one confirmation to the new device
 //   test       signed-in learner: a test to all of their devices
 //   broadcast  admin only: {title, body, url, level?, country? ('IR' | 'XX' = outside Iran)}
@@ -128,7 +129,8 @@ function templates() {
     { kind: 'lesson', time: '08:00', who: 'Has picked a level, and has not opened a lesson or done a quiz today. With a nickname the title starts with it.', sample: { name: 'Sara' } },
     { kind: 'streak', time: '18:00', who: 'Streak of 2 days or more that breaks tonight: active yesterday, nothing done today.', sample: { streak: 5 } },
     { kind: 'streak', time: '18:00', who: 'Started yesterday (1-day streak), nothing done today.', sample: { streak: 1 } },
-    { kind: 'review', time: '19:00', who: 'At least one saved word is due for review today, and no streak notification today. The number is their real count.', sample: { due_words: 7 } },
+    { kind: 'review', time: 'own', who: 'Learners with a clear daily habit (last 60 days: at least 10 actions, half of them in their 3 busiest hours): at the start of their busiest hour, if it is between 07:00 and 23:00. At least one saved word due today, and no streak notification today.', sample: { due_words: 7 } },
+    { kind: 'review', time: '19:00', who: 'Everyone else with at least one saved word due for review today, and no streak notification today. The number is their real count.', sample: { due_words: 7 } },
     { kind: 'welcome', time: 'on', who: 'Right after notifications are turned on: the new device only, once.', sample: {} },
     { kind: 'nudge', time: 'teacher', who: 'A teacher taps یادآوری for this learner in the teacher hub (one per teacher and learner a day). Sent within 5 minutes; if it waited more than 24 h it is dropped. The title has the teacher\u2019s name.', sample: { x_title: nudgeTitle('Mehrad') } },
     { kind: 'test', time: 'test', who: 'Profile › Send a test notification, or the test button on this page: all of that learner\u2019s devices.', sample: {} },
