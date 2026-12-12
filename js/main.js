@@ -3722,7 +3722,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=125b4ec0';
+var STAFF_JS_URL = '/js/staff.js?v=5e8e0432';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -16295,7 +16295,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121500';
+var APP_VERSION = '202612120512';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18830,11 +18830,21 @@ var CLASS_PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
    CLASS_PRODUCTS above stays the fallback until the row loads, and
    forever if the table does not exist yet. Sessions/minutes never change. */
 var tchPriceCfg = null;
+var tchPriceByTeacher = {};
 var tchPricePromise = null;
-function tchAmt(key) {
+function tchAmt(key, teacherId) {
   var d = CLASS_PRODUCTS[key] || {};
-  var c = tchPriceCfg && tchPriceCfg[key];
+  var tc = teacherId && tchPriceByTeacher[teacherId];
+  var c = (tc && tc[key]) || (tchPriceCfg && tchPriceCfg[key]);
   return { irr: (c && c.irr) || d.irr || 0, cad: (c && c.cad) || d.cad || 0 };
+}
+function tchPriceRowMap(r) {
+  return {
+    trial:  { irr: +r.trial_irr,  cad: +r.trial_cad },
+    single: { irr: +r.single_irr, cad: +r.single_cad },
+    pack4:  { irr: +r.pack4_irr,  cad: +r.pack4_cad },
+    pack8:  { irr: +r.pack8_irr,  cad: +r.pack8_cad }
+  };
 }
 function tchLoadPricing() {
   if (tchPricePromise) return tchPricePromise;
@@ -18842,14 +18852,13 @@ function tchLoadPricing() {
     if (!sb) return;
     try {
       var r = await sb.from('class_pricing').select('*').eq('id', 1).maybeSingle();
-      if (!r.error && r.data) {
-        tchPriceCfg = {
-          trial:  { irr: +r.data.trial_irr,  cad: +r.data.trial_cad },
-          single: { irr: +r.data.single_irr, cad: +r.data.single_cad },
-          pack4:  { irr: +r.data.pack4_irr,  cad: +r.data.pack4_cad },
-          pack8:  { irr: +r.data.pack8_irr,  cad: +r.data.pack8_cad }
-        };
-      }
+      if (!r.error && r.data) tchPriceCfg = tchPriceRowMap(r.data);
+    } catch (e) {}
+    try {
+      var r2 = await sb.from('class_pricing_teacher').select('*');
+      if (!r2.error && r2.data) r2.data.forEach(function (row) {
+        if (row.teacher_id) tchPriceByTeacher[row.teacher_id] = tchPriceRowMap(row);
+      });
     } catch (e) {}
   })();
   return tchPricePromise;
@@ -18871,18 +18880,18 @@ function tchFmtNum(n) {
   var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return tchFa() ? faNum(s) : s;
 }
-function tchPriceHTML(key) {
-  var p = tchAmt(key);
+function tchPriceHTML(key, teacherId) {
+  var p = tchAmt(key, teacherId);
   if (!p.irr && !p.cad) return '';
   if (tchIran()) return tchFmtNum(p.irr) + (tchFa() ? ' تومان' : ' Toman');
   var cad = p.cad / 100;
   var s = (cad % 1 === 0) ? String(cad) : cad.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
 }
-function tchPerSessionNote(key) {
+function tchPerSessionNote(key, teacherId) {
   var d = CLASS_PRODUCTS[key];
   if (!d || d.sessions < 2) return '';
-  var p = tchAmt(key);
+  var p = tchAmt(key, teacherId);
   var per = tchIran() ? Math.round(p.irr / d.sessions) : (p.cad / d.sessions / 100);
   var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
     : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
@@ -19196,7 +19205,7 @@ async function renderTeachersMarket(v, arg) {
         tchStatsCardHTML(t) +
         (hints[t.id] ? '<span class="tchm2-hint">🗓 ' + esc(tchT('Next opening: ', 'اولین وقت خالی: ')) + esc(tchWhenLabel(hints[t.id])) + '</span>' : '') +
         '</span>' +
-        '<span class="tchm2-price"><b>' + tchPriceHTML('trial') + '</b><small>' + esc(tchT('per session', 'از جلسه')) + '</small></span>' +
+        '<span class="tchm2-price"><b>' + tchPriceHTML('trial', t.id) + '</b><small>' + esc(tchT('per session', 'از جلسه')) + '</small></span>' +
         '<span class="tchm2-go" aria-hidden="true">›</span></a>';
     }).join('');
   }
@@ -19284,7 +19293,7 @@ async function renderTeacherProfile(v, key) {
       : CLASS_PRODUCT_ORDER.map(function (k) {
           return '<button class="tchm2-prod' + (tchM.sel.product === k ? ' on' : '') + '" data-prod="' + k + '"><span class="tchm2-radio" aria-hidden="true">✓</span><span class="tchm2-prod-main"><b>' +
             esc(tchProductLabel(k)) + '</b>' +
-            (tchPerSessionNote(k) ? '<small>' + esc(tchPerSessionNote(k)) + '</small>' : '') + '</span><span class="tchm2-prod-price">' + tchPriceHTML(k) + '</span></button>';
+            (tchPerSessionNote(k, t.id) ? '<small>' + esc(tchPerSessionNote(k, t.id)) + '</small>' : '') + '</span><span class="tchm2-prod-price">' + tchPriceHTML(k, t.id) + '</span></button>';
         }).join('')) +
     '</div>' +
     '<div class="tchm2-sec"><h2>' + esc(tchT('Pick a time', 'ساعت رو انتخاب کن')) + '</h2></div>' +
@@ -19396,7 +19405,7 @@ async function tchDoCheckout(v, t) {
     var iran = tchIran();
     var orderIns = await sb.from('class_orders').insert({
       learner_id: state.user.id, teacher_id: t.id, product: sel.product,
-      amount: iran ? tchAmt(sel.product).irr : tchAmt(sel.product).cad, currency: iran ? 'IRR' : 'CAD',
+      amount: iran ? tchAmt(sel.product, t.id).irr : tchAmt(sel.product, t.id).cad, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
     }).select().single();

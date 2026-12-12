@@ -207,38 +207,90 @@ var TWP_PRICE_DEFAULTS = { trial: [50000, 500], single: [350000, 2500], pack4: [
 async function twClsPaintPrices(c) {
   var host = c.querySelector('#tcls-prices');
   if (!host) return;
-  var row = null, missing = false;
+  var globalRow = null, missing = false;
   try {
     var r = await sb.from('class_pricing').select('*').eq('id', 1).maybeSingle();
     if (r.error) throw r.error;
-    row = r.data;
+    globalRow = r.data;
   } catch (e) { missing = true; }
   if (missing) {
     host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.6rem 0 .6rem">Admin — class prices</h3>' +
       '<div class="tw-emptybox"><p class="muted">The price table is not set up yet. Run <b>class-pricing.sql</b> in Supabase first — until then the app uses the built-in prices.</p></div>';
     return;
   }
-  function val(key, cur) {
-    if (row && row[key + '_' + cur] != null) return +row[key + '_' + cur];
-    return TWP_PRICE_DEFAULTS[key][cur === 'irr' ? 0 : 1];
+  var teachers = [];
+  try {
+    var rt = await sb.from('teachers').select('id,display_name,ref_code').eq('status', 'approved').order('display_name', { ascending: true });
+    if (!rt.error && rt.data) teachers = rt.data;
+  } catch (e) {}
+  var teacherRows = {}, teacherTableMissing = false;
+  try {
+    var r2 = await sb.from('class_pricing_teacher').select('*');
+    if (r2.error) throw r2.error;
+    (r2.data || []).forEach(function (row) { if (row.teacher_id) teacherRows[row.teacher_id] = row; });
+  } catch (e) { teacherTableMissing = true; }
+  function rawVal(rowObj, key, cur) {
+    if (rowObj && rowObj[key + '_' + cur] != null) return +rowObj[key + '_' + cur];
+    return null;
+  }
+  function effVal(tid, key, cur) {
+    var v = tid ? rawVal(teacherRows[tid], key, cur) : null;
+    if (v == null) v = rawVal(globalRow, key, cur);
+    if (v == null) v = TWP_PRICE_DEFAULTS[key][cur === 'irr' ? 0 : 1];
+    return v;
   }
   host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.6rem 0 .6rem">Admin — class prices</h3>' +
     '<div class="tw-linkcard"><div class="tw-link-main" style="width:100%">' +
+    '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.2rem 0 .6rem">' +
+      '<b style="min-width:180px">Prices for</b>' +
+      '<select id="twp-teacher" class="tw-input" style="min-width:220px">' +
+        '<option value="">Global default (all teachers)</option>' +
+        teachers.map(function (t) {
+          return '<option value="' + esc(t.id) + '">' + esc(t.display_name || t.ref_code || '') + '</option>';
+        }).join('') +
+      '</select>' +
+      '<span class="muted" id="twp-note"></span></div>' +
     TWP_PRICE_KEYS.map(function (pk) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">تومان <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" value="' + val(k, 'irr') + '" style="width:130px"></label>' +
-        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" value="' + (val(k, 'cad') / 100) + '" style="width:90px"></label></div>';
+        '<label class="muted">تومان <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" style="width:130px"></label>' +
+        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') +
     '<button class="tw-btn tw-btn-orange" id="twp-save" style="margin-top:.6rem">Save prices</button> ' +
+    '<button class="tw-btn" id="twp-reset" style="margin-top:.6rem" hidden>Reset to global prices</button> ' +
     '<span class="muted" id="twp-msg"></span>' +
-    '<p class="muted" style="margin:.5rem 0 0">New prices apply to new orders right away; existing orders keep the price they were bought at.</p>' +
+    '<p class="muted" style="margin:.5rem 0 0">A teacher with their own prices uses them everywhere; everyone else uses the global prices. New prices apply to new orders right away; existing orders keep the price they were bought at.</p>' +
     '</div></div>';
-  var btn = host.querySelector('#twp-save');
-  if (btn) btn.addEventListener('click', async function () {
-    var msg = host.querySelector('#twp-msg');
-    var payload = { id: 1, updated_at: new Date().toISOString() };
+  var sel = host.querySelector('#twp-teacher');
+  var note = host.querySelector('#twp-note');
+  var msg = host.querySelector('#twp-msg');
+  var resetBtn = host.querySelector('#twp-reset');
+  function fill() {
+    var tid = sel.value || '';
+    TWP_PRICE_KEYS.forEach(function (pk) {
+      var k = pk[0];
+      var irrEl = host.querySelector('#twp-' + k + '-irr');
+      var cadEl = host.querySelector('#twp-' + k + '-cad');
+      if (irrEl) irrEl.value = effVal(tid, k, 'irr');
+      if (cadEl) cadEl.value = effVal(tid, k, 'cad') / 100;
+    });
+    var hasOwn = !!(tid && teacherRows[tid]);
+    if (resetBtn) resetBtn.hidden = !hasOwn;
+    if (note) {
+      if (!tid) note.textContent = 'Applies to every teacher without their own prices.';
+      else if (teacherTableMissing) note.textContent = 'Run class-pricing-teacher.sql to enable per-teacher prices.';
+      else if (hasOwn) note.textContent = 'This teacher has their own prices.';
+      else note.textContent = 'This teacher uses the global prices — saving creates their own.';
+    }
+  }
+  if (sel) sel.addEventListener('change', function () { if (msg) msg.textContent = ''; fill(); });
+  fill();
+  var saveBtn = host.querySelector('#twp-save');
+  if (saveBtn) saveBtn.addEventListener('click', async function () {
+    var tid = sel.value || '';
+    if (tid && teacherTableMissing) { if (msg) msg.textContent = 'Run class-pricing-teacher.sql first.'; return; }
+    var payload = { updated_at: new Date().toISOString() };
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
       var irrEl = host.querySelector('#twp-' + k + '-irr');
@@ -249,13 +301,37 @@ async function twClsPaintPrices(c) {
       payload[k + '_irr'] = irr;
       payload[k + '_cad'] = Math.round(cadD * 100);
     }
-    btn.disabled = true;
+    saveBtn.disabled = true;
     try {
-      var r = await sb.from('class_pricing').upsert(payload);
-      if (r.error) throw r.error;
-      if (msg) msg.textContent = '✅ Saved — the new prices are live in the app.';
+      if (tid) {
+        payload.teacher_id = tid;
+        var ru = await sb.from('class_pricing_teacher').upsert(payload);
+        if (ru.error) throw ru.error;
+        teacherRows[tid] = Object.assign({}, teacherRows[tid] || {}, payload);
+        if (msg) msg.textContent = '✅ Saved — this teacher’s prices are live in the app.';
+      } else {
+        payload.id = 1;
+        var rg = await sb.from('class_pricing').upsert(payload);
+        if (rg.error) throw rg.error;
+        globalRow = Object.assign({}, globalRow || {}, payload);
+        if (msg) msg.textContent = '✅ Saved — the global prices are live in the app.';
+      }
+      fill();
     } catch (e) { if (msg) msg.textContent = 'Could not save — try again.'; }
-    btn.disabled = false;
+    saveBtn.disabled = false;
+  });
+  if (resetBtn) resetBtn.addEventListener('click', async function () {
+    var tid = sel.value || '';
+    if (!tid || !teacherRows[tid]) return;
+    resetBtn.disabled = true;
+    try {
+      var rd = await sb.from('class_pricing_teacher').delete().eq('teacher_id', tid);
+      if (rd.error) throw rd.error;
+      delete teacherRows[tid];
+      if (msg) msg.textContent = '✅ Reset — this teacher now uses the global prices.';
+      fill();
+    } catch (e) { if (msg) msg.textContent = 'Could not reset — try again.'; }
+    resetBtn.disabled = false;
   });
 }
 
