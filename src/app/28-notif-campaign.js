@@ -53,12 +53,12 @@ function notifCampShow() {
     (fa
       ? '<h2>یادت می‌ندازیم!</h2>' +
         '<p class="muted">از امروز Muse English یادت می‌ندازه: درس صبح، استریک و مرور لغت‌ها</p>' +
-        '<button class="btn btn-orange btn-block" id="nc-yes" style="padding:0.95rem 1rem;font-size:1.05rem;border-radius:14px;margin-top:0.8rem">روشن کن</button>' +
-        '<button class="btn btn-block" id="nc-no" style="background:#FFF8EE;border:1.5px solid #EBD5B8;color:#8C5A28;font-weight:700;padding:0.9rem 1rem;font-size:1rem;border-radius:14px;margin-top:0.6rem;box-shadow:0 2px 8px rgba(160,110,40,.10);cursor:pointer">بعداً</button></div>'
+        '<button class="btn btn-orange btn-block" id="nc-yes" style="padding:0.95rem 1rem;font-size:1.05rem;border-radius:14px;margin-top:0.8rem">چقدر خوب</button>' +
+        '<button class="btn btn-block" id="nc-no" style="background:#FFF8EE;border:1.5px solid #EBD5B8;color:#8C5A28;font-weight:700;padding:0.9rem 1rem;font-size:1rem;border-radius:14px;margin-top:0.6rem;box-shadow:0 2px 8px rgba(160,110,40,.10);cursor:pointer">دوست ندارم</button></div>'
       : '<h2>We\u2019ll remind you!</h2>' +
         '<p class="muted">From today, Muse English reminds you about your morning lesson, your streak and your word reviews.</p>' +
-        '<button class="btn btn-orange btn-block" id="nc-yes" style="padding:0.95rem 1rem;font-size:1.05rem;border-radius:14px;margin-top:0.8rem">Turn on</button>' +
-        '<button class="btn btn-block" id="nc-no" style="background:#FFF8EE;border:1.5px solid #EBD5B8;color:#8C5A28;font-weight:700;padding:0.9rem 1rem;font-size:1rem;border-radius:14px;margin-top:0.6rem;box-shadow:0 2px 8px rgba(160,110,40,.10);cursor:pointer">Later</button></div>');
+        '<button class="btn btn-orange btn-block" id="nc-yes" style="padding:0.95rem 1rem;font-size:1.05rem;border-radius:14px;margin-top:0.8rem">How nice!</button>' +
+        '<button class="btn btn-block" id="nc-no" style="background:#FFF8EE;border:1.5px solid #EBD5B8;color:#8C5A28;font-weight:700;padding:0.9rem 1rem;font-size:1rem;border-radius:14px;margin-top:0.6rem;box-shadow:0 2px 8px rgba(160,110,40,.10);cursor:pointer">I don’t want it</button></div>');
   var ov = showModal(html);
   try { trackEvent('notifcamp_show', {}); } catch (e) {}
   ov.querySelector('#nc-yes').addEventListener('click', function () {
