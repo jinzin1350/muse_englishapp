@@ -16453,7 +16453,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121752';
+var APP_VERSION = '202612121800';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19243,16 +19243,27 @@ function tchDayKey(iso) {
   var d = new Date(iso);
   return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 }
+/* Date/time display follows the learner's REGION (profile phone), per
+   Alireza 2026-12-12: Iranian users see Jalali dates in Tehran time;
+   everyone else sees Gregorian dates in their own device timezone
+   (slot instants are absolute, so foreign times are true conversions). */
+function tchRegionIran() { try { return tchIran(); } catch (e) { return false; } }
 function tchDayLabel(iso) {
   var d = new Date(iso);
+  var iran = tchRegionIran();
   try {
-    return d.toLocaleDateString(tchFa() ? 'fa-IR' : 'en-CA', { weekday: 'short', month: 'short', day: 'numeric' });
+    var o = { weekday: 'short', month: 'short', day: 'numeric' };
+    if (iran) o.timeZone = 'Asia/Tehran';
+    return d.toLocaleDateString(iran ? 'fa-IR' : 'en-CA', o);
   } catch (e) { return d.toDateString(); }
 }
 function tchTimeLabel(iso) {
   var d = new Date(iso);
+  var iran = tchRegionIran();
   try {
-    return d.toLocaleTimeString(tchFa() ? 'fa-IR' : 'en-CA', { hour: '2-digit', minute: '2-digit' });
+    var o = { hour: '2-digit', minute: '2-digit' };
+    if (iran) o.timeZone = 'Asia/Tehran';
+    return d.toLocaleTimeString(iran ? 'fa-IR' : 'en-CA', o);
   } catch (e) { return d.toLocaleTimeString(); }
 }
 function tchWhenLabel(iso) { return tchDayLabel(iso) + ' · ' + tchTimeLabel(iso); }
