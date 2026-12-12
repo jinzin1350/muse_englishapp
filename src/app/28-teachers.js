@@ -24,6 +24,37 @@ var CLASS_PRODUCTS = {
 };
 var CLASS_PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
 
+/* Editable prices (Alireza, 2026-12-11): the admin edits prices in the
+   portal (Classes -> Admin — class prices); they live in the class_pricing
+   table (single row id=1; see class-pricing.sql, run by Alireza).
+   CLASS_PRODUCTS above stays the fallback until the row loads, and
+   forever if the table does not exist yet. Sessions/minutes never change. */
+var tchPriceCfg = null;
+var tchPricePromise = null;
+function tchAmt(key) {
+  var d = CLASS_PRODUCTS[key] || {};
+  var c = tchPriceCfg && tchPriceCfg[key];
+  return { irr: (c && c.irr) || d.irr || 0, cad: (c && c.cad) || d.cad || 0 };
+}
+function tchLoadPricing() {
+  if (tchPricePromise) return tchPricePromise;
+  tchPricePromise = (async function () {
+    if (!sb) return;
+    try {
+      var r = await sb.from('class_pricing').select('*').eq('id', 1).maybeSingle();
+      if (!r.error && r.data) {
+        tchPriceCfg = {
+          trial:  { irr: +r.data.trial_irr,  cad: +r.data.trial_cad },
+          single: { irr: +r.data.single_irr, cad: +r.data.single_cad },
+          pack4:  { irr: +r.data.pack4_irr,  cad: +r.data.pack4_cad },
+          pack8:  { irr: +r.data.pack8_irr,  cad: +r.data.pack8_cad }
+        };
+      }
+    } catch (e) {}
+  })();
+  return tchPricePromise;
+}
+
 function tchFa() { try { return uiLang() === 'fa'; } catch (e) { return false; } }
 function tchT(en, fa) { return tchFa() ? fa : en; }
 function tchIran() { return vipIsIranPhone(state.user && state.user.phone); }
@@ -41,17 +72,18 @@ function tchFmtNum(n) {
   return tchFa() ? faNum(s) : s;
 }
 function tchPriceHTML(key) {
-  var p = CLASS_PRODUCTS[key];
-  if (!p) return '';
+  var p = tchAmt(key);
+  if (!p.irr && !p.cad) return '';
   if (tchIran()) return tchFmtNum(p.irr) + (tchFa() ? ' تومان' : ' Toman');
   var cad = p.cad / 100;
   var s = (cad % 1 === 0) ? String(cad) : cad.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
 }
 function tchPerSessionNote(key) {
-  var p = CLASS_PRODUCTS[key];
-  if (!p || p.sessions < 2) return '';
-  var per = tchIran() ? Math.round(p.irr / p.sessions) : (p.cad / p.sessions / 100);
+  var d = CLASS_PRODUCTS[key];
+  if (!d || d.sessions < 2) return '';
+  var p = tchAmt(key);
+  var per = tchIran() ? Math.round(p.irr / d.sessions) : (p.cad / d.sessions / 100);
   var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
     : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
   return tchT(s + ' per class', 'هر جلسه = ' + s);
@@ -327,6 +359,7 @@ async function renderTeachersMarket(v, arg) {
     supBtn.disabled = false;
   });
   /* Teacher cards. */
+  await tchLoadPricing();
   var list = await tchLoadTeachers();
   var host = v.querySelector('#tchm-list');
   if (!host) return;
@@ -417,6 +450,7 @@ async function tchMyOrdersFor(teacherId) {
 }
 async function renderTeacherProfile(v, key) {
   v.innerHTML = '<div class="empty">…</div>';
+  await tchLoadPricing();
   var list = await tchLoadTeachers();
   var t = tchFindTeacher(key);
   if (!t) { v.innerHTML = '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' + tchSoonHTML(); return; }
@@ -562,7 +596,7 @@ async function tchDoCheckout(v, t) {
     var iran = tchIran();
     var orderIns = await sb.from('class_orders').insert({
       learner_id: state.user.id, teacher_id: t.id, product: sel.product,
-      amount: iran ? prod.irr : prod.cad, currency: iran ? 'IRR' : 'CAD',
+      amount: iran ? tchAmt(sel.product).irr : tchAmt(sel.product).cad, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
     }).select().single();

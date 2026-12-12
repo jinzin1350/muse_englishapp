@@ -57,14 +57,14 @@ function twClsLearnerLabel(map, id) {
 async function twPageClasses(c) {
   var isAdmin = !!(state.user && state.user.isAdmin);
   c.innerHTML = twPageHead('PAID CLASSES', 'Classes',
-    'Your booked paid classes, meeting links and weekly availability. Prices are fixed by Muse English; the platform commission is 25%.') +
+    'Your booked paid classes, meeting links and weekly availability. The platform commission is 25%.') +
     '<div id="tcls-bookings"><div class="tw-emptybox"><p class="muted">Loading…</p></div></div>' +
     '<div id="tcls-avail"></div>' +
-    (isAdmin ? '<div id="tcls-admin"></div>' : '');
+    (isAdmin ? '<div id="tcls-prices"></div><div id="tcls-admin"></div>' : '');
   var t = await twClsResolveTeacher();
   twClsPaintBookings(c, t);
   twClsPaintAvail(c, t);
-  if (isAdmin) twClsPaintAdmin(c);
+  if (isAdmin) { twClsPaintPrices(c); twClsPaintAdmin(c); }
 }
 
 async function twClsPaintBookings(c, t) {
@@ -193,6 +193,69 @@ async function twClsPaintAvail(c, t) {
       add.disabled = false;
       if (msg) msg.textContent = 'Could not save the slot — try again.';
     }
+  });
+}
+
+/* Admin: editable class prices (class_pricing row id=1; CAD shown in dollars,
+   stored in cents; IRR in Toman). Until class-pricing.sql runs, the card
+   says so and the app keeps using its built-in prices. */
+var TWP_PRICE_KEYS = [
+  ['trial', 'Trial · 15 min'], ['single', 'Single class · 50 min'],
+  ['pack4', 'Pack of 4 classes'], ['pack8', 'Pack of 8 classes']
+];
+var TWP_PRICE_DEFAULTS = { trial: [50000, 500], single: [350000, 2500], pack4: [1260000, 9000], pack8: [2240000, 16000] };
+async function twClsPaintPrices(c) {
+  var host = c.querySelector('#tcls-prices');
+  if (!host) return;
+  var row = null, missing = false;
+  try {
+    var r = await sb.from('class_pricing').select('*').eq('id', 1).maybeSingle();
+    if (r.error) throw r.error;
+    row = r.data;
+  } catch (e) { missing = true; }
+  if (missing) {
+    host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.6rem 0 .6rem">Admin — class prices</h3>' +
+      '<div class="tw-emptybox"><p class="muted">The price table is not set up yet. Run <b>class-pricing.sql</b> in Supabase first — until then the app uses the built-in prices.</p></div>';
+    return;
+  }
+  function val(key, cur) {
+    if (row && row[key + '_' + cur] != null) return +row[key + '_' + cur];
+    return TWP_PRICE_DEFAULTS[key][cur === 'irr' ? 0 : 1];
+  }
+  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.6rem 0 .6rem">Admin — class prices</h3>' +
+    '<div class="tw-linkcard"><div class="tw-link-main" style="width:100%">' +
+    TWP_PRICE_KEYS.map(function (pk) {
+      var k = pk[0];
+      return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
+        '<b style="min-width:180px">' + pk[1] + '</b>' +
+        '<label class="muted">تومان <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" value="' + val(k, 'irr') + '" style="width:130px"></label>' +
+        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" value="' + (val(k, 'cad') / 100) + '" style="width:90px"></label></div>';
+    }).join('') +
+    '<button class="tw-btn tw-btn-orange" id="twp-save" style="margin-top:.6rem">Save prices</button> ' +
+    '<span class="muted" id="twp-msg"></span>' +
+    '<p class="muted" style="margin:.5rem 0 0">New prices apply to new orders right away; existing orders keep the price they were bought at.</p>' +
+    '</div></div>';
+  var btn = host.querySelector('#twp-save');
+  if (btn) btn.addEventListener('click', async function () {
+    var msg = host.querySelector('#twp-msg');
+    var payload = { id: 1, updated_at: new Date().toISOString() };
+    for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
+      var k = TWP_PRICE_KEYS[i][0];
+      var irrEl = host.querySelector('#twp-' + k + '-irr');
+      var cadEl = host.querySelector('#twp-' + k + '-cad');
+      var irr = parseInt(irrEl && irrEl.value, 10);
+      var cadD = parseFloat(cadEl && cadEl.value);
+      if (!(irr >= 0) || !(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
+      payload[k + '_irr'] = irr;
+      payload[k + '_cad'] = Math.round(cadD * 100);
+    }
+    btn.disabled = true;
+    try {
+      var r = await sb.from('class_pricing').upsert(payload);
+      if (r.error) throw r.error;
+      if (msg) msg.textContent = '✅ Saved — the new prices are live in the app.';
+    } catch (e) { if (msg) msg.textContent = 'Could not save — try again.'; }
+    btn.disabled = false;
   });
 }
 
