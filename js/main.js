@@ -16295,7 +16295,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612120512';
+var APP_VERSION = '202612121542';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18898,6 +18898,14 @@ function tchPerSessionNote(key, teacherId) {
   return tchT(s + ' per class', 'هر جلسه = ' + s);
 }
 
+function tchFromPrice(t) {
+  var p = tchAmt('pack8', t && t.id);
+  if (tchIran()) return { amt: tchFmtNum((p.irr || 0) / 8), unit: tchFa() ? 'تومان' : 'Toman' };
+  var per = (p.cad || 0) / 8 / 100;
+  var s = (per % 1 === 0) ? String(per) : per.toFixed(2);
+  return { amt: 'CA$' + (tchFa() ? faNum(s) : s), unit: '' };
+}
+
 /* Display stats Alireza set for the launch (2026-12-11): Mehrad's student
    count is his real linked-learner count (420 on 2026-12-11); the
    satisfaction percentages and Hamid's count are his dictated launch numbers. */
@@ -19099,31 +19107,35 @@ function tchSoonHTML() {
 async function renderTeachersMarket(v, arg) {
   if (arg) { renderTeacherProfile(v, arg); return; }
   var fa = tchFa();
-  var icoPeople = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
-  var icoVideo = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>';
-  var icoCal = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+  var icoPeople = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m8 4a4 4 0 0 1 4 4v2m-3-18a4 4 0 0 1 0 8"/></svg>';
+  var icoVideo = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg>';
+  var icoCal = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>';
+  var icoPlay = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  var icoCalSm = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>';
   var seeAll = esc(tchT('See all', 'مشاهده همه')) + (fa ? ' ‹' : ' ›');
   v.innerHTML =
-    '<div class="tchm2-hero">' +
-      '<div class="tchm2-hero-txt">' +
-        '<h1 class="tchm2-title">' + (fa
-          ? 'کلاس خصوصی<br>با <span class="tchm2-acc">معلم</span>'
-          : 'Private classes<br>with a <span class="tchm2-acc">teacher</span>') + '</h1>' +
-        '<p class="tchm2-sub">' + esc(tchT('Learn English faster with professional teachers — live online, matched to your level.',
-          'با معلمان حرفه‌ای، آنلاین و متناسب با سطح خودت انگلیسی را سریع‌تر یاد بگیر')) + '</p>' +
+    '<div class="tchm3-hero">' +
+      '<img class="tchm3-hero-img" src="/media/teachers-hero2.webp" alt="" loading="lazy">' +
+      '<div class="tchm3-hero-txt">' +
+        '<h1 class="tchm3-title"><span>' + esc(tchT('Online classes', 'کلاس‌های آنلاین')) + '</span><span class="tchm3-play">' + icoPlay + '</span></h1>' +
+        '<p class="tchm3-sub">' + esc(tchT('Learn English faster with the best professional teachers', 'با بهترین معلمان حرفه‌ای، انگلیسی را سریع‌تر یاد بگیرید')) + '</p>' +
       '</div>' +
-      '<img class="tchm2-hero-img" src="/media/teachers-hero.webp" alt="" loading="lazy">' +
     '</div>' +
-    '<div class="tchm2-feats">' +
-      '<div class="tchm2-feat"><span class="tchm2-fico f1">' + icoPeople + '</span>' + esc(tchT('Professional teachers', 'معلمان حرفه‌ای')) + '</div>' +
-      '<div class="tchm2-feat"><span class="tchm2-fico f2">' + icoVideo + '</span>' + esc(tchT('Live & online', 'آنلاین و زنده')) + '</div>' +
-      '<div class="tchm2-feat"><span class="tchm2-fico f3">' + icoCal + '</span>' + esc(tchT('Pick your time', 'زمان دلخواه')) + '</div>' +
+    '<div class="tchm3-feats">' +
+      '<div class="tchm3-feat f-cal">' + icoCal + esc(tchT('Pick your time', 'زمان دلخواه')) + '</div>' +
+      '<div class="tchm3-feat f-vid">' + icoVideo + esc(tchT('Live & online', 'آنلاین و زنده')) + '</div>' +
+      '<div class="tchm3-feat f-ppl">' + icoPeople + esc(tchT('Professional teachers', 'معلمان حرفه‌ای')) + '</div>' +
     '</div>' +
-    '<div class="tchm2-sec"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
-      '<a class="tchm2-all" href="#/teachers">' + seeAll + '</a></div>' +
+    '<div class="tchm3-sec"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
+      '<a class="tchm3-all" href="#/teachers">' + seeAll + '</a></div>' +
     '<div id="tchm-list"><div class="empty">…</div></div>' +
-    '<div class="tchm2-sec"><h2>' + esc(tchT('My classes', 'کلاس‌های من')) + '</h2>' +
-      '<a class="tchm2-all" href="#/my-classes">' + seeAll + '</a></div>' +
+    '<a class="tchm3-vip" href="#/vip">' +
+      '<span class="tchm3-vip-txt"><span class="tchm3-vip-pill">👑 Muse VIP</span>' +
+      '<p>' + esc(tchT('Access to the best teachers, more time slots and special features', 'دسترسی به بهترین معلمان، زمان‌های بیشتر و امکانات ویژه')) + '</p></span>' +
+      '<img class="tchm3-vip-crown" src="/media/teachers/vip-crown.webp" alt="" loading="lazy">' +
+      '<span class="tchm3-vip-go" aria-hidden="true">›</span></a>' +
+    '<div class="tchm3-sec"><h2>' + esc(tchT('My classes', 'کلاس‌های من')) + '</h2>' +
+      '<a class="tchm3-all" href="#/my-classes">' + seeAll + '</a></div>' +
     '<div id="tchm-mine-mini"><div class="empty">…</div></div>' +
     '<div class="tchm2-sup" id="tchm-sup-card" role="button" tabindex="0">' +
       '<span class="tchm2-sup-ico">💬</span>' +
@@ -19198,15 +19210,18 @@ async function renderTeachersMarket(v, arg) {
       }
     } catch (e) {}
     host.innerHTML = list.map(function (t) {
-      return '<a class="tchm2-card" href="#/teachers/' + esc(tchTeacherKey(t)) + '">' +
-        '<span class="tchm2-ava-wrap">' + tchPhotoHTML(t, 'tchm2-ava') + '<span class="tchm2-dot"></span></span>' +
-        '<span class="tchm2-info"><b class="tchm2-name">' + esc(t.display_name || '') + '</b>' +
-        (t.experience_years ? '<span class="tchm2-line">🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</span>' : '') +
+      var fp = tchFromPrice(t);
+      return '<a class="tchm3-card" href="#/teachers/' + esc(tchTeacherKey(t)) + '">' +
+        '<span class="tchm3-main">' +
+        '<span class="tchm3-ava-wrap">' + tchPhotoHTML(t, 'tchm3-ava') + '<span class="tchm3-dot"></span></span>' +
+        '<span class="tchm3-info"><b class="tchm3-name">' + esc(t.display_name || '') + '</b>' +
+        (t.experience_years ? '<span class="tchm3-line">🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</span>' : '') +
         tchStatsCardHTML(t) +
-        (hints[t.id] ? '<span class="tchm2-hint">🗓 ' + esc(tchT('Next opening: ', 'اولین وقت خالی: ')) + esc(tchWhenLabel(hints[t.id])) + '</span>' : '') +
         '</span>' +
-        '<span class="tchm2-price"><b>' + tchPriceHTML('trial', t.id) + '</b><small>' + esc(tchT('per session', 'از جلسه')) + '</small></span>' +
-        '<span class="tchm2-go" aria-hidden="true">›</span></a>';
+        '<span class="tchm3-price"><small>' + esc(tchT('From, per session', 'از هر جلسه')) + '</small><b>' + esc(fp.amt) + '</b>' + (fp.unit ? '<span>' + esc(fp.unit) + '</span>' : '') + '</span>' +
+        '<span class="tchm3-go" aria-hidden="true">›</span></span>' +
+        (hints[t.id] ? '<span class="tchm3-avail">' + icoCalSm + esc(tchT('Next opening: ', 'اولین وقت خالی: ')) + esc(tchDayLabel(hints[t.id])) + esc(fa ? '، ' : ' · ') + esc(tchTimeLabel(hints[t.id])) + '</span>' : '') +
+        '</a>';
     }).join('');
   }
   /* My classes (mini): next up to 2 upcoming, else the empty state. */
