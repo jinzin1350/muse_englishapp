@@ -6,6 +6,7 @@
 //   welcome    signed-in learner, right after subscribing: one confirmation to the new device
 //   test       signed-in learner: a test to all of their devices
 //   broadcast  admin only: {title, body, url, level?, country? ('IR' | 'XX' = outside Iran)}
+//   templates  admin only: every automatic message with sample values (for /manage/push)
 //
 // The VAPID key pair is generated here on the first run and stored in Vault (push_init_vapid);
 // it never leaves Supabase. Deployed with verify_jwt = false: every action checks its own auth.
@@ -93,6 +94,24 @@ function compose(t: Target, extra: { title?: string; body?: string; url?: string
   }
 }
 
+// Every automatic message, for /manage/push (admin only): made by the same compose() the sends use,
+// with sample values, plus when it goes and to whom (the rules themselves are in push_claim_due, SQL).
+function templates() {
+  const base: Target = { log_id: '', kind: '', endpoint: '', p256dh: '', auth: '', level: 'b1', streak: 0, due_words: 0, name: null };
+  const rows: { kind: string; time: string; who: string; sample: Partial<Target> }[] = [
+    { kind: 'lesson', time: '08:00', who: 'Has picked a level, and has not opened a lesson or done a quiz today. With a nickname the title starts with it.', sample: { name: 'Sara' } },
+    { kind: 'streak', time: '18:00', who: 'Streak of 2 days or more that breaks tonight: active yesterday, nothing done today.', sample: { streak: 5 } },
+    { kind: 'streak', time: '18:00', who: 'Started yesterday (1-day streak), nothing done today.', sample: { streak: 1 } },
+    { kind: 'review', time: '19:00', who: 'At least one saved word is due for review today, and no streak notification today. The number is their real count.', sample: { due_words: 7 } },
+    { kind: 'welcome', time: 'on', who: 'Right after notifications are turned on: the new device only, once.', sample: {} },
+    { kind: 'test', time: 'test', who: 'Profile › Send a test notification, or the test button on this page: all of that learner\u2019s devices.', sample: {} },
+  ];
+  return rows.map((r) => {
+    const m = compose({ ...base, kind: r.kind, ...r.sample } as Target);
+    return { kind: r.kind, time: r.time, who: r.who, title: m.t, body: m.b, url: m.u, ttl_h: m.ttl / 3600 };
+  });
+}
+
 async function sendAll(targets: Target[], extra: { title?: string; body?: string; url?: string } = {}) {
   const keys = await vapid();
   const results: Record<string, unknown>[] = [];
@@ -156,6 +175,11 @@ Deno.serve(async (req) => {
     if (action === 'welcome' || action === 'test') {
       const targets: Target[] = await rpc('push_claim_manual', { p_kind: action, p_user: user.id });
       return json(await sendAll(targets || []));
+    }
+
+    if (action === 'templates') {
+      if ((await rpc('is_admin', {}, token)) !== true) return json({ error: 'forbidden' }, 403);
+      return json({ templates: templates() });
     }
 
     if (action === 'broadcast') {

@@ -6035,6 +6035,57 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .ap-rt-table small{color:var(--muted,#6B7280);font-weight:400;}
 .ap-rt-barcell{min-width:90px;}
 .ap-rt-barcell .ap-qf-bar{height:10px;}
+/* ===== /manage/push (Claude, 2026-12-12; src/staff/19d-admin-push.js). Self-contained (no .tw-mode
+   variables). Keep this block when merging main.css. ===== */
+.ap-push-sec{margin:1.7rem 0 0;}
+.ap-push-sec > h2{font-size:1.12rem;margin:0 0 .35rem;}
+.ap-push-rule{margin:0 0 .9rem;max-width:70ch;}
+.ap-push-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem;}
+.ap-push-step{display:grid;grid-template-columns:86px minmax(0,1fr);gap:.9rem;align-items:stretch;}
+.ap-push-when{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;padding:.7rem .3rem;text-align:center;}
+.ap-push-when b{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;}
+.ap-push-when span{font-size:.72rem;font-weight:600;opacity:.85;margin-top:3px;}
+.ap-push-when .ap-push-time-big{font-size:1.45rem;}
+.ap-push-step.am .ap-push-when{background:#FFF1CF;color:#7A5200;}
+.ap-push-step.pm .ap-push-when{background:#FFE1D2;color:#9B3810;}
+.ap-push-step.pm2 .ap-push-when{background:#E1E9FC;color:#26448F;}
+.ap-push-step.on .ap-push-when{background:#E1F2DE;color:#2C6527;}
+.ap-push-step.test .ap-push-when{background:#ECE8E0;color:#5A5448;}
+.ap-push-card{display:grid;grid-template-columns:minmax(250px,350px) minmax(0,1fr);gap:1.1rem;background:#fff;border-radius:14px;padding:.85rem;box-shadow:0 1px 3px rgba(0,0,0,.06);align-items:center;}
+.ap-push-kind{font-weight:800;font-size:.95rem;}
+.ap-push-meta p{margin:.25rem 0 0;font-size:.86rem;line-height:1.55;}
+.ap-pn{background:#F6F4EF;border:1px solid #ECE6DA;border-radius:18px;padding:.65rem .85rem .8rem;text-align:right;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;}
+.ap-pn-top{display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:#6E685D;margin-bottom:.3rem;}
+.ap-pn-top img{border-radius:5px;}
+.ap-pn-dot{opacity:.6;}
+.ap-pn-t{font-weight:700;font-size:.95rem;color:#1F1D1A;line-height:1.5;}
+.ap-pn-b{font-size:.88rem;color:#48443D;line-height:1.65;margin-top:.1rem;}
+.ap-pn-ph{color:#B2AB9E;font-weight:400;}
+.ap-push-compose{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,1fr);gap:1.2rem;background:#fff;border-radius:14px;padding:1.1rem;box-shadow:0 1px 3px rgba(0,0,0,.06);align-items:start;}
+.ap-push-l{display:flex;flex-direction:column;gap:.3rem;font-size:.8rem;font-weight:700;color:#5A5448;margin:0 0 .8rem;flex:1 1 140px;min-width:0;}
+.ap-push-l input,.ap-push-l textarea,.ap-push-l select{font:inherit;font-size:.95rem;font-weight:400;color:#1F1D1A;padding:.6rem .7rem;border:1px solid #E0D9CB;border-radius:10px;background:#FDFCFA;width:100%;box-sizing:border-box;}
+.ap-push-l input:focus,.ap-push-l textarea:focus,.ap-push-l select:focus{outline:2px solid #D97B2B;outline-offset:1px;border-color:#D97B2B;}
+.ap-push-l textarea{resize:vertical;min-height:4.6rem;}
+.ap-push-row{display:flex;gap:.7rem;flex-wrap:wrap;}
+.ap-push-btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.1rem;}
+.ap-push-btn{font:inherit;font-weight:700;font-size:.9rem;padding:.6rem 1.1rem;min-height:44px;border-radius:10px;border:1px solid #E0D9CB;background:#fff;color:#2B2925;cursor:pointer;}
+.ap-push-btn:hover{background:#F6F1E7;}
+.ap-push-btn-main{background:#D97B2B;border-color:#D97B2B;color:#fff;}
+.ap-push-btn-main:hover{background:#C2691E;border-color:#C2691E;}
+.ap-push-btn:disabled{opacity:.55;cursor:default;}
+.ap-push-btn:focus-visible{outline:2px solid #26448F;outline-offset:2px;}
+.ap-push-msg{margin:.6rem 0 0;min-height:1.2em;}
+.ap-push-live{background:#EEE9DE;border-radius:12px;padding:.9rem;display:flex;flex-direction:column;gap:.5rem;}
+.ap-push-live-cap{font-size:.75rem;font-weight:700;color:#6E685D;}
+.ap-push-table th.ap-push-grp{text-align:center;}
+.ap-push-table td small{display:block;}
+.ap-push-na{color:#B2AB9E;}
+@media (max-width:760px){
+  .ap-push-step{grid-template-columns:1fr;gap:.35rem;}
+  .ap-push-when{flex-direction:row;justify-content:flex-start;gap:.5rem;padding:.4rem .75rem;}
+  .ap-push-when span{margin-top:0;}
+  .ap-push-card,.ap-push-compose{grid-template-columns:1fr;}
+}
 .ap-rt-note{margin-top:8px;font-size:13px;}
 
 /* ============ Podcast & shadowing library (src/app/18c-library.js, Claude 2026-11-25) ============ */
