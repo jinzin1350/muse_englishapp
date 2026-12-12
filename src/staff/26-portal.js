@@ -253,6 +253,7 @@ function twShowSection(name) {
   else if (name === 'compose') twPageCompose(c);
   else if (name === 'placement') twPagePlacement(c);
   else if (name === 'ielts') twPageIelts(c);
+  else if (name === 'classes') twPageClasses(c);   /* class marketplace: src/staff/22-teacher-classes.js */
   else if (name === 'links') twPageLinks(c);
   else if (name === 'settings') twPageSettings(c);
 }

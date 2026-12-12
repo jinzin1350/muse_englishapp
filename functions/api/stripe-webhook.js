@@ -5,6 +5,8 @@
  *
  * Events handled:
  *   checkout.session.completed   -> is_vip = true  (+ store Stripe ids)
+ *   checkout.session.completed (mode=payment, metadata.kind=class_order)
+ *                                -> class_orders paid + its bookings booked
  *   invoice.paid                 -> is_vip = true  (renewals keep VIP on)
  *   customer.subscription.deleted-> is_vip = false
  *   customer.subscription.updated-> is_vip follows the subscription status
@@ -76,9 +78,29 @@ export async function onRequestPost(context) {
     });
     return r.ok;
   }
+  async function patchTable(table, filter, fields) {
+    const r = await fetch(SB_URL + '/rest/v1/' + table + '?' + filter, {
+      method: 'PATCH', headers: sbHeaders, body: JSON.stringify(fields),
+    });
+    return r.ok;
+  }
 
   try {
-    if (evt.type === 'checkout.session.completed' && obj.mode === 'subscription') {
+    if (evt.type === 'checkout.session.completed' && obj.mode === 'payment' &&
+        obj.metadata && obj.metadata.kind === 'class_order') {
+      /* Paid class order (Teacher Class Marketplace, Phase 1): flip the
+         order to paid and its held bookings to booked. Idempotent — the
+         status filters make Stripe retries no-ops. */
+      const oid = obj.metadata.order_id || obj.client_reference_id || '';
+      if (oid) {
+        await patchTable('class_orders', 'id=eq.' + oid + '&status=eq.pending', {
+          status: 'paid', paid_at: new Date().toISOString(),
+        });
+        await patchTable('bookings', 'order_id=eq.' + oid + '&status=eq.pending_payment', {
+          status: 'booked',
+        });
+      }
+    } else if (evt.type === 'checkout.session.completed' && obj.mode === 'subscription') {
       const uid = obj.client_reference_id || (obj.metadata && obj.metadata.user_id) || '';
       if (uid) {
         await patchProfile('id=eq.' + uid, {

@@ -6082,3 +6082,48 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .duo-say:active{transform:translateY(1px) scale(.97);}
 .duo-say:focus-visible{outline:3px solid #F0652A;outline-offset:2px;}
 .duo-say.is-empty{visibility:hidden;}
+
+/* Teacher Class Marketplace — Phase 1 (src/app/28-teachers.js +
+   src/staff/22-teacher-classes.js, 2026-12-11). Home card follows the
+   .scnc Course Discovery pattern; pages use the .tchm- prefix. */
+.scnc-tch{background:linear-gradient(120deg,#EEF4FF,#D8E6FF)}
+.scnc-tch .scnc-wave{color:#3B6FD4}
+.tchm-card{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 10px;padding:14px 16px;border-radius:18px;
+  border:1px solid #E3EAF6;background:#fff;box-shadow:0 4px 14px rgba(35,43,77,.05);color:inherit;text-decoration:none}
+.tchm-card:active{transform:scale(.99)}
+.tchm-ava{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover}
+.tchm-photo{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover}
+.tchm-initial{display:flex;align-items:center;justify-content:center;background:#E4ECFB;color:#3B6FD4;font-weight:800;font-size:1.3rem}
+.tchm-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tchm-name{font-size:1.05rem}
+.tchm-sub{font-size:.9rem;color:var(--muted,#6B7280)}
+.tchm-meta{display:flex;gap:.8rem;font-size:.85rem;color:var(--muted,#6B7280)}
+.tchm-hint{font-size:.88rem;color:#1F9D74;font-weight:600}
+.tchm-from{font-size:.9rem;font-weight:700;color:#3B6FD4}
+.tchm-go{flex:none;font-size:1.6rem;color:#C9B9A0}
+.tchm-head{display:flex;gap:16px;align-items:flex-start;margin-top:.8rem}
+.tchm-bio{margin:.5rem 0 0;line-height:1.6}
+.tchm-credit{border:1px solid #BFE3CF;background:#F2FBF5;line-height:1.7}
+.tchm-prod{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin:0 0 8px;padding:12px 14px;
+  border-radius:14px;border:2px solid #E7ECF3;background:#fff;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.tchm-prod.on{border-color:#F68B1F;background:#FFF8F0}
+.tchm-prod span{font-weight:800;color:#E8590C}
+.tchm-prod small{color:var(--muted,#6B7280)}
+.tchm-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tchm-day{flex:none;padding:.5rem .8rem;border-radius:999px;border:2px solid #E7ECF3;background:#fff;font:inherit;cursor:pointer}
+.tchm-day.on{border-color:#F68B1F;background:#FFF3E4;font-weight:700}
+.tchm-times{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6rem}
+.tchm-time{padding:.5rem .9rem;border-radius:12px;border:2px solid #E7ECF3;background:#fff;font:inherit;cursor:pointer}
+.tchm-time.on{border-color:#F68B1F;background:#FFF3E4;font-weight:700}
+.tchm-ok{border:1px solid #BFE3CF;background:#F2FBF5;line-height:1.7;margin-top:1rem}
+.tchm-bk{display:flex;flex-direction:column;gap:2px}
+.tchm-bk .btn{box-sizing:border-box;width:100%}
+/* Anchor-buttons in this app need explicit padding/align (the .btn base
+   styles target <button>); same fix the VIP page applies inline. */
+.tchm-bk a.btn,#tchm-mine a.btn,#tchm-result a.btn{padding:.85rem 1.1rem;text-align:center;text-decoration:none}
+.tchm-bk-main{display:flex;flex-direction:column;gap:2px}
+.tchm-status{font-size:.85rem;font-weight:700}
+.tchm-st-booked{color:#1F9D74}
+.tchm-st-pending_payment{color:#C77F0A}
+.tchm-st-cancelled,.tchm-st-learner_noshow,.tchm-st-teacher_noshow{color:#C0392B}
+.tw-input{padding:.5rem .7rem;border:1.5px solid #E7DFCE;border-radius:10px;font:inherit;background:#fff;min-width:0}

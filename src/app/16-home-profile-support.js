@@ -93,6 +93,7 @@ function paintHome(v, mistakes, attempts) {
 
   // 1c — All scenario tracks live here, under the lesson (2026-12-05)
   html += scenarioCardsHTML();
+  html += teacherClassCardHTML();   /* class marketplace card: src/app/28-teachers.js */
 
   // 0b2 — Grammar guides banner (smart: explore / continue / completed)
   const simple = homeSimpleMode();
@@ -567,6 +568,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
     '<section class="dh-card dh-challenge">' + dhChallengeHTML() + '</section></div>';
   html += prevLessonsHTML(lessons);
   html += scenarioCardsHTML();
+  html += teacherClassCardHTML();   /* class marketplace card: src/app/28-teachers.js */
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
   if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
@@ -614,6 +616,10 @@ function renderProfile(v) {
   '<div class="section-title"><h2>VIP</h2></div>' +
   '<div class="card plain"><a class="btn btn-ghost btn-block" href="#/vip" style="margin-top:0">👑 Muse VIP</a>' +
   '<a class="btn btn-ghost btn-block" href="#/chat" style="margin-top:0.6rem">💬 ' + (uiLang() === 'fa' ? 'چت VIP (پارتنر زبان)' : 'VIP Chat (language partner)') + '</a></div>' +
+
+  '<div class="section-title"><h2>' + (uiLang() === 'fa' ? 'کلاس‌ها' : 'Classes') + '</h2></div>' +
+  '<div class="card plain"><a class="btn btn-ghost btn-block" href="#/teachers" style="margin-top:0">🎓 ' + (uiLang() === 'fa' ? 'کلاس خصوصی با معلم' : 'Private classes with a teacher') + '</a>' +
+  '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:0.6rem">🗓 ' + (uiLang() === 'fa' ? 'کلاس‌های من' : 'My classes') + '</a></div>' +
 
   '<div class="section-title"><h2>Notifications</h2></div>' +
   '<div class="card plain">' +
