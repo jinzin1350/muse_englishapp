@@ -213,147 +213,13 @@ function initOneSignal() {
   } catch (e) { /* push optional */ }
 }
 
-/* Only ever called from an explicit "Enable notifications" tap — never
-   automatically, never before login, never over an auth form. */
-async function promptPush(btn) {
-  const statusEl = document.getElementById('push-status');
-  const setStatus = function (t) { if (statusEl) statusEl.textContent = t; };
-  const resetBtn = function () { if (btn) { btn.disabled = false; btn.textContent = 'Enable notifications'; } };
-  try {
-    if (!oneSignalReady()) { setStatus('Push is not configured on this site yet.'); return; }
-    if (!('Notification' in window)) { setStatus('This browser does not support notifications.'); return; }
-    if (btn) { btn.disabled = true; btn.textContent = 'Enabling…'; }
-    if (Notification.permission !== 'granted') {
-      setStatus('Waiting for the browser permission prompt…');
-      let perm = null;
-      try { perm = await Notification.requestPermission(); }
-      catch (e) { perm = null; }
-      if (perm !== 'granted' && Notification.permission !== 'granted') {
-        setStatus(perm === 'denied' || Notification.permission === 'denied'
-          ? 'Notifications are blocked for this site. Allow them in the browser’s site settings, then try again.'
-          : 'Permission was not granted. Tap Enable again and choose Allow.');
-        resetBtn();
-        return;
-      }
-    }
-    setStatus('Permission granted — registering this device…');
-    try { initOneSignal(); } catch (e) {}
-    const initDone = await new Promise(function (resolve) {
-      const start = Date.now();
-      (function poll() {
-        if (window.__osInitDone) return resolve(true);
-        if (window.__osInitError) return resolve(false);
-        if (Date.now() - start > 20000) return resolve(false);
-        setTimeout(poll, 400);
-      })();
-    });
-    if (!initDone) {
-      const initErr = window.__osInitError ? ' OneSignal says: ' + window.__osInitError : '';
-      setStatus('The push service did not start.' + initErr + ' Please reload the page and try again.');
-      resetBtn();
-      return;
-    }
-    let optInError = null;
-    const ok = await new Promise(function (resolve) {
-      let done = false;
-      const fin = function (v) { if (!done) { done = true; resolve(v); } };
-      try {
-        window.OneSignalDeferred.push(async function (OneSignal) {
-          try {
-            await OneSignal.User.PushSubscription.optIn();
-            for (let i = 0; i < 20; i++) {
-              try {
-                const sub = OneSignal.User.PushSubscription;
-                if (sub && sub.optedIn && sub.id) { fin(true); return; }
-              } catch (e) {}
-              await new Promise(function (r) { setTimeout(r, 500); });
-            }
-            try {
-              const s = OneSignal.User.PushSubscription;
-              optInError = 'optedIn=' + (s && s.optedIn) + ' id=' + (s && s.id);
-            } catch (e) { optInError = String((e && e.message) || e); }
-            fin(false);
-          } catch (e) { optInError = String((e && e.message) || e); fin(false); }
-        });
-      } catch (e) { optInError = String((e && e.message) || e); fin(false); }
-      setTimeout(function () { fin(false); }, 16000);
-    });
-    if (ok) {
-      setStatus('✓ Notifications are on — you’ll get a short note when each lesson is ready.');
-      if (btn) btn.style.display = 'none';
-      state.pushOptedIn = true;
-      try { localStorage.setItem('el_push_opted_in', '1'); } catch (e) {}
-    } else {
-      setStatus('Permission is on, but this device did not register. ' +
-        'In your OneSignal dashboard check Settings → Push & In-App → Web: the Site URL must be exactly https://museenglishapp.com — then tap Enable again.' +
-        (optInError ? ' [' + optInError + ']' : ''));
-      resetBtn();
-    }
-  } catch (e) {
-    setStatus('Couldn’t enable notifications.');
-    resetBtn();
-  }
-}
 
+/* promptPush, syncPushState, identifyPushUser, logoutPushUser and pushSubscribed moved to
+   09c-push.js on 2026-12-12 (own Web Push; OneSignal no longer takes new subscribers). */
 function oneSignalReady() {
   const id = APP_CONFIG.ONESIGNAL_APP_ID;
   return id && id.indexOf('YOUR-ONESIGNAL') === -1 && typeof window.OneSignalDeferred !== 'undefined';
 }
-
-/* Reconcile the "enable notifications" UI with the real subscription state.
-   Runs on boot after OneSignal init: if the device is already subscribed the
-   offer stays hidden; if the user unsubscribed elsewhere it comes back. */
-function syncPushState() {
-  try {
-    if (!oneSignalReady()) return;
-    window.OneSignalDeferred.push(function (OneSignal) {
-      try {
-        const sub = OneSignal.User && OneSignal.User.PushSubscription;
-        const optedIn = !!(sub && sub.optedIn);
-        state.pushOptedIn = optedIn;
-        try {
-          if (optedIn) localStorage.setItem('el_push_opted_in', '1');
-          else localStorage.removeItem('el_push_opted_in');
-        } catch (e) {}
-        if ((state.view === 'home' || state.view === 'profile') && state.user && !state.user.demo) {
-          try { show(state.view); } catch (e) {}
-        }
-      } catch (e) { /* push optional */ }
-    });
-  } catch (e) { /* push optional */ }
-}
-
-/* Identify the signed-in user to OneSignal (external ID + level tag),
-   so lesson-ready pushes can later be targeted per level. */
-function identifyPushUser(userId, email, level) {
-  try {
-    if (!oneSignalReady()) return;
-    window.OneSignalDeferred.push(async function (OneSignal) {
-      try {
-        await OneSignal.login(userId);
-        await OneSignal.User.addTags({ level: level || 'pending', email: email || '' });
-      } catch (e) { /* push optional */ }
-    });
-  } catch (e) { /* push optional */ }
-}
-
-function logoutPushUser() {
-  try {
-    if (!oneSignalReady()) return;
-    window.OneSignalDeferred.push(async function (OneSignal) {
-      try { await OneSignal.logout(); } catch (e) {}
-    });
-  } catch (e) {}
-}
-
-function pushSubscribed() {
-  if (state.pushOptedIn === true) return true;
-  try {
-    return localStorage.getItem('el_push_opted_in') === '1' &&
-      (typeof Notification === 'undefined' || Notification.permission === 'granted');
-  } catch (e) { return false; }
-}
-
 /* ---------------- soft push prompt (Alireza, 2026-11-12) ----------------
    A friendly in-app ask BEFORE the browser permission dialog: shown once,
    right after the learner saves their very first word — the moment review
@@ -361,15 +227,18 @@ function pushSubscribed() {
    "Yes" here, which keeps acceptance high and never burns the browser
    prompt on a cold ask. The manual Enable buttons (Home card, Profile)
    still go straight to promptPush. */
+/* 2026-12-12: new key with the own push system, so everyone not yet on it is asked once more
+   (in-app first; the browser dialog only after "Yes", and none at all if they had already allowed). */
+var PUSH_SOFT_KEY = 'el_push_soft_asked2';
 function maybeSoftPushPrompt(kind) {
   try {
     if (!state.user || state.user.demo || state.user.isAdmin) return;
-    if (!oneSignalReady() || pushSubscribed()) return;
+    if (!pushReady() || pushSubscribed()) return;
     if (!('Notification' in window) || Notification.permission === 'denied') return;
-    if (localStorage.getItem('el_push_soft_asked') === '1') return;
+    if (localStorage.getItem(PUSH_SOFT_KEY) === '1') return;
     if (kind === 'quiz') { scheduleQuizSoftPrompt(0); return; }
     if (((state.savedWords || []).length) !== 1) return;
-    localStorage.setItem('el_push_soft_asked', '1');
+    localStorage.setItem(PUSH_SOFT_KEY, '1');
     setTimeout(function () { showSoftPushPrompt('save'); }, 400);
   } catch (e) {}
 }
@@ -378,9 +247,9 @@ function maybeSoftPushPrompt(kind) {
 function scheduleQuizSoftPrompt(tries) {
   setTimeout(function () {
     try {
-      if (localStorage.getItem('el_push_soft_asked') === '1') return;
+      if (localStorage.getItem(PUSH_SOFT_KEY) === '1') return;
       if (document.getElementById('app-modal')) { if (tries < 3) scheduleQuizSoftPrompt(tries + 1); return; }
-      localStorage.setItem('el_push_soft_asked', '1');
+      localStorage.setItem(PUSH_SOFT_KEY, '1');
       showSoftPushPrompt('quiz');
     } catch (e) {}
   }, 1500);
@@ -3723,7 +3592,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=5e8e0432';
+var STAFF_JS_URL = '/js/staff.js?v=59a40e37';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -4456,6 +4325,291 @@ async function verifyFromSignin(email) {
   } catch (e) { state.verifyNote = ''; }
   go('verify');
 }
+/* ---------------- notifications: our own Web Push (Claude, 2026-12-12, Alireza's order) ----------------
+   Replaces OneSignal for every new subscription. OneSignal's SDK still loads (00-core.js
+   initOneSignal) for its old subscribers but nothing here asks it to subscribe anyone.
+
+   Browser side:
+     /push/sw.js                its own service worker, scope /push/ (never touches the OneSignal +
+                                offline worker at /): shows the notification, confirms delivery and
+                                taps to /api/push/ack (functions/api/push/ack.js, adds the country)
+     push_subscribe (RPC)       saves the device's subscription (endpoint + keys + time zone)
+   Server side: Supabase edge function `push` (supabase/functions/push), run by pg_cron every 15 min:
+     lesson 08:00, streak 18:00, review 19:00 by the learner's own clock; welcome right after
+     turning notifications on; admin broadcasts from /manage/push. SQL: supabase/push.sql.
+
+   Learners who already allowed notifications (OneSignal era) are moved over silently on their
+   next sign-in: the permission belongs to the site, so subscribing again shows no prompt.
+   Events: push_on {via: button|silent}, push_fail {err, via}, push_test, push_state (once a day per device). */
+
+const PUSH_ON_LS = 'el_push_v2';          // '1' = this browser has our subscription
+/* The VAPID public key also lives here, so a phone holding an old js/config.js still works
+   (that happened on Alireza's phone on the first day). Same value as js/config.js. */
+const PUSH_VAPID_KEY = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.PUSH_VAPID_PUBLIC_KEY) ||
+  'BDbueGZLavEpK1YoJpReVVAFW1dJqXenTmO1RQf2S30Xy8Y0rIfd_BxrVOZGZEUamz6Rbt_uqDqFj5JiX5ZcYzY';
+const PUSH_SYNC_LS = 'el_push_sync';      // '<user id>|<day>' = already synced today
+
+function pushReady() {
+  try {
+    return !!(PUSH_VAPID_KEY && 'serviceWorker' in navigator &&
+      'PushManager' in window && 'Notification' in window);
+  } catch (e) { return false; }
+}
+
+/* What to say when this browser can't do push (an iPhone needs the app on the Home Screen first). */
+function pushUnavailableText() {
+  try {
+    if (pwaIsIos() && !pwaIsStandalone()) {
+      return 'On iPhone, add Muse English to your Home Screen first (Share → Add to Home Screen), then turn notifications on here.';
+    }
+  } catch (e) {}
+  return 'This browser does not support notifications.';
+}
+
+function pushSubscribed() {
+  try {
+    return localStorage.getItem(PUSH_ON_LS) === '1' &&
+      (typeof Notification === 'undefined' || Notification.permission === 'granted');
+  } catch (e) { return false; }
+}
+function pushMarkOn(on) {
+  state.pushOptedIn = !!on;
+  try { if (on) localStorage.setItem(PUSH_ON_LS, '1'); else localStorage.removeItem(PUSH_ON_LS); } catch (e) {}
+}
+
+function pushB64ToBytes(s) {
+  s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function pushBytesToB64(buf) {
+  const b = new Uint8Array(buf);
+  let bin = '';
+  for (let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function pushTimeout(p, ms, label) {
+  return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej(new Error(label || 'timeout')); }, ms); })]);
+}
+
+let _pushRegP = null;
+function pushRegistration() {
+  if (!_pushRegP) {
+    _pushRegP = navigator.serviceWorker.register('/push/sw.js', { scope: '/push/' }).then(function (reg) {
+      if (reg.active) return reg;
+      const w = reg.installing || reg.waiting;
+      return new Promise(function (resolve) {
+        if (!w) return resolve(reg);
+        w.addEventListener('statechange', function () { if (w.state === 'activated') resolve(reg); });
+      });
+    });
+    _pushRegP.catch(function () { _pushRegP = null; });
+  }
+  return _pushRegP;
+}
+
+/* This device's subscription with our key, made if missing. No prompt when permission is granted. */
+async function pushDeviceSubscription() {
+  const reg = await pushTimeout(pushRegistration(), 15000, 'sw-timeout');
+  const key = PUSH_VAPID_KEY;
+  let sub = await reg.pushManager.getSubscription();
+  if (sub) {
+    let cur = null;
+    try { cur = sub.options && sub.options.applicationServerKey ? pushBytesToB64(sub.options.applicationServerKey) : null; } catch (e) {}
+    if (cur && cur !== key) { try { await sub.unsubscribe(); } catch (e) {} sub = null; }
+  }
+  if (!sub) sub = await pushTimeout(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushB64ToBytes(key) }), 20000, 'subscribe-timeout');
+  return sub;
+}
+
+async function pushSave(sub) {
+  const j = sub.toJSON();
+  let tz = null;
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch (e) {}
+  const r = await sb.rpc('push_subscribe', {
+    p_endpoint: j.endpoint, p_p256dh: j.keys && j.keys.p256dh, p_auth: j.keys && j.keys.auth,
+    p_tz: tz, p_lang: uiLang(), p_ua: (navigator.userAgent || '').slice(0, 300)
+  });
+  if (r.error) throw new Error('save: ' + (r.error.message || r.error.code || 'error'));
+  return r.data;
+}
+
+function pushErr(e) {
+  return String((e && (e.name && e.name !== 'Error' ? e.name + ': ' : '') + (e.message || '')) || e || 'error').slice(0, 120);
+}
+
+/* Calls the edge function through the app's own /sb proxy (works in Iran). */
+async function pushCall(action) {
+  const s = await sb.auth.getSession();
+  const token = s && s.data && s.data.session && s.data.session.access_token;
+  if (!token) throw new Error('not signed in');
+  const res = await fetch(APP_CONFIG.SUPABASE_URL + '/functions/v1/push', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token, 'apikey': APP_CONFIG.SUPABASE_ANON_KEY },
+    body: JSON.stringify({ action: action })
+  });
+  let out = null;
+  try { out = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error((out && out.error) || ('HTTP ' + res.status));
+  return out;
+}
+
+/* The "Enable notifications" buttons (Home card, Profile, the soft prompt's Yes). Only ever from a tap. */
+async function promptPush(btn) {
+  const statusEl = document.getElementById('push-status');
+  const setStatus = function (t) { if (statusEl) statusEl.textContent = t; };
+  const resetBtn = function () { if (btn) { btn.disabled = false; btn.textContent = 'Enable notifications'; } };
+  if (!state.user || state.user.demo) return;
+  if (!pushReady()) { setStatus(pushUnavailableText()); return; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Enabling…'; }
+  if (Notification.permission !== 'granted') {
+    setStatus('Waiting for the browser permission prompt…');
+    let perm = null;
+    try { perm = await Notification.requestPermission(); } catch (e) { perm = null; }
+    if (perm !== 'granted' && Notification.permission !== 'granted') {
+      setStatus(perm === 'denied' || Notification.permission === 'denied'
+        ? 'Notifications are blocked for this site. Allow them in the browser’s site settings, then try again.'
+        : 'Permission was not granted. Tap Enable again and choose Allow.');
+      resetBtn();
+      return;
+    }
+  }
+  setStatus('Permission granted — registering this device…');
+  try {
+    const sub = await pushDeviceSubscription();
+    await pushSave(sub);
+    pushMarkOn(true);
+    try { localStorage.setItem(PUSH_SYNC_LS, state.user.id + '|' + todayStr()); } catch (e) {}
+    setStatus('✓ Notifications are on. You’ll get reminders for your daily lesson, your streak and your word review.');
+    if (btn) btn.style.display = 'none';
+    trackEvent('push_on', { via: 'button' });
+    pushCall('welcome').catch(function () {});
+  } catch (e) {
+    const err = pushErr(e);
+    trackEvent('push_fail', { err: err, via: 'button' });
+    setStatus('This device couldn’t register for notifications. Check your connection and try again.' + ' [' + err + ']');
+    resetBtn();
+  }
+}
+
+/* Profile: "Send a test notification". */
+async function pushTest(btn) {
+  const statusEl = document.getElementById('push-status');
+  if (btn) btn.disabled = true;
+  try {
+    const r = await pushCall('test');
+    trackEvent('push_test', { sent: r && r.sent, ok: r && r.ok });
+    if (statusEl) statusEl.textContent = r && r.ok ? '✓ Sent. It should appear in a few seconds.' : 'Nothing was sent — turn notifications on again on this device.';
+    if (r && !r.ok) pushMarkOn(false);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = 'Couldn’t send the test. Try again in a minute.';
+  }
+  if (btn) setTimeout(function () { btn.disabled = false; }, 4000);
+}
+
+/* After sign-in (identifyPushUser): if this browser already allows notifications, make sure our
+   subscription exists and belongs to this learner. Once a day; silent; never prompts. */
+/* Once a day per device: what this device can do (permission, support, which system it is on), so
+   the admin can see why a learner gets no notifications. Event push_state. */
+function pushLogState() {
+  try {
+    if (!state.user || state.user.demo) return;
+    const mark = state.user.id + '|' + todayStr();
+    if (localStorage.getItem('el_push_state2') === mark) return;
+    localStorage.setItem('el_push_state2', mark);
+    trackEvent('push_state', {
+      perm: typeof Notification === 'undefined' ? 'none' : Notification.permission,
+      ready: pushReady() ? 1 : 0,
+      cfg: typeof APP_CONFIG !== 'undefined' && APP_CONFIG.PUSH_VAPID_PUBLIC_KEY ? 1 : 0,   // js/config.js has the key
+      sw: 'serviceWorker' in navigator ? 1 : 0,
+      pm: 'PushManager' in window ? 1 : 0,
+      ours: pushSubscribed() ? 1 : 0,
+      onesignal: localStorage.getItem('el_push_opted_in') === '1' ? 1 : 0,
+      standalone: pwaIsStandalone() ? 1 : 0
+    });
+  } catch (e) {}
+}
+
+async function pushSyncSilent() {
+  try {
+    pushLogState();
+    if (!pushReady() || !state.user || state.user.demo || !sb) return;
+    if (Notification.permission !== 'granted') { if (pushSubscribed() || localStorage.getItem(PUSH_ON_LS)) pushMarkOn(false); return; }
+    const mark = state.user.id + '|' + todayStr();
+    if (localStorage.getItem(PUSH_SYNC_LS) === mark) return;
+    localStorage.setItem(PUSH_SYNC_LS, mark);          // one try a day, success or not
+    const had = pushSubscribed();
+    const sub = await pushDeviceSubscription();
+    await pushSave(sub);
+    pushMarkOn(true);
+    if (!had) {
+      trackEvent('push_on', { via: 'silent' });
+      if (state.view === 'home' || state.view === 'profile') { try { show(state.view); } catch (e) {} }
+    }
+  } catch (e) {
+    trackEvent('push_fail', { err: pushErr(e), via: 'silent' });
+  }
+}
+
+/* Boot: keep the local flag honest (permission can be revoked in browser settings). */
+function syncPushState() {
+  try {
+    if (typeof Notification !== 'undefined' && Notification.permission !== 'granted' && localStorage.getItem(PUSH_ON_LS)) pushMarkOn(false);
+    else state.pushOptedIn = pushSubscribed();
+  } catch (e) {}
+}
+
+/* Sign-in / level change: OneSignal identity for its old subscribers, then our silent sync. */
+function identifyPushUser(userId, email, level) {
+  try {
+    if (oneSignalReady()) {
+      window.OneSignalDeferred.push(async function (OneSignal) {
+        try {
+          await OneSignal.login(userId);
+          await OneSignal.User.addTags({ level: level || 'pending', email: email || '' });
+        } catch (e) { /* push optional */ }
+      });
+    }
+  } catch (e) { /* push optional */ }
+  setTimeout(function () { pushSyncSilent(); }, 2500);
+}
+
+/* Before sign-out (needs the session): this device stops getting this learner's reminders. */
+async function pushBeforeLogout() {
+  try {
+    if (!pushReady() || !sb || !state.user || state.user.demo) return;
+    const reg = await navigator.serviceWorker.getRegistration('/push/');
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub) await pushTimeout(sb.rpc('push_unsubscribe', { p_endpoint: sub.endpoint }), 2500, 'unsub-timeout');
+  } catch (e) {}
+}
+
+function logoutPushUser() {
+  pushMarkOn(false);
+  try { localStorage.removeItem(PUSH_SYNC_LS); } catch (e) {}
+  try {
+    if (!oneSignalReady()) return;
+    window.OneSignalDeferred.push(async function (OneSignal) {
+      try { await OneSignal.logout(); } catch (e) {}
+    });
+  } catch (e) {}
+}
+
+/* A tap on a notification while the app is already open: the worker asks the page to go there. */
+try {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      const d = e.data || {};
+      if (d.type !== 'muse-push-open' || !d.url) return;
+      try {
+        const u = new URL(d.url, location.origin);
+        if (u.origin === location.origin && u.hash) location.hash = u.hash;
+      } catch (err) {}
+    });
+  }
+} catch (e) {}
 /* ---------------- Become a teacher ---------------- */
 function renderBecomeTeacher(v) {
   const t = state.teacher, req = state.teacherRequest;
@@ -6022,6 +6176,7 @@ function closeTutorialUI() {
 
 async function doLogout() {
   if (!quizGuardOk()) return;
+  await pushBeforeLogout();   /* while still signed in: this device stops getting this learner's reminders */
   try { if (sb) await sb.auth.signOut(); } catch (e) {}
   logoutPushUser();
   state.user = null; state.lessons = []; state.lesson = null;
@@ -9903,9 +10058,9 @@ function paintHome(v, mistakes, attempts) {
   '</div></a>';
 
   // 4 — Notifications: only after meaningful engagement (first quiz done), never automatic
-  if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
+  if (pushReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
-      '<p class="muted">You’re on a roll — get a short notification when each new lesson is ready.</p>' +
+      '<p class="muted">You’re on a roll — get a daily reminder for your lesson and your word review.</p>' +
       '<p class="muted" id="push-status" role="status"></p>' +
       '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button></div>';
   }
@@ -10306,9 +10461,9 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += scenarioCardsHTML();
   html += teacherClassCardHTML();   /* class marketplace card: src/app/28-teachers.js */
   if (simpleD) html += homeMoreOpenHTML() + catalogHTMLD + dhMistakesHTML(mistakes) + '</div>';
-  if (oneSignalReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
+  if (pushReady() && !state.user.demo && !pushSubscribed() && hasAnyQuizDone()) {
     html += '<div class="card plain"><b>🔔 Lesson notifications</b>' +
-      '<p class="muted">You\u2019re on a roll — get a short notification when each new lesson is ready.</p>' +
+      '<p class="muted">You’re on a roll — get a daily reminder for your lesson and your word review.</p>' +
       '<p class="muted" id="push-status" role="status"></p>' +
       '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button></div>';
   }
@@ -10359,11 +10514,12 @@ function renderProfile(v) {
 
   '<div class="section-title"><h2>Notifications</h2></div>' +
   '<div class="card plain">' +
-    '<p class="muted" style="margin-top:0">Get a short notification when your daily lesson is ready. We’ll only ask for permission if you tap the button below.</p>' +
+    '<p class="muted" style="margin-top:0">Get reminders for your daily lesson, your streak and your word review. We’ll only ask for permission if you tap the button below.</p>' +
     '<p class="muted" id="push-status" role="status">' + (subscribed ? '✓ Notifications are on for this device.' : '') + '</p>' +
-    (oneSignalReady() && !u.demo && !subscribed
+    (pushReady() && !u.demo && !subscribed
       ? '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button>'
-      : (!oneSignalReady() ? '<p class="muted">Push is not configured on this site yet.</p>' : '')) +
+      : (pushReady() && !u.demo ? '<button class="btn btn-sm btn-ghost" data-action="test-push">Send a test notification</button>'
+        : (!pushReady() ? '<p class="muted">' + esc(pushUnavailableText()) + '</p>' : ''))) +
   '</div>' +
 
   (u.isAdmin ? '<div class="section-title"><h2>Admin</h2></div>' +
@@ -16166,6 +16322,7 @@ function bindEvents() {
       });
     }
     else if (a === 'enable-push') promptPush(t);
+    else if (a === 'test-push') pushTest(t);
     else if (a === 'ch-period') { state.challengePeriod = t.getAttribute('data-p'); renderChallenge($('#view')); }
     else if (a === 'choose-nickname') {
       ensureNickname().then(function () { if (state.view === 'challenge') renderChallenge($('#view')); });
@@ -16296,7 +16453,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612121637';
+var APP_VERSION = '202612121639';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

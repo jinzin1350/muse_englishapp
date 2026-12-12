@@ -16,11 +16,15 @@
    Events: push_on {via: button|silent}, push_fail {err, via}, push_test, push_state (once a day per device). */
 
 const PUSH_ON_LS = 'el_push_v2';          // '1' = this browser has our subscription
+/* The VAPID public key also lives here, so a phone holding an old js/config.js still works
+   (that happened on Alireza's phone on the first day). Same value as js/config.js. */
+const PUSH_VAPID_KEY = (typeof APP_CONFIG !== 'undefined' && APP_CONFIG.PUSH_VAPID_PUBLIC_KEY) ||
+  'BDbueGZLavEpK1YoJpReVVAFW1dJqXenTmO1RQf2S30Xy8Y0rIfd_BxrVOZGZEUamz6Rbt_uqDqFj5JiX5ZcYzY';
 const PUSH_SYNC_LS = 'el_push_sync';      // '<user id>|<day>' = already synced today
 
 function pushReady() {
   try {
-    return !!(APP_CONFIG.PUSH_VAPID_PUBLIC_KEY && 'serviceWorker' in navigator &&
+    return !!(PUSH_VAPID_KEY && 'serviceWorker' in navigator &&
       'PushManager' in window && 'Notification' in window);
   } catch (e) { return false; }
 }
@@ -82,7 +86,7 @@ function pushRegistration() {
 /* This device's subscription with our key, made if missing. No prompt when permission is granted. */
 async function pushDeviceSubscription() {
   const reg = await pushTimeout(pushRegistration(), 15000, 'sw-timeout');
-  const key = APP_CONFIG.PUSH_VAPID_PUBLIC_KEY;
+  const key = PUSH_VAPID_KEY;
   let sub = await reg.pushManager.getSubscription();
   if (sub) {
     let cur = null;
@@ -186,11 +190,14 @@ function pushLogState() {
   try {
     if (!state.user || state.user.demo) return;
     const mark = state.user.id + '|' + todayStr();
-    if (localStorage.getItem('el_push_state') === mark) return;
-    localStorage.setItem('el_push_state', mark);
+    if (localStorage.getItem('el_push_state2') === mark) return;
+    localStorage.setItem('el_push_state2', mark);
     trackEvent('push_state', {
       perm: typeof Notification === 'undefined' ? 'none' : Notification.permission,
       ready: pushReady() ? 1 : 0,
+      cfg: typeof APP_CONFIG !== 'undefined' && APP_CONFIG.PUSH_VAPID_PUBLIC_KEY ? 1 : 0,   // js/config.js has the key
+      sw: 'serviceWorker' in navigator ? 1 : 0,
+      pm: 'PushManager' in window ? 1 : 0,
       ours: pushSubscribed() ? 1 : 0,
       onesignal: localStorage.getItem('el_push_opted_in') === '1' ? 1 : 0,
       standalone: pwaIsStandalone() ? 1 : 0
