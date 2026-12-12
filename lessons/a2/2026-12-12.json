@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-12",
+ "theme": "sports & fitness",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "break a record",
+   "pos": "phrase",
+   "meaning": "To do something better or faster than anyone before.",
+   "example": "The runner tried to break a record in the race.",
+   "example_fa": "دونده تلاش کرد در مسابقه رکورد بشکند.",
+   "pronunciation": "BREYK uh REK-ord",
+   "persian": "رکورد شکستن",
+   "photo": "media/a2/2026-12-12/photos/break-a-record.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/break-a-record.mp3"
+  },
+  {
+   "word": "captain",
+   "pos": "noun",
+   "meaning": "The leader of a team or ship.",
+   "example": "The captain scored two goals for the team.",
+   "example_fa": "کاپیتان دو گل برای تیم زد.",
+   "pronunciation": "KAP-tin",
+   "persian": "کاپیتان، ناخدا",
+   "photo": "media/a2/2026-12-12/photos/captain.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/captain.mp3"
+  },
+  {
+   "word": "champion",
+   "pos": "noun",
+   "meaning": "The winner of a competition or game.",
+   "example": "He is the world boxing champion.",
+   "example_fa": "او قهرمان بوکس جهان است.",
+   "pronunciation": "CHAM-pee-un",
+   "persian": "قهرمان",
+   "photo": "media/a2/2026-12-12/photos/champion.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/champion.mp3"
+  },
+  {
+   "word": "championship",
+   "pos": "noun",
+   "meaning": "A competition to find the best player or team.",
+   "example": "They won the national football championship.",
+   "example_fa": "آن‌ها مسابقات قهرمانی فوتبال کشور را بردند.",
+   "pronunciation": "CHAM-pee-un-ship",
+   "persian": "مسابقات قهرمانی",
+   "photo": "media/a2/2026-12-12/photos/championship.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/championship.mp3"
+  },
+  {
+   "word": "competition",
+   "pos": "noun",
+   "meaning": "An event where people try to win.",
+   "example": "She won the singing competition.",
+   "example_fa": "او مسابقه آواز را برد.",
+   "pronunciation": "kom-puh-TISH-un",
+   "persian": "مسابقه، رقابت",
+   "photo": "media/a2/2026-12-12/photos/competition.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/competition.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-12/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Champions and Records",
+  "audio": "media/a2/2026-12-12/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-12/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-12/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "The Captain and the Champion",
+  "audio": "media/a2/2026-12-12/shadowing.mp3",
+  "transcript": "media/a2/2026-12-12/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-12/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-12/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-12/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'break a record' mean?",
+   "options": [
+    "The leader of a team or ship.",
+    "A competition to find the best player or team.",
+    "To do something better or faster than anyone before.",
+    "The winner of a competition or game."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'captain' mean?",
+   "options": [
+    "A competition to find the best player or team.",
+    "The winner of a competition or game.",
+    "To do something better or faster than anyone before.",
+    "The leader of a team or ship."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'champion' mean?",
+   "options": [
+    "A competition to find the best player or team.",
+    "To do something better or faster than anyone before.",
+    "The leader of a team or ship.",
+    "The winner of a competition or game."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'championship' mean?",
+   "options": [
+    "The leader of a team or ship.",
+    "The winner of a competition or game.",
+    "To do something better or faster than anyone before.",
+    "A competition to find the best player or team."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'competition' mean?",
+   "options": [
+    "The leader of a team or ship.",
+    "An event where people try to win.",
+    "To do something better or faster than anyone before.",
+    "The winner of a competition or game."
+   ],
+   "answer": 1
+  }
+ ]
+}

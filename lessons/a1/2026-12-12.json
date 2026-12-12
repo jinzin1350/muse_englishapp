@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-12",
+ "theme": "food & cooking",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "apps",
+   "pos": "noun",
+   "meaning": "Short for applications; programs for phones or computers.",
+   "example": "I have many useful apps on my phone.",
+   "example_fa": "من برنامه‌های مفید زیادی روی گوشی‌ام دارم.",
+   "pronunciation": "APS",
+   "persian": "اپلیکیشن‌ها، برنامه‌ها",
+   "photo": "media/a1/2026-12-12/photos/apps.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/apps.mp3"
+  },
+  {
+   "word": "Arabic",
+   "pos": "noun",
+   "meaning": "The language spoken in Arab countries.",
+   "example": "She is learning to speak Arabic.",
+   "example_fa": "او در حال یادگیری صحبت کردن به زبان عربی است.",
+   "pronunciation": "AIR-uh-bik",
+   "persian": "زبان عربی",
+   "photo": "media/a1/2026-12-12/photos/Arabic.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/Arabic.mp3"
+  },
+  {
+   "word": "Argentina",
+   "pos": "noun",
+   "meaning": "A large country in South America.",
+   "example": "Argentina is famous for its tango dance.",
+   "example_fa": "آرژانتین به خاطر رقص تانگویش معروف است.",
+   "pronunciation": "ar-jen-TEE-nuh",
+   "persian": "آرژانتین",
+   "photo": "media/a1/2026-12-12/photos/Argentina.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/Argentina.mp3"
+  },
+  {
+   "word": "Argentinian",
+   "pos": "adjective",
+   "meaning": "From Argentina, a country in South America.",
+   "example": "My friend is Argentinian and loves football.",
+   "example_fa": "دوستم آرژانتینی است و فوتبال را دوست دارد.",
+   "pronunciation": "ar-jen-TIN-ee-un",
+   "persian": "آرژانتینی",
+   "photo": "media/a1/2026-12-12/photos/Argentinian.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/Argentinian.mp3"
+  },
+  {
+   "word": "around",
+   "pos": "adverb",
+   "meaning": "In many directions; in a circle.",
+   "example": "We walked around the park.",
+   "example_fa": "ما دور پارک قدم زدیم.",
+   "pronunciation": "uh-ROWND",
+   "persian": "اطراف، دور و بر",
+   "photo": "media/a1/2026-12-12/photos/around.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/around.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-12/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Apps, Arabic, and Argentina",
+  "audio": "media/a1/2026-12-12/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-12/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-12/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Ana and Her Friends",
+  "audio": "media/a1/2026-12-12/shadowing.mp3",
+  "transcript": "media/a1/2026-12-12/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-12/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-12/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-12/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'apps' mean?",
+   "options": [
+    "The language spoken in Arab countries.",
+    "A large country in South America.",
+    "Short for applications; programs for phones or computers.",
+    "From Argentina, a country in South America."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'Arabic' mean?",
+   "options": [
+    "A large country in South America.",
+    "The language spoken in Arab countries.",
+    "Short for applications; programs for phones or computers.",
+    "From Argentina, a country in South America."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'Argentina' mean?",
+   "options": [
+    "From Argentina, a country in South America.",
+    "The language spoken in Arab countries.",
+    "A large country in South America.",
+    "Short for applications; programs for phones or computers."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'Argentinian' mean?",
+   "options": [
+    "Short for applications; programs for phones or computers.",
+    "From Argentina, a country in South America.",
+    "A large country in South America.",
+    "The language spoken in Arab countries."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'around' mean?",
+   "options": [
+    "In many directions; in a circle.",
+    "The language spoken in Arab countries.",
+    "Short for applications; programs for phones or computers.",
+    "A large country in South America."
+   ],
+   "answer": 0
+  }
+ ]
+}
