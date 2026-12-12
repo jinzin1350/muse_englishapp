@@ -13,7 +13,8 @@
 
    Learners who already allowed notifications (OneSignal era) are moved over silently on their
    next sign-in: the permission belongs to the site, so subscribing again shows no prompt.
-   Events: push_on {via: button|silent}, push_fail {err, via}, push_test, push_state (once a day per device). */
+   Events: push_on {via: button|silent}, push_fail {err, via}, push_perm {perm, via, ms}, push_test,
+   push_state (once a day per device). */
 
 const PUSH_ON_LS = 'el_push_v2';          // '1' = this browser has our subscription
 /* The VAPID public key also lives here, so a phone holding an old js/config.js still works
@@ -139,9 +140,17 @@ async function promptPush(btn) {
   if (btn) { btn.disabled = true; btn.textContent = 'Enabling…'; }
   if (Notification.permission !== 'granted') {
     setStatus('Waiting for the browser permission prompt…');
+    /* push_perm: how the browser prompt ended when it wasn't Allow (default = closed without
+       choosing, denied = Block, pending = still open / hidden after 20 s, e.g. Chrome's quiet chip).
+       Without it a tap that ends here leaves no trace (2026-12-12: 3 of 6 campaign Yes taps). */
+    const t0 = Date.now();
+    const via = btn ? 'button' : (statusEl ? 'page' : 'popup');
+    const pend = setTimeout(function () { trackEvent('push_perm', { perm: 'pending', via: via, ms: Date.now() - t0 }); }, 20000);
     let perm = null;
-    try { perm = await Notification.requestPermission(); } catch (e) { perm = null; }
+    try { perm = await Notification.requestPermission(); } catch (e) { perm = 'error'; }
+    clearTimeout(pend);
     if (perm !== 'granted' && Notification.permission !== 'granted') {
+      trackEvent('push_perm', { perm: perm || Notification.permission, via: via, ms: Date.now() - t0 });
       setStatus(perm === 'denied' || Notification.permission === 'denied'
         ? 'Notifications are blocked for this site. Allow them in the browser’s site settings, then try again.'
         : 'Permission was not granted. Tap Enable again and choose Allow.');

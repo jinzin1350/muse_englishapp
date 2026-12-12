@@ -7,6 +7,14 @@
 //   test       signed-in learner: a test to all of their devices
 //   broadcast  admin only: {title, body, url, level?, country? ('IR' | 'XX' = outside Iran)}
 //   templates  admin only: every automatic message with sample values (for /manage/push)
+//   send       server side only (Bearer service-role key, or header x-push-cron): targeted pushes to
+//              chosen learners, e.g. teacher nudges or the re-engagement ladder (added 2026-12-12 for Muse).
+//              {kind: 'nudge', messages: [{user_id, title, body, url?}], ttl_hours?}
+//              or {kind, user_ids: [...], title, body, url?} for one message to many learners.
+//              Every active device of each learner gets it; each device send is a push_log row (kind as given).
+//              The same kind + title + body to the same learner within 12 h is skipped (safe to retry).
+//              Answers per message: status sent | no_device | failed | duplicate, so the caller can
+//              mark its queue row done or fall back (e.g. in-app inbox) for no_device.
 //
 // The VAPID key pair is generated here on the first run and stored in Vault (push_init_vapid);
 // it never leaves Supabase. Deployed with verify_jwt = false: every action checks its own auth.
@@ -25,7 +33,10 @@ const CORS = {
 };
 
 type Target = { log_id: string; kind: string; endpoint: string; p256dh: string; auth: string;
-                level: string | null; streak: number | null; due_words: number | null; name: string | null };
+                level: string | null; streak: number | null; due_words: number | null; name: string | null;
+                x_title?: string; x_body?: string; x_url?: string; x_ttl?: number };   // targeted sends
+
+const OWN_KINDS = new Set(['lesson', 'streak', 'review', 'welcome', 'test', 'broadcast']);
 
 async function rpc(name: string, args: unknown = {}, token = SERVICE) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${name}`, {
@@ -90,7 +101,8 @@ function compose(t: Target, extra: { title?: string; body?: string; url?: string
     case 'test':
       return { t: '🔔 نوتیف آزمایشی', b: 'اگه این رو می‌بینی، نوتیف‌ها روی این دستگاه کار می‌کنه.', u: '/#/home', ttl: 3600 };
     default:
-      return { t: extra.title || 'Muse English', b: extra.body || '', u: extra.url || '/#/home', ttl: 12 * 3600 };
+      return { t: t.x_title || extra.title || 'Muse English', b: t.x_body || extra.body || '',
+               u: t.x_url || extra.url || '/#/home', ttl: t.x_ttl || 12 * 3600 };
   }
 }
 
@@ -113,6 +125,11 @@ function templates() {
 }
 
 async function sendAll(targets: Target[], extra: { title?: string; body?: string; url?: string } = {}) {
+  const r = await sendDetailed(targets, extra);
+  return r.summary;
+}
+
+async function sendDetailed(targets: Target[], extra: { title?: string; body?: string; url?: string } = {}) {
   const keys = await vapid();
   const results: Record<string, unknown>[] = [];
   let i = 0;
@@ -120,16 +137,110 @@ async function sendAll(targets: Target[], extra: { title?: string; body?: string
     while (i < targets.length) {
       const t = targets[i++];
       const m = compose(t, extra);
-      const payload = { id: t.log_id, k: t.kind, t: m.t, b: m.b, u: m.u, tag: t.kind === 'broadcast' ? 'muse-' + t.log_id.slice(0, 8) : 'muse-' + t.kind };
+      // daily kinds replace yesterday's on the phone (one tag, one Topic); everything else stands alone
+      const daily = OWN_KINDS.has(t.kind) && t.kind !== 'broadcast';
+      const payload = { id: t.log_id, k: t.kind, t: m.t, b: m.b, u: m.u, tag: daily ? 'muse-' + t.kind : 'muse-' + t.log_id.slice(0, 8) };
       const r = await sendPush({ endpoint: t.endpoint, p256dh: t.p256dh, auth: t.auth }, payload, keys,
-        { ttl: m.ttl, urgency: 'normal', topic: t.kind });
+        { ttl: m.ttl, urgency: 'normal', topic: OWN_KINDS.has(t.kind) ? t.kind : undefined });
       results.push({ id: t.log_id, status: r.status, error: r.error, gone: r.gone, title: m.t, body: m.b, url: m.u });
     }
   }
   await Promise.all(Array.from({ length: Math.min(20, targets.length) }, worker));
   for (let k = 0; k < results.length; k += 200) await rpc('push_results', { p: results.slice(k, k + 200) });
-  const ok = results.filter((r) => (r.status as number) >= 200 && (r.status as number) < 300).length;
-  return { sent: results.length, ok, gone: results.filter((r) => r.gone).length, failed: results.length - ok };
+  const good = (r: Record<string, unknown>) => (r.status as number) >= 200 && (r.status as number) < 300;
+  const ok = results.filter(good).length;
+  const okIds = new Set(results.filter(good).map((r) => r.id as string));
+  return { summary: { sent: results.length, ok, gone: results.filter((r) => r.gone).length, failed: results.length - ok }, okIds };
+}
+
+// ---- targeted sends (action 'send'): server side only
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function same(a: string, b: string) {
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function serverCaller(req: Request) {
+  const bearer = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (bearer && same(bearer, SERVICE)) return true;
+  const cron = req.headers.get('x-push-cron') || '';
+  if (cron) { const want = await cronSecret(); if (want && same(cron, want)) return true; }
+  return false;
+}
+
+async function rest(path: string, init: { method?: string; body?: string; headers?: Record<string, string> } = {}) {
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
+    method: init.method || 'GET', body: init.body,
+    headers: { apikey: SERVICE, Authorization: `Bearer ${SERVICE}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
+  });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`${path.split('?')[0]} ${r.status} ${text.slice(0, 200)}`);
+  return text ? JSON.parse(text) : null;
+}
+const chunks = <T>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, k) => a.slice(k * n, k * n + n));
+
+// deno-lint-ignore no-explicit-any
+async function sendTargeted(body: any): Promise<[unknown, number]> {
+  const kind = String(body.kind || '').trim().toLowerCase();
+  if (!/^[a-z][a-z0-9_]{1,23}$/.test(kind) || OWN_KINDS.has(kind)) {
+    return [{ error: 'kind: a word of your own (a-z, 0-9, _), e.g. nudge or reengage — not one of ' + [...OWN_KINDS].join(', ') }, 400];
+  }
+  const ttl = Math.round(Math.min(48, Math.max(1, Number(body.ttl_hours) || 12)) * 3600);
+  // deno-lint-ignore no-explicit-any
+  const list: any[] | null = Array.isArray(body.messages) ? body.messages
+    : Array.isArray(body.user_ids) ? body.user_ids.map((u: unknown) => ({ user_id: u, title: body.title, body: body.body, url: body.url }))
+    : null;
+  if (!list || !list.length) return [{ error: 'messages (or user_ids + title + body) required' }, 400];
+  if (list.length > 500) return [{ error: 'at most 500 messages per call' }, 400];
+  const msgs = list.map((m, i) => ({
+    i, user_id: String((m && m.user_id) || '').toLowerCase(),
+    title: String((m && m.title) || '').trim().slice(0, 80),
+    body: String((m && m.body) || '').trim().slice(0, 240),
+    url: String((m && m.url) || '/#/home').trim(),
+  }));
+  const bad = msgs.find((m) => !UUID.test(m.user_id) || !m.title || !m.body || !/^\/[^\s]*$/.test(m.url));
+  if (bad) return [{ error: `message ${bad.i}: needs user_id (uuid), title, body, and a url starting with /` }, 400];
+
+  const ids = [...new Set(msgs.map((m) => m.user_id))];
+  const since = new Date(Date.now() - 12 * 3600 * 1000).toISOString();
+  // deno-lint-ignore no-explicit-any
+  const subs: any[] = [], recent: any[] = [];
+  for (const part of chunks(ids, 100)) {
+    const inList = `in.(${part.join(',')})`;
+    subs.push(...await rest(`push_subscriptions?select=id,user_id,endpoint,p256dh,auth&disabled_at=is.null&user_id=${inList}`));
+    recent.push(...await rest(`push_log?select=user_id,title,body&kind=eq.${kind}&created_at=gte.${since}&user_id=${inList}`));
+  }
+  const key = (u: string, t: string, b: string) => u + '\u0001' + t + '\u0001' + b;
+  const seen = new Set(recent.map((r) => key(r.user_id, r.title || '', r.body || '')));
+
+  const rows: Record<string, unknown>[] = [];
+  const targets: Target[] = [];
+  const out = msgs.map((m) => {
+    const k = key(m.user_id, m.title, m.body);
+    if (seen.has(k)) return { i: m.i, user_id: m.user_id, status: 'duplicate', devices: 0, ok: 0, logs: [] as string[] };
+    seen.add(k);
+    const logs: string[] = [];
+    for (const s of subs.filter((x) => x.user_id === m.user_id)) {
+      const id = crypto.randomUUID();
+      logs.push(id);
+      rows.push({ id, sub_id: s.id, user_id: m.user_id, kind, title: m.title, body: m.body, url: m.url });
+      targets.push({ log_id: id, kind, endpoint: s.endpoint, p256dh: s.p256dh, auth: s.auth, level: null, streak: null,
+                     due_words: null, name: null, x_title: m.title, x_body: m.body, x_url: m.url, x_ttl: ttl });
+    }
+    return { i: m.i, user_id: m.user_id, status: logs.length ? 'sent' : 'no_device', devices: logs.length, ok: 0, logs };
+  });
+  for (const part of chunks(rows, 500)) await rest('push_log', { method: 'POST', body: JSON.stringify(part), headers: { Prefer: 'return=minimal' } });
+
+  const r = targets.length ? await sendDetailed(targets) : { summary: { sent: 0, ok: 0, gone: 0, failed: 0 }, okIds: new Set<string>() };
+  const results = out.map(({ logs, ...o }) => {
+    if (o.status !== 'sent') return o;
+    const ok = logs.filter((id) => r.okIds.has(id)).length;
+    return { ...o, ok, status: ok ? 'sent' : 'failed' };
+  });
+  console.log('push send', kind, JSON.stringify(r.summary));
+  return [{ kind, ...r.summary, results }, 200];
 }
 
 async function runScheduled() {
@@ -152,7 +263,8 @@ const json = (o: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
-  let body: Record<string, string> = {};
+  // deno-lint-ignore no-explicit-any
+  let body: Record<string, any> = {};
   try { body = await req.json(); } catch (_) { /* empty body */ }
   const action = body.action || '';
 
@@ -166,6 +278,12 @@ Deno.serve(async (req) => {
       const rt = (globalThis as any).EdgeRuntime;
       if (rt && rt.waitUntil) { rt.waitUntil(runScheduled().catch((e) => console.error('push scheduled failed', e))); return json({ started: true }, 202); }
       return json(await runScheduled());
+    }
+
+    if (action === 'send') {
+      if (!(await serverCaller(req))) return json({ error: 'forbidden' }, 403);
+      const [o, status] = await sendTargeted(body);
+      return json(o, status);
     }
 
     const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
