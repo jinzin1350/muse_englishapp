@@ -789,16 +789,11 @@ function teacherClassCardHTML() {
 
 /* ---------------- global class promo bar (#class-promo in index.html) ----------------
    Always visible while signed in (Alireza 2026-12-12: no dismiss button —
-   the bar must always be there so learners see it). Text/price follow the
-   UI language and the profile-phone pricing region, like the rest of the
-   marketplace. Painted from show() in 06-router-chrome.js. */
-var classPromoKickDone = false;
+   the bar must always be there so learners see it). Copy is benefit text
+   with NO price (Alireza 2026-12-12: a number is not attractive up here).
+   Painted from show() in 06-router-chrome.js. */
 function classPromoSync() {
   classPromoPaint();
-  if (!classPromoKickDone) {
-    classPromoKickDone = true;
-    try { tchLoadPricing().then(function () { classPromoPaint(); }); } catch (e) {}
-  }
 }
 function classPromoPaint() {
   var bar = document.getElementById('class-promo');
@@ -808,20 +803,10 @@ function classPromoPaint() {
   var hdr = document.getElementById('app-header');
   if (show && hdr && hdr.classList.contains('hidden')) show = false;
   if (!show) { bar.classList.add('hidden'); return; }
-  var fp = tchFromPrice(null);
-  var priceStr;
-  if (tchIran()) { priceStr = fp.unit ? (fp.amt + ' ' + fp.unit) : fp.amt; }
-  else {
-    var pp = tchAmt('pack8', null);
-    var per = (pp.cad || 0) / 8 / 100;
-    priceStr = (per % 1 === 0 ? String(per) : per.toFixed(2)) + ' CAD $';
-  }
-  var priceHTML = '<bdi class="cp-price">' + esc(priceStr) + '</bdi>';
   var fa = tchFa();
   bar.setAttribute('dir', fa ? 'rtl' : 'ltr');
-  var txt = fa
-    ? esc('از جلسه‌ای ') + priceHTML + esc(' — کلاس خصوصی با معلم')
-    : esc('Private online classes with a teacher — from ') + priceHTML + esc(' per session');
+  var txt = esc(tchT('Private classes with a teacher — speak English with confidence',
+    'کلاس خصوصی با معلم — سریع‌تر و روان‌تر صحبت کن'));
   bar.innerHTML = '<span class="cp-ico" aria-hidden="true">🎓</span>' +
     '<span class="cp-txt">' + txt + '</span>' +
     '<span class="cp-cta">' + esc(tchT('Book', 'رزرو کن')) + (fa ? ' ‹' : ' ›') + '</span>';
