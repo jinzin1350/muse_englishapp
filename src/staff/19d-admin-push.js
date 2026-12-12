@@ -12,13 +12,15 @@
      the admin's own devices; why subscribing failed (push_fail events).
    Data: rpc push_admin_stats (admin only); templates and sends via the `push` edge function (/sb).
    Styles: the "/manage/push" block in css/main.css (self-contained: no .tw-mode variables). */
-var AP_PUSH_KINDS = { lesson: 'Daily lesson', streak: 'Streak', review: 'Word review', welcome: 'Welcome', test: 'Test', broadcast: 'Sent from this page' };
+var AP_PUSH_KINDS = { lesson: 'Daily lesson', streak: 'Streak', review: 'Word review', welcome: 'Welcome', test: 'Test', broadcast: 'Sent from this page',
+  nudge: 'Teacher reminder', targeted_test: 'Targeted test' };
 var AP_PUSH_SLOT = {
   '08:00': { label: 'Morning', cls: 'am' },
   '18:00': { label: 'Evening', cls: 'pm' },
   '19:00': { label: 'Evening', cls: 'pm2' },
   'on':    { label: 'Turning on', cls: 'on', big: '✓' },
-  'test':  { label: 'On request', cls: 'test', big: '🔔' }
+  'test':  { label: 'On request', cls: 'test', big: '🔔' },
+  'teacher': { label: 'Teacher taps یادآوری', cls: 'on', big: '👩‍🏫' }
 };
 
 function apPushPct(a, b) { return b ? Math.round(100 * a / b) + '%' : '—'; }

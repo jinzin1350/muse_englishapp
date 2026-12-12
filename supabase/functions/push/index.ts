@@ -16,6 +16,10 @@
 //              last 12 h is skipped as duplicate, so a retry is safe; a send that failed can be retried.
 //              Answers per message: status sent | no_device | failed | duplicate, so the caller can
 //              mark its queue row done or fall back (e.g. in-app inbox) for no_device.
+//   drain_nudges  pg_cron every 5 min (header x-push-cron): teachers' reminders queued in public.nudges
+//              (send_nudge RPC) go out through 'send' with kind 'nudge'. Rows older than 24 h are marked
+//              handled without sending (Alireza's rule, 2026-12-12: no late "your teacher reminded you").
+//              Each run claims rows by setting sent_at first; a failed send clears it for the next run.
 //
 // The VAPID key pair is generated here on the first run and stored in Vault (push_init_vapid);
 // it never leaves Supabase. Deployed with verify_jwt = false: every action checks its own auth.
@@ -38,6 +42,13 @@ type Target = { log_id: string; kind: string; endpoint: string; p256dh: string; 
                 x_title?: string; x_body?: string; x_url?: string; x_ttl?: number };   // targeted sends
 
 const OWN_KINDS = new Set(['lesson', 'streak', 'review', 'welcome', 'test', 'broadcast']);
+
+// Teacher reminder (kind 'nudge'). Title names the teacher: "🔔 <name> یادت انداخت".
+const NUDGE_BODY = 'معلمت منتظره امروز تمرینت رو انجام بدی. چند دقیقه بیشتر طول نمی‌کشه.';
+const nudgeTitle = (teacher: string | null) => {
+  const n = (teacher || '').trim().slice(0, 40);
+  return n ? `🔔 ${n} یادت انداخت` : '🔔 یادآوری از معلمت';
+};
 
 async function rpc(name: string, args: unknown = {}, token = SERVICE) {
   const r = await fetch(`${SB_URL}/rest/v1/rpc/${name}`, {
@@ -99,6 +110,8 @@ function compose(t: Target, extra: { title?: string; body?: string; url?: string
     }
     case 'welcome':
       return { t: '✓ نوتیف‌ها روشن شد', b: 'هر روز یادت می‌ندازیم درس و مرور لغت‌هات رو انجام بدی.', u: '/#/home', ttl: 3600 };
+    case 'nudge':   // a teacher tapped یادآوری (teacher hub); queued in public.nudges, sent by drain_nudges
+      return { t: t.x_title || '🔔 یادآوری از معلمت', b: t.x_body || NUDGE_BODY, u: t.x_url || '/#/home', ttl: t.x_ttl || 12 * 3600 };
     case 'test':
       return { t: '🔔 نوتیف آزمایشی', b: 'اگه این رو می‌بینی، نوتیف‌ها روی این دستگاه کار می‌کنه.', u: '/#/home', ttl: 3600 };
     default:
@@ -117,6 +130,7 @@ function templates() {
     { kind: 'streak', time: '18:00', who: 'Started yesterday (1-day streak), nothing done today.', sample: { streak: 1 } },
     { kind: 'review', time: '19:00', who: 'At least one saved word is due for review today, and no streak notification today. The number is their real count.', sample: { due_words: 7 } },
     { kind: 'welcome', time: 'on', who: 'Right after notifications are turned on: the new device only, once.', sample: {} },
+    { kind: 'nudge', time: 'teacher', who: 'A teacher taps یادآوری for this learner in the teacher hub (one per teacher and learner a day). Sent within 5 minutes; if it waited more than 24 h it is dropped. The title has the teacher\u2019s name.', sample: { x_title: nudgeTitle('Mehrad') } },
     { kind: 'test', time: 'test', who: 'Profile › Send a test notification, or the test button on this page: all of that learner\u2019s devices.', sample: {} },
   ];
   return rows.map((r) => {
@@ -245,6 +259,47 @@ async function sendTargeted(body: any): Promise<[unknown, number]> {
   return [{ kind, ...r.summary, results }, 200];
 }
 
+// ---- teachers' reminders queued in public.nudges (action 'drain_nudges', pg_cron every 5 min)
+async function drainNudges() {
+  const now = new Date().toISOString();
+  const cutoff = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const patch = (q: string, sentAt: string | null) =>
+    rest(`nudges?${q}&select=id`, { method: 'PATCH', body: JSON.stringify({ sent_at: sentAt }), headers: { Prefer: 'return=representation' } });
+  // too old to be useful: handled, not sent
+  const stale = await patch(`sent_at=is.null&created_at=lt.${cutoff}`, now);
+  // claim the fresh ones (setting sent_at first, so an overlapping run can't take the same rows)
+  const fresh = await rest(`nudges?select=id&sent_at=is.null&created_at=gte.${cutoff}&order=created_at.asc&limit=300`);
+  const summary = { stale: stale.length, claimed: 0, sent: 0, no_device: 0, duplicate: 0, failed: 0 };
+  if (!fresh.length) return summary;
+  // deno-lint-ignore no-explicit-any
+  const claimed: any[] = await rest(`nudges?id=in.(${fresh.map((r: { id: number }) => r.id).join(',')})&sent_at=is.null&select=id,teacher_id,student_id`,
+    { method: 'PATCH', body: JSON.stringify({ sent_at: now }), headers: { Prefer: 'return=representation' } });
+  summary.claimed = claimed.length;
+  if (!claimed.length) return summary;
+  try {
+    const tIds = [...new Set(claimed.map((c) => c.teacher_id).filter(Boolean))];
+    const teachers: { id: string; display_name: string | null }[] = tIds.length ? await rest(`teachers?select=id,display_name&id=in.(${tIds.join(',')})`) : [];
+    const name = new Map(teachers.map((t) => [t.id, t.display_name]));
+    const [out, status] = await sendTargeted({
+      kind: 'nudge', ttl_hours: 12,
+      messages: claimed.map((c) => ({ user_id: c.student_id, title: nudgeTitle(name.get(c.teacher_id) || null), body: NUDGE_BODY, url: '/#/home' })),
+    });
+    if (status !== 200) throw new Error('send ' + status + ' ' + JSON.stringify(out).slice(0, 200));
+    // deno-lint-ignore no-explicit-any
+    const results = (out as any).results as { i: number; status: string }[];
+    const retry: number[] = [];
+    for (const r of results) {
+      if (r.status in summary) (summary as Record<string, number>)[r.status]++;
+      if (r.status === 'failed') retry.push(claimed[r.i].id);
+    }
+    if (retry.length) await patch(`id=in.(${retry.join(',')})`, null);   // try again next run
+  } catch (e) {
+    await patch(`id=in.(${claimed.map((c) => c.id).join(',')})`, null).catch(() => {});   // nothing lost
+    throw e;
+  }
+  return summary;
+}
+
 async function runScheduled() {
   const total = { sent: 0, ok: 0, gone: 0, failed: 0 };
   await vapid();   // makes the key pair on the very first run, before anyone can subscribe
@@ -280,6 +335,15 @@ Deno.serve(async (req) => {
       const rt = (globalThis as any).EdgeRuntime;
       if (rt && rt.waitUntil) { rt.waitUntil(runScheduled().catch((e) => console.error('push scheduled failed', e))); return json({ started: true }, 202); }
       return json(await runScheduled());
+    }
+
+    if (action === 'drain_nudges') {
+      if (!(await serverCaller(req))) return json({ error: 'forbidden' }, 403);
+      // deno-lint-ignore no-explicit-any
+      const rt = (globalThis as any).EdgeRuntime;
+      const run = () => drainNudges().then((r) => { console.log('push drain_nudges', JSON.stringify(r)); return r; });
+      if (!body.wait && rt && rt.waitUntil) { rt.waitUntil(run().catch((e) => console.error('push drain_nudges failed', e))); return json({ started: true }, 202); }
+      return json(await run());
     }
 
     if (action === 'send') {

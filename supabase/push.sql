@@ -316,3 +316,16 @@ select cron.schedule('muse-push', '*/15 * * * *', $cron$
     body := '{"action":"scheduled"}'::jsonb,
     timeout_milliseconds := 10000);
 $cron$);
+
+-- ---------------------------------------------------------------- teachers' reminders (2026-12-12)
+-- public.nudges (send_nudge RPC, teacher hub) is drained by the push function every 5 minutes:
+-- action drain_nudges sends rows from the last 24 h as kind 'nudge' and marks older ones handled.
+-- (migration push_nudge_drain_schedule)
+select cron.schedule('muse-push-nudges', '*/5 * * * *', $cron$
+  select net.http_post(
+    url := 'https://hxkxowjbnbfyqiifuydn.supabase.co/functions/v1/push',
+    headers := jsonb_build_object('Content-Type', 'application/json',
+      'x-push-cron', (select decrypted_secret from vault.decrypted_secrets where name = 'push_cron_secret')),
+    body := '{"action":"drain_nudges"}'::jsonb,
+    timeout_milliseconds := 10000);
+$cron$);
