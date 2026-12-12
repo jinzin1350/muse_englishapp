@@ -4317,6 +4317,23 @@ async function adminAddTeacher() {
   }
 }
 
+/* Notifications status per user (Alireza 2026-12-12): data comes from the
+   push_admin_status() RPC (push-admin-status-rpc.sql) — the push tables are
+   service-role only, so this is the only read path for the admin panel. */
+let _adminPushMap = null, _adminPushMissing = false;
+function adminPushHTML(u) {
+  if (_adminPushMissing) return '';
+  if (!_adminPushMap) return '';
+  const x = _adminPushMap[u.id];
+  if (!x || !(+x.active_subs > 0)) return '🔕 <span class="muted">Notifications off</span>';
+  if (+x.delivered > 0) {
+    const lastD = x.last_delivered_at ? String(x.last_delivered_at).slice(0, 10) : '';
+    return '🔔 ✅ On · receiving' + (lastD ? ' <span class="muted">(last delivered ' + esc(lastD) + ')</span>' : '');
+  }
+  if (+x.sends > 0) return '🔔 ⚠️ On · sent, not delivered';
+  return '🔔 On · nothing sent yet';
+}
+
 async function loadAdminUsers() {
   const list = $('#admin-list');
   try {
@@ -4344,12 +4361,24 @@ async function loadAdminUsers() {
     ? '<div class="card plain"><p class="muted" style="margin:0">📣 Referrals: ' +
       refKeys.map(function (k) { return '📣 ' + esc(k) + ': <b>' + refCounts[k] + '</b>'; }).join(' &nbsp;·&nbsp; ') + '</p></div>'
     : '';
-  list.innerHTML = refSummary + '<div class="card">' + (users.length ? users.map(function (u) {
+  _adminPushMap = null; _adminPushMissing = false;
+  if (sb && !(state.user && state.user.demo)) {
+    try {
+      const pr = await sb.rpc('push_admin_status');
+      if (pr.error) _adminPushMissing = true;
+      else { _adminPushMap = {}; (pr.data || []).forEach(function (x) { _adminPushMap[x.user_id] = x; }); }
+    } catch (e) { _adminPushMissing = true; }
+  }
+  const pushNote = _adminPushMissing
+    ? '<div class="card plain"><p class="muted" style="margin:0">🔔 The Notifications status is off — run <b>push-admin-status-rpc.sql</b> (your_files) in Supabase to enable it.</p></div>'
+    : '';
+  list.innerHTML = pushNote + refSummary + '<div class="card">' + (users.length ? users.map(function (u) {
     const pending = !u.level;
     return '<div class="user-row">' +
       '<div class="user-info">' +
         '<div class="user-email">' + esc(u.email) + (pending ? '<span class="pending-tag">PENDING</span>' : '') + (u.is_vip ? '<span class="vip-tag">⭐ VIP</span>' : '') + (u.referred_by ? '<span class="ref-tag">📣 ' + esc(u.referred_by) + '</span>' : '') + '</div>' +
         '<div class="user-date">joined ' + esc(String(u.created_at || '').slice(0, 10)) + '</div>' +
+        '<div class="user-push" style="font-size:0.8rem;margin-top:0.15rem">' + adminPushHTML(u) + '</div>' +
       '</div>' +
       '<select class="level-select" data-user-id="' + esc(u.id) + '" aria-label="Set level for ' + esc(u.email) + '">' +
         '<option value="">— set level —</option>' +
