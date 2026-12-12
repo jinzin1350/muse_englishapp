@@ -111,10 +111,16 @@ function askmWrong() {
     if (q && q.answered && !q.wasCorrect) {
       var cur = (q.questions || [])[q.idx];
       if (!cur) return null;
-      var pk = typeof q.picked === 'number' ? (cur.options || [])[q.picked] : (typeof q.picked === 'string' ? q.picked : '');
-      var cr = cur.qtype === 'assist' ? (cur.tokens || []).join(' ')
+      var isAssist = cur.qtype === 'assist';
+      /* sentence builder: the answer is the tiles the learner placed (cur.placed → cur.bank),
+         not q.picked — without this Muse was told "(none)" and said the answer was blank */
+      var pk = isAssist ? (cur.placed || []).map(function (bi) { return ((cur.bank || [])[bi] || {}).t || ''; }).join(' ')
+        : typeof q.picked === 'number' ? (cur.options || [])[q.picked] : (typeof q.picked === 'string' ? q.picked : '');
+      var cr = isAssist ? (cur.tokens || []).join(' ')
         : cur.qtype === 'typein' ? (cur.accept || []).join(' / ') : (cur.options || [])[cur.answer];
-      return { kind: cur.kind || q.kind || 'quiz', question: cur.question || cur.prompt || '',
+      var qtext = isAssist ? 'Put the words in order to build the English sentence' + (cur.hint ? ' that means «' + cur.hint + '»' : '')
+        : (cur.question || cur.prompt || '');
+      return { kind: cur.kind || q.kind || 'quiz', question: qtext,
         options: cur.qtype === 'assist' || cur.qtype === 'typein' ? [] : (cur.options || []),
         picked: pk || '', correct: cr || '', explanation: cur.explanation || '' };
     }
