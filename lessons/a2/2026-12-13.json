@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-13",
+ "theme": "family & relationships",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "altogether",
+   "pos": "adverb",
+   "meaning": "Completely; in total.",
+   "example": "There were five people altogether at the party.",
+   "example_fa": "در مهمانی روی هم رفته پنج نفر بودند.",
+   "pronunciation": "awl-tuh-GETH-uh",
+   "persian": "کلاً، روی هم رفته",
+   "photo": "media/a2/2026-12-13/photos/altogether.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/altogether.mp3"
+  },
+  {
+   "word": "anniversary",
+   "pos": "noun",
+   "meaning": "A day remembering an important event from a past year.",
+   "example": "Today is our wedding anniversary.",
+   "example_fa": "امروز سالگرد ازدواج ماست.",
+   "pronunciation": "an-uh-VUR-suh-ree",
+   "persian": "سالگرد",
+   "photo": "media/a2/2026-12-13/photos/anniversary.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/anniversary.mp3"
+  },
+  {
+   "word": "at first",
+   "pos": "phrase",
+   "meaning": "In the beginning; initially.",
+   "example": "At first, I found the game difficult.",
+   "example_fa": "اولش بازی برایم سخت بود.",
+   "pronunciation": "at FURST",
+   "persian": "در ابتدا، اولش",
+   "photo": "media/a2/2026-12-13/photos/at-first.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/at-first.mp3"
+  },
+  {
+   "word": "best friend best",
+   "pos": "noun phrase",
+   "meaning": "The friend you like most.",
+   "example": "My best friend helps me study.",
+   "example_fa": "بهترین دوستم به من در درس خواندن کمک می‌کند.",
+   "pronunciation": "best FREND best",
+   "persian": "بهترین دوست",
+   "photo": "media/a2/2026-12-13/photos/best-friend-best.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/best-friend-best.mp3"
+  },
+  {
+   "word": "birth",
+   "pos": "noun",
+   "meaning": "The time when a baby or animal comes out.",
+   "example": "My sister gave birth to a baby boy.",
+   "example_fa": "خواهرم یک پسر به دنیا آورد.",
+   "pronunciation": "BURTH",
+   "persian": "تولد",
+   "photo": "media/a2/2026-12-13/photos/birth.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/birth.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-13/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Family and Happy Days",
+  "audio": "media/a2/2026-12-13/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-13/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-13/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Happy Week for Our Family",
+  "audio": "media/a2/2026-12-13/shadowing.mp3",
+  "transcript": "media/a2/2026-12-13/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-13/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-13/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-13/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'altogether' mean?",
+   "options": [
+    "The time when a baby or animal comes out.",
+    "Completely; in total.",
+    "In the beginning; initially.",
+    "A day remembering an important event from a past year."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'anniversary' mean?",
+   "options": [
+    "In the beginning; initially.",
+    "The friend you like most.",
+    "A day remembering an important event from a past year.",
+    "The time when a baby or animal comes out."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'at first' mean?",
+   "options": [
+    "In the beginning; initially.",
+    "A day remembering an important event from a past year.",
+    "Completely; in total.",
+    "The friend you like most."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'best friend best' mean?",
+   "options": [
+    "A day remembering an important event from a past year.",
+    "The time when a baby or animal comes out.",
+    "Completely; in total.",
+    "The friend you like most."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'birth' mean?",
+   "options": [
+    "The friend you like most.",
+    "The time when a baby or animal comes out.",
+    "In the beginning; initially.",
+    "Completely; in total."
+   ],
+   "answer": 1
+  }
+ ]
+}

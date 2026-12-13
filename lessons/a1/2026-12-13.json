@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-13",
+  "theme": "health & body",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "How tall is...?",
+      "pos": "phrase",
+      "meaning": "Used to ask about someone's height.",
+      "example": "How tall is your brother?",
+      "example_fa": "قد برادرت چقدر است؟",
+      "pronunciation": "HOW TAWL iz",
+      "persian": "قدش چقدر است؟",
+      "photo": "media/a1/2026-12-13/photos/how-tall-is.jpg",
+      "word_audio": "media/a1/2026-12-13/word-audio/how-tall-is.mp3"
+    },
+    {
+      "word": "illness",
+      "pos": "noun",
+      "meaning": "A disease or period of being sick.",
+      "example": "He missed work due to a sudden illness.",
+      "example_fa": "او به دلیل یک بیماری ناگهانی سر کار نرفت.",
+      "pronunciation": "IL-nus",
+      "persian": "بیماری",
+      "photo": "media/a1/2026-12-13/photos/illness.jpg",
+      "word_audio": "media/a1/2026-12-13/word-audio/illness.mp3"
+    },
+    {
+      "word": "lip",
+      "pos": "noun",
+      "meaning": "The edge of your mouth.",
+      "example": "She bit her lip.",
+      "example_fa": "او لبش را گاز گرفت.",
+      "pronunciation": "LIP",
+      "persian": "لب",
+      "photo": "media/a1/2026-12-13/photos/lip.jpg",
+      "word_audio": "media/a1/2026-12-13/word-audio/lip.mp3"
+    },
+    {
+      "word": "lipstick",
+      "pos": "noun",
+      "meaning": "Colouring for your lips.",
+      "example": "She put on red lipstick.",
+      "example_fa": "او رژ لب قرمز زد.",
+      "pronunciation": "LIP-stik",
+      "persian": "رژ لب",
+      "photo": "media/a1/2026-12-13/photos/lipstick.jpg",
+      "word_audio": "media/a1/2026-12-13/word-audio/lipstick.mp3"
+    },
+    {
+      "word": "nail",
+      "pos": "noun",
+      "meaning": "Hard part at the end of your finger or toe.",
+      "example": "I broke my nail playing outside.",
+      "example_fa": "وقتی بیرون بازی می‌کردم، ناخنم شکست.",
+      "pronunciation": "NAYL",
+      "persian": "ناخن",
+      "photo": "media/a1/2026-12-13/photos/nail.jpg",
+      "word_audio": "media/a1/2026-12-13/word-audio/nail.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-13/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Body and Health",
+    "audio": "media/a1/2026-12-13/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-13/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-13/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day at Home",
+    "audio": "media/a1/2026-12-13/shadowing.mp3",
+    "transcript": "media/a1/2026-12-13/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-13/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-13/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-13/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'How tall is...?' mean?",
+      "options": [
+        "A disease or period of being sick.",
+        "Used to ask about someone's height.",
+        "The edge of your mouth.",
+        "Colouring for your lips."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'illness' mean?",
+      "options": [
+        "Hard part at the end of your finger or toe.",
+        "Used to ask about someone's height.",
+        "A disease or period of being sick.",
+        "The edge of your mouth."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'lip' mean?",
+      "options": [
+        "Colouring for your lips.",
+        "The edge of your mouth.",
+        "Used to ask about someone's height.",
+        "Hard part at the end of your finger or toe."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'lipstick' mean?",
+      "options": [
+        "Used to ask about someone's height.",
+        "A disease or period of being sick.",
+        "Colouring for your lips.",
+        "The edge of your mouth."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'nail' mean?",
+      "options": [
+        "The edge of your mouth.",
+        "Colouring for your lips.",
+        "A disease or period of being sick.",
+        "Hard part at the end of your finger or toe."
+      ],
+      "answer": 3
+    }
+  ]
+}
