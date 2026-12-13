@@ -3352,9 +3352,11 @@ async function apRenderPush(v) {
     '<div id="ap-push-kpis"><div class="empty">Loading…</div></div>' +
 
     '<section class="ap-push-sec"><h2>What learners get</h2>' +
-      '<p class="muted ap-push-rule">At most two a day: the morning lesson, then either the streak reminder or the word review. ' +
-      'Nothing is sent to a learner who already studied that day, except the word review. ' +
-      'Learners with a clear daily habit get the word review at their own usual hour instead of 19:00.</p>' +
+      '<p class="muted ap-push-rule">At most two a day, teacher reminders and your own messages included, and never two within 3 hours. ' +
+      'Nothing is sent while the learner is using the app, and nothing to a learner who already studied that day, except the word review. ' +
+      'Learners with a clear daily habit get the word review at their own usual hour instead of 19:00. ' +
+      'Learners who stay away get fewer: one a day after 4 days, one every 3 days after 8 days, one a week after 22 days. ' +
+      'Each reminder has three wordings, one per day in turn, and a new one replaces an unread one on the phone.</p>' +
       '<div id="ap-push-tpl"><div class="empty">Loading the messages…</div></div></section>' +
 
     '<section class="ap-push-sec"><h2>Send a notification</h2>' +
@@ -3428,6 +3430,8 @@ async function apPushTemplates(v) {
         apPushPreview(t.title, t.body, { when: slot.big ? 'now' : t.time }) +
         '<div class="ap-push-meta"><div class="ap-push-kind">' + esc(AP_PUSH_KINDS[t.kind] || t.kind) + '</div>' +
           '<p>' + esc(t.who) + '</p>' +
+          (t.alt && t.alt.length > 1 ? '<details class="ap-push-alt"><summary>' + t.alt.length + ' wordings, one per day in turn</summary><ul>' +
+            t.alt.map(function (a) { return '<li dir="auto"><b>' + esc(a.title) + '</b><br>' + esc(a.body) + '</li>'; }).join('') + '</ul></details>' : '') +
           '<p class="muted">Opens ' + esc(apPushOpens(t.url)) + ' · disappears if not delivered within ' + t.ttl_h + ' h</p></div>' +
       '</div></li>';
   }).join('') + '</ol>';

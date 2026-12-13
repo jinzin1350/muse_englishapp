@@ -8,7 +8,8 @@
 --                                          js/config.js (PUSH_VAPID_PUBLIC_KEY) and push_public_key().
 --   push_cron_secret                       random bytes made by Postgres; the cron job sends it to
 --                                          the edge function in the x-push-cron header
--- Applied as migrations push_system, push_keys_server_side, push_schedule (2026-12-12).
+-- Applied as migrations push_system, push_keys_server_side, push_schedule (2026-12-12), push_nudge_drain_schedule,
+-- push_personal_review, push_gentle_limits (2026-12-13).
 --
 -- Flow: app subscribes (push_subscribe) -> pg_cron calls edge function `push` every 15 min ->
 -- it claims who is due (push_claim_due), sends, reports (push_results) -> the service worker
@@ -105,6 +106,23 @@ $$;
 --   lesson  08:00-09:59  has a level, nothing done today yet
 --   streak  18:00-18:59  streak alive (last day = yesterday), nothing done today
 --   review  19:00-20:59  at least one saved word due today, and no streak push today
+--                        (own busiest hour instead when the learner has a clear habit: push_personal_review)
+--
+-- Gentler scheduled reminders (Alireza, 2026-12-13: "so learners aren't bothered and don't turn them off").
+-- Same three reminders and times as before; on top of them:
+--   one at a time      at most one scheduled reminder per device per 15-minute run
+--                      (streak > lesson > review); the other may follow in a later run
+--   3-hour gap         nothing scheduled within 3 h of any earlier push to the learner
+--                      (teacher reminders and broadcasts count; welcome and tests don't)
+--   two a day          at most two pushes a learner a day of any kind, teacher reminders and
+--                      broadcasts included; scheduled reminders only fill what is left
+--   not while studying no reminder while the learner used the app in the last 60 minutes
+--                      (it waits for the next run inside its window)
+--   back-off           by days since the learner last used the app (their own calendar):
+--                        0-3 days   up to two a day
+--                        4-7 days   one a day
+--                        8-21 days  one every 3 days
+--                        22+ days   one a week
 create or replace function public.push_claim_due(p_limit int default 500)
 returns table (log_id uuid, kind text, endpoint text, p256dh text, auth text,
                level text, streak int, due_words int, name text)
@@ -126,11 +144,23 @@ language sql security definer set search_path = public as $$
     select c.*,
       exists (select 1 from daily_stats ds where ds.user_id = c.user_id and ds.day = c.lday
                 and (coalesce(ds.lessons_opened, 0) > 0 or coalesce(ds.quizzes_completed, 0) > 0)) as did_today,
-      (select count(*) from saved_words w where w.user_id = c.user_id and w.srs_due is not null and w.srs_due <= c.lday)::int as due_words
+      (select count(*) from saved_words w where w.user_id = c.user_id and w.srs_due is not null and w.srs_due <= c.lday)::int as due_words,
+      (select max(e.created_at) from app_events e where e.user_id = c.user_id) as last_seen,
+      (select max(pl.created_at) from push_log pl where pl.user_id = c.user_id
+         and pl.kind not in ('test', 'targeted_test', 'welcome')
+         and (pl.status is null or pl.status between 200 and 299)) as last_push,
+      (select count(distinct pl.kind) from push_log pl where pl.user_id = c.user_id
+         and pl.kind not in ('test', 'targeted_test', 'welcome')
+         and (pl.status is null or pl.status between 200 and 299)
+         and pl.created_at >= (c.lday::timestamp at time zone c.zone))::int as pushes_today,
+      (select max(pl.local_day) from push_log pl where pl.user_id = c.user_id
+         and pl.kind in ('lesson', 'streak', 'review')
+         and (pl.status is null or pl.status between 200 and 299)) as last_sched_day
     from c
   ), p as (
     -- own_hour: start of the learner's busiest local hour (only worked out when a review is due)
-    select d.*, case when pk.peak between 7 and 23 then pk.peak end as own_hour
+    select d.*, case when pk.peak between 7 and 23 then pk.peak end as own_hour,
+           greatest(0, d.lday - coalesce((d.last_seen at time zone d.zone)::date, d.lday)) as idle_days
     from d left join lateral (
       select max(h.hr) filter (where h.rk = 1) as peak
       from (select a.hr, count(*) as cnt, row_number() over (order by count(*) desc, a.hr) as rk
@@ -143,26 +173,31 @@ language sql security definer set search_path = public as $$
       having sum(h.cnt) >= 10 and 2 * sum(h.cnt) filter (where h.rk <= 3) >= sum(h.cnt)
     ) pk on true
   ), cand as (
-    select sub_id, user_id, 'lesson'::text as kind, lday, level, current_streak, due_words, display_name, null::text as mode from p
+    select p.*, 'lesson'::text as kind, null::text as mode, 2 as prio from p
       where lh between 8 and 9 and coalesce(level, '') not in ('', 'pending') and not did_today
     union all
-    select sub_id, user_id, 'streak', lday, level, current_streak, due_words, display_name, null from p
+    select p.*, 'streak', null, 1 from p
       where lh = 18 and current_streak >= 1 and last_streak_date = lday - 1 and not did_today
     union all
-    select sub_id, user_id, 'review', lday, level, current_streak, due_words, display_name,
-           case when own_hour is not null then 'personal' else 'fixed' end from p
+    select p.*, 'review', case when own_hour is not null then 'personal' else 'fixed' end, 3 from p
       where due_words >= 1
         and (case when own_hour is not null then lh = own_hour else lh between 19 and 20 end)
         and not exists (select 1 from push_log pl where pl.user_id = p.user_id and pl.kind = 'streak' and pl.local_day = p.lday)
-  ), capped as (
-    -- at most two scheduled reminders a learner a day
+  ), fresh as (
     select cand.* from cand
-    where (select count(distinct pl.kind) from push_log pl
-            where pl.user_id = cand.user_id and pl.local_day = cand.lday
-              and pl.kind in ('lesson', 'streak', 'review') and pl.kind <> cand.kind) < 2
+    where not exists (select 1 from push_log pl where pl.sub_id = cand.sub_id and pl.kind = cand.kind and pl.local_day = cand.lday)
+  ), gate as (
+    select fresh.* from fresh
+    where (last_seen is null or last_seen < now() - interval '60 minutes')
+      and (last_push is null or last_push < now() - interval '3 hours')
+      and pushes_today < case when idle_days <= 3 then 2 else 1 end
+      and (idle_days <= 7 or last_sched_day is null
+           or last_sched_day <= lday - case when idle_days <= 21 then 3 else 7 end)
   ), todo as (
-    select capped.* from capped
-    where not exists (select 1 from push_log pl where pl.sub_id = capped.sub_id and pl.kind = capped.kind and pl.local_day = capped.lday)
+    select g.* from (
+      select gate.*, row_number() over (partition by gate.sub_id order by gate.prio) as rn from gate
+    ) g
+    where g.rn = 1
     limit greatest(1, least(p_limit, 2000))
   ), ins as (
     insert into push_log (sub_id, user_id, kind, local_day, mode)

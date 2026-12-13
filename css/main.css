@@ -6093,6 +6093,10 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .ap-push-card{display:grid;grid-template-columns:minmax(250px,350px) minmax(0,1fr);gap:1.1rem;background:#fff;border-radius:14px;padding:.85rem;box-shadow:0 1px 3px rgba(0,0,0,.06);align-items:center;}
 .ap-push-kind{font-weight:800;font-size:.95rem;}
 .ap-push-meta p{margin:.25rem 0 0;font-size:.86rem;line-height:1.55;}
+.ap-push-alt{margin:.35rem 0 0;font-size:.84rem;}
+.ap-push-alt summary{cursor:pointer;color:#8C5A28;font-weight:700;}
+.ap-push-alt ul{margin:.35rem 0 0;padding:0;list-style:none;display:grid;gap:.35rem;}
+.ap-push-alt li{background:#F6F4EF;border-radius:10px;padding:.4rem .6rem;line-height:1.55;}
 .ap-pn{background:#F6F4EF;border:1px solid #ECE6DA;border-radius:18px;padding:.65rem .85rem .8rem;text-align:right;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;}
 .ap-pn-top{display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:#6E685D;margin-bottom:.3rem;}
 .ap-pn-top img{border-radius:5px;}

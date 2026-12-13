@@ -29,6 +29,9 @@ self.addEventListener('push', function (e) {
     lang: 'fa',
     data: { id: d.id || null, u: d.u || '/#/home' }
   };
+  // lesson / streak / review share one slot (tag muse-daily): a newer one replaces an unread older one
+  // and still alerts, so the tray never piles up but the evening reminder isn't silent
+  if (opts.tag === 'muse-daily') opts.renotify = true;
   e.waitUntil(Promise.all([self.registration.showNotification(title, opts), ack(d.id, 'd')]));
 });
 
