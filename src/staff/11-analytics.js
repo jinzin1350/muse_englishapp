@@ -515,6 +515,7 @@ async function loadAdminFunnel() {
         '<div class="tch-tr tch-th"><span>Cohort</span><span>Users</span><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div>' +
         cohorts.map(function (c) {
           const cell = function (v) {
+            if (v === null || v === undefined) return '<span class="adm-coh cold">…</span>';
             v = Number(v) || 0;
             const cls = v >= 40 ? 'hot' : (v >= 20 ? 'warm' : 'cold');
             return '<span class="adm-coh ' + cls + '">' + v + '%</span>';

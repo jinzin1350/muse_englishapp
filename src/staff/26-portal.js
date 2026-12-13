@@ -1582,6 +1582,7 @@ function apFunnelHTML(steps, cohorts) {
       '<div class="ap-tablewrap"><table class="ap-table"><thead><tr><th>Cohort</th><th>Users</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th></tr></thead><tbody>' +
       cohorts.map(function (c) {
         const cell = function (val) {
+          if (val === null || val === undefined) return '<td><span class="adm-coh cold">…</span></td>';
           val = Number(val) || 0;
           const cls = val >= 40 ? 'hot' : (val >= 20 ? 'warm' : 'cold');
           return '<td><span class="adm-coh ' + cls + '">' + val + '%</span></td>';
