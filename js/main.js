@@ -3563,7 +3563,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=b41cd3b8';
+var STAFF_JS_URL = '/js/staff.js?v=a3a13d2a';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -16450,7 +16450,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612130135';
+var APP_VERSION = '202612130706';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -16534,15 +16534,15 @@ function hideSplash() {
 function isTeachersPath() { return /^\/teachers(\/|$)/.test(window.location.pathname); }
 
 var TW_SECTIONS = [
-  ['overview', '🏠', 'خانه'],
-  ['students', '👥', 'شاگردها'],
-  ['homework', '📝', 'مشق‌ها'],
-  ['reports', '📊', 'گزارش‌ها'],
-  ['activity', '⚡', 'فعالیت‌ها'],
-  ['placement', '🧭', 'تعیین سطح'],
-  ['ielts', '🎓', 'آیلتس اسپیکینگ'],
-  ['classes', '🗓', 'کلاس‌ها'],
-  ['links', '🔗', 'لینک دعوت']
+  ['overview', '🏠', 'Home'],
+  ['students', '👥', 'Students'],
+  ['homework', '📝', 'Homework'],
+  ['reports', '📊', 'Reports'],
+  ['activity', '⚡', 'Activity'],
+  ['placement', '🧭', 'Placement test'],
+  ['ielts', '🎓', 'IELTS Speaking'],
+  ['classes', '🗓', 'Classes'],
+  ['links', '🔗', 'Invite links']
 ];
 
 var TW_LEVEL_LABEL = { a1: 'Beginner', a2: 'Elementary', b1: 'Intermediate', b2: 'Upper-Intermediate', c1: 'Advanced', c2: 'Proficient' };

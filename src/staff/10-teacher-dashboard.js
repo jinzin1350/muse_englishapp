@@ -1663,10 +1663,10 @@ function schedLabel(sendAt, sendTz) {
   } catch (e) { return '⏰ Sends ' + fmtDateTime(sendAt); }
 }
 const PLANNER_DAYS = [
-  { dow: 6, label: 'شنبه · Sat' }, { dow: 0, label: 'یکشنبه · Sun' },
-  { dow: 1, label: 'دوشنبه · Mon' }, { dow: 2, label: 'سه‌شنبه · Tue' },
-  { dow: 3, label: 'چهارشنبه · Wed' }, { dow: 4, label: 'پنجشنبه · Thu' },
-  { dow: 5, label: 'جمعه · Fri' }
+  { dow: 6, label: 'Saturday' }, { dow: 0, label: 'Sunday' },
+  { dow: 1, label: 'Monday' }, { dow: 2, label: 'Tuesday' },
+  { dow: 3, label: 'Wednesday' }, { dow: 4, label: 'Thursday' },
+  { dow: 5, label: 'Friday' }
 ];
 function plannerNextDate(dow, timeStr) {
   const parts = String(timeStr || '08:00').split(':');

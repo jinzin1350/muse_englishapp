@@ -254,7 +254,7 @@ async function twClsPaintPrices(c) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">تومان <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" style="width:130px"></label>' +
+        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') +
     '<button class="tw-btn tw-btn-orange" id="twp-save" style="margin-top:.6rem">Save prices</button> ' +
