@@ -264,7 +264,7 @@ function show(view, arg) {
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
   classPromoSync();  /* class promo bar (src/app/28-teachers.js) */
-  notifCampMaybe();  /* 2-day notification campaign popup (src/app/28-notif-campaign.js) */
+  notifCampMaybe();  /* notification popup, Home only, rules in src/app/28-notif-campaign.js */
 }
 
 /* ---------------- chrome (headers / profile menu / nav) ---------------- */

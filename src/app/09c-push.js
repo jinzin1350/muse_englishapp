@@ -13,7 +13,8 @@
 
    Learners who already allowed notifications (OneSignal era) are moved over silently on their
    next sign-in: the permission belongs to the site, so subscribing again shows no prompt.
-   Events: push_on {via: button|silent}, push_fail {err, via}, push_perm {perm, via, ms}, push_test,
+   Events: push_on {via: button|silent, src?}, push_fail {err, via, src?}, push_perm {perm, via, ms, src?},
+   push_test,
    push_state (once a day per device). */
 
 const PUSH_ON_LS = 'el_push_v2';          // '1' = this browser has our subscription
@@ -130,13 +131,15 @@ async function pushCall(action) {
   return out;
 }
 
-/* The "Enable notifications" buttons (Home card, Profile, the soft prompt's Yes). Only ever from a tap. */
-async function promptPush(btn) {
+/* The "Enable notifications" buttons (Home card, Profile, the soft prompt's Yes, the notification
+   popup). Only ever from a tap. src (optional) goes on push_on so activation can be split by where
+   it came from (e.g. popup_first). Resolves true when this device ends up subscribed. */
+async function promptPush(btn, src) {
   const statusEl = document.getElementById('push-status');
   const setStatus = function (t) { if (statusEl) statusEl.textContent = t; };
   const resetBtn = function () { if (btn) { btn.disabled = false; btn.textContent = 'Enable notifications'; } };
-  if (!state.user || state.user.demo) return;
-  if (!pushReady()) { setStatus(pushUnavailableText()); return; }
+  if (!state.user || state.user.demo) return false;
+  if (!pushReady()) { setStatus(pushUnavailableText()); return false; }
   if (btn) { btn.disabled = true; btn.textContent = 'Enabling…'; }
   if (Notification.permission !== 'granted') {
     setStatus('Waiting for the browser permission prompt…');
@@ -145,17 +148,18 @@ async function promptPush(btn) {
        Without it a tap that ends here leaves no trace (2026-12-12: 3 of 6 campaign Yes taps). */
     const t0 = Date.now();
     const via = btn ? 'button' : (statusEl ? 'page' : 'popup');
-    const pend = setTimeout(function () { trackEvent('push_perm', { perm: 'pending', via: via, ms: Date.now() - t0 }); }, 20000);
+    const pmeta = function (perm) { const m = { perm: perm, via: via, ms: Date.now() - t0 }; if (src) m.src = src; return m; };
+    const pend = setTimeout(function () { trackEvent('push_perm', pmeta('pending')); }, 20000);
     let perm = null;
     try { perm = await Notification.requestPermission(); } catch (e) { perm = 'error'; }
     clearTimeout(pend);
     if (perm !== 'granted' && Notification.permission !== 'granted') {
-      trackEvent('push_perm', { perm: perm || Notification.permission, via: via, ms: Date.now() - t0 });
+      trackEvent('push_perm', pmeta(perm || Notification.permission));
       setStatus(perm === 'denied' || Notification.permission === 'denied'
         ? 'Notifications are blocked for this site. Allow them in the browser’s site settings, then try again.'
         : 'Permission was not granted. Tap Enable again and choose Allow.');
       resetBtn();
-      return;
+      return false;
     }
   }
   setStatus('Permission granted — registering this device…');
@@ -166,13 +170,15 @@ async function promptPush(btn) {
     try { localStorage.setItem(PUSH_SYNC_LS, state.user.id + '|' + todayStr()); } catch (e) {}
     setStatus('✓ Notifications are on. You’ll get reminders for your daily lesson, your streak and your word review.');
     if (btn) btn.style.display = 'none';
-    trackEvent('push_on', { via: 'button' });
+    trackEvent('push_on', src ? { via: 'button', src: src } : { via: 'button' });
     pushCall('welcome').catch(function () {});
+    return true;
   } catch (e) {
     const err = pushErr(e);
-    trackEvent('push_fail', { err: err, via: 'button' });
+    trackEvent('push_fail', src ? { err: err, via: 'button', src: src } : { err: err, via: 'button' });
     setStatus('This device couldn’t register for notifications. Check your connection and try again.' + ' [' + err + ']');
     resetBtn();
+    return false;
   }
 }
 
