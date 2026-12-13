@@ -131,6 +131,34 @@ async function pushCall(action) {
   return out;
 }
 
+/* One line shown while the browser's permission prompt is open, after «چقدر خوب» in the
+   notification popup (Alireza, 2026-12-13). Chrome on Android often shows a small quiet prompt that
+   goes away by itself after ~10 s (3 of the 10 campaign Yes taps on Dec 12 ended 'default' after
+   ~11 s). Removed as soon as the prompt resolves (granted, denied or closed); a 60 s cap in case a
+   browser never resolves it. The popup's own wording and buttons are unchanged. */
+let _pushHintTimer = null;
+function pushPermHint(on) {
+  try {
+    let el = document.getElementById('push-perm-hint');
+    clearTimeout(_pushHintTimer);
+    if (!on) { if (el) el.remove(); return; }
+    const fa = uiLang() === 'fa';
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'push-perm-hint';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.setAttribute('data-no-fa', '');   /* the Persian UI engine must leave it as written */
+      document.body.appendChild(el);
+    }
+    el.setAttribute('dir', fa ? 'rtl' : 'ltr');
+    /* the approved line; a no-break space keeps 👇 with the last word when it wraps */
+    el.textContent = fa ? 'پایین صفحه، روی Allow بزن تا یادآوری‌ها فعال بشن\u00a0👇'
+                        : 'Tap Allow at the bottom of the screen to turn reminders on\u00a0👇';
+    _pushHintTimer = setTimeout(function () { pushPermHint(false); }, 60000);
+  } catch (e) {}
+}
+
 /* The "Enable notifications" buttons (Home card, Profile, the soft prompt's Yes, the notification
    popup). Only ever from a tap. src (optional) goes on push_on so activation can be split by where
    it came from (e.g. popup_first). Resolves true when this device ends up subscribed. */
@@ -150,9 +178,12 @@ async function promptPush(btn, src) {
     const via = btn ? 'button' : (statusEl ? 'page' : 'popup');
     const pmeta = function (perm) { const m = { perm: perm, via: via, ms: Date.now() - t0 }; if (src) m.src = src; return m; };
     const pend = setTimeout(function () { trackEvent('push_perm', pmeta('pending')); }, 20000);
+    const hint = !!(src && String(src).indexOf('popup_') === 0);   /* taps from the notification popup */
+    if (hint) pushPermHint(true);
     let perm = null;
     try { perm = await Notification.requestPermission(); } catch (e) { perm = 'error'; }
     clearTimeout(pend);
+    if (hint) pushPermHint(false);
     if (perm !== 'granted' && Notification.permission !== 'granted') {
       trackEvent('push_perm', pmeta(perm || Notification.permission));
       setStatus(perm === 'denied' || Notification.permission === 'denied'
