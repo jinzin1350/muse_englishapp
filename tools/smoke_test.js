@@ -65,7 +65,7 @@ async function run(browser, lang) {
   await go('#/grammar/past-simple', 2200);
   check(await has('.gt3-topic, .g-topic'), tag + 'grammar guide renders');
   await go('#/profile');
-  check(await has('.ui-lang-card'), tag + 'profile renders with App language switch');
+  check(await has('.ui-lang-card, [data-action="ui-lang"]'), tag + 'profile renders with App language switch');   /* pf2 profile (2026-12-13) */
   await go('#/review');
   check((await pg.textContent('#view')).trim().length > 50, tag + 'review renders');
 
