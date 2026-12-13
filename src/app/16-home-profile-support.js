@@ -589,85 +589,129 @@ function paintHomeDesktop(v, mistakes, attempts) {
 }
 
 /* ---------------- PROFILE ---------------- */
+/* Profile page — graphic-handoff redesign 2026-12-13 (Alireza's package
+   «Muse_English_Profile_Editable_Design_Package»): warm bg, hero title,
+   grouped list cards with orange-circle section headers. ALL previous
+   features, ids, data-actions and states are preserved verbatim (level
+   picker, push states, admin/teacher conditionals, country, UI language,
+   support badge, logout); only the markup/classes changed (.pf2-* CSS at
+   the end of css/main.css). */
+function pf2Row(inner, attrs) {
+  return '<a class="pf2-row" ' + attrs + '>' + inner + '<span class="pf2-chev"></span></a>';
+}
+function pf2Ico(e) { return '<span class="pf2-ico">' + e + '</span>'; }
+function pf2Section(icon, title, body) {
+  return '<div class="pf2-sec"><h2 class="pf2-h2"><span class="pf2-sico">' + icon + '</span>' + esc(title) + '<span class="pf2-line"></span></h2>' + body + '</div>';
+}
 function renderProfile(v) {
   const u = state.user;
   const subscribed = pushSubscribed();
-  v.innerHTML =
-  '<h1>Profile</h1>' +
-  '<div class="card">' +
-    '<div class="stat-row"><div class="profile-btn" style="cursor:default" aria-hidden="true">' +
-    '<span class="profile-initial">' + esc((u.email || '?').trim().charAt(0).toUpperCase()) + '</span></div>' +
-    '<div><div style="font-weight:700;word-break:break-all">' + esc(u.email) + '</div>' +
-    '<div class="muted">' + esc(u.level ? levelLabel(normalizeLevel(u.level)) : 'Level pending — your teacher will assign it') + '</div></div></div>' +
-  '</div>' +
+  var rows;
 
-  ((!u.referredBy && !u.demo)
-    ? '<div class="section-title"><h2>Your level</h2></div>' +
-      '<div class="card plain"><div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">' +
-      '<select id="my-level-select" class="input" style="flex:1;min-width:180px">' +
+  var hero = '<div class="pf2-hero"><span class="pf2-decor pf2-decor-l">📚</span>' +
+    '<h1 class="pf2-title">Profile</h1>' +
+    '<svg class="pf2-wave" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q 60 2 110 8 T 217 6" fill="none" stroke="#f5821f" stroke-width="4" stroke-linecap="round" opacity="0.85"/></svg>' +
+    '<span class="pf2-decor pf2-decor-r">✏️</span></div>';
+
+  var account = '<div class="pf2-account">' +
+    '<span class="pf2-avatar">' + esc((u.email || '?').trim().charAt(0).toUpperCase()) + '</span>' +
+    '<span class="pf2-acctxt"><strong dir="ltr">' + esc(u.email) + '</strong>' +
+    '<span class="muted">' + esc(u.level ? levelLabel(normalizeLevel(u.level)) : 'Level pending — your teacher will assign it') + '</span></span>' +
+    '<span class="pf2-corner"></span></div>';
+
+  var level = '';
+  if (!u.referredBy && !u.demo) {
+    level = pf2Section('🎯', 'Your level',
+      '<div class="pf2-card pf2-ctl"><div class="pf2-inline">' +
+      '<select id="my-level-select" class="pf2-select">' +
       SIGNUP_LEVELS.concat(u.level === 'c2' ? [{ id: 'c2', name: 'Proficiency' }] : []).map(function (l) {
         return '<option value="' + l.id + '"' + (normalizeLevel(u.level) === l.id ? ' selected' : '') + '>' + l.id.toUpperCase() + ' · ' + l.name + '</option>';
       }).join('') +
       '</select>' +
-      '<button class="btn btn-orange" data-action="save-my-level" style="padding:0.6rem 1.1rem">Save level</button>' +
-      '</div></div>'
-    : '') +
+      '<button class="pf2-grad" data-action="save-my-level">Save level</button>' +
+      '</div></div>');
+  }
 
-  '<div class="section-title"><h2>VIP</h2></div>' +
-  '<div class="card plain"><a class="btn btn-ghost btn-block" href="#/vip" style="margin-top:0">👑 Muse VIP</a>' +
-  '<a class="btn btn-ghost btn-block" href="#/chat" style="margin-top:0.6rem">💬 ' + (uiLang() === 'fa' ? 'چت VIP (پارتنر زبان)' : 'VIP Chat (language partner)') + '</a></div>' +
+  var vip = pf2Section('👑', 'VIP',
+    '<div class="pf2-card">' +
+    pf2Row(pf2Ico('👑') + '<span class="pf2-lbl">Muse VIP</span>', 'href="#/vip"') +
+    pf2Row(pf2Ico('💬') + '<span class="pf2-lbl">' + (uiLang() === 'fa' ? 'چت VIP (پارتنر زبان)' : 'VIP Chat (language partner)') + '</span>', 'href="#/chat"') +
+    '</div>');
 
-  '<div class="section-title"><h2>' + (uiLang() === 'fa' ? 'کلاس‌ها' : 'Classes') + '</h2></div>' +
-  '<div class="card plain"><a class="btn btn-ghost btn-block" href="#/teachers" style="margin-top:0">🎓 ' + (uiLang() === 'fa' ? 'کلاس خصوصی با معلم' : 'Private classes with a teacher') + '</a>' +
-  '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:0.6rem">🗓 ' + (uiLang() === 'fa' ? 'کلاس‌های من' : 'My classes') + '</a></div>' +
+  var classes = pf2Section('🎓', uiLang() === 'fa' ? 'کلاس‌ها' : 'Classes',
+    '<div class="pf2-card">' +
+    pf2Row(pf2Ico('🎓') + '<span class="pf2-lbl">' + (uiLang() === 'fa' ? 'کلاس خصوصی با معلم' : 'Private classes with a teacher') + '</span>', 'href="#/teachers"') +
+    pf2Row(pf2Ico('🗓') + '<span class="pf2-lbl">' + (uiLang() === 'fa' ? 'کلاس‌های من' : 'My classes') + '</span>', 'href="#/my-classes"') +
+    '</div>');
 
-  '<div class="section-title"><h2>Notifications</h2></div>' +
-  '<div class="card plain">' +
+  var notif = pf2Section('🔔', 'Notifications',
+    '<div class="pf2-card pf2-notice">' +
+    '<span class="pf2-nmain">' +
     '<p class="muted" style="margin-top:0">Get reminders for your daily lesson, your streak and your word review. We’ll only ask for permission if you tap the button below.</p>' +
-    '<p class="muted" id="push-status" role="status">' + (subscribed ? '✓ Notifications are on for this device.' : '') + '</p>' +
+    '<p class="pf2-on hidden" id="push-status" role="status">' + (subscribed ? '✓ Notifications are on for this device.' : '') + '</p>' +
     (pushReady() && !u.demo && !subscribed
-      ? '<button class="btn btn-sm" data-action="enable-push">Enable notifications</button>'
-      : (pushReady() && !u.demo ? '<button class="btn btn-sm btn-ghost" data-action="test-push">Send a test notification</button>'
+      ? '<button class="pf2-outline" data-action="enable-push">Enable notifications</button>'
+      : (pushReady() && !u.demo ? '<button class="pf2-outline" data-action="test-push">Send a test notification</button>'
         : (!pushReady() ? '<p class="muted">' + esc(pushUnavailableText()) + '</p>' : ''))) +
-  '</div>' +
+    '</span><span class="pf2-bell">🔔</span></div>');
+  /* the status pill only shows when it carries the "on" message */
+  if (subscribed) notif = notif.replace('pf2-on hidden', 'pf2-on');
 
-  (u.isAdmin ? '<div class="section-title"><h2>Admin</h2></div>' +
-    '<div class="card plain"><a class="btn btn-ghost btn-block" href="#/admin" style="margin-top:0">🛠 Open admin panel</a>' +
-    '<a class="btn btn-ghost btn-block" href="/manage" style="margin-top:0.6rem">🛠 Manage panel</a>' +
-    '<a class="btn btn-ghost btn-block" href="/teachers#classes" style="margin-top:0.6rem">🎓 Teachers panel — Classes</a></div>' : '') +
+  var admin = '';
+  if (u.isAdmin) {
+    admin = pf2Section('⚙️', 'Admin',
+      '<div class="pf2-card">' +
+      pf2Row(pf2Ico('🛠') + '<span class="pf2-lbl" dir="ltr">Open admin panel</span>', 'href="#/admin"') +
+      pf2Row(pf2Ico('🛠') + '<span class="pf2-lbl" dir="ltr">Manage panel</span>', 'href="/manage"') +
+      pf2Row(pf2Ico('🎓') + '<span class="pf2-lbl" dir="ltr">Teachers panel — Classes</span>', 'href="/teachers#classes"') +
+      '</div>');
+  }
 
-  '<div class="section-title"><h2>Teaching</h2></div>' +
-  (state.teacher
-    ? '<div class="card plain"><a class="btn btn-ghost btn-block" href="/teachers" style="margin-top:0">🍎 Teacher portal</a>' +
-      '<a class="btn btn-ghost btn-block" href="#/teacher" style="margin-top:0.6rem">🍎 Teacher dashboard</a></div>'
-    : (state.teacherRequest && state.teacherRequest.status === 'pending'
-      ? '<div class="card plain"><p class="muted" style="margin:0">⏳ Teacher request under review — <a class="link" href="#/become-teacher">view status</a></p></div>'
-      : '<div class="card plain"><a class="btn btn-ghost btn-block" href="#/become-teacher" style="margin-top:0">🍎 Become a teacher</a></div>')) +
+  var teachBody;
+  if (state.teacher) {
+    teachBody = '<div class="pf2-card">' +
+      pf2Row(pf2Ico('🍎') + '<span class="pf2-lbl">Teacher portal</span>', 'href="/teachers"') +
+      pf2Row(pf2Ico('🍎') + '<span class="pf2-lbl">Teacher dashboard</span>', 'href="#/teacher"') + '</div>';
+  } else if (state.teacherRequest && state.teacherRequest.status === 'pending') {
+    teachBody = '<div class="pf2-card pf2-ctl"><p class="muted" style="margin:0">⏳ Teacher request under review — <a class="link" href="#/become-teacher">view status</a></p></div>';
+  } else {
+    teachBody = '<div class="pf2-card">' +
+      pf2Row(pf2Ico('🍎') + '<span class="pf2-lbl">Become a teacher</span>', 'href="#/become-teacher"') + '</div>';
+  }
+  var teaching = pf2Section('🍎', 'Teaching', teachBody);
 
-  '<div class="section-title"><h2>Region</h2></div>' +
-  '<div class="card plain">' +
+  var region = pf2Section('📍', 'Region',
+    '<div class="pf2-card pf2-ctl pf2-region">' +
+    '<span class="pf2-globe" aria-hidden="true">🌐</span>' +
     '<p class="muted" style="margin-top:0">Your country: <b>' + esc(u.country || 'Not detected yet') + '</b>' +
     (u.countrySource === 'timezone' ? ' <span class="muted">(from your device timezone)</span>' : '') + '</p>' +
-    '<div class="field"><label for="pf-country">Change country</label>' +
-    '<select id="pf-country">' +
+    '<label class="pf2-label" for="pf-country">Change country</label>' +
+    '<div class="pf2-inline"><select id="pf-country" class="pf2-select">' +
       COUNTRY_OPTIONS.map(function (c) {
         return '<option value="' + c[0] + '"' + (u.countryCode === c[0] ? ' selected' : '') + '>' + esc(c[1]) + '</option>';
       }).join('') +
-    '</select></div>' +
-    '<button class="btn btn-sm" data-action="save-country">Save country</button>' +
-  '</div>' +
+    '</select>' +
+    '<button class="pf2-outline" data-action="save-country">Save country</button></div></div>');
 
-  /* App language (2026-11-12): Persian by default for A1–B1, English for B2+. */
-  '<div class="section-title"><h2>App language</h2></div>' +
-  '<div class="card plain ui-lang-card"><div class="ui-lang-row" role="group" aria-label="App language">' +
-    '<button class="btn btn-sm ' + (uiLang() === 'fa' ? '' : 'btn-ghost') + '" data-action="ui-lang" data-lang="fa" aria-pressed="' + (uiLang() === 'fa') + '" data-no-fa lang="fa">فارسی</button>' +
-    '<button class="btn btn-sm ' + (uiLang() === 'en' ? '' : 'btn-ghost') + '" data-action="ui-lang" data-lang="en" aria-pressed="' + (uiLang() === 'en') + '" data-no-fa>English</button>' +
-  '</div><p class="muted ui-lang-note">Menus and buttons. Lessons stay in English.</p></div>' +
-  '<div class="section-title"><h2>Help</h2></div>' +
-  '<div class="card plain"><button class="btn btn-ghost btn-block" data-action="tut-replay" style="margin-top:0">🎓 App tour — show me around</button>' +
-  '<a class="btn btn-ghost btn-block" href="#/support" style="margin-top:0.6rem">💬 Support — ask a question <span class="sup-badge hidden" data-sup-badge></span></a></div>' +
-  '<div class="section-title"><h2>Account</h2></div>' +
-  '<div class="card plain"><button class="btn btn-ghost btn-block" data-action="logout" style="margin-top:0">Log out</button></div>';
+  var lang = pf2Section('🗣', 'App language',
+    '<div class="pf2-card pf2-ctl"><div class="pf2-langrow">' +
+    '<span class="pf2-seg">' +
+    '<button class="pf2-segbtn ' + (uiLang() === 'fa' ? 'on' : '') + '" data-action="ui-lang" data-lang="fa" aria-pressed="' + (uiLang() === 'fa') + '" data-no-fa lang="fa">فارسی</button>' +
+    '<button class="pf2-segbtn ' + (uiLang() === 'en' ? 'on' : '') + '" data-action="ui-lang" data-lang="en" aria-pressed="' + (uiLang() === 'en') + '" data-no-fa>English</button>' +
+    '</span>' +
+    '<span class="pf2-langart" aria-hidden="true">A<span>ا</span></span>' +
+    '</div><p class="muted" style="margin:.6rem 0 0">Menus and buttons. Lessons stay in English.</p></div>');
+
+  var help = pf2Section('❓', 'Help',
+    '<div class="pf2-card">' +
+    '<button class="pf2-row pf2-rowbtn" data-action="tut-replay">' + pf2Ico('🎓') + '<span class="pf2-lbl">App tour — show me around</span><span class="pf2-chev"></span></button>' +
+    pf2Row(pf2Ico('💬') + '<span class="pf2-lbl">Support — ask a question <span class="sup-badge hidden" data-sup-badge></span></span>', 'href="#/support"') +
+    '</div>');
+
+  var accountSec = pf2Section('👤', 'Account',
+    '<div class="pf2-card pf2-ctl"><button class="pf2-logout" data-action="logout">↩ Log out</button></div>');
+
+  v.innerHTML = '<div class="pf2">' + hero + account + level + vip + classes + notif + admin + teaching + region + lang + help + accountSec + '</div>';
   paintSupportBadges();
 }
 

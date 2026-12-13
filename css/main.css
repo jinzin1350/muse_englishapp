@@ -6379,3 +6379,51 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .tchr-text{margin:.45rem 0 .55rem;color:#33415e;line-height:1.7;font-size:.93rem}
 .tchr-name{font-weight:800;color:#112551;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.tchr-track{animation:none}}
+
+/* Profile redesign pf2 (Sagtole, 2026-12-13, Alireza's graphic handoff package) */
+.pf2{--pfb:#f0decb;--pfnavy:#14244b;--pfmut:#677187;--pfsh:0 7px 18px rgba(101,66,37,.11)}
+.pf2-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;border-radius:0 0 26px 26px;background:linear-gradient(110deg,#fff3e5,#fffaf5);margin:-.4rem -.4rem 14px;padding:.7rem 3.4rem .9rem}
+.pf2-title{font-size:31px;font-weight:850;color:var(--pfnavy);margin:0;line-height:1.25}
+.pf2-wave{width:150px;height:12px;margin-top:2px}
+.pf2-decor{position:absolute;font-size:27px;opacity:.85;top:50%;transform:translateY(-50%)}
+.pf2-decor-l{left:22px}.pf2-decor-r{right:22px}
+.pf2-account{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:16px 19px;min-height:101px;border:1px solid #f0caa1;border-bottom:3px solid #f18b26;border-radius:19px;box-shadow:var(--pfsh);background:linear-gradient(115deg,#fff,#fff6ec)}
+.pf2-avatar{display:grid;place-items:center;background:linear-gradient(145deg,#ffa22b,#f95c05);color:#fff;border:3px solid #fff;box-shadow:0 5px 16px rgba(235,117,13,.33);border-radius:50%;width:66px;height:66px;font-size:34px;font-weight:700;flex:none}
+.pf2-acctxt{display:flex;flex-direction:column;gap:7px;min-width:0}
+.pf2-acctxt strong{font-size:16px;overflow-wrap:anywhere;color:var(--pfnavy);text-align:left}
+.pf2-corner{position:absolute;right:0;bottom:0;background:linear-gradient(140deg,#ffcb88,#fa6e15);width:90px;height:27px;clip-path:polygon(100% 0,0 100%,100% 100%);opacity:.7;pointer-events:none}
+html[dir="rtl"] .pf2-corner{right:auto;left:0;transform:scaleX(-1)}
+.pf2-sec{margin-top:20px}
+.pf2-h2{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:850;color:var(--pfnavy);margin:0 0 8px}
+.pf2-sico{width:28px;height:28px;border-radius:50%;background:linear-gradient(150deg,#ffb444,#d76b09);display:grid;place-items:center;font-size:15px;flex:none}
+.pf2-line{flex:1;height:1px;background:#edcbae}
+.pf2-card{background:#fffdfb;border:1px solid var(--pfb);border-radius:20px;padding:4px 12px;box-shadow:var(--pfsh)}
+.pf2-row{display:flex;align-items:center;gap:11px;min-height:43px;border-bottom:1px solid #e9dfd6;padding:5px 1px;color:inherit;text-decoration:none;background:none;width:100%;text-align:inherit}
+.pf2-card .pf2-row:last-child{border-bottom:0}
+button.pf2-row{border-top:0;border-left:0;border-right:0;font:inherit;cursor:pointer}
+.pf2-ico{width:34px;height:34px;border-radius:12px;background:#ffeedf;display:grid;place-items:center;font-size:17px;flex:none}
+.pf2-lbl{flex:1;font-weight:650;color:var(--pfnavy)}
+.pf2-chev{flex:none;width:9px;height:9px;border-top:2.2px solid #6b768b;border-right:2.2px solid #6b768b;transform:rotate(45deg);margin:0 4px}
+html[dir="rtl"] .pf2-chev{transform:rotate(-135deg)}
+.pf2-ctl{padding:14px 14px 16px}
+.pf2-inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pf2-select{min-height:43px;min-width:170px;flex:1;border:1px solid #e5d8ca;border-radius:10px;background:#fff;padding:6px 13px;font:inherit;color:var(--pfnavy)}
+.pf2-grad{border:0;border-radius:30px;background:linear-gradient(100deg,#ffa029,#f55d07);color:#fff;font-weight:700;padding:.62rem 1.15rem;cursor:pointer;font:inherit}
+.pf2-outline{border:1.5px solid #f18130;border-radius:10px;background:#fffdfb;padding:9px 14px;color:#bd4f05;cursor:pointer;font:inherit;font-weight:650}
+.pf2-label{display:block;font-weight:700;color:var(--pfnavy);margin:10px 0 7px}
+.pf2-notice{display:flex;align-items:center;gap:13px;padding:14px}
+.pf2-bell{background:linear-gradient(140deg,#ffe2b1,#fff2dc);border-radius:21px;min-width:72px;height:88px;display:grid;place-items:center;font-size:40px;flex:none}
+.pf2-nmain{flex:1;min-width:0}
+.pf2-nmain p{line-height:1.75}
+.pf2-on{display:inline-block;background:#eaf5e5;color:#315d28;border-radius:16px;padding:5px 10px;font-size:12.5px;margin:0 0 4px}
+.pf2-region{position:relative;overflow:hidden}
+.pf2-globe{position:absolute;right:6px;top:38px;font-size:74px;opacity:.10;pointer-events:none}
+html[dir="rtl"] .pf2-globe{right:auto;left:6px}
+.pf2-langrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pf2-seg{display:inline-flex;gap:9px}
+.pf2-segbtn{padding:9px 23px;border:1px solid #ddd9d3;background:#fff;border-radius:12px;cursor:pointer;font:inherit;color:var(--pfnavy)}
+.pf2-segbtn.on{border-color:#ff7514;background:#ffeedf;color:#af4c00;font-weight:700}
+.pf2-segbtn.on::after{content:" ✓"}
+.pf2-langart{margin-inline-start:auto;background:linear-gradient(140deg,#ffb444,#f55d07);color:#fff;border-radius:14px;font-weight:800;font-size:19px;padding:.45rem .6rem;line-height:1;display:flex;gap:2px;align-items:baseline}
+.pf2-langart span{font-size:16px}
+.pf2-logout{width:100%;border:1px solid #f5c0bd;background:#fff0f0;border-radius:15px;min-height:47px;display:flex;align-items:center;gap:10px;justify-content:center;color:#bb1919;font-weight:700;cursor:pointer;font:inherit;font-size:15px}
