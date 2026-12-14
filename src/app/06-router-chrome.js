@@ -41,7 +41,7 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
@@ -252,6 +252,7 @@ function show(view, arg) {
   else if (view === 'ptest') renderPTest(v, arg);
   else if (view === 'uber') renderScenarioTrack(v, 'uber', arg);
   else if (view === 'scenarios') renderScenarioTrack(v, 'general', arg);
+  else if (view === 'jobquest') renderJobQuestGo(v);
   else if (view === 'nails') renderScenarioTrack(v, 'nails', arg);
   else if (view === 'hair') renderScenarioTrack(v, 'hair', arg);
   else if (view === 'makeup') renderScenarioTrack(v, 'makeup', arg);

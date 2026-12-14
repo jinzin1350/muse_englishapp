@@ -1410,7 +1410,19 @@ function markJobQuest(track) {
 function jobQuestDoneToday() {
   try {
     if (!state.user || !state.user.email) return false;
-    return !!localStorage.getItem('ela_jobq_' + state.user.email + '_' + todayStr());
+    if (localStorage.getItem('ela_jobq_' + state.user.email + '_' + todayStr())) return true;
+    /* Fallback (2026-12-14): the scenario_done points log syncs from the
+       server, so a job scenario finished on another device still counts.
+       Only the six job tracks count — canada/general completions must not. */
+    const done = ptsGet('done');
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const t0 = start.getTime();
+    for (const k in done) {
+      if (k.indexOf('scenario_done|') !== 0) continue;
+      const tr = k.slice('scenario_done|'.length).split('/')[0];
+      if (JOB_QUEST_TRACKS[tr] && done[k] >= t0) return true;
+    }
+    return false;
   } catch (e) { return false; }
 }
 function pastLessonDone() {
@@ -1473,7 +1485,7 @@ function questDefs() {
       unit: '', link: '#/series' },
     { key: 'job', icon: '💼', xp: 20, target: 1, title: 'Complete a job scenario', titleFa: 'انجام یک سناریوی شغلی',
       progress: function () { return jobQuestDoneToday() ? 1 : 0; },
-      unit: '', link: '#/scenarios' },
+      unit: '', link: '#/jobquest' },
     { key: 'pastlesson', icon: '📚', xp: 20, target: 1, title: 'Review a past lesson',
       progress: function () { return pastLessonDone() ? 1 : 0; },
       unit: '', link: '#/lessons' }
@@ -3293,7 +3305,7 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
@@ -3504,6 +3516,7 @@ function show(view, arg) {
   else if (view === 'ptest') renderPTest(v, arg);
   else if (view === 'uber') renderScenarioTrack(v, 'uber', arg);
   else if (view === 'scenarios') renderScenarioTrack(v, 'general', arg);
+  else if (view === 'jobquest') renderJobQuestGo(v);
   else if (view === 'nails') renderScenarioTrack(v, 'nails', arg);
   else if (view === 'hair') renderScenarioTrack(v, 'hair', arg);
   else if (view === 'makeup') renderScenarioTrack(v, 'makeup', arg);
@@ -16599,7 +16612,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612140052';
+var APP_VERSION = '202612142223';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18306,6 +18319,29 @@ function renderScenarioTrack(v, track, arg) {
      the 200 Canada scenarios live inside the Real-Life English page). */
   if (track === 'general' || track === 'canada') { renderScenarioHubMerged(v); return; }
   renderScenarioHub(v, track);
+}
+
+/* Job-quest deep link (2026-12-14, Alireza): the daily «job scenario» quest
+   used to link to #/scenarios — the Real-Life hub, which holds only the
+   general + Canada tracks, so learners did a Canada scenario there and the
+   quest never completed (markJobQuest only counts the six job tracks).
+   This resolver sends them straight into the first unfinished scenario of
+   a job track (uber first, then nails, hair, makeup, cashier, restaurant);
+   if every job scenario is done it opens the Uber track page. */
+async function renderJobQuestGo(v) {
+  v.innerHTML = '<div class="empty">Loading…</div>';
+  await scnSyncDone();
+  const order = ['uber', 'nails', 'hair', 'makeup', 'cashier', 'restaurant'];
+  for (const t of order) {
+    const list = await scnLoad(t);
+    const next = list.find(function (s) { return !scnIsDone(t, s.slug); });
+    if (next) {
+      if (state.view !== 'jobquest') return;
+      location.hash = '#/' + SCN_TRACKS[t].route + '/' + next.slug;
+      return;
+    }
+  }
+  if (state.view === 'jobquest') location.hash = '#/uber';
 }
 
 /* Category banner gradients for the path (Duolingo-unit feel). */

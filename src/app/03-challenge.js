@@ -269,7 +269,19 @@ function markJobQuest(track) {
 function jobQuestDoneToday() {
   try {
     if (!state.user || !state.user.email) return false;
-    return !!localStorage.getItem('ela_jobq_' + state.user.email + '_' + todayStr());
+    if (localStorage.getItem('ela_jobq_' + state.user.email + '_' + todayStr())) return true;
+    /* Fallback (2026-12-14): the scenario_done points log syncs from the
+       server, so a job scenario finished on another device still counts.
+       Only the six job tracks count — canada/general completions must not. */
+    const done = ptsGet('done');
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const t0 = start.getTime();
+    for (const k in done) {
+      if (k.indexOf('scenario_done|') !== 0) continue;
+      const tr = k.slice('scenario_done|'.length).split('/')[0];
+      if (JOB_QUEST_TRACKS[tr] && done[k] >= t0) return true;
+    }
+    return false;
   } catch (e) { return false; }
 }
 function pastLessonDone() {
@@ -332,7 +344,7 @@ function questDefs() {
       unit: '', link: '#/series' },
     { key: 'job', icon: '💼', xp: 20, target: 1, title: 'Complete a job scenario', titleFa: 'انجام یک سناریوی شغلی',
       progress: function () { return jobQuestDoneToday() ? 1 : 0; },
-      unit: '', link: '#/scenarios' },
+      unit: '', link: '#/jobquest' },
     { key: 'pastlesson', icon: '📚', xp: 20, target: 1, title: 'Review a past lesson',
       progress: function () { return pastLessonDone() ? 1 : 0; },
       unit: '', link: '#/lessons' }

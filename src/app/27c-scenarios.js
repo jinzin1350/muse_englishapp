@@ -223,6 +223,29 @@ function renderScenarioTrack(v, track, arg) {
   renderScenarioHub(v, track);
 }
 
+/* Job-quest deep link (2026-12-14, Alireza): the daily «job scenario» quest
+   used to link to #/scenarios — the Real-Life hub, which holds only the
+   general + Canada tracks, so learners did a Canada scenario there and the
+   quest never completed (markJobQuest only counts the six job tracks).
+   This resolver sends them straight into the first unfinished scenario of
+   a job track (uber first, then nails, hair, makeup, cashier, restaurant);
+   if every job scenario is done it opens the Uber track page. */
+async function renderJobQuestGo(v) {
+  v.innerHTML = '<div class="empty">Loading…</div>';
+  await scnSyncDone();
+  const order = ['uber', 'nails', 'hair', 'makeup', 'cashier', 'restaurant'];
+  for (const t of order) {
+    const list = await scnLoad(t);
+    const next = list.find(function (s) { return !scnIsDone(t, s.slug); });
+    if (next) {
+      if (state.view !== 'jobquest') return;
+      location.hash = '#/' + SCN_TRACKS[t].route + '/' + next.slug;
+      return;
+    }
+  }
+  if (state.view === 'jobquest') location.hash = '#/uber';
+}
+
 /* Category banner gradients for the path (Duolingo-unit feel). */
 var SCN_CAT_GRADS = [['#F6AC68', '#E8833A'], ['#4FC3F7', '#1CB0F6'], ['#7ED957', '#46A302'], ['#CE82FF', '#A560E8'], ['#FF8FA3', '#FF4B4B'], ['#FFD166', '#FF9600'], ['#4FE3C1', '#12B5A5'], ['#F783AC', '#E64980'], ['#74C0FC', '#4DABF7'], ['#B197FC', '#9775FA'], ['#FFA8A8', '#FA5252'], ['#63E6BE', '#0CA678']];
 var SCN_OFFSETS = [0, 46, 78, 46, 0, -46, -78, -46];
