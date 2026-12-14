@@ -1,0 +1,262 @@
+{
+ "date": "2026-12-14",
+ "theme": "review day",
+ "level": "b2",
+ "cefr": "B2",
+ "review": true,
+ "review_of": [
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "review_window_words": 21,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "ecological",
+   "pos": "adjective",
+   "meaning": "Related to the environment and living things.",
+   "example": "We need more ecological solutions for pollution.",
+   "pronunciation": "ee-kuh-LOJ-i-kul",
+   "persian": "زیست‌محیطی",
+   "photo": "media/b2/2026-12-12/photos/ecological.jpg",
+   "word_audio": "media/b2/2026-12-12/word-audio/ecological.mp3"
+  },
+  {
+   "word": "(a) word in edgeways",
+   "pos": "idiom",
+   "meaning": "to get a chance to speak when others talk a lot",
+   "example": "He talks so much, I can never get a word in edgeways.",
+   "pronunciation": "uh WURD in EJ-wayz",
+   "persian": "فرصت حرف زدن پیدا کردن",
+   "photo": "media/b2/2026-12-13/photos/a-word-in-edgeways.jpg",
+   "word_audio": "media/b2/2026-12-13/word-audio/a-word-in-edgeways.mp3"
+  },
+  {
+   "word": "earthquake",
+   "pos": "noun",
+   "meaning": "A sudden violent shaking of the ground.",
+   "example": "There was a big earthquake last night.",
+   "pronunciation": "ERTH-kwayk",
+   "persian": "زلزله",
+   "photo": "media/b2/2026-12-12/photos/earthquake.jpg",
+   "word_audio": "media/b2/2026-12-12/word-audio/earthquake.mp3"
+  },
+  {
+   "word": "direct debit",
+   "pos": "noun",
+   "meaning": "An instruction to your bank to pay money regularly.",
+   "example": "I pay my electricity bill by direct debit.",
+   "pronunciation": "dy-REKT DEB-it",
+   "persian": "پرداخت مستقیم بانکی",
+   "photo": "media/b2/2026-12-11/photos/direct-debit.jpg",
+   "word_audio": "media/b2/2026-12-11/word-audio/direct-debit.mp3"
+  },
+  {
+   "word": "finance",
+   "pos": "noun",
+   "meaning": "The management of money, especially by governments or companies.",
+   "example": "He works in the world of finance.",
+   "pronunciation": "FY-nans",
+   "persian": "امور مالی، تامین مالی",
+   "photo": "media/b2/2026-12-11/photos/finance.jpg",
+   "word_audio": "media/b2/2026-12-11/word-audio/finance.mp3"
+  },
+  {
+   "word": "duty-free",
+   "pos": "adjective, adverb",
+   "meaning": "Without paying government tax.",
+   "example": "You can buy alcohol duty-free at the airport.",
+   "pronunciation": "DOO-tee-FREE",
+   "persian": "معاف از گمرک",
+   "photo": "media/b2/2026-12-11/photos/duty-free.jpg",
+   "word_audio": "media/b2/2026-12-11/word-audio/duty-free.mp3"
+  },
+  {
+   "word": "downpour",
+   "pos": "noun",
+   "meaning": "A very heavy rain.",
+   "example": "We got caught in a sudden downpour.",
+   "pronunciation": "DOWN-por",
+   "persian": "باران شدید، رگبار",
+   "photo": "media/b2/2026-12-12/photos/downpour.jpg",
+   "word_audio": "media/b2/2026-12-12/word-audio/downpour.mp3"
+  },
+  {
+   "word": "destruction",
+   "pos": "noun",
+   "meaning": "The act of damaging something so badly it cannot exist.",
+   "example": "The earthquake caused widespread destruction in the city.",
+   "pronunciation": "dis-TRUK-shun",
+   "persian": "تخریب، نابودی",
+   "photo": "media/b2/2026-12-12/photos/destruction.jpg",
+   "word_audio": "media/b2/2026-12-12/word-audio/destruction.mp3"
+  },
+  {
+   "word": "expenses",
+   "pos": "noun",
+   "meaning": "Money you spend on something.",
+   "example": "Keep track of your travel expenses for work.",
+   "pronunciation": "ik-SPEN-siz",
+   "persian": "هزینه‌ها",
+   "photo": "media/b2/2026-12-11/photos/expenses.jpg",
+   "word_audio": "media/b2/2026-12-11/word-audio/expenses.mp3"
+  },
+  {
+   "word": "(a) way with",
+   "pos": "phrase",
+   "meaning": "a special skill in dealing with people or things",
+   "example": "She has a way with children; they always listen.",
+   "pronunciation": "uh WAY with",
+   "persian": "استعداد در برخورد با",
+   "photo": "media/b2/2026-12-13/photos/a-way-with.jpg",
+   "word_audio": "media/b2/2026-12-13/word-audio/a-way-with.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/b2/2026-12-14/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day",
+  "audio": "media/b2/2026-12-14/podcast.mp3",
+  "cover": null,
+  "transcript": "media/b2/2026-12-14/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "The Town That Came Back Stronger",
+  "audio": "media/b2/2026-12-14/shadowing.mp3",
+  "transcript": "media/b2/2026-12-14/shadowing-transcript.txt",
+  "sentence_audio": [
+   "media/b2/2026-12-14/shadowing-sentences/001.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/002.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/003.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/004.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/005.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/006.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/007.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/008.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/009.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/010.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/011.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/012.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/013.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/014.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/015.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/016.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/017.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/018.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/019.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/020.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/021.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/022.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/023.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/024.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/025.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/026.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/027.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/028.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/029.mp3",
+   "media/b2/2026-12-14/shadowing-sentences/030.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'ecological' mean?",
+   "options": [
+    "a special skill in dealing with people or things",
+    "Related to the environment and living things.",
+    "Money you spend on something.",
+    "The management of money, especially by governments or companies."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does '(a) word in edgeways' mean?",
+   "options": [
+    "A very heavy rain.",
+    "to get a chance to speak when others talk a lot",
+    "a special skill in dealing with people or things",
+    "Related to the environment and living things."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'earthquake' mean?",
+   "options": [
+    "Related to the environment and living things.",
+    "The act of damaging something so badly it cannot exist.",
+    "A sudden violent shaking of the ground.",
+    "Money you spend on something."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'direct debit' mean?",
+   "options": [
+    "Without paying government tax.",
+    "to get a chance to speak when others talk a lot",
+    "a special skill in dealing with people or things",
+    "An instruction to your bank to pay money regularly."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'finance' mean?",
+   "options": [
+    "to get a chance to speak when others talk a lot",
+    "a special skill in dealing with people or things",
+    "The management of money, especially by governments or companies.",
+    "A sudden violent shaking of the ground."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'duty-free' mean?",
+   "options": [
+    "Money you spend on something.",
+    "An instruction to your bank to pay money regularly.",
+    "Without paying government tax.",
+    "to get a chance to speak when others talk a lot"
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'downpour' mean?",
+   "options": [
+    "to get a chance to speak when others talk a lot",
+    "A very heavy rain.",
+    "The act of damaging something so badly it cannot exist.",
+    "Related to the environment and living things."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'destruction' mean?",
+   "options": [
+    "The act of damaging something so badly it cannot exist.",
+    "Money you spend on something.",
+    "Related to the environment and living things.",
+    "a special skill in dealing with people or things"
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'expenses' mean?",
+   "options": [
+    "Related to the environment and living things.",
+    "A sudden violent shaking of the ground.",
+    "Money you spend on something.",
+    "A very heavy rain."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does '(a) way with' mean?",
+   "options": [
+    "to get a chance to speak when others talk a lot",
+    "a special skill in dealing with people or things",
+    "Related to the environment and living things.",
+    "The management of money, especially by governments or companies."
+   ],
+   "answer": 1
+  }
+ ]
+}

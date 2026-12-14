@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-14",
+ "theme": "review day",
+ "level": "a2",
+ "cefr": "A2",
+ "review": true,
+ "review_of": [
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "arrange",
+   "pos": "verb",
+   "meaning": "To plan or organize something.",
+   "example": "I need to arrange a meeting for next week.",
+   "example_fa": "باید برای هفتهٔ آینده یک جلسه ترتیب بدهم.",
+   "pronunciation": "uh-RAYNJ",
+   "persian": "ترتیب دادن، تنظیم کردن",
+   "photo": "media/a2/2026-12-11/photos/arrange.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/arrange.mp3"
+  },
+  {
+   "word": "anniversary",
+   "pos": "noun",
+   "meaning": "A day remembering an important event from a past year.",
+   "example": "Today is our wedding anniversary.",
+   "example_fa": "امروز سالگرد ازدواج ماست.",
+   "pronunciation": "an-uh-VUR-suh-ree",
+   "persian": "سالگرد",
+   "photo": "media/a2/2026-12-13/photos/anniversary.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/anniversary.mp3"
+  },
+  {
+   "word": "champion",
+   "pos": "noun",
+   "meaning": "The winner of a competition or game.",
+   "example": "He is the world boxing champion.",
+   "example_fa": "او قهرمان بوکس جهان است.",
+   "pronunciation": "CHAM-pee-un",
+   "persian": "قهرمان",
+   "photo": "media/a2/2026-12-12/photos/champion.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/champion.mp3"
+  },
+  {
+   "word": "competition",
+   "pos": "noun",
+   "meaning": "An event where people try to win.",
+   "example": "She won the singing competition.",
+   "example_fa": "او مسابقه آواز را برد.",
+   "pronunciation": "kom-puh-TISH-un",
+   "persian": "مسابقه، رقابت",
+   "photo": "media/a2/2026-12-12/photos/competition.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/competition.mp3"
+  },
+  {
+   "word": "championship",
+   "pos": "noun",
+   "meaning": "A competition to find the best player or team.",
+   "example": "They won the national football championship.",
+   "example_fa": "آن‌ها مسابقات قهرمانی فوتبال کشور را بردند.",
+   "pronunciation": "CHAM-pee-un-ship",
+   "persian": "مسابقات قهرمانی",
+   "photo": "media/a2/2026-12-12/photos/championship.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/championship.mp3"
+  },
+  {
+   "word": "attend",
+   "pos": "verb",
+   "meaning": "To go to an event or place.",
+   "example": "I will attend the meeting tomorrow.",
+   "example_fa": "من فردا در جلسه شرکت خواهم کرد.",
+   "pronunciation": "uh-TEND",
+   "persian": "شرکت کردن، حضور یافتن",
+   "photo": "media/a2/2026-12-11/photos/attend.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/attend.mp3"
+  },
+  {
+   "word": "captain",
+   "pos": "noun",
+   "meaning": "The leader of a team or ship.",
+   "example": "The captain scored two goals for the team.",
+   "example_fa": "کاپیتان دو گل برای تیم زد.",
+   "pronunciation": "KAP-tin",
+   "persian": "کاپیتان، ناخدا",
+   "photo": "media/a2/2026-12-12/photos/captain.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/captain.mp3"
+  },
+  {
+   "word": "break a record",
+   "pos": "phrase",
+   "meaning": "To do something better or faster than anyone before.",
+   "example": "The runner tried to break a record in the race.",
+   "example_fa": "دونده تلاش کرد در مسابقه رکورد بشکند.",
+   "pronunciation": "BREYK uh REK-ord",
+   "persian": "رکورد شکستن",
+   "photo": "media/a2/2026-12-12/photos/break-a-record.jpg",
+   "word_audio": "media/a2/2026-12-12/word-audio/break-a-record.mp3"
+  },
+  {
+   "word": "altogether",
+   "pos": "adverb",
+   "meaning": "Completely; in total.",
+   "example": "There were five people altogether at the party.",
+   "example_fa": "در مهمانی روی هم رفته پنج نفر بودند.",
+   "pronunciation": "awl-tuh-GETH-uh",
+   "persian": "کلاً، روی هم رفته",
+   "photo": "media/a2/2026-12-13/photos/altogether.jpg",
+   "word_audio": "media/a2/2026-12-13/word-audio/altogether.mp3"
+  },
+  {
+   "word": "appointment",
+   "pos": "noun",
+   "meaning": "A planned meeting time with someone.",
+   "example": "I have an appointment with the doctor at 3 PM.",
+   "example_fa": "من ساعت سه بعدازظهر با دکتر قرار ملاقات دارم.",
+   "pronunciation": "uh-POYNT-munt",
+   "persian": "قرار ملاقات",
+   "photo": "media/a2/2026-12-11/photos/appointment.jpg",
+   "word_audio": "media/a2/2026-12-11/word-audio/appointment.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-14/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day",
+  "audio": "media/a2/2026-12-14/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-14/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-14/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Sara and the Big Championship",
+  "audio": "media/a2/2026-12-14/shadowing.mp3",
+  "transcript": "media/a2/2026-12-14/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-14/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-14/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-14/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'arrange' mean?",
+   "options": [
+    "Completely; in total.",
+    "To plan or organize something.",
+    "A day remembering an important event from a past year.",
+    "A planned meeting time with someone."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'anniversary' mean?",
+   "options": [
+    "A day remembering an important event from a past year.",
+    "A planned meeting time with someone.",
+    "An event where people try to win.",
+    "Completely; in total."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'champion' mean?",
+   "options": [
+    "The winner of a competition or game.",
+    "To go to an event or place.",
+    "Completely; in total.",
+    "To do something better or faster than anyone before."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'competition' mean?",
+   "options": [
+    "To do something better or faster than anyone before.",
+    "An event where people try to win.",
+    "The winner of a competition or game.",
+    "A planned meeting time with someone."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'championship' mean?",
+   "options": [
+    "A competition to find the best player or team.",
+    "The leader of a team or ship.",
+    "An event where people try to win.",
+    "To go to an event or place."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'attend' mean?",
+   "options": [
+    "A competition to find the best player or team.",
+    "To plan or organize something.",
+    "To go to an event or place.",
+    "An event where people try to win."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'captain' mean?",
+   "options": [
+    "A planned meeting time with someone.",
+    "To plan or organize something.",
+    "To do something better or faster than anyone before.",
+    "The leader of a team or ship."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'break a record' mean?",
+   "options": [
+    "To do something better or faster than anyone before.",
+    "A competition to find the best player or team.",
+    "The leader of a team or ship.",
+    "Completely; in total."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'altogether' mean?",
+   "options": [
+    "A day remembering an important event from a past year.",
+    "An event where people try to win.",
+    "Completely; in total.",
+    "A planned meeting time with someone."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'appointment' mean?",
+   "options": [
+    "Completely; in total.",
+    "The winner of a competition or game.",
+    "A competition to find the best player or team.",
+    "A planned meeting time with someone."
+   ],
+   "answer": 3
+  }
+ ]
+}

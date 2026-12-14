@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-14",
+  "theme": "review day",
+  "level": "c1",
+  "cefr": "C1",
+  "review": true,
+  "review_of": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "-ant",
+      "pos": "suffix",
+      "meaning": "Forms nouns (agent) or adjectives (performing an action).",
+      "example": "The suffix \"-ant\" appears in words like \"assistant\" and \"pleasant.\"",
+      "pronunciation": "ANT",
+      "persian": "پسوند (فاعل یا صفت)",
+      "photo": "media/c1/2026-12-12/photos/-ant.jpg",
+      "word_audio": "media/c1/2026-12-12/word-audio/-ant.mp3"
+    },
+    {
+      "word": "affection",
+      "pos": "noun",
+      "meaning": "A gentle feeling of fondness or liking.",
+      "example": "He showed great affection for his grandchildren.",
+      "pronunciation": "uh-FEK-shun",
+      "persian": "محبت، علاقه",
+      "photo": "media/c1/2026-12-11/photos/affection.jpg",
+      "word_audio": "media/c1/2026-12-11/word-audio/affection.mp3"
+    },
+    {
+      "word": "affair",
+      "pos": "noun",
+      "meaning": "A sexual relationship between two people, one or both of whom are married to someone else.",
+      "example": "He had an affair with a colleague.",
+      "pronunciation": "uh-FAIR",
+      "persian": "رابطه خارج از ازدواج",
+      "photo": "media/c1/2026-12-11/photos/affair.jpg",
+      "word_audio": "media/c1/2026-12-11/word-audio/affair.mp3"
+    },
+    {
+      "word": "adoring",
+      "pos": "adjective",
+      "meaning": "Showing deep love and respect.",
+      "example": "Her adoring fans waited for hours.",
+      "pronunciation": "uh-DOR-ing",
+      "persian": "عاشق، پرستنده",
+      "photo": "media/c1/2026-12-11/photos/adoring.jpg",
+      "word_audio": "media/c1/2026-12-11/word-audio/adoring.mp3"
+    },
+    {
+      "word": "-gress-",
+      "pos": "affix",
+      "meaning": "Relating to stepping, walking, or moving.",
+      "example": "The root \"-gress-\" is found in words like \"progress\" and \"regress.\"",
+      "pronunciation": "GRES",
+      "persian": "مربوط به گام برداشتن",
+      "photo": "media/c1/2026-12-13/photos/gress.jpg",
+      "word_audio": "media/c1/2026-12-13/word-audio/gress.mp3"
+    },
+    {
+      "word": "-graph-",
+      "pos": "affix",
+      "meaning": "Relating to writing, drawing, or recording.",
+      "example": "The root \"-graph-\" appears in words like \"autograph\" and \"biography.\"",
+      "pronunciation": "GRAF",
+      "persian": "مربوط به نوشتن/رسم",
+      "photo": "media/c1/2026-12-13/photos/graph.jpg",
+      "word_audio": "media/c1/2026-12-13/word-audio/graph.mp3"
+    },
+    {
+      "word": "amiability",
+      "pos": "noun",
+      "meaning": "The quality of being friendly and pleasant.",
+      "example": "Her natural amiability made her popular among her friends.",
+      "pronunciation": "ay-mee-uh-BIL-uh-tee",
+      "persian": "خوش‌رویی، مهربانی",
+      "photo": "media/c1/2026-12-11/photos/amiability.jpg",
+      "word_audio": "media/c1/2026-12-11/word-audio/amiability.mp3"
+    },
+    {
+      "word": "affectionate",
+      "pos": "adjective",
+      "meaning": "Readily showing fondness or tenderness.",
+      "example": "She is a very affectionate cat.",
+      "pronunciation": "uh-FEK-shuh-nut",
+      "persian": "مهربان، با محبت",
+      "photo": "media/c1/2026-12-11/photos/affectionate.jpg",
+      "word_audio": "media/c1/2026-12-11/word-audio/affectionate.mp3"
+    },
+    {
+      "word": "-able",
+      "pos": "suffix",
+      "meaning": "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+      "example": "The suffix \"-able\" turns verbs into adjectives, like \"readable\".",
+      "pronunciation": "AY-bul",
+      "persian": "قابل، -پذیر",
+      "photo": "media/c1/2026-12-12/photos/-able.jpg",
+      "word_audio": "media/c1/2026-12-12/word-audio/-able.mp3"
+    },
+    {
+      "word": "-ible",
+      "pos": "suffix",
+      "meaning": "Forms adjectives meaning \"able to be\" or \"capable of.\"",
+      "example": "The suffix \"-ible\" is seen in words like \"sensible.\"",
+      "pronunciation": "IB-ul",
+      "persian": "پسوند صفت‌ساز (قابل)",
+      "photo": "media/c1/2026-12-13/photos/ible.jpg",
+      "word_audio": "media/c1/2026-12-13/word-audio/ible.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c1/2026-12-14/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day",
+    "audio": "media/c1/2026-12-14/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c1/2026-12-14/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Affection in the Library",
+    "audio": "media/c1/2026-12-14/shadowing.mp3",
+    "transcript": "media/c1/2026-12-14/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c1/2026-12-14/shadowing-sentences/001.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/002.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/003.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/004.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/005.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/006.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/007.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/008.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/009.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/010.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/011.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/012.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/013.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/014.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/015.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/016.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/017.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/018.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/019.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/020.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/021.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/022.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/023.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/024.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/025.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/026.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/027.mp3",
+      "media/c1/2026-12-14/shadowing-sentences/028.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does '-ant' mean?",
+      "options": [
+        "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+        "Relating to stepping, walking, or moving.",
+        "Forms adjectives meaning \"able to be\" or \"capable of.\"",
+        "Forms nouns (agent) or adjectives (performing an action)."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'affection' mean?",
+      "options": [
+        "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+        "A gentle feeling of fondness or liking.",
+        "Forms adjectives meaning \"able to be\" or \"capable of.\"",
+        "Forms nouns (agent) or adjectives (performing an action)."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'affair' mean?",
+      "options": [
+        "Forms nouns (agent) or adjectives (performing an action).",
+        "Relating to stepping, walking, or moving.",
+        "A sexual relationship between two people, one or both of whom are married to someone else.",
+        "Relating to writing, drawing, or recording."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'adoring' mean?",
+      "options": [
+        "Showing deep love and respect.",
+        "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+        "Relating to stepping, walking, or moving.",
+        "The quality of being friendly and pleasant."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does '-gress-' mean?",
+      "options": [
+        "A gentle feeling of fondness or liking.",
+        "Relating to stepping, walking, or moving.",
+        "Relating to writing, drawing, or recording.",
+        "Forms nouns (agent) or adjectives (performing an action)."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does '-graph-' mean?",
+      "options": [
+        "Relating to writing, drawing, or recording.",
+        "Relating to stepping, walking, or moving.",
+        "A sexual relationship between two people, one or both of whom are married to someone else.",
+        "A gentle feeling of fondness or liking."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'amiability' mean?",
+      "options": [
+        "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+        "Readily showing fondness or tenderness.",
+        "A gentle feeling of fondness or liking.",
+        "The quality of being friendly and pleasant."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'affectionate' mean?",
+      "options": [
+        "Readily showing fondness or tenderness.",
+        "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+        "The quality of being friendly and pleasant.",
+        "Showing deep love and respect."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does '-able' mean?",
+      "options": [
+        "Showing deep love and respect.",
+        "Forms adjectives meaning \"can be done\" or \"suitable for\".",
+        "Relating to stepping, walking, or moving.",
+        "A sexual relationship between two people, one or both of whom are married to someone else."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does '-ible' mean?",
+      "options": [
+        "Readily showing fondness or tenderness.",
+        "Showing deep love and respect.",
+        "The quality of being friendly and pleasant.",
+        "Forms adjectives meaning \"able to be\" or \"capable of.\""
+      ],
+      "answer": 3
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+ "date": "2026-12-14",
+ "theme": "review day",
+ "level": "b1",
+ "cefr": "B1",
+ "review": true,
+ "review_of": [
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "review_window_words": 21,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "stupid",
+   "pos": "adjective",
+   "meaning": "Not intelligent or clever.",
+   "example": "That was a stupid mistake.",
+   "example_fa": "آن یک اشتباه احمقانه بود.",
+   "pronunciation": "STOO-pid",
+   "persian": "احمق، نادان",
+   "photo": "media/b1/2026-12-11/photos/stupid.jpg",
+   "word_audio": "media/b1/2026-12-11/word-audio/stupid.mp3"
+  },
+  {
+   "word": "thin",
+   "pos": "adjective",
+   "meaning": "having little fat on the body.",
+   "example": "She is tall and very thin.",
+   "example_fa": "او قدبلند و بسیار لاغر است.",
+   "pronunciation": "THIN",
+   "persian": "لاغر",
+   "photo": "media/b1/2026-12-11/photos/thin.jpg",
+   "word_audio": "media/b1/2026-12-11/word-audio/thin.mp3"
+  },
+  {
+   "word": "at the same time",
+   "pos": "phrase",
+   "meaning": "Happening simultaneously; concurrently.",
+   "example": "They both spoke at the same time.",
+   "example_fa": "هر دو همزمان صحبت کردند.",
+   "pronunciation": "at thuh SAYM TYM",
+   "persian": "همزمان، در عین حال",
+   "photo": "media/b1/2026-12-13/photos/at-the-same-time.jpg",
+   "word_audio": "media/b1/2026-12-13/word-audio/at-the-same-time.mp3"
+  },
+  {
+   "word": "suntan",
+   "pos": "noun",
+   "meaning": "Brown skin from being in the sun.",
+   "example": "She got a nice suntan on her vacation.",
+   "example_fa": "او در تعطیلاتش برنزهٔ خوبی گرفت.",
+   "pronunciation": "SUN-tan",
+   "persian": "برنزه شدن، آفتاب سوختگی (رنگ پوست)",
+   "photo": "media/b1/2026-12-12/photos/suntan.jpg",
+   "word_audio": "media/b1/2026-12-12/word-audio/suntan.mp3"
+  },
+  {
+   "word": "avoid",
+   "pos": "verb",
+   "meaning": "To stay away from someone or something.",
+   "example": "Try to avoid eating too much sugar.",
+   "example_fa": "سعی کن از خوردن شکر زیاد اجتناب کنی.",
+   "pronunciation": "uh-VOYD",
+   "persian": "اجتناب کردن، دوری کردن",
+   "photo": "media/b1/2026-12-13/photos/avoid.jpg",
+   "word_audio": "media/b1/2026-12-13/word-audio/avoid.mp3"
+  },
+  {
+   "word": "attack v",
+   "pos": "verb",
+   "meaning": "To use violence against someone or something.",
+   "example": "The dog tried to attack the mailman.",
+   "example_fa": "سگ سعی کرد به پستچی حمله کند.",
+   "pronunciation": "uh-TAK",
+   "persian": "حمله کردن، یورش بردن",
+   "photo": "media/b1/2026-12-13/photos/attack.jpg",
+   "word_audio": "media/b1/2026-12-13/word-audio/attack.mp3"
+  },
+  {
+   "word": "terrifying",
+   "pos": "adjective",
+   "meaning": "Extremely frightening; very scary.",
+   "example": "It was a terrifying experience.",
+   "example_fa": "تجربهٔ وحشتناکی بود.",
+   "pronunciation": "TAIR-uh-fy-ing",
+   "persian": "وحشتناک، ترسناک",
+   "photo": "media/b1/2026-12-12/photos/terrifying.jpg",
+   "word_audio": "media/b1/2026-12-12/word-audio/terrifying.mp3"
+  },
+  {
+   "word": "switch sth on",
+   "pos": "phrasal verb",
+   "meaning": "Make a machine or light start.",
+   "example": "Switch on the TV to watch the news.",
+   "example_fa": "تلویزیون را روشن کن تا اخبار را تماشا کنی.",
+   "pronunciation": "SWICH on",
+   "persian": "روشن کردن",
+   "photo": "media/b1/2026-12-12/photos/switch-sth-on.jpg",
+   "word_audio": "media/b1/2026-12-12/word-audio/switch-sth-on.mp3"
+  },
+  {
+   "word": "surfing",
+   "pos": "noun",
+   "meaning": "The sport of riding on waves on a special board.",
+   "example": "Surfing is a popular sport in Hawaii.",
+   "example_fa": "موج‌سواری ورزش محبوبی در هاوایی است.",
+   "pronunciation": "SURF-ing",
+   "persian": "موج‌سواری",
+   "photo": "media/b1/2026-12-12/photos/surfing.jpg",
+   "word_audio": "media/b1/2026-12-12/word-audio/surfing.mp3"
+  },
+  {
+   "word": "traffic light(s)",
+   "pos": "noun",
+   "meaning": "Lights that control traffic on roads.",
+   "example": "Turn left at the next traffic lights.",
+   "example_fa": "در چراغ راهنمایی بعدی به چپ بپیچید.",
+   "pronunciation": "TRAF-ik LYTS",
+   "persian": "چراغ راهنمایی",
+   "photo": "media/b1/2026-12-12/photos/traffic-lights.jpg",
+   "word_audio": "media/b1/2026-12-12/word-audio/traffic-lights.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/b1/2026-12-14/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day",
+  "audio": "media/b1/2026-12-14/podcast.mp3",
+  "cover": null,
+  "transcript": "media/b1/2026-12-14/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "Mina and the Surfing Day",
+  "audio": "media/b1/2026-12-14/shadowing.mp3",
+  "transcript": "media/b1/2026-12-14/shadowing-transcript.txt",
+  "transcript_fa": "media/b1/2026-12-14/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/b1/2026-12-14/shadowing-sentences/001.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/002.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/003.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/004.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/005.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/006.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/007.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/008.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/009.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/010.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/011.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/012.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/013.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/014.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/015.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/016.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/017.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/018.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/019.mp3",
+   "media/b1/2026-12-14/shadowing-sentences/020.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'stupid' mean?",
+   "options": [
+    "Lights that control traffic on roads.",
+    "Brown skin from being in the sun.",
+    "Not intelligent or clever.",
+    "To use violence against someone or something."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'thin' mean?",
+   "options": [
+    "The sport of riding on waves on a special board.",
+    "having little fat on the body.",
+    "Lights that control traffic on roads.",
+    "Extremely frightening; very scary."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'at the same time' mean?",
+   "options": [
+    "Lights that control traffic on roads.",
+    "Happening simultaneously; concurrently.",
+    "Brown skin from being in the sun.",
+    "having little fat on the body."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'suntan' mean?",
+   "options": [
+    "Lights that control traffic on roads.",
+    "To use violence against someone or something.",
+    "Brown skin from being in the sun.",
+    "Not intelligent or clever."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'avoid' mean?",
+   "options": [
+    "Brown skin from being in the sun.",
+    "Extremely frightening; very scary.",
+    "The sport of riding on waves on a special board.",
+    "To stay away from someone or something."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'attack v' mean?",
+   "options": [
+    "Make a machine or light start.",
+    "The sport of riding on waves on a special board.",
+    "having little fat on the body.",
+    "To use violence against someone or something."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'terrifying' mean?",
+   "options": [
+    "Extremely frightening; very scary.",
+    "Make a machine or light start.",
+    "having little fat on the body.",
+    "Not intelligent or clever."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'switch sth on' mean?",
+   "options": [
+    "Make a machine or light start.",
+    "To use violence against someone or something.",
+    "Happening simultaneously; concurrently.",
+    "Extremely frightening; very scary."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'surfing' mean?",
+   "options": [
+    "Not intelligent or clever.",
+    "Lights that control traffic on roads.",
+    "Brown skin from being in the sun.",
+    "The sport of riding on waves on a special board."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'traffic light(s)' mean?",
+   "options": [
+    "To stay away from someone or something.",
+    "Make a machine or light start.",
+    "Happening simultaneously; concurrently.",
+    "Lights that control traffic on roads."
+   ],
+   "answer": 3
+  }
+ ]
+}

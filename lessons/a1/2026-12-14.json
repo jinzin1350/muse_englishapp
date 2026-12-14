@@ -1,0 +1,254 @@
+{
+ "date": "2026-12-14",
+ "theme": "review day",
+ "level": "a1",
+ "cefr": "A1",
+ "review": true,
+ "review_of": [
+  "2026-12-11",
+  "2026-12-12",
+  "2026-12-13"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "Argentinian",
+   "pos": "adjective",
+   "meaning": "From Argentina, a country in South America.",
+   "example": "My friend is Argentinian and loves football.",
+   "example_fa": "دوستم آرژانتینی است و فوتبال را دوست دارد.",
+   "pronunciation": "ar-jen-TIN-ee-un",
+   "persian": "آرژانتینی",
+   "photo": "media/a1/2026-12-12/photos/Argentinian.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/Argentinian.mp3"
+  },
+  {
+   "word": "apps",
+   "pos": "noun",
+   "meaning": "Short for applications; programs for phones or computers.",
+   "example": "I have many useful apps on my phone.",
+   "example_fa": "من برنامه‌های مفید زیادی روی گوشی‌ام دارم.",
+   "pronunciation": "APS",
+   "persian": "اپلیکیشن‌ها، برنامه‌ها",
+   "photo": "media/a1/2026-12-12/photos/apps.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/apps.mp3"
+  },
+  {
+   "word": "illness",
+   "pos": "noun",
+   "meaning": "A disease or period of being sick.",
+   "example": "He missed work due to a sudden illness.",
+   "example_fa": "او به دلیل یک بیماری ناگهانی سر کار نرفت.",
+   "pronunciation": "IL-nus",
+   "persian": "بیماری",
+   "photo": "media/a1/2026-12-13/photos/illness.jpg",
+   "word_audio": "media/a1/2026-12-13/word-audio/illness.mp3"
+  },
+  {
+   "word": "Arabic",
+   "pos": "noun",
+   "meaning": "The language spoken in Arab countries.",
+   "example": "She is learning to speak Arabic.",
+   "example_fa": "او در حال یادگیری صحبت کردن به زبان عربی است.",
+   "pronunciation": "AIR-uh-bik",
+   "persian": "زبان عربی",
+   "photo": "media/a1/2026-12-12/photos/Arabic.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/Arabic.mp3"
+  },
+  {
+   "word": "How tall is...?",
+   "pos": "phrase",
+   "meaning": "Used to ask about someone's height.",
+   "example": "How tall is your brother?",
+   "example_fa": "قد برادرت چقدر است؟",
+   "pronunciation": "HOW TAWL iz",
+   "persian": "قدش چقدر است؟",
+   "photo": "media/a1/2026-12-13/photos/how-tall-is.jpg",
+   "word_audio": "media/a1/2026-12-13/word-audio/how-tall-is.mp3"
+  },
+  {
+   "word": "nail",
+   "pos": "noun",
+   "meaning": "Hard part at the end of your finger or toe.",
+   "example": "I broke my nail playing outside.",
+   "example_fa": "وقتی بیرون بازی می‌کردم، ناخنم شکست.",
+   "pronunciation": "NAYL",
+   "persian": "ناخن",
+   "photo": "media/a1/2026-12-13/photos/nail.jpg",
+   "word_audio": "media/a1/2026-12-13/word-audio/nail.mp3"
+  },
+  {
+   "word": "lip",
+   "pos": "noun",
+   "meaning": "The edge of your mouth.",
+   "example": "She bit her lip.",
+   "example_fa": "او لبش را گاز گرفت.",
+   "pronunciation": "LIP",
+   "persian": "لب",
+   "photo": "media/a1/2026-12-13/photos/lip.jpg",
+   "word_audio": "media/a1/2026-12-13/word-audio/lip.mp3"
+  },
+  {
+   "word": "flight",
+   "pos": "noun",
+   "meaning": "A journey by plane.",
+   "example": "Our flight leaves at 7 AM.",
+   "example_fa": "پرواز ما ساعت هفت صبح حرکت می‌کند.",
+   "pronunciation": "FLITE",
+   "persian": "پرواز",
+   "photo": "media/a1/2026-12-11/photos/flight.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/flight.mp3"
+  },
+  {
+   "word": "Argentina",
+   "pos": "noun",
+   "meaning": "A large country in South America.",
+   "example": "Argentina is famous for its tango dance.",
+   "example_fa": "آرژانتین به خاطر رقص تانگویش معروف است.",
+   "pronunciation": "ar-jen-TEE-nuh",
+   "persian": "آرژانتین",
+   "photo": "media/a1/2026-12-12/photos/Argentina.jpg",
+   "word_audio": "media/a1/2026-12-12/word-audio/Argentina.mp3"
+  },
+  {
+   "word": "holiday",
+   "pos": "noun",
+   "meaning": "A time when you do not work or study.",
+   "example": "We are going on holiday next week.",
+   "example_fa": "ما هفتهٔ آینده به تعطیلات می‌رویم.",
+   "pronunciation": "HOL-uh-day",
+   "persian": "تعطیلات",
+   "photo": "media/a1/2026-12-11/photos/holiday.jpg",
+   "word_audio": "media/a1/2026-12-11/word-audio/holiday.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-14/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day",
+  "audio": "media/a1/2026-12-14/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-14/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-14/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Holiday Flight to Argentina",
+  "audio": "media/a1/2026-12-14/shadowing.mp3",
+  "transcript": "media/a1/2026-12-14/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-14/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-14/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-14/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'Argentinian' mean?",
+   "options": [
+    "Hard part at the end of your finger or toe.",
+    "From Argentina, a country in South America.",
+    "A large country in South America.",
+    "A disease or period of being sick."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'apps' mean?",
+   "options": [
+    "Short for applications; programs for phones or computers.",
+    "A disease or period of being sick.",
+    "Used to ask about someone's height.",
+    "The language spoken in Arab countries."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'illness' mean?",
+   "options": [
+    "The edge of your mouth.",
+    "A time when you do not work or study.",
+    "A disease or period of being sick.",
+    "From Argentina, a country in South America."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'Arabic' mean?",
+   "options": [
+    "The language spoken in Arab countries.",
+    "A disease or period of being sick.",
+    "A journey by plane.",
+    "A large country in South America."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'How tall is...?' mean?",
+   "options": [
+    "A large country in South America.",
+    "Used to ask about someone's height.",
+    "Hard part at the end of your finger or toe.",
+    "A journey by plane."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'nail' mean?",
+   "options": [
+    "A disease or period of being sick.",
+    "Hard part at the end of your finger or toe.",
+    "A large country in South America.",
+    "From Argentina, a country in South America."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'lip' mean?",
+   "options": [
+    "The edge of your mouth.",
+    "Short for applications; programs for phones or computers.",
+    "Hard part at the end of your finger or toe.",
+    "The language spoken in Arab countries."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'flight' mean?",
+   "options": [
+    "A large country in South America.",
+    "From Argentina, a country in South America.",
+    "Used to ask about someone's height.",
+    "A journey by plane."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'Argentina' mean?",
+   "options": [
+    "Used to ask about someone's height.",
+    "A large country in South America.",
+    "A journey by plane.",
+    "Hard part at the end of your finger or toe."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'holiday' mean?",
+   "options": [
+    "A time when you do not work or study.",
+    "Short for applications; programs for phones or computers.",
+    "The language spoken in Arab countries.",
+    "Hard part at the end of your finger or toe."
+   ],
+   "answer": 0
+  }
+ ]
+}
