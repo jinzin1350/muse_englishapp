@@ -1441,7 +1441,7 @@ function apArmIdle() {
   reset();
 }
 function apShell(active, bodyHTML) {
-  const items = [['dashboard', '📊 Dashboard'], ['users', '👥 Users'], ['daily', '📊 Daily study'], ['teachers', '🍎 Teachers'], ['telegram', '🤖 Telegram'], ['support', '💬 Support'], ['ask-muse', '🔥 Ask Muse'], ['installs', '📲 App installs'], ['chat-report', '💬 Chat report'], ['series-report', '🎬 Series report'], ['quiz-funnel', '🎯 Quiz funnel'], ['retention', '📈 Users & retention'], ['push', '🔔 Notifications'], ['usage-hours', '🕐 Usage hours']];
+  const items = [['dashboard', '📊 Dashboard'], ['users', '👥 Users'], ['daily', '📊 Daily study'], ['teachers', '🍎 Teachers'], ['telegram', '🤖 Telegram'], ['support', '💬 Support'], ['ask-muse', '🔥 Ask Muse'], ['installs', '📲 App installs'], ['chat-report', '💬 Chat report'], ['series-report', '🎬 Series report'], ['quiz-funnel', '🎯 Quiz funnel'], ['retention', '📈 Users & retention'], ['push', '🔔 Notifications'], ['email', '✉️ Emails'], ['usage-hours', '🕐 Usage hours']];
   const nav = items.map(function (it) {
     const href = '/manage' + (it[0] === 'dashboard' ? '' : '/' + it[0]);
     return '<a href="' + href + '" data-apnav="' + it[0] + '"' +
@@ -2265,6 +2265,7 @@ async function renderAdminPanel() {
   else if (sp.section === 'quiz-funnel') apRenderQuizFunnel(v);  /* src/staff/19b-admin-quiz-funnel.js, Claude */
   else if (sp.section === 'retention') apRenderRetention(v);  /* src/staff/19c-admin-retention.js, Claude */
   else if (sp.section === 'push') apRenderPush(v);  /* src/staff/19d-admin-push.js, Claude 2026-12-12 */
+  else if (sp.section === 'email') apRenderEmail(v);  /* src/staff/19e-admin-email.js, Claude 2026-12-13 */
   else apRenderDashboard(v);
   hideSplashSoon();
 }

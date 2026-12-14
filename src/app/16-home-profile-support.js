@@ -711,8 +711,11 @@ function renderProfile(v) {
   var accountSec = pf2Section('👤', 'Account',
     '<div class="pf2-card pf2-ctl"><button class="pf2-logout" data-action="logout">↩ Log out</button></div>');
 
-  v.innerHTML = '<div class="pf2">' + hero + account + level + vip + classes + notif + admin + teaching + region + lang + help + accountSec + '</div>';
+  var emails = emailProfileSection(u);   /* 09d-email.js (Claude, 2026-12-13) */
+
+  v.innerHTML = '<div class="pf2">' + hero + account + level + vip + classes + notif + emails + admin + teaching + region + lang + help + accountSec + '</div>';
   paintSupportBadges();
+  emailWireProfile();
 }
 
 async function saveCountryManual() {
