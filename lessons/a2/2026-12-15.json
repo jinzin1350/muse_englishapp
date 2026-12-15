@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-15",
+  "theme": "technology",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "button",
+      "pos": "noun",
+      "meaning": "A small, round piece used to fasten clothes.",
+      "example": "My shirt has a missing button.",
+      "example_fa": "پیراهنم یک دکمه کم دارد.",
+      "pronunciation": "BUT-un",
+      "persian": "دکمه",
+      "photo": "media/a2/2026-12-15/photos/button.jpg",
+      "word_audio": "media/a2/2026-12-15/word-audio/button.mp3"
+    },
+    {
+      "word": "item",
+      "pos": "noun",
+      "meaning": "A single thing or object.",
+      "example": "I bought three items from the store.",
+      "example_fa": "من سه قلم کالا از فروشگاه خریدم.",
+      "pronunciation": "EYE-tum",
+      "persian": "کالا، قلم",
+      "photo": "media/a2/2026-12-15/photos/item.jpg",
+      "word_audio": "media/a2/2026-12-15/word-audio/item.mp3"
+    },
+    {
+      "word": "like",
+      "pos": "verb",
+      "meaning": "To find something pleasant or enjoyable.",
+      "example": "I like ice cream.",
+      "example_fa": "من بستنی دوست دارم.",
+      "pronunciation": "LIKE",
+      "persian": "دوست داشتن",
+      "photo": "media/a2/2026-12-15/photos/like.jpg",
+      "word_audio": "media/a2/2026-12-15/word-audio/like.mp3"
+    },
+    {
+      "word": "net",
+      "pos": "noun",
+      "meaning": "Material with holes, used in sports.",
+      "example": "The ball went into the net.",
+      "example_fa": "توپ وارد تور شد.",
+      "pronunciation": "NET",
+      "persian": "تور",
+      "photo": "media/a2/2026-12-15/photos/net.jpg",
+      "word_audio": "media/a2/2026-12-15/word-audio/net.mp3"
+    },
+    {
+      "word": "online",
+      "pos": "adjective/adverb",
+      "meaning": "Connected to the internet.",
+      "example": "I bought my new shoes online.",
+      "example_fa": "من کفش‌های جدیدم را آنلاین خریدم.",
+      "pronunciation": "on-LINE",
+      "persian": "آنلاین، اینترنتی",
+      "photo": "media/a2/2026-12-15/photos/online.jpg",
+      "word_audio": "media/a2/2026-12-15/word-audio/online.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-15/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Shopping Online",
+    "audio": "media/a2/2026-12-15/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-15/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-15/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "Sara and the Missing Button",
+    "audio": "media/a2/2026-12-15/shadowing.mp3",
+    "transcript": "media/a2/2026-12-15/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-15/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-15/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-15/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'button' mean?",
+      "options": [
+        "To find something pleasant or enjoyable.",
+        "A small, round piece used to fasten clothes.",
+        "A single thing or object.",
+        "Material with holes, used in sports."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'item' mean?",
+      "options": [
+        "To find something pleasant or enjoyable.",
+        "A single thing or object.",
+        "Material with holes, used in sports.",
+        "A small, round piece used to fasten clothes."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'like' mean?",
+      "options": [
+        "A single thing or object.",
+        "A small, round piece used to fasten clothes.",
+        "To find something pleasant or enjoyable.",
+        "Material with holes, used in sports."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'net' mean?",
+      "options": [
+        "A single thing or object.",
+        "To find something pleasant or enjoyable.",
+        "A small, round piece used to fasten clothes.",
+        "Material with holes, used in sports."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'online' mean?",
+      "options": [
+        "A single thing or object.",
+        "To find something pleasant or enjoyable.",
+        "A small, round piece used to fasten clothes.",
+        "Connected to the internet."
+      ],
+      "answer": 3
+    }
+  ]
+}

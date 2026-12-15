@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-15",
+  "theme": "family & relationships",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "separated",
+      "pos": "adjective",
+      "meaning": "living apart from your husband or wife",
+      "example": "My parents are separated now.",
+      "example_fa": "پدر و مادرم حالا جدا از هم زندگی می‌کنند.",
+      "pronunciation": "SEP-uh-ray-tid",
+      "persian": "جدا شده (از همسر)",
+      "photo": "media/a1/2026-12-15/photos/separated.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/separated.mp3"
+    },
+    {
+      "word": "single",
+      "pos": "adjective",
+      "meaning": "Not married or in a relationship.",
+      "example": "She is a single mother.",
+      "example_fa": "او یک مادر مجرد است.",
+      "pronunciation": "SING-gul",
+      "persian": "مجرد",
+      "photo": "media/a1/2026-12-15/photos/single.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/single.mp3"
+    },
+    {
+      "word": "uncle",
+      "pos": "noun",
+      "meaning": "Your mother's or father's brother.",
+      "example": "My uncle lives in a big house.",
+      "example_fa": "عمویم در یک خانهٔ بزرگ زندگی می‌کند.",
+      "pronunciation": "UNG-kul",
+      "persian": "عمو، دایی",
+      "photo": "media/a1/2026-12-15/photos/uncle.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/uncle.mp3"
+    },
+    {
+      "word": "wedding",
+      "pos": "noun",
+      "meaning": "A ceremony where two people get married.",
+      "example": "I went to my friend's wedding.",
+      "example_fa": "من به عروسی دوستم رفتم.",
+      "pronunciation": "WED-ing",
+      "persian": "عروسی",
+      "photo": "media/a1/2026-12-15/photos/wedding.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/wedding.mp3"
+    },
+    {
+      "word": "weigh",
+      "pos": "verb",
+      "meaning": "To measure how heavy something or someone is.",
+      "example": "The doctor will weigh the baby.",
+      "example_fa": "دکتر نوزاد را وزن خواهد کرد.",
+      "pronunciation": "WAY",
+      "persian": "وزن کردن",
+      "photo": "media/a1/2026-12-15/photos/weigh.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/weigh.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-15/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Family and Home",
+    "audio": "media/a1/2026-12-15/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-15/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-15/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "My Uncle and the Wedding",
+    "audio": "media/a1/2026-12-15/shadowing.mp3",
+    "transcript": "media/a1/2026-12-15/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-15/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-15/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-15/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'separated' mean?",
+      "options": [
+        "Not married or in a relationship.",
+        "living apart from your husband or wife",
+        "A ceremony where two people get married.",
+        "To measure how heavy something or someone is."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'single' mean?",
+      "options": [
+        "Your mother's or father's brother.",
+        "A ceremony where two people get married.",
+        "Not married or in a relationship.",
+        "living apart from your husband or wife"
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'uncle' mean?",
+      "options": [
+        "Your mother's or father's brother.",
+        "To measure how heavy something or someone is.",
+        "Not married or in a relationship.",
+        "A ceremony where two people get married."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'wedding' mean?",
+      "options": [
+        "To measure how heavy something or someone is.",
+        "living apart from your husband or wife",
+        "Your mother's or father's brother.",
+        "A ceremony where two people get married."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'weigh' mean?",
+      "options": [
+        "A ceremony where two people get married.",
+        "To measure how heavy something or someone is.",
+        "living apart from your husband or wife",
+        "Not married or in a relationship."
+      ],
+      "answer": 1
+    }
+  ]
+}
