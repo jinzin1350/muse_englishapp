@@ -6464,6 +6464,11 @@ html[dir="rtl"] .pf2-globe{right:auto;left:6px}
 /* ===== Notification popup: hint while the browser's permission prompt is open (09c-push.js pushPermHint, 2026-12-13) ===== */
 #push-perm-hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);z-index:10000;width:max-content;max-width:min(92vw,430px);background:#1E2A4A;color:#fff;font-weight:700;font-size:.95rem;line-height:1.55;padding:.75rem 1.05rem;border-radius:14px;box-shadow:0 10px 28px rgba(20,30,60,.28);text-align:center;pointer-events:none;animation:pushHintIn .25s ease-out}
 @keyframes pushHintIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+#push-perm-hint.push-hint-steps{display:flex;align-items:flex-start;gap:.6rem;width:min(92vw,430px);text-align:start;font-weight:600;font-size:.92rem;line-height:1.7;padding:.8rem .7rem .8rem 1rem;pointer-events:auto}
+#push-perm-hint[dir="rtl"].push-hint-steps{padding:.8rem 1rem .8rem .7rem}
+#push-perm-hint .push-hint-txt{flex:1;min-width:0}
+#push-perm-hint .push-hint-x{flex:none;width:34px;height:34px;margin:-.2rem 0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.2rem;line-height:1;cursor:pointer}
+#push-perm-hint .push-hint-x:focus-visible{outline:2px solid #FFB86B;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){#push-perm-hint{animation:none}}
 @media (min-width:1024px){body.logged-in #push-perm-hint{bottom:28px}}
 

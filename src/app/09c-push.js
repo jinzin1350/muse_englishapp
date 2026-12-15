@@ -13,7 +13,7 @@
 
    Learners who already allowed notifications (OneSignal era) are moved over silently on their
    next sign-in: the permission belongs to the site, so subscribing again shows no prompt.
-   Events: push_on {via: button|silent, src?}, push_fail {err, via, src?}, push_perm {perm, via, ms, src?},
+   Events: push_on {via: button|silent|settings, src?}, push_fail {err, via, src?}, push_perm {perm, via, ms, src?},
    push_test,
    push_state (once a day per device). */
 
@@ -131,32 +131,121 @@ async function pushCall(action) {
   return out;
 }
 
-/* One line shown while the browser's permission prompt is open, after «چقدر خوب» in the
-   notification popup (Alireza, 2026-12-13). Chrome on Android often shows a small quiet prompt that
-   goes away by itself after ~10 s (3 of the 10 campaign Yes taps on Dec 12 ended 'default' after
-   ~11 s). Removed as soon as the prompt resolves (granted, denied or closed); a 60 s cap in case a
-   browser never resolves it. The popup's own wording and buttons are unchanged. */
+/* The browser's permission prompt, and what to do when it closes without an answer.
+   2026-12-13: one line while the prompt is open, after «چقدر خوب» in the notification popup.
+   2026-12-14 (Muse's report, Alireza's go): that line said "Allow at the bottom", but
+     - Chrome's quiet prompt (most of our learners: of 17 popup prompts in 3 days, 15 ended 'default'
+       and 2 'denied', 9 of the 'default' ones after 9–14 s) shows no Allow button and closes by
+       itself after ~11 s;
+     - on desktop the prompt sits at the top, under the address bar, and on Android it moves around.
+   Now:
+     1. while the prompt is open: a location-neutral line ("if your browser asks, tap Allow"), for
+        at most 15 s (the quiet prompt closes at ~11 s; a real prompt still open after that is in
+        plain sight anyway). It goes as soon as the prompt resolves, as before;
+     2. when it closes without Allow ('default' or 'denied'): how to switch notifications on by hand
+        on this device (the site icon next to the address, or the installed app's settings), with
+        a close button, for 30 s; in Profile/Home the same text goes in the status line;
+     3. from then on, if notifications get allowed in the settings, this device subscribes at once
+        (pushWatchSettings), without waiting for the next app open. Event push_on {via: 'settings'}. */
 let _pushHintTimer = null;
+function pushHintEl() {
+  let el = document.getElementById('push-perm-hint');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'push-perm-hint';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    el.setAttribute('data-no-fa', '');   /* the Persian UI engine must leave it as written */
+    document.body.appendChild(el);
+  }
+  el.setAttribute('dir', uiLang() === 'fa' ? 'rtl' : 'ltr');
+  return el;
+}
 function pushPermHint(on) {
   try {
-    let el = document.getElementById('push-perm-hint');
     clearTimeout(_pushHintTimer);
+    let el = document.getElementById('push-perm-hint');
     if (!on) { if (el) el.remove(); return; }
-    const fa = uiLang() === 'fa';
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'push-perm-hint';
-      el.setAttribute('role', 'status');
-      el.setAttribute('aria-live', 'polite');
-      el.setAttribute('data-no-fa', '');   /* the Persian UI engine must leave it as written */
-      document.body.appendChild(el);
-    }
-    el.setAttribute('dir', fa ? 'rtl' : 'ltr');
-    /* the approved line; a no-break space keeps 👇 with the last word when it wraps */
-    el.textContent = fa ? 'پایین صفحه، روی Allow بزن تا یادآوری‌ها فعال بشن\u00a0👇'
-                        : 'Tap Allow at the bottom of the screen to turn reminders on\u00a0👇';
-    _pushHintTimer = setTimeout(function () { pushPermHint(false); }, 60000);
+    el = pushHintEl();
+    el.className = '';
+    el.textContent = uiLang() === 'fa' ? 'اگه مرورگر اجازه خواست، روی Allow بزن تا یادآوری‌ها فعال بشن'
+                                       : 'If your browser asks, tap Allow to turn reminders on.';
+    _pushHintTimer = setTimeout(function () { pushPermHint(false); }, 15000);
   } catch (e) {}
+}
+/* Where notifications are switched on by hand, on this device. */
+function pushSettingsSteps(fa) {
+  let standalone = false, ios = false;
+  try { standalone = pwaIsStandalone(); ios = pwaIsIos(); } catch (e) {}
+  const android = /android/i.test(navigator.userAgent || '');
+  if (standalone && ios) return fa ? 'تنظیمات آیفون ← Notifications ← Muse English ← Allow Notifications رو روشن کن.'
+                                   : 'Open iPhone Settings → Notifications → Muse English → turn on Allow Notifications.';
+  if (standalone && android) return fa ? 'آیکون Muse English رو روی صفحه‌ی گوشی نگه دار ← App info ← Notifications رو روشن کن.'
+                                       : 'Press and hold the Muse English icon on your phone → App info → turn Notifications on.';
+  return fa ? 'روی آیکون قفل/تنظیمات کنار آدرس سایت بزن و Notifications رو روی Allow بذار.'
+            : 'Tap the lock/settings icon next to the site address and set Notifications to Allow.';
+}
+function pushStepsText(perm) {
+  const fa = uiLang() === 'fa';
+  const lead = perm === 'denied'
+    ? (fa ? 'یادآوری‌ها اینجا بسته‌ست. برای روشن کردنش: ' : 'Notifications are blocked here. To turn them on: ')
+    : (fa ? 'پیام اجازه بسته شد؟ ' : 'Permission prompt gone? ');
+  return lead + pushSettingsSteps(fa);
+}
+function pushPermSteps(perm) {
+  try {
+    clearTimeout(_pushHintTimer);
+    const fa = uiLang() === 'fa';
+    const el = pushHintEl();
+    el.className = 'push-hint-steps';
+    el.innerHTML = '<span class="push-hint-txt"></span><button type="button" class="push-hint-x" aria-label="' + (fa ? 'بستن' : 'Close') + '">×</button>';
+    el.querySelector('.push-hint-txt').textContent = pushStepsText(perm);
+    el.querySelector('.push-hint-x').addEventListener('click', function () { pushPermHint(false); });
+    _pushHintTimer = setTimeout(function () { pushPermHint(false); }, 30000);
+  } catch (e) {}
+}
+
+/* After the steps were shown: subscribe as soon as notifications are allowed by hand (the browser
+   reports the change while the page is open; a return to the tab is checked too). */
+let _pushWatch = null, _pushWatchBusy = false;
+function pushWatchSettings(src) {
+  if (_pushWatch) { _pushWatch.src = src || null; return; }
+  _pushWatch = { src: src || null };
+  const check = function () {
+    try { if (typeof Notification !== 'undefined' && Notification.permission === 'granted') pushAfterSettings(); } catch (e) {}
+  };
+  try {
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'notifications' }).then(function (ps) {
+        ps.addEventListener('change', check);
+      }).catch(function () {});
+    }
+  } catch (e) {}
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+  window.addEventListener('focus', check);
+}
+async function pushAfterSettings() {
+  if (_pushWatchBusy || !_pushWatch || !state.user || state.user.demo || !pushReady() || pushSubscribed()) return;
+  _pushWatchBusy = true;
+  const src = _pushWatch.src;
+  try {
+    const sub = await pushDeviceSubscription();
+    await pushSave(sub);
+    pushMarkOn(true);
+    try { localStorage.setItem(PUSH_SYNC_LS, state.user.id + '|' + todayStr()); } catch (e) {}
+    trackEvent('push_on', src ? { via: 'settings', src: src } : { via: 'settings' });
+    if (src === 'popup_recovery') { try { trackEvent('popup_recovered', { via: 'settings' }); } catch (e) {} }
+    pushCall('welcome').catch(function () {});
+    const el = pushHintEl();
+    el.className = '';
+    el.textContent = uiLang() === 'fa' ? '✓ یادآوری‌ها روشن شد' : '✓ Reminders are on';
+    clearTimeout(_pushHintTimer);
+    _pushHintTimer = setTimeout(function () { pushPermHint(false); }, 4000);
+    if (state.view === 'home' || state.view === 'profile') { try { show(state.view); } catch (e) {} }
+  } catch (e) {
+    trackEvent('push_fail', src ? { err: pushErr(e), via: 'settings', src: src } : { err: pushErr(e), via: 'settings' });
+  }
+  _pushWatchBusy = false;
 }
 
 /* The "Enable notifications" buttons (Home card, Profile, the soft prompt's Yes, the notification
@@ -185,10 +274,14 @@ async function promptPush(btn, src) {
     clearTimeout(pend);
     if (hint) pushPermHint(false);
     if (perm !== 'granted' && Notification.permission !== 'granted') {
-      trackEvent('push_perm', pmeta(perm || Notification.permission));
-      setStatus(perm === 'denied' || Notification.permission === 'denied'
-        ? 'Notifications are blocked for this site. Allow them in the browser’s site settings, then try again.'
-        : 'Permission was not granted. Tap Enable again and choose Allow.');
+      const end = perm === 'denied' || Notification.permission === 'denied' ? 'denied' : (perm || Notification.permission);
+      trackEvent('push_perm', pmeta(end));
+      /* closed without Allow: show how to switch it on by hand (pill, or the status line on
+         Profile/Home), and subscribe by itself if it gets allowed in the settings */
+      if (end === 'default' || end === 'denied') {
+        if (statusEl) setStatus(pushStepsText(end)); else pushPermSteps(end);
+        pushWatchSettings(src);
+      } else setStatus('Permission was not granted. Tap Enable again and choose Allow.');
       resetBtn();
       return false;
     }
