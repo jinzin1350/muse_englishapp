@@ -704,7 +704,6 @@ function renderProfile(v) {
 
   var help = pf2Section('❓', 'Help',
     '<div class="pf2-card">' +
-    '<button class="pf2-row pf2-rowbtn" data-action="tut-replay">' + pf2Ico('🎓') + '<span class="pf2-lbl">App tour — show me around</span><span class="pf2-chev"></span></button>' +
     pf2Row(pf2Ico('💬') + '<span class="pf2-lbl">Support — ask a question <span class="sup-badge hidden" data-sup-badge></span></span>', 'href="#/support"') +
     '</div>');
 

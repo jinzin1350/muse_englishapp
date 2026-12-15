@@ -502,7 +502,10 @@ async function maybeShowWelcome() {
   try { if (localStorage.getItem('el_welcome_seen_' + u.id)) return; } catch (e) {}
   const lvl = normalizeLevel(u.level);
   const fa = (lvl === 'a1' || lvl === 'a2');
-  const offerTour = !tutorialSeen();
+  /* First-run tour REMOVED (2026-12-14, Alireza's order): the welcome modal
+     never offers the tour anymore — its only CTA starts today's lesson.
+     startTutorial() stays in the code with no entry point left. */
+  const offerTour = false;
   showModal(welcomeModalHTML(fa, offerTour), true);
   window._introAfterWelcome = true; /* intro popup (features + install) chains after the welcome exits */
   // Mark as seen (DB first, localStorage as backup so it never double-shows).

@@ -5923,7 +5923,10 @@ async function maybeShowWelcome() {
   try { if (localStorage.getItem('el_welcome_seen_' + u.id)) return; } catch (e) {}
   const lvl = normalizeLevel(u.level);
   const fa = (lvl === 'a1' || lvl === 'a2');
-  const offerTour = !tutorialSeen();
+  /* First-run tour REMOVED (2026-12-14, Alireza's order): the welcome modal
+     never offers the tour anymore — its only CTA starts today's lesson.
+     startTutorial() stays in the code with no entry point left. */
+  const offerTour = false;
   showModal(welcomeModalHTML(fa, offerTour), true);
   window._introAfterWelcome = true; /* intro popup (features + install) chains after the welcome exits */
   // Mark as seen (DB first, localStorage as backup so it never double-shows).
@@ -10701,7 +10704,6 @@ function renderProfile(v) {
 
   var help = pf2Section('❓', 'Help',
     '<div class="pf2-card">' +
-    '<button class="pf2-row pf2-rowbtn" data-action="tut-replay">' + pf2Ico('🎓') + '<span class="pf2-lbl">App tour — show me around</span><span class="pf2-chev"></span></button>' +
     pf2Row(pf2Ico('💬') + '<span class="pf2-lbl">Support — ask a question <span class="sup-badge hidden" data-sup-badge></span></span>', 'href="#/support"') +
     '</div>');
 
@@ -16612,7 +16614,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612142223';
+var APP_VERSION = '202612150011';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
