@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-16",
+  "theme": "health & body",
+  "level": "b2",
+  "cefr": "B2",
+  "words": [
+    {
+      "word": "decade",
+      "pos": "noun",
+      "meaning": "A period of ten years.",
+      "example": "The company has grown a lot in the last decade.",
+      "pronunciation": "DEK-ayd",
+      "persian": "دهه",
+      "photo": "media/b2/2026-12-16/photos/decade.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/decade.mp3"
+    },
+    {
+      "word": "depressed",
+      "pos": "adjective",
+      "meaning": "Feeling very sad and without hope.",
+      "example": "She felt depressed after losing her job.",
+      "pronunciation": "dee-PREST",
+      "persian": "افسرده",
+      "photo": "media/b2/2026-12-16/photos/depressed.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/depressed.mp3"
+    },
+    {
+      "word": "depression",
+      "pos": "noun",
+      "meaning": "A serious medical condition of feeling very sad.",
+      "example": "He sought help for his depression.",
+      "pronunciation": "dee-PRESH-un",
+      "persian": "افسردگی",
+      "photo": "media/b2/2026-12-16/photos/depression.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/depression.mp3"
+    },
+    {
+      "word": "development",
+      "pos": "noun",
+      "meaning": "The process of growing or changing.",
+      "example": "The new housing development will create many jobs.",
+      "pronunciation": "dee-VEL-up-ment",
+      "persian": "توسعه، پیشرفت",
+      "photo": "media/b2/2026-12-16/photos/development.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/development.mp3"
+    },
+    {
+      "word": "diarrhoea",
+      "pos": "noun",
+      "meaning": "An illness causing frequent liquid bowel movements.",
+      "example": "He had diarrhoea after eating bad food.",
+      "pronunciation": "dy-uh-REE-uh",
+      "persian": "اسهال",
+      "photo": "media/b2/2026-12-16/photos/diarrhoea.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/diarrhoea.mp3"
+    },
+    {
+      "word": "disease",
+      "pos": "noun",
+      "meaning": "An illness that affects people, animals, or plants.",
+      "example": "Many diseases can be prevented by vaccination.",
+      "pronunciation": "dee-ZEEZ",
+      "persian": "بیماری",
+      "photo": "media/b2/2026-12-16/photos/disease.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/disease.mp3"
+    },
+    {
+      "word": "dislocate",
+      "pos": "verb",
+      "meaning": "To force a bone out of its normal position.",
+      "example": "He dislocated his shoulder playing rugby.",
+      "pronunciation": "DIS-loh-kayt",
+      "persian": "دررفتن (مفصل)، درآوردن",
+      "photo": "media/b2/2026-12-16/photos/dislocate.jpg",
+      "word_audio": "media/b2/2026-12-16/word-audio/dislocate.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b2/2026-12-16/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Health and the Body",
+    "audio": "media/b2/2026-12-16/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b2/2026-12-16/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "A Decade of Health",
+    "audio": "media/b2/2026-12-16/shadowing.mp3",
+    "transcript": "media/b2/2026-12-16/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/b2/2026-12-16/shadowing-sentences/001.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/002.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/003.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/004.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/005.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/006.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/007.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/008.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/009.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/010.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/011.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/012.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/013.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/014.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/015.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/016.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/017.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/018.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/019.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/020.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/021.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/022.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/023.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/024.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/025.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/026.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/027.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/028.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/029.mp3",
+      "media/b2/2026-12-16/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'decade' mean?",
+      "options": [
+        "A period of ten years.",
+        "A serious medical condition of feeling very sad.",
+        "The process of growing or changing.",
+        "Feeling very sad and without hope."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'depressed' mean?",
+      "options": [
+        "A serious medical condition of feeling very sad.",
+        "A period of ten years.",
+        "Feeling very sad and without hope.",
+        "The process of growing or changing."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'depression' mean?",
+      "options": [
+        "Feeling very sad and without hope.",
+        "A period of ten years.",
+        "A serious medical condition of feeling very sad.",
+        "The process of growing or changing."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'development' mean?",
+      "options": [
+        "A serious medical condition of feeling very sad.",
+        "Feeling very sad and without hope.",
+        "The process of growing or changing.",
+        "A period of ten years."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'diarrhoea' mean?",
+      "options": [
+        "Feeling very sad and without hope.",
+        "A period of ten years.",
+        "A serious medical condition of feeling very sad.",
+        "An illness causing frequent liquid bowel movements."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'disease' mean?",
+      "options": [
+        "A serious medical condition of feeling very sad.",
+        "A period of ten years.",
+        "An illness that affects people, animals, or plants.",
+        "Feeling very sad and without hope."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'dislocate' mean?",
+      "options": [
+        "Feeling very sad and without hope.",
+        "To force a bone out of its normal position.",
+        "A serious medical condition of feeling very sad.",
+        "A period of ten years."
+      ],
+      "answer": 1
+    }
+  ]
+}
