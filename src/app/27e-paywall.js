@@ -49,7 +49,11 @@ function pwResolveVip() {
 }
 function pwTestActive() {
   var u = state.user;
-  if (!u || u.demo || u.isAdmin) return false;
+  if (!u || u.demo) return false;
+  // Admins are exempt — EXCEPT the owner himself, who opted INTO the test
+  // on 2026-12-16 to experience it first-hand (admin views stay free via
+  // PW_FREE_VIEWS, so /manage access is unaffected).
+  if (u.isAdmin && (u.email || '').toLowerCase() !== 'engi.alireza@gmail.com') return false;
   if (state.teacher) return false;
   if (u.isVip === true) return false;
   if (u.isVip === undefined) { pwResolveVip(); return false; }

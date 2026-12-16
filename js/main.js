@@ -16710,7 +16710,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612161819';
+var APP_VERSION = '202612161833';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19288,7 +19288,11 @@ function pwResolveVip() {
 }
 function pwTestActive() {
   var u = state.user;
-  if (!u || u.demo || u.isAdmin) return false;
+  if (!u || u.demo) return false;
+  // Admins are exempt — EXCEPT the owner himself, who opted INTO the test
+  // on 2026-12-16 to experience it first-hand (admin views stay free via
+  // PW_FREE_VIEWS, so /manage access is unaffected).
+  if (u.isAdmin && (u.email || '').toLowerCase() !== 'engi.alireza@gmail.com') return false;
   if (state.teacher) return false;
   if (u.isVip === true) return false;
   if (u.isVip === undefined) { pwResolveVip(); return false; }
