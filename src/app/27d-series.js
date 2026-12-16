@@ -4,9 +4,11 @@
      copyright call himself, 2026-12-06).
    - modern-family «مدرن فمیلی» — full episodes, original audio (added
      2026-12-10, same formula as Friends).
+   - the-diplomat «دیپلمات» — full episodes, original audio (added
+     2026-12-16, same formula as Friends).
    Each episode = per-line studio clips on R2 (media/series/<id>/<ep>/lNN.mp3)
    + transcript EN/FA + episode vocab + idioms + a short quiz. */
-var SERIES_IDS = ['friends', 'modern-family'];
+var SERIES_IDS = ['friends', 'modern-family', 'the-diplomat'];
 var _seriesCache = {};
 function seriesLoad(id) {
   if (_seriesCache[id]) return Promise.resolve(_seriesCache[id]);
