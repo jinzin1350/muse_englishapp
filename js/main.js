@@ -16710,7 +16710,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612161833';
+var APP_VERSION = '202612161907';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19308,17 +19308,17 @@ function pwBlockView(view, arg) {
 function pwCopy() {
   return vipFa() ? {
     title: '⏰ دوره‌ی رایگانت تموم شد',
-    body: 'از امروز استفاده از همه‌ی بخش‌های اپ — کوییز، درس‌های قبلی، گرامر، سریال‌ها، سناریوها و چت — فقط با عضویت VIP ممکنه. فقط لغت‌های امروز رایگان می‌مونه.',
-    price: 'VIP برای شماره‌ی تو: ۶.۹۹ دلار کانادا در ماه',
-    cta: '👑 فعال‌کردن VIP',
+    body: 'از امروز استفاده از همه‌ی بخش‌های اپ — کوییز، درس‌های قبلی، گرامر، سریال‌ها، سناریوها و چت — فقط با اشتراک وی‌آی‌پی ممکنه. فقط لغت‌های امروز رایگان می‌مونه.',
+    price: 'اشتراک وی‌آی‌پی: ماهی ۶٫۹۹ دلار کانادا',
+    cta: '👑 فعال‌کردن اشتراک وی‌آی‌پی',
     words: '📚 لغت‌های امروز (رایگان)',
     later: 'فعلاً فقط لغت‌های امروز',
-    lockTitle: '🔒 این بخش مخصوص VIPهاست',
-    lockBody: 'با عضویت VIP همه‌ی بخش‌های اپ برات باز می‌شه.'
+    lockTitle: '🔒 این بخش مخصوص مشترک‌های وی‌آی‌پیه',
+    lockBody: 'با اشتراک وی‌آی‌پی همه‌ی بخش‌های اپ برات باز می‌شه.'
   } : {
     title: '⏰ Your free period has ended',
     body: 'From today, everything in the app — quizzes, past lessons, grammar, series, scenarios and chat — is VIP-only. Only today’s words stay free.',
-    price: 'VIP for your number: CA$6.99/month',
+    price: 'VIP: CA$6.99/month',
     cta: '👑 Get VIP',
     words: '📚 Today’s words (free)',
     later: 'Just today’s words for now',
