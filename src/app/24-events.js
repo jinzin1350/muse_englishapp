@@ -73,6 +73,7 @@ function bindEvents() {
          (its "quiz" step points at this button) ends the tour. Before, the tour's next
          step navigated away and wiped the quiz: 4 new learners in 3 days lost their first quiz. */
       if (tutState.active) { endTutorial(); try { trackEvent('tour_end', { how: 'quiz' }); } catch (e) {} }
+      if (pwTestActive()) { pwShowUpsell('quiz'); return; }   /* diaspora VIP test: quiz is VIP-only (27e-paywall.js) */
       state._quizFrom = t.getAttribute('data-from') || ''; startQuiz(t.getAttribute('data-kind'));
     }
     else if (a === 'quiz-opt') answerQuiz(parseInt(t.getAttribute('data-idx'), 10));

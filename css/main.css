@@ -6487,3 +6487,21 @@ html[dir="rtl"] .pf2-globe{right:auto;left:6px}
 @media (prefers-reduced-motion:reduce){.pf2-switch span,.pf2-switch span::after{transition:none}}
 html[dir="rtl"] .pf2-switch span::after{left:auto;right:3px}
 html[dir="rtl"] .pf2-switch input:checked + span::after{transform:translateX(-22px)}
+
+/* Diaspora VIP test paywall (27e-paywall.js, 2026-12-16) */
+.pw-wall{max-width:520px;margin:32px auto;padding:28px 20px;text-align:center}
+.pw-wall-ico{font-size:44px}
+.pw-wall-title{font-size:22px;margin:10px 0}
+.pw-wall-body{opacity:.78;line-height:1.9}
+.pw-wall-price{font-weight:700;margin:14px 0}
+.pw-cta{display:block;background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff;font-weight:800;padding:14px;border-radius:14px;text-decoration:none;margin:10px 0;text-align:center}
+.pw-alt{display:block;padding:12px;border-radius:14px;text-decoration:none;color:inherit;border:1px solid #F0DECB;background:none;width:100%;font:inherit;cursor:pointer;margin-top:8px;text-align:center;box-sizing:border-box}
+.pw-lock{text-align:center;padding:36px 18px}
+.pw-lock-ico{font-size:36px}
+.pw-lock p{opacity:.78;line-height:1.9}
+.pw-modal-ov{position:fixed;inset:0;background:rgba(10,16,35,.55);z-index:9990;display:flex;align-items:center;justify-content:center;padding:18px}
+.pw-modal{background:#FFFDFB;color:#14244B;border-radius:20px;max-width:420px;width:100%;padding:24px 20px;text-align:center;box-sizing:border-box}
+.pw-modal-title{margin:4px 0 10px}
+.pw-modal-body{line-height:1.9;opacity:.78}
+body.pw-test #askm-fab{display:none!important}
+body.pw-test .lesson-tab:not([data-tab="words"]) .lt-ico::after{content:'🔒';font-size:10px;vertical-align:top}
