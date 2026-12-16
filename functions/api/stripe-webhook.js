@@ -93,29 +93,38 @@ export async function onRequestPost(context) {
          status filters make Stripe retries no-ops. */
       const oid = obj.metadata.order_id || obj.client_reference_id || '';
       if (oid) {
-        await patchTable('class_orders', 'id=eq.' + oid + '&status=eq.pending', {
+        const ok1 = await patchTable('class_orders', 'id=eq.' + oid + '&status=eq.pending', {
           status: 'paid', paid_at: new Date().toISOString(),
         });
-        await patchTable('bookings', 'order_id=eq.' + oid + '&status=eq.pending_payment', {
+        const ok2 = await patchTable('bookings', 'order_id=eq.' + oid + '&status=eq.pending_payment', {
           status: 'booked',
         });
+        if (!ok1 || !ok2) return reply('{"error":"db_update_failed"}', 500);
       }
     } else if (evt.type === 'checkout.session.completed' && obj.mode === 'subscription') {
       const uid = obj.client_reference_id || (obj.metadata && obj.metadata.user_id) || '';
       if (uid) {
-        await patchProfile('id=eq.' + uid, {
+        const okp = await patchProfile('id=eq.' + uid, {
           is_vip: true,
           stripe_customer_id: obj.customer || null,
           stripe_subscription_id: obj.subscription || null,
         });
+        /* 2026-12-16: a failed DB write must NOT answer 200 — the first real
+           VIP payment (Alireza himself) was silently lost this way because
+           the PATCH result was ignored. 500 makes Stripe retry and surfaces
+           the failure in the dashboard. */
+        if (!okp) return reply('{"error":"db_update_failed"}', 500);
       }
     } else if (evt.type === 'invoice.paid' && obj.subscription) {
-      await patchProfile('stripe_subscription_id=eq.' + obj.subscription, { is_vip: true });
+      const okp = await patchProfile('stripe_subscription_id=eq.' + obj.subscription, { is_vip: true });
+      if (!okp) return reply('{"error":"db_update_failed"}', 500);
     } else if (evt.type === 'customer.subscription.deleted') {
-      await patchProfile('stripe_subscription_id=eq.' + obj.id, { is_vip: false });
+      const okp = await patchProfile('stripe_subscription_id=eq.' + obj.id, { is_vip: false });
+      if (!okp) return reply('{"error":"db_update_failed"}', 500);
     } else if (evt.type === 'customer.subscription.updated') {
       const on = obj.status === 'active' || obj.status === 'trialing' || obj.status === 'past_due';
-      await patchProfile('stripe_subscription_id=eq.' + obj.id, { is_vip: on });
+      const okp = await patchProfile('stripe_subscription_id=eq.' + obj.id, { is_vip: on });
+      if (!okp) return reply('{"error":"db_update_failed"}', 500);
     }
   } catch (e) {
     return reply('{"error":"handler_failed"}', 500);
