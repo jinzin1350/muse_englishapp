@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-17",
+  "theme": "health & body",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "hair",
+      "pos": "noun",
+      "meaning": "Fine threads growing on your head.",
+      "example": "She has long brown hair.",
+      "example_fa": "او موهای بلند قهوه‌ای دارد.",
+      "pronunciation": "HAIR",
+      "persian": "مو",
+      "photo": "media/a2/2026-12-17/photos/hair.jpg",
+      "word_audio": "media/a2/2026-12-17/word-audio/hair.mp3"
+    },
+    {
+      "word": "have a cold",
+      "pos": "verb phrase",
+      "meaning": "To be sick with a common illness.",
+      "example": "I have a cold and a cough.",
+      "example_fa": "من سرما خورده‌ام و سرفه می‌کنم.",
+      "pronunciation": "hav uh KOHLD",
+      "persian": "سرما خوردن",
+      "photo": "media/a2/2026-12-17/photos/have a cold.jpg",
+      "word_audio": "media/a2/2026-12-17/word-audio/have a cold.mp3"
+    },
+    {
+      "word": "have a headache",
+      "pos": "phrase",
+      "meaning": "Feel pain in your head.",
+      "example": "I have a headache, so I need to rest.",
+      "example_fa": "سردرد دارم، پس باید استراحت کنم.",
+      "pronunciation": "hav uh HED-ayk",
+      "persian": "سردرد داشتن",
+      "photo": "media/a2/2026-12-17/photos/have a headache.jpg",
+      "word_audio": "media/a2/2026-12-17/word-audio/have a headache.mp3"
+    },
+    {
+      "word": "heart [in the body]",
+      "pos": "noun",
+      "meaning": "The organ that pumps blood in your body.",
+      "example": "The doctor listened to my heart.",
+      "example_fa": "پزشک به قلبم گوش داد.",
+      "pronunciation": "HAHRT",
+      "persian": "قلب (در بدن)",
+      "photo": "media/a2/2026-12-17/photos/heart [in the body].jpg",
+      "word_audio": "media/a2/2026-12-17/word-audio/heart [in the body].mp3"
+    },
+    {
+      "word": "heart attack",
+      "pos": "noun",
+      "meaning": "A sudden serious medical problem with your heart.",
+      "example": "He had a heart attack last year.",
+      "example_fa": "او پارسال حمله قلبی داشت.",
+      "pronunciation": "HAHRT uh-TAK",
+      "persian": "حمله قلبی، سکته قلبی",
+      "photo": "media/a2/2026-12-17/photos/heart attack.jpg",
+      "word_audio": "media/a2/2026-12-17/word-audio/heart attack.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-17/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Health and Body",
+    "audio": "media/a2/2026-12-17/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-17/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-17/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day at Home with a Cold",
+    "audio": "media/a2/2026-12-17/shadowing.mp3",
+    "transcript": "media/a2/2026-12-17/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-17/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-17/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-17/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'hair' mean?",
+      "options": [
+        "A sudden serious medical problem with your heart.",
+        "Fine threads growing on your head.",
+        "The organ that pumps blood in your body.",
+        "To be sick with a common illness.",
+        "Feel pain in your head."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'have a cold' mean?",
+      "options": [
+        "The organ that pumps blood in your body.",
+        "Feel pain in your head.",
+        "Fine threads growing on your head.",
+        "To be sick with a common illness.",
+        "A sudden serious medical problem with your heart."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'have a headache' mean?",
+      "options": [
+        "Fine threads growing on your head.",
+        "A sudden serious medical problem with your heart.",
+        "Feel pain in your head.",
+        "To be sick with a common illness.",
+        "The organ that pumps blood in your body."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'heart [in the body]' mean?",
+      "options": [
+        "To be sick with a common illness.",
+        "A sudden serious medical problem with your heart.",
+        "Fine threads growing on your head.",
+        "The organ that pumps blood in your body.",
+        "Feel pain in your head."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'heart attack' mean?",
+      "options": [
+        "To be sick with a common illness.",
+        "Fine threads growing on your head.",
+        "The organ that pumps blood in your body.",
+        "A sudden serious medical problem with your heart.",
+        "Feel pain in your head."
+      ],
+      "answer": 3
+    }
+  ]
+}

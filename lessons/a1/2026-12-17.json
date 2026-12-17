@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-17",
+  "theme": "travel & transport",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "Asia",
+      "pos": "noun",
+      "meaning": "The largest continent in the world.",
+      "example": "China is a big country in Asia.",
+      "example_fa": "چین کشور بزرگی در آسیا است.",
+      "pronunciation": "AY-zhuh",
+      "persian": "آسیا",
+      "photo": "media/a1/2026-12-17/photos/Asia.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/Asia.mp3"
+    },
+    {
+      "word": "Australasia",
+      "pos": "noun",
+      "meaning": "Region including Australia, New Zealand, and nearby islands.",
+      "example": "Australasia is a beautiful part of the world.",
+      "example_fa": "استرالزی بخش زیبایی از جهان است.",
+      "pronunciation": "os-truh-LAY-zhuh",
+      "persian": "استرالزی",
+      "photo": "media/a1/2026-12-17/photos/Australasia.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/Australasia.mp3"
+    },
+    {
+      "word": "Australia",
+      "pos": "noun",
+      "meaning": "A large country and continent.",
+      "example": "I want to visit Australia someday.",
+      "example_fa": "می‌خواهم روزی به استرالیا سفر کنم.",
+      "pronunciation": "os-TRAY-lee-uh",
+      "persian": "استرالیا",
+      "photo": "media/a1/2026-12-17/photos/Australia.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/Australia.mp3"
+    },
+    {
+      "word": "Australian",
+      "pos": "adjective, noun",
+      "meaning": "From Australia, or a person from Australia.",
+      "example": "My friend is Australian.",
+      "example_fa": "دوست من استرالیایی است.",
+      "pronunciation": "os-TRAY-lee-un",
+      "persian": "استرالیایی",
+      "photo": "media/a1/2026-12-17/photos/Australian.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/Australian.mp3"
+    },
+    {
+      "word": "average-looking",
+      "pos": "adjective",
+      "meaning": "Not especially beautiful or ugly.",
+      "example": "She is an average-looking person.",
+      "example_fa": "او فردی با قیافه معمولی است.",
+      "pronunciation": "AV-rij LOOK-ing",
+      "persian": "قیافه معمولی",
+      "photo": "media/a1/2026-12-17/photos/average-looking.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/average-looking.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-17/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Trip to Asia and Australia",
+    "audio": "media/a1/2026-12-17/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-17/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-17/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Trip to Asia and Australia",
+    "audio": "media/a1/2026-12-17/shadowing.mp3",
+    "transcript": "media/a1/2026-12-17/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-17/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-17/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-17/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'Asia' mean?",
+      "options": [
+        "The largest continent in the world.",
+        "Not especially beautiful or ugly.",
+        "Region including Australia, New Zealand, and nearby islands.",
+        "From Australia, or a person from Australia."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'Australasia' mean?",
+      "options": [
+        "Not especially beautiful or ugly.",
+        "The largest continent in the world.",
+        "Region including Australia, New Zealand, and nearby islands.",
+        "From Australia, or a person from Australia."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'Australia' mean?",
+      "options": [
+        "From Australia, or a person from Australia.",
+        "The largest continent in the world.",
+        "A large country and continent.",
+        "Region including Australia, New Zealand, and nearby islands."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'Australian' mean?",
+      "options": [
+        "The largest continent in the world.",
+        "Not especially beautiful or ugly.",
+        "From Australia, or a person from Australia.",
+        "Region including Australia, New Zealand, and nearby islands."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'average-looking' mean?",
+      "options": [
+        "The largest continent in the world.",
+        "From Australia, or a person from Australia.",
+        "A large country and continent.",
+        "Not especially beautiful or ugly."
+      ],
+      "answer": 3
+    }
+  ]
+}

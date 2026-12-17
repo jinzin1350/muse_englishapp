@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-17",
+  "theme": "travel & transport",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "waves (in the sea)",
+      "pos": "noun",
+      "meaning": "Moving lines of water on the surface of the sea.",
+      "example": "The big waves were perfect for surfing.",
+      "example_fa": "موج‌های بزرگ برای موج‌سواری عالی بودند.",
+      "pronunciation": "WAYVZ",
+      "persian": "موج (دریا)",
+      "photo": "media/b1/2026-12-17/photos/waves-in-the-sea.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/waves-in-the-sea.mp3"
+    },
+    {
+      "word": "because",
+      "pos": "conjunction",
+      "meaning": "For the reason that.",
+      "example": "I am happy because it's sunny.",
+      "example_fa": "خوشحالم چون هوا آفتابی است.",
+      "pronunciation": "bih-KOZ",
+      "persian": "زیرا، چون",
+      "photo": "media/b1/2026-12-17/photos/because.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/because.mp3"
+    },
+    {
+      "word": "because of",
+      "pos": "prepositional phrase",
+      "meaning": "As a result of; due to.",
+      "example": "We stayed home because of the rain.",
+      "example_fa": "به خاطر باران در خانه ماندیم.",
+      "pronunciation": "bih-KOZ uv",
+      "persian": "به دلیل، به خاطر",
+      "photo": "media/b1/2026-12-17/photos/because-of.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/because-of.mp3"
+    },
+    {
+      "word": "before [place]",
+      "pos": "preposition",
+      "meaning": "In front of; ahead of.",
+      "example": "The car stopped right before the gate.",
+      "example_fa": "ماشین درست جلوی دروازه ایستاد.",
+      "pronunciation": "bih-FOR",
+      "persian": "جلوی، پیش از",
+      "photo": "media/b1/2026-12-17/photos/before-place.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/before-place.mp3"
+    },
+    {
+      "word": "before [time]",
+      "pos": "conjunction",
+      "meaning": "At any time earlier than.",
+      "example": "Call me before you leave.",
+      "example_fa": "قبل از اینکه بروی به من زنگ بزن.",
+      "pronunciation": "bih-FOR",
+      "persian": "قبل از اینکه",
+      "photo": "media/b1/2026-12-17/photos/before-time.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/before-time.mp3"
+    },
+    {
+      "word": "behaviour",
+      "pos": "noun",
+      "meaning": "The way someone acts.",
+      "example": "His behaviour was very polite.",
+      "example_fa": "رفتار او بسیار مؤدبانه بود.",
+      "pronunciation": "bih-HAYV-yur",
+      "persian": "رفتار",
+      "photo": "media/b1/2026-12-17/photos/behaviour.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/behaviour.mp3"
+    },
+    {
+      "word": "belief",
+      "pos": "noun",
+      "meaning": "A strong feeling that something is true.",
+      "example": "His belief in freedom is strong.",
+      "example_fa": "باور او به آزادی قوی است.",
+      "pronunciation": "bih-LEEF",
+      "persian": "باور، اعتقاد",
+      "photo": "media/b1/2026-12-17/photos/belief.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/belief.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-17/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Travel and Transport",
+    "audio": "media/b1/2026-12-17/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-17/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Waves Before the Journey",
+    "audio": "media/b1/2026-12-17/shadowing.mp3",
+    "transcript": "media/b1/2026-12-17/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-17/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-17/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-17/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'waves (in the sea)' mean?",
+      "options": [
+        "Moving lines of water on the surface of the sea.",
+        "A strong feeling that something is true.",
+        "For the reason that.",
+        "As a result of; due to."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'because' mean?",
+      "options": [
+        "At any time earlier than.",
+        "In front of; ahead of.",
+        "For the reason that.",
+        "Moving lines of water on the surface of the sea."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'because of' mean?",
+      "options": [
+        "In front of; ahead of.",
+        "As a result of; due to.",
+        "A strong feeling that something is true.",
+        "The way someone acts."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'before [place]' mean?",
+      "options": [
+        "As a result of; due to.",
+        "At any time earlier than.",
+        "In front of; ahead of.",
+        "The way someone acts."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'before [time]' mean?",
+      "options": [
+        "Moving lines of water on the surface of the sea.",
+        "For the reason that.",
+        "At any time earlier than.",
+        "In front of; ahead of."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'behaviour' mean?",
+      "options": [
+        "The way someone acts.",
+        "Moving lines of water on the surface of the sea.",
+        "As a result of; due to.",
+        "For the reason that."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'belief' mean?",
+      "options": [
+        "In front of; ahead of.",
+        "For the reason that.",
+        "As a result of; due to.",
+        "A strong feeling that something is true."
+      ],
+      "answer": 3
+    }
+  ]
+}
