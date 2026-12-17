@@ -1,7 +1,7 @@
 [
  {
   "word": "above all",
-  "phonetic": "əˈbʌv ɔːl",
+  "phonetic": "əˈbʌv ˈɔːl",
   "levels": [
    "b1"
   ],
@@ -25,7 +25,7 @@
  },
  {
   "word": "appoint",
-  "phonetic": null,
+  "phonetic": "əˈpɔɪnt",
   "levels": [
    "b2"
   ],
@@ -77,7 +77,7 @@
  },
  {
   "word": "ballot paper",
-  "phonetic": null,
+  "phonetic": "ˈbælət ˈpeɪpər",
   "levels": [
    "b2"
   ],
@@ -128,7 +128,7 @@
  },
  {
   "word": "believe in",
-  "phonetic": "bɪˈliːv ɪn",
+  "phonetic": "bɪˈliːv ˈɪn",
   "levels": [
    "b1"
   ],
@@ -156,7 +156,7 @@
  },
  {
   "word": "branch",
-  "phonetic": null,
+  "phonetic": "bræntʃ",
   "levels": [
    "b2"
   ],
@@ -180,7 +180,7 @@
  },
  {
   "word": "cabinet",
-  "phonetic": null,
+  "phonetic": "ˈkæbɪnɪt",
   "levels": [
    "b2"
   ],
@@ -204,7 +204,7 @@
  },
  {
   "word": "Cabinet of Ministers",
-  "phonetic": null,
+  "phonetic": "ˈkæbənət əv ˈmɪnəstərz",
   "levels": [
    "b2"
   ],
@@ -228,7 +228,7 @@
  },
  {
   "word": "candidate",
-  "phonetic": "ˈkændɪdət",
+  "phonetic": "ˈkændədeɪt",
   "levels": [
    "b2"
   ],
@@ -252,7 +252,7 @@
  },
  {
   "word": "care",
-  "phonetic": "keə",
+  "phonetic": "ker",
   "levels": [
    "b1"
   ],
@@ -281,7 +281,7 @@
  },
  {
   "word": "cast (a vote)",
-  "phonetic": null,
+  "phonetic": "kæst",
   "levels": [
    "b2"
   ],
@@ -305,7 +305,7 @@
  },
  {
   "word": "chamber",
-  "phonetic": null,
+  "phonetic": "ˈtʃeɪmbər",
   "levels": [
    "b2"
   ],
@@ -328,7 +328,7 @@
  },
  {
   "word": "coalition",
-  "phonetic": null,
+  "phonetic": "ˌkoʊəˈlɪʃən",
   "levels": [
    "b2"
   ],
@@ -351,7 +351,7 @@
  },
  {
   "word": "Congress",
-  "phonetic": null,
+  "phonetic": "ˈkɑːŋɡrəs",
   "levels": [
    "b2"
   ],
@@ -374,7 +374,7 @@
  },
  {
   "word": "constituency",
-  "phonetic": "kənˈstɪtjuənsi",
+  "phonetic": "kənˈstɪtʃuənsi",
   "levels": [
    "b1",
    "b2"
@@ -398,7 +398,7 @@
  },
  {
   "word": "cut [reduce]",
-  "phonetic": "v kʌt",
+  "phonetic": "kʌt",
   "levels": [
    "b1"
   ],
@@ -423,7 +423,7 @@
  },
  {
   "word": "democracy",
-  "phonetic": null,
+  "phonetic": "dɪˈmɑːkrəsi",
   "levels": [
    "b2"
   ],
@@ -451,7 +451,7 @@
  },
  {
   "word": "dictatorship",
-  "phonetic": null,
+  "phonetic": "dɪkˈteɪtərʃɪp",
   "levels": [
    "b2"
   ],
@@ -479,7 +479,7 @@
  },
  {
   "word": "elderly",
-  "phonetic": "ˈeldəli",
+  "phonetic": "ˈeldərli",
   "levels": [
    "b1"
   ],
@@ -586,7 +586,7 @@
  },
  {
   "word": "fair [equal]",
-  "phonetic": "feə",
+  "phonetic": "fer",
   "levels": [
    "b1"
   ],
@@ -614,7 +614,7 @@
  },
  {
   "word": "federation",
-  "phonetic": null,
+  "phonetic": "ˌfedəˈreɪʃən",
   "levels": [
    "b2"
   ],
@@ -639,7 +639,7 @@
  },
  {
   "word": "general election",
-  "phonetic": "ˈʤenərəl ɪˈlekʃən",
+  "phonetic": "ˈdʒenərəl ɪˈlekʃən",
   "levels": [
    "b1",
    "b2"
@@ -661,7 +661,7 @@
  },
  {
   "word": "govern",
-  "phonetic": "ˈgʌvən",
+  "phonetic": "ˈɡʌvərn",
   "levels": [
    "b2"
   ],
@@ -686,7 +686,7 @@
  },
  {
   "word": "government",
-  "phonetic": "ˈgʌvənmənt",
+  "phonetic": "ˈɡʌvərmənt",
   "levels": [
    "b1",
    "b2"
@@ -731,7 +731,7 @@
  },
  {
   "word": "hold an election",
-  "phonetic": "həʊld æn ɪˈlekʃən",
+  "phonetic": "ˈhoʊld ən ɪˈlekʃən",
   "levels": [
    "b1"
   ],
@@ -752,7 +752,7 @@
  },
  {
   "word": "house",
-  "phonetic": null,
+  "phonetic": "haʊs",
   "levels": [
    "b2"
   ],
@@ -773,7 +773,7 @@
  },
  {
   "word": "House of Commons",
-  "phonetic": null,
+  "phonetic": "ˈhaʊs əv ˈkɑːmənz",
   "levels": [
    "b2"
   ],
@@ -794,7 +794,7 @@
  },
  {
   "word": "House of Lords",
-  "phonetic": null,
+  "phonetic": "ˈhaʊs əv ˈlɔːrdz",
   "levels": [
    "b2"
   ],
@@ -815,7 +815,7 @@
  },
  {
   "word": "House of Representatives",
-  "phonetic": null,
+  "phonetic": "ˈhaʊs əv ˌreprəˈzentətɪvz",
   "levels": [
    "b2"
   ],
@@ -836,7 +836,7 @@
  },
  {
   "word": "independence",
-  "phonetic": null,
+  "phonetic": "ˌɪndɪˈpendəns",
   "levels": [
    "b2"
   ],
@@ -865,7 +865,7 @@
  },
  {
   "word": "judge",
-  "phonetic": "ʤʌʤ",
+  "phonetic": "dʒʌdʒ",
   "levels": [
    "b2"
   ],
@@ -889,7 +889,7 @@
  },
  {
   "word": "leader",
-  "phonetic": "ˈliːdə",
+  "phonetic": "ˈliːdər",
   "levels": [
    "b1"
   ],
@@ -917,7 +917,7 @@
  },
  {
   "word": "legislature",
-  "phonetic": null,
+  "phonetic": "ˈledʒəsleɪtʃər",
   "levels": [
    "b2"
   ],
@@ -942,7 +942,7 @@
  },
  {
   "word": "majority",
-  "phonetic": "məˈʤɒrəti",
+  "phonetic": "məˈdʒɔːrəti",
   "levels": [
    "b2"
   ],
@@ -965,7 +965,7 @@
  },
  {
   "word": "marginal",
-  "phonetic": null,
+  "phonetic": "ˈmɑːrdʒənəl",
   "levels": [
    "b2"
   ],
@@ -989,7 +989,7 @@
  },
  {
   "word": "monarchy",
-  "phonetic": null,
+  "phonetic": "ˈmɑːnɑːrki",
   "levels": [
    "b2"
   ],
@@ -1034,7 +1034,7 @@
  },
  {
   "word": "nominate",
-  "phonetic": null,
+  "phonetic": "ˈnɑːmənət",
   "levels": [
    "b2"
   ],
@@ -1059,7 +1059,7 @@
  },
  {
   "word": "Parliament",
-  "phonetic": null,
+  "phonetic": "ˈpɑːrləmənt",
   "levels": [
    "b2"
   ],
@@ -1085,7 +1085,7 @@
  },
  {
   "word": "parliamentary",
-  "phonetic": null,
+  "phonetic": "ˌpɑːrləˈmentəri",
   "levels": [
    "b2"
   ],
@@ -1108,7 +1108,7 @@
  },
  {
   "word": "party",
-  "phonetic": "ˈpɑːti",
+  "phonetic": "ˈpɑːrti",
   "levels": [
    "b2"
   ],
@@ -1134,7 +1134,7 @@
  },
  {
   "word": "personal",
-  "phonetic": null,
+  "phonetic": "ˈpɜːrsɪnəl",
   "levels": [
    "b2"
   ],
@@ -1162,7 +1162,7 @@
  },
  {
   "word": "policy",
-  "phonetic": "ˈpɒlɪsi",
+  "phonetic": "ˈpɑːləsi",
   "levels": [
    "b1",
    "b2"
@@ -1210,7 +1210,7 @@
  },
  {
   "word": "political party",
-  "phonetic": "pəˈlɪtɪkəl ˈpɑːti",
+  "phonetic": "pəˈlɪtəkəl ˈpɑːrti",
   "levels": [
    "b1"
   ],
@@ -1231,7 +1231,7 @@
  },
  {
   "word": "politician",
-  "phonetic": null,
+  "phonetic": "ˌpɑːləˈtɪʃən",
   "levels": [
    "b2"
   ],
@@ -1254,7 +1254,7 @@
  },
  {
   "word": "polling day",
-  "phonetic": null,
+  "phonetic": "ˈpoʊlɪŋ ˈdeɪ",
   "levels": [
    "b2"
   ],
@@ -1275,7 +1275,7 @@
  },
  {
   "word": "polling station",
-  "phonetic": null,
+  "phonetic": "ˈpoʊlɪŋ ˈsteɪʃən",
   "levels": [
    "b2"
   ],
@@ -1296,7 +1296,7 @@
  },
  {
   "word": "powerful",
-  "phonetic": "ˈpaʊəfəl",
+  "phonetic": "ˈpaʊərfəl",
   "levels": [
    "b1"
   ],
@@ -1324,7 +1324,7 @@
  },
  {
   "word": "President",
-  "phonetic": null,
+  "phonetic": "ˈprezədent",
   "levels": [
    "b2"
   ],
@@ -1347,7 +1347,7 @@
  },
  {
   "word": "presidential",
-  "phonetic": null,
+  "phonetic": "ˌprezəˈdenʃəl",
   "levels": [
    "b2"
   ],
@@ -1370,7 +1370,7 @@
  },
  {
   "word": "Prime Minister",
-  "phonetic": "praɪm ˈmɪnɪstə",
+  "phonetic": "ˈpraɪm ˈmɪnəstər",
   "levels": [
    "b1",
    "b2"
@@ -1417,7 +1417,7 @@
  },
  {
   "word": "reduce",
-  "phonetic": "rɪˈdjuːs",
+  "phonetic": "rəˈduːs",
   "levels": [
    "b1"
   ],
@@ -1474,7 +1474,7 @@
  },
  {
   "word": "repayment",
-  "phonetic": null,
+  "phonetic": "riːˈpeɪmənt",
   "levels": [
    "b2"
   ],
@@ -1499,7 +1499,7 @@
  },
  {
   "word": "representative",
-  "phonetic": null,
+  "phonetic": "ˌreprəˈzentətɪv",
   "levels": [
    "b2"
   ],
@@ -1524,7 +1524,7 @@
  },
  {
   "word": "republic",
-  "phonetic": null,
+  "phonetic": "riːˈpʌblək",
   "levels": [
    "b2"
   ],
@@ -1547,7 +1547,7 @@
  },
  {
   "word": "rule",
-  "phonetic": null,
+  "phonetic": "ruːl",
   "levels": [
    "b2"
   ],
@@ -1647,7 +1647,7 @@
  },
  {
   "word": "select",
-  "phonetic": null,
+  "phonetic": "səˈlekt",
   "levels": [
    "b2"
   ],
@@ -1673,7 +1673,7 @@
  },
  {
   "word": "Senate",
-  "phonetic": null,
+  "phonetic": "ˈsenət",
   "levels": [
    "b2"
   ],
@@ -1696,7 +1696,7 @@
  },
  {
   "word": "stand",
-  "phonetic": null,
+  "phonetic": "stænd",
   "levels": [
    "b2"
   ],
@@ -1717,7 +1717,7 @@
  },
  {
   "word": "support [help]",
-  "phonetic": "səˈpɔːt",
+  "phonetic": "səˈpɔːrt",
   "levels": [
    "b1"
   ],
@@ -1763,7 +1763,7 @@
  },
  {
   "word": "term",
-  "phonetic": "tɜːm",
+  "phonetic": "tɜːrm",
   "levels": [
    "b2"
   ],
@@ -1786,7 +1786,7 @@
  },
  {
   "word": "vote",
-  "phonetic": "vəʊt",
+  "phonetic": "voʊt",
   "levels": [
    "b1",
    "b2"
@@ -1812,7 +1812,7 @@
  },
  {
   "word": "allegation",
-  "phonetic": null,
+  "phonetic": "ˌæləˈɡeɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -1840,7 +1840,7 @@
  },
  {
   "word": "briefing",
-  "phonetic": null,
+  "phonetic": "ˈbriːfɪŋ",
   "levels": [
    "c1",
    "c2"
@@ -1864,7 +1864,7 @@
  },
  {
   "word": "committee",
-  "phonetic": null,
+  "phonetic": "kəˈmɪti",
   "levels": [
    "c1",
    "c2"
@@ -1888,7 +1888,7 @@
  },
  {
   "word": "committee stage",
-  "phonetic": null,
+  "phonetic": "kəˈmɪti ˈsteɪdʒ",
   "levels": [
    "c1",
    "c2"
@@ -1910,7 +1910,7 @@
  },
  {
   "word": "conduct (n.)",
-  "phonetic": null,
+  "phonetic": "ˈkɑːndʌkt",
   "levels": [
    "c1",
    "c2"
@@ -1936,7 +1936,7 @@
  },
  {
   "word": "conquer",
-  "phonetic": null,
+  "phonetic": "ˈkɑːŋkər",
   "levels": [
    "c1",
    "c2"
@@ -1967,7 +1967,7 @@
  },
  {
   "word": "constituent",
-  "phonetic": null,
+  "phonetic": "kənˈstɪtʃuənt",
   "levels": [
    "c1",
    "c2"
@@ -1994,7 +1994,7 @@
  },
  {
   "word": "constitute",
-  "phonetic": null,
+  "phonetic": "ˈkɑːnstətuːt",
   "levels": [
    "c1",
    "c2"
@@ -2021,7 +2021,7 @@
  },
  {
   "word": "constitution",
-  "phonetic": null,
+  "phonetic": "ˌkɑːnstəˈtuːʃən",
   "levels": [
    "c1",
    "c2"
@@ -2048,7 +2048,7 @@
  },
  {
   "word": "cross",
-  "phonetic": null,
+  "phonetic": "krɔːs",
   "levels": [
    "c1",
    "c2"
@@ -2076,7 +2076,7 @@
  },
  {
   "word": "cross departmental boundary",
-  "phonetic": null,
+  "phonetic": "ˈkrɔːs dɪˌpɑːrtˈmenəl ˈbaʊndəri",
   "levels": [
    "c1",
    "c2"
@@ -2101,7 +2101,7 @@
  },
  {
   "word": "delegate",
-  "phonetic": null,
+  "phonetic": "ˈdelɪɡət",
   "levels": [
    "c1",
    "c2"
@@ -2128,7 +2128,7 @@
  },
  {
   "word": "down to",
-  "phonetic": null,
+  "phonetic": "ˈdaʊn tə",
   "levels": [
    "c1",
    "c2"
@@ -2150,7 +2150,7 @@
  },
  {
   "word": "environmental audit",
-  "phonetic": null,
+  "phonetic": "ɪnˌvaɪrənˈmentəl ˈɔːdɪt",
   "levels": [
    "c1",
    "c2"
@@ -2174,7 +2174,7 @@
  },
  {
   "word": "expertise",
-  "phonetic": null,
+  "phonetic": "ˌekspərˈtiːz",
   "levels": [
    "c1",
    "c2"
@@ -2201,7 +2201,7 @@
  },
  {
   "word": "foundation",
-  "phonetic": null,
+  "phonetic": "faʊnˈdeɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2226,7 +2226,7 @@
  },
  {
   "word": "Hansard",
-  "phonetic": null,
+  "phonetic": "ˈhænsərd",
   "levels": [
    "c1",
    "c2"
@@ -2248,7 +2248,7 @@
  },
  {
   "word": "humanity",
-  "phonetic": null,
+  "phonetic": "hjuːˈmænɪti",
   "levels": [
    "c1",
    "c2"
@@ -2277,7 +2277,7 @@
  },
  {
   "word": "illiteracy",
-  "phonetic": null,
+  "phonetic": "ɪˈlɪtərəsi",
   "levels": [
    "c1",
    "c2"
@@ -2303,7 +2303,7 @@
  },
  {
   "word": "infrastructure",
-  "phonetic": null,
+  "phonetic": "ˌɪnfrəˈstrʌktʃər",
   "levels": [
    "c1",
    "c2"
@@ -2325,7 +2325,7 @@
  },
  {
   "word": "integration",
-  "phonetic": null,
+  "phonetic": "ˌɪntəˈɡreɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2349,7 +2349,7 @@
  },
  {
   "word": "intervention",
-  "phonetic": null,
+  "phonetic": "ˌɪntərˈvenʃən",
   "levels": [
    "c1",
    "c2"
@@ -2373,7 +2373,7 @@
  },
  {
   "word": "legislation",
-  "phonetic": null,
+  "phonetic": "ˌledʒəˈsleɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2399,7 +2399,7 @@
  },
  {
   "word": "liberation",
-  "phonetic": null,
+  "phonetic": "ˌlɪˌbɜːˈreɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2427,7 +2427,7 @@
  },
  {
   "word": "lobby",
-  "phonetic": null,
+  "phonetic": "ˈlɑːbi",
   "levels": [
    "c1",
    "c2"
@@ -2449,7 +2449,7 @@
  },
  {
   "word": "movement",
-  "phonetic": null,
+  "phonetic": "ˈmuːvmənt",
   "levels": [
    "c1",
    "c2"
@@ -2471,7 +2471,7 @@
  },
  {
   "word": "negotiation",
-  "phonetic": null,
+  "phonetic": "nɪˌɡoʊʃiˈeɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2498,7 +2498,7 @@
  },
  {
   "word": "observation",
-  "phonetic": null,
+  "phonetic": "ˌɑːbzərˈveɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2522,7 +2522,7 @@
  },
  {
   "word": "petition",
-  "phonetic": null,
+  "phonetic": "pəˈtɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -2546,7 +2546,7 @@
  },
  {
   "word": "present (v.)",
-  "phonetic": null,
+  "phonetic": "prɪˈzent",
   "levels": [
    "c1",
    "c2"
@@ -2573,7 +2573,7 @@
  },
  {
   "word": "pursue",
-  "phonetic": null,
+  "phonetic": "pərˈsuː",
   "levels": [
    "c1",
    "c2"
@@ -2598,7 +2598,7 @@
  },
  {
   "word": "rally",
-  "phonetic": null,
+  "phonetic": "ˈræli",
   "levels": [
    "c1",
    "c2"
@@ -2623,7 +2623,7 @@
  },
  {
   "word": "recognise",
-  "phonetic": null,
+  "phonetic": "ˈrekəɡnaɪz",
   "levels": [
    "c1",
    "c2"
@@ -2650,7 +2650,7 @@
  },
  {
   "word": "scrutinise",
-  "phonetic": null,
+  "phonetic": "ˈskruːtənaɪz",
   "levels": [
    "c1",
    "c2"
@@ -2678,7 +2678,7 @@
  },
  {
   "word": "Select Committee",
-  "phonetic": null,
+  "phonetic": "səˈlekt kəˈmɪti",
   "levels": [
    "c1",
    "c2"
@@ -2700,7 +2700,7 @@
  },
  {
   "word": "shadow (v.)",
-  "phonetic": null,
+  "phonetic": "ˈʃædoʊ",
   "levels": [
    "c1",
    "c2"
@@ -2726,7 +2726,7 @@
  },
  {
   "word": "slogan",
-  "phonetic": null,
+  "phonetic": "ˈsloʊɡən",
   "levels": [
    "c1",
    "c2"
@@ -2751,7 +2751,7 @@
  },
  {
   "word": "solidarity",
-  "phonetic": null,
+  "phonetic": "ˌsɑːləˈdærəti",
   "levels": [
    "c1",
    "c2"
@@ -2775,7 +2775,7 @@
  },
  {
   "word": "Speaker",
-  "phonetic": null,
+  "phonetic": "ˈspiːkər",
   "levels": [
    "c1",
    "c2"
@@ -2797,7 +2797,7 @@
  },
  {
   "word": "substantive",
-  "phonetic": null,
+  "phonetic": "ˈsʌbstəntɪv",
   "levels": [
    "c1",
    "c2"
@@ -2821,7 +2821,7 @@
  },
  {
   "word": "ultimately",
-  "phonetic": null,
+  "phonetic": "ˈʌltəmətli",
   "levels": [
    "c1",
    "c2"
@@ -2846,7 +2846,7 @@
  },
  {
   "word": "undeniably",
-  "phonetic": null,
+  "phonetic": "ˌʌndɪˈnaɪəbli",
   "levels": [
    "c1",
    "c2"
@@ -2871,7 +2871,7 @@
  },
  {
   "word": "undertake",
-  "phonetic": null,
+  "phonetic": "ˈʌndərteɪk",
   "levels": [
    "c1",
    "c2"
@@ -2896,7 +2896,7 @@
  },
  {
   "word": "unity",
-  "phonetic": null,
+  "phonetic": "ˈjuːnəti",
   "levels": [
    "c1",
    "c2"
@@ -2923,7 +2923,7 @@
  },
  {
   "word": "uphold",
-  "phonetic": null,
+  "phonetic": "əpˈhoʊld",
   "levels": [
    "c1",
    "c2"
@@ -2950,7 +2950,7 @@
  },
  {
   "word": "wide-ranging",
-  "phonetic": null,
+  "phonetic": "ˌwaɪdˈreɪndʒɪŋ",
   "levels": [
    "c1",
    "c2"
@@ -2979,7 +2979,7 @@
  },
  {
   "word": "Foreign Secretary",
-  "phonetic": "ˈfɒrən ˈsekrətəri",
+  "phonetic": "ˈfɔːrən ˈsekrəteri",
   "levels": [
    "b2",
    "c1"
@@ -3006,7 +3006,7 @@
  },
  {
   "word": "Aircraft Carrier",
-  "phonetic": "ˈeəkrɑːft ˈkæriə",
+  "phonetic": "ˈerkræft ˈkæriər",
   "levels": [
    "b2",
    "c1"
@@ -3030,7 +3030,7 @@
  },
  {
   "word": "retaliation",
-  "phonetic": "rɪˌtæliˈeɪʃən",
+  "phonetic": "riːˌtæliˈeɪʃən",
   "levels": [
    "c1"
   ],
@@ -3109,7 +3109,7 @@
  },
  {
   "word": "Military Strike",
-  "phonetic": "ˈmɪlɪtəri straɪk",
+  "phonetic": "ˈmɪləteri ˈstraɪk",
   "levels": [
    "b2",
    "c1"
@@ -3135,7 +3135,7 @@
  },
  {
   "word": "Diplomatic Relations",
-  "phonetic": "ˌdɪpləˈmætɪk rɪˈleɪʃənz",
+  "phonetic": "ˌdɪpləˈmætɪk riːˈleɪʃənz",
   "levels": [
    "c1"
   ],
@@ -3207,7 +3207,7 @@
  },
  {
   "word": "Vice President",
-  "phonetic": "vaɪs ˈprezɪdənt",
+  "phonetic": "ˈvaɪs ˈprezədent",
   "levels": [
    "b2"
   ],
@@ -3230,7 +3230,7 @@
  },
  {
   "word": "Backchannel diplomacy",
-  "phonetic": "ˈbæktʃænl dɪˈpləʊməsi",
+  "phonetic": "ˈbæktʃænəl dɪˈploʊməsi",
   "levels": [
    "c1"
   ],
@@ -3278,7 +3278,7 @@
  },
  {
   "word": "unprovoked",
-  "phonetic": "ˌʌnprəˈvəʊkt",
+  "phonetic": "ˌʌnprəˈvoʊkt",
   "levels": [
    "c1"
   ],
@@ -3301,7 +3301,7 @@
  },
  {
   "word": "operative",
-  "phonetic": "ˈɒpərətɪv",
+  "phonetic": "ˈɑːpərətɪv",
   "levels": [
    "c1"
   ],
@@ -3324,7 +3324,7 @@
  },
  {
   "word": "confidential",
-  "phonetic": "ˌkɒnfɪˈdenʃl",
+  "phonetic": "ˌkɑːnfəˈdenʃəl",
   "levels": [
    "b2",
    "c1"
@@ -3352,7 +3352,7 @@
  },
  {
   "word": "meddle",
-  "phonetic": "ˈmedl",
+  "phonetic": "ˈmedəl",
   "levels": [
    "b2",
    "c1"
@@ -3376,7 +3376,7 @@
  },
  {
   "word": "debrief",
-  "phonetic": "ˌdiːˈbriːf",
+  "phonetic": "dɪˈbriːf",
   "levels": [
    "c1"
   ],
@@ -3399,7 +3399,7 @@
  },
  {
   "word": "endorsement",
-  "phonetic": "ɪnˈdɔːsmənt",
+  "phonetic": "ɪnˈdɔːrsmənt",
   "levels": [
    "c1"
   ],
@@ -3473,7 +3473,7 @@
  },
  {
   "word": "legislator",
-  "phonetic": "ˈledʒɪsleɪtə",
+  "phonetic": "ˈledʒəsleɪtər",
   "levels": [
    "c1"
   ],
@@ -3496,7 +3496,7 @@
  },
  {
   "word": "perception",
-  "phonetic": "pəˈsepʃən",
+  "phonetic": "pərˈsepʃən",
   "levels": [
    "b2"
   ],
@@ -3519,7 +3519,7 @@
  },
  {
   "word": "mediator",
-  "phonetic": "ˈmiːdieɪtə",
+  "phonetic": "ˈmiːdieɪtər",
   "levels": [
    "c1"
   ],
@@ -3567,7 +3567,7 @@
  },
  {
   "word": "manipulate",
-  "phonetic": "məˈnɪpjuleɪt",
+  "phonetic": "məˈnɪpjəleɪt",
   "levels": [
    "b2"
   ],
@@ -3615,7 +3615,7 @@
  },
  {
   "word": "avert",
-  "phonetic": "əˈvɜːt",
+  "phonetic": "əˈvɜːrt",
   "levels": [
    "c1"
   ],
@@ -3638,7 +3638,7 @@
  },
  {
   "word": "Walk back",
-  "phonetic": "wɔːk bæk",
+  "phonetic": "ˈwɔːk ˈbæk",
   "levels": [
    "c1"
   ],

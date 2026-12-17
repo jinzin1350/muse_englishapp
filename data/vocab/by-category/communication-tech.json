@@ -1,7 +1,7 @@
 [
  {
   "word": "(the) Web",
-  "phonetic": null,
+  "phonetic": "web",
   "levels": [
    "b2"
   ],
@@ -53,7 +53,7 @@
  },
  {
   "word": "access",
-  "phonetic": null,
+  "phonetic": "ˈækses",
   "levels": [
    "b2"
   ],
@@ -101,7 +101,7 @@
  },
  {
   "word": "account",
-  "phonetic": null,
+  "phonetic": "əˈkaʊnt",
   "levels": [
    "b2"
   ],
@@ -125,7 +125,7 @@
  },
  {
   "word": "add to basket/bag",
-  "phonetic": "æd tuː ˈbɑːskɪt/ bæg",
+  "phonetic": "ˈæd tə ˈbæskət, ˈæd tə ˈbæɡ",
   "levels": [
    "b1"
   ],
@@ -146,7 +146,7 @@
  },
  {
   "word": "address",
-  "phonetic": "əˈdres",
+  "phonetic": "ˈædres",
   "levels": [
    "a1"
   ],
@@ -167,7 +167,7 @@
  },
  {
   "word": "alter",
-  "phonetic": null,
+  "phonetic": "ˈɔːltər",
   "levels": [
    "b2"
   ],
@@ -197,7 +197,7 @@
  },
  {
   "word": "analyse",
-  "phonetic": null,
+  "phonetic": "ˈænəlaɪz",
   "levels": [
    "b2"
   ],
@@ -225,7 +225,7 @@
  },
  {
   "word": "answerphone",
-  "phonetic": "ˈɑːnsəfəʊn",
+  "phonetic": "ˈænsərfoʊn",
   "levels": [
    "b1"
   ],
@@ -248,7 +248,7 @@
  },
  {
   "word": "anti-virus software",
-  "phonetic": "ˈænti-ˈvaɪrəs ˈsɒftweə",
+  "phonetic": "ˌæntiːˈvaɪrəs ˈsɔːftwer",
   "levels": [
    "b1"
   ],
@@ -269,7 +269,7 @@
  },
  {
   "word": "app",
-  "phonetic": null,
+  "phonetic": "æp",
   "levels": [
    "b2"
   ],
@@ -294,7 +294,7 @@
  },
  {
   "word": "application",
-  "phonetic": null,
+  "phonetic": "ˌæpləˈkeɪʃən",
   "levels": [
    "b2"
   ],
@@ -368,7 +368,7 @@
  },
  {
   "word": "ard",
-  "phonetic": null,
+  "phonetic": "ɑːrd",
   "levels": [
    "b2"
   ],
@@ -389,7 +389,7 @@
  },
  {
   "word": "associated",
-  "phonetic": null,
+  "phonetic": "əˈsoʊsieɪtɪd",
   "levels": [
    "b2"
   ],
@@ -441,7 +441,7 @@
  },
  {
   "word": "attach",
-  "phonetic": null,
+  "phonetic": "əˈtætʃ",
   "levels": [
    "b2"
   ],
@@ -496,7 +496,7 @@
  },
  {
   "word": "back up",
-  "phonetic": null,
+  "phonetic": "ˈbæk ˈʌp",
   "levels": [
    "b2"
   ],
@@ -522,7 +522,7 @@
  },
  {
   "word": "back up sth",
-  "phonetic": "bæk ʌp ˈsʌmθɪŋ",
+  "phonetic": "ˈbæk ˈʌp ˈsʌmθɪŋ",
   "levels": [
    "b1"
   ],
@@ -593,7 +593,7 @@
  },
  {
   "word": "blog",
-  "phonetic": "blɒg",
+  "phonetic": "blɔːɡ",
   "levels": [
    "b1",
    "b2"
@@ -618,7 +618,7 @@
  },
  {
   "word": "blogger",
-  "phonetic": "ˈblɒgə",
+  "phonetic": "ˈblɔːɡər",
   "levels": [
    "b1"
   ],
@@ -642,7 +642,7 @@
  },
  {
   "word": "bookmark",
-  "phonetic": null,
+  "phonetic": "ˈbʊkmɑːrk",
   "levels": [
    "b2"
   ],
@@ -665,7 +665,7 @@
  },
  {
   "word": "branch",
-  "phonetic": null,
+  "phonetic": "bræntʃ",
   "levels": [
    "b2"
   ],
@@ -689,7 +689,7 @@
  },
  {
   "word": "broadband",
-  "phonetic": null,
+  "phonetic": "ˈbrɔːdbænd",
   "levels": [
    "b2"
   ],
@@ -737,7 +737,7 @@
  },
  {
   "word": "browser",
-  "phonetic": "ˈbraʊzə",
+  "phonetic": "ˈbraʊzər",
   "levels": [
    "b1",
    "b2"
@@ -782,7 +782,7 @@
  },
  {
   "word": "cable",
-  "phonetic": null,
+  "phonetic": "ˈkeɪbəl",
   "levels": [
    "b2"
   ],
@@ -858,7 +858,7 @@
  },
  {
   "word": "call back",
-  "phonetic": "kɔːl bæk",
+  "phonetic": "ˈkɔːl ˈbæk",
   "levels": [
    "a1"
   ],
@@ -882,7 +882,7 @@
  },
  {
   "word": "camcorder",
-  "phonetic": null,
+  "phonetic": "ˈkæmkɔːrdər",
   "levels": [
    "b2"
   ],
@@ -903,7 +903,7 @@
  },
  {
   "word": "camera",
-  "phonetic": "ˈkæmrə",
+  "phonetic": "ˈkæmərə",
   "levels": [
    "a1"
   ],
@@ -924,7 +924,7 @@
  },
  {
   "word": "cell",
-  "phonetic": null,
+  "phonetic": "sel",
   "levels": [
    "b2"
   ],
@@ -945,7 +945,7 @@
  },
  {
   "word": "charger",
-  "phonetic": "ˈtʃɑːdʒə",
+  "phonetic": "ˈtʃɑːrdʒər",
   "levels": [
    "a1"
   ],
@@ -968,7 +968,7 @@
  },
  {
   "word": "check your email",
-  "phonetic": "tʃek jɔːr ˈiːmeɪl",
+  "phonetic": "ˈtʃek jər iːˈmeɪl",
   "levels": [
    "b1"
   ],
@@ -1012,7 +1012,7 @@
  },
  {
   "word": "chemical",
-  "phonetic": null,
+  "phonetic": "ˈkemɪkəl",
   "levels": [
    "b2"
   ],
@@ -1037,7 +1037,7 @@
  },
  {
   "word": "chip",
-  "phonetic": null,
+  "phonetic": "tʃɪp",
   "levels": [
    "b2"
   ],
@@ -1063,7 +1063,7 @@
  },
  {
   "word": "click",
-  "phonetic": null,
+  "phonetic": "klɪk",
   "levels": [
    "b2"
   ],
@@ -1088,7 +1088,7 @@
  },
  {
   "word": "click on (a link)",
-  "phonetic": "klɪk ɒn",
+  "phonetic": "ˈklɪk ˈɑːn",
   "levels": [
    "b1"
   ],
@@ -1112,7 +1112,7 @@
  },
  {
   "word": "clone",
-  "phonetic": null,
+  "phonetic": "kloʊn",
   "levels": [
    "b2"
   ],
@@ -1161,7 +1161,7 @@
  },
  {
   "word": "combine",
-  "phonetic": null,
+  "phonetic": "ˈkɑːmbaɪn",
   "levels": [
    "b2"
   ],
@@ -1191,7 +1191,7 @@
  },
  {
   "word": "comment",
-  "phonetic": null,
+  "phonetic": "ˈkɑːment",
   "levels": [
    "b2"
   ],
@@ -1217,7 +1217,7 @@
  },
  {
   "word": "computer",
-  "phonetic": "kəmˈpjuːtə",
+  "phonetic": "kəmˈpjuːtər",
   "levels": [
    "a1"
   ],
@@ -1240,7 +1240,7 @@
  },
  {
   "word": "conclude",
-  "phonetic": null,
+  "phonetic": "kənˈkluːd",
   "levels": [
    "b2"
   ],
@@ -1300,7 +1300,7 @@
  },
  {
   "word": "contact",
-  "phonetic": null,
+  "phonetic": "ˈkɑːntækt",
   "levels": [
    "b2"
   ],
@@ -1326,7 +1326,7 @@
  },
  {
   "word": "copy",
-  "phonetic": "ˈkɒpi",
+  "phonetic": "ˈkɑːpi",
   "levels": [
    "b1"
   ],
@@ -1351,7 +1351,7 @@
  },
  {
   "word": "Could I speak to …?",
-  "phonetic": "kʊd aɪ spiːk tuː",
+  "phonetic": "kʊd aɪ ˈspiːk tə",
   "levels": [
    "b1"
   ],
@@ -1420,7 +1420,7 @@
  },
  {
   "word": "create",
-  "phonetic": "kriˈˈeɪt",
+  "phonetic": "kriˈeɪt",
   "levels": [
    "b1"
   ],
@@ -1447,7 +1447,7 @@
  },
  {
   "word": "create an account",
-  "phonetic": null,
+  "phonetic": "kriˈeɪt ən əˈkaʊnt",
   "levels": [
    "b2"
   ],
@@ -1470,7 +1470,7 @@
  },
  {
   "word": "creation",
-  "phonetic": null,
+  "phonetic": "kriˈeɪʃən",
   "levels": [
    "b2"
   ],
@@ -1493,7 +1493,7 @@
  },
  {
   "word": "cursor",
-  "phonetic": null,
+  "phonetic": "ˈkɜːrsər",
   "levels": [
    "b2"
   ],
@@ -1514,7 +1514,7 @@
  },
  {
   "word": "cut [computer]",
-  "phonetic": "v kʌt",
+  "phonetic": "kʌt",
   "levels": [
    "b1"
   ],
@@ -1535,7 +1535,7 @@
  },
  {
   "word": "database",
-  "phonetic": null,
+  "phonetic": "ˈdeɪtəbeɪs",
   "levels": [
    "b2"
   ],
@@ -1579,7 +1579,7 @@
  },
  {
   "word": "default",
-  "phonetic": null,
+  "phonetic": "dɪˈfɔːlt",
   "levels": [
    "b2"
   ],
@@ -1634,7 +1634,7 @@
  },
  {
   "word": "desktop computer",
-  "phonetic": null,
+  "phonetic": "ˈdesktɑːp kəmˈpjuːtər",
   "levels": [
    "b2"
   ],
@@ -1657,7 +1657,7 @@
  },
  {
   "word": "device",
-  "phonetic": null,
+  "phonetic": "dəˈvaɪs",
   "levels": [
    "b2"
   ],
@@ -1705,7 +1705,7 @@
  },
  {
   "word": "dialling code",
-  "phonetic": "ˈdaɪəlɪŋ kəʊd",
+  "phonetic": "ˈdaɪəlɪŋ ˈkoʊd",
   "levels": [
    "b1"
   ],
@@ -1726,7 +1726,7 @@
  },
  {
   "word": "digital",
-  "phonetic": null,
+  "phonetic": "ˈdɪdʒɪtəl",
   "levels": [
    "b2"
   ],
@@ -1753,7 +1753,7 @@
  },
  {
   "word": "direct message",
-  "phonetic": null,
+  "phonetic": "dəˈrekt ˈmesədʒ",
   "levels": [
    "b2"
   ],
@@ -1776,7 +1776,7 @@
  },
  {
   "word": "disk",
-  "phonetic": null,
+  "phonetic": "dɪsk",
   "levels": [
    "b2"
   ],
@@ -1797,7 +1797,7 @@
  },
  {
   "word": "disk drive",
-  "phonetic": null,
+  "phonetic": "ˈdɪsk ˈdraɪv",
   "levels": [
    "b2"
   ],
@@ -1849,7 +1849,7 @@
  },
  {
   "word": "dissect",
-  "phonetic": null,
+  "phonetic": "daɪˈsekt",
   "levels": [
    "b2"
   ],
@@ -1875,7 +1875,7 @@
  },
  {
   "word": "do an Internet search",
-  "phonetic": "duː ən ˈɪntənet sɜːtʃ",
+  "phonetic": "duː ən ˈɪntərnet ˈsɜːrtʃ",
   "levels": [
    "b1"
   ],
@@ -1896,7 +1896,7 @@
  },
  {
   "word": "document",
-  "phonetic": "ˈdɒkjəmənt",
+  "phonetic": "ˈdɑːkjəment",
   "levels": [
    "b1"
   ],
@@ -1923,7 +1923,7 @@
  },
  {
   "word": "dot",
-  "phonetic": "dɒt",
+  "phonetic": "dɑːt",
   "levels": [
    "a1"
   ],
@@ -1947,7 +1947,7 @@
  },
  {
   "word": "dot (in an email address)",
-  "phonetic": "dɒt",
+  "phonetic": "dɑːt",
   "levels": [
    "b1"
   ],
@@ -1968,7 +1968,7 @@
  },
  {
   "word": "double-click",
-  "phonetic": "ˈdʌbəlˈklɪk",
+  "phonetic": "ˈdʌbəlklɪk",
   "levels": [
    "b1"
   ],
@@ -1989,7 +1989,7 @@
  },
  {
   "word": "down",
-  "phonetic": null,
+  "phonetic": "daʊn",
   "levels": [
    "b2"
   ],
@@ -2010,7 +2010,7 @@
  },
  {
   "word": "download",
-  "phonetic": "ˌdaʊnˈləʊd",
+  "phonetic": "ˈdaʊnloʊd",
   "levels": [
    "a1",
    "b1",
@@ -2037,7 +2037,7 @@
  },
  {
   "word": "download an app",
-  "phonetic": "daʊnˈləʊd ən æp",
+  "phonetic": "ˈdaʊnloʊd ən ˈæp",
   "levels": [
    "a1"
   ],
@@ -2058,7 +2058,7 @@
  },
  {
   "word": "email",
-  "phonetic": "ˈiːmeɪl",
+  "phonetic": "ɪˈmeɪl",
   "levels": [
    "a1"
   ],
@@ -2081,7 +2081,7 @@
  },
  {
   "word": "email address",
-  "phonetic": "ˈiːmeɪl əˈdres",
+  "phonetic": "ɪˈmeɪl ˈædres",
   "levels": [
    "a1"
   ],
@@ -2102,7 +2102,7 @@
  },
  {
   "word": "emergency",
-  "phonetic": "ɪˈmɜːʤənsi",
+  "phonetic": "ɪˈmɜːrdʒənsi",
   "levels": [
    "b1"
   ],
@@ -2125,7 +2125,7 @@
  },
  {
   "word": "enable",
-  "phonetic": null,
+  "phonetic": "ɪˈneɪbəl",
   "levels": [
    "b2"
   ],
@@ -2151,7 +2151,7 @@
  },
  {
   "word": "engaged [busy]",
-  "phonetic": "ɪnˈgeɪʤd",
+  "phonetic": "ɪnˈɡeɪdʒd",
   "levels": [
    "b1"
   ],
@@ -2180,7 +2180,7 @@
  },
  {
   "word": "enter",
-  "phonetic": null,
+  "phonetic": "ˈentər",
   "levels": [
    "b2"
   ],
@@ -2206,7 +2206,7 @@
  },
  {
   "word": "enter (a password)",
-  "phonetic": "ˈentə",
+  "phonetic": "ˈentər",
   "levels": [
    "b1"
   ],
@@ -2229,7 +2229,7 @@
  },
  {
   "word": "envelope",
-  "phonetic": "ˈenvələʊp",
+  "phonetic": "ˈenvəloʊp",
   "levels": [
    "a1"
   ],
@@ -2252,7 +2252,7 @@
  },
  {
   "word": "ergonomics",
-  "phonetic": null,
+  "phonetic": "ˌɜːrɡəˈnɑːmɪks",
   "levels": [
    "b2"
   ],
@@ -2306,7 +2306,7 @@
  },
  {
   "word": "establish",
-  "phonetic": null,
+  "phonetic": "ɪˈstæblɪʃ",
   "levels": [
    "b2"
   ],
@@ -2336,7 +2336,7 @@
  },
  {
   "word": "existing",
-  "phonetic": "ɪgˈzɪstɪŋ",
+  "phonetic": "ɪɡˈzɪstɪŋ",
   "levels": [
    "b1"
   ],
@@ -2363,7 +2363,7 @@
  },
  {
   "word": "exit (stop using an application) v",
-  "phonetic": "ˈeksɪt",
+  "phonetic": "ˈeɡzɪt",
   "levels": [
    "b1"
   ],
@@ -2389,7 +2389,7 @@
  },
  {
   "word": "experiment",
-  "phonetic": null,
+  "phonetic": "ɪkˈsperəmənt",
   "levels": [
    "b2"
   ],
@@ -2415,7 +2415,7 @@
  },
  {
   "word": "extract v",
-  "phonetic": null,
+  "phonetic": "ɪkˈstrækt",
   "levels": [
    "b2"
   ],
@@ -2441,7 +2441,7 @@
  },
  {
   "word": "FAQ",
-  "phonetic": null,
+  "phonetic": "ˌef eɪ ˈkjuː",
   "levels": [
    "b2"
   ],
@@ -2487,7 +2487,7 @@
  },
  {
   "word": "feature fitʃə",
-  "phonetic": null,
+  "phonetic": "ˈfiːtʃər",
   "levels": [
    "b2"
   ],
@@ -2538,7 +2538,7 @@
  },
  {
   "word": "file menu",
-  "phonetic": "faɪl ˈmenjuː",
+  "phonetic": "ˈfaɪl ˈmenjuː",
   "levels": [
    "b1"
   ],
@@ -2559,7 +2559,7 @@
  },
  {
   "word": "flash",
-  "phonetic": null,
+  "phonetic": "flæʃ",
   "levels": [
    "b2"
   ],
@@ -2584,7 +2584,7 @@
  },
  {
   "word": "flaw",
-  "phonetic": null,
+  "phonetic": "flɔː",
   "levels": [
    "b2"
   ],
@@ -2610,7 +2610,7 @@
  },
  {
   "word": "follow",
-  "phonetic": null,
+  "phonetic": "ˈfɑːloʊ",
   "levels": [
    "b2"
   ],
@@ -2640,7 +2640,7 @@
  },
  {
   "word": "friend request",
-  "phonetic": null,
+  "phonetic": "ˈfrend rɪˈkwest",
   "levels": [
    "b2"
   ],
@@ -2661,7 +2661,7 @@
  },
  {
   "word": "function",
-  "phonetic": null,
+  "phonetic": "ˈfʌŋkʃən",
   "levels": [
    "b2"
   ],
@@ -2689,7 +2689,7 @@
  },
  {
   "word": "genetic engineering",
-  "phonetic": null,
+  "phonetic": "dʒəˈnetɪk ˌendʒəˈnɪrɪŋ",
   "levels": [
    "b2"
   ],
@@ -2710,7 +2710,7 @@
  },
  {
   "word": "genetically modified",
-  "phonetic": null,
+  "phonetic": "dʒəˈnetɪkli ˈmɑːdəfaɪd",
   "levels": [
    "b2"
   ],
@@ -2731,7 +2731,7 @@
  },
  {
   "word": "get through [make contact]",
-  "phonetic": "get θruː",
+  "phonetic": "ˈɡet ˈθruː",
   "levels": [
    "b1"
   ],
@@ -2754,7 +2754,7 @@
  },
  {
   "word": "gigabyte",
-  "phonetic": null,
+  "phonetic": "ˈɡɪɡəbaɪt",
   "levels": [
    "b2"
   ],
@@ -2777,7 +2777,7 @@
  },
  {
   "word": "give sb a ring",
-  "phonetic": "gɪv ˈsʌmbɒdi ə rɪŋ",
+  "phonetic": "ˈɡɪv ˈsʌmbədi ə ˈrɪŋ",
   "levels": [
    "b1"
   ],
@@ -2801,7 +2801,7 @@
  },
  {
   "word": "GM",
-  "phonetic": null,
+  "phonetic": "ˌdʒiː ˈem",
   "levels": [
    "b2"
   ],
@@ -2822,7 +2822,7 @@
  },
  {
   "word": "go online",
-  "phonetic": "gəʊ ˌɒnˈlaɪn",
+  "phonetic": "ˈɡoʊ ˈɔːnlaɪn",
   "levels": [
    "b1"
   ],
@@ -2843,7 +2843,7 @@
  },
  {
   "word": "google",
-  "phonetic": null,
+  "phonetic": "ˈɡuːɡəl",
   "levels": [
    "b2"
   ],
@@ -2866,7 +2866,7 @@
  },
  {
   "word": "GPS",
-  "phonetic": null,
+  "phonetic": "ˌdʒiː piː ˈes",
   "levels": [
    "b2"
   ],
@@ -2887,7 +2887,7 @@
  },
  {
   "word": "graphics",
-  "phonetic": null,
+  "phonetic": "ˈɡræfɪks",
   "levels": [
    "b2"
   ],
@@ -2910,7 +2910,7 @@
  },
  {
   "word": "hard disk",
-  "phonetic": null,
+  "phonetic": "ˈhɑːrd ˈdɪsk",
   "levels": [
    "b2"
   ],
@@ -2931,7 +2931,7 @@
  },
  {
   "word": "hard drive/disk",
-  "phonetic": "hɑːd draɪv/dɪsk",
+  "phonetic": "ˈhɑːrd ˈdraɪv, ˈhɑːrd ˈdɪsk",
   "levels": [
    "b1"
   ],
@@ -2952,7 +2952,7 @@
  },
  {
   "word": "hardware",
-  "phonetic": null,
+  "phonetic": "ˈhɑːrdwer",
   "levels": [
    "b2"
   ],
@@ -2977,7 +2977,7 @@
  },
  {
   "word": "high-definition",
-  "phonetic": null,
+  "phonetic": "ˌhaɪˌdefəˈnɪʃən",
   "levels": [
    "b2"
   ],
@@ -2998,7 +2998,7 @@
  },
  {
   "word": "hit n, v",
-  "phonetic": null,
+  "phonetic": "hɪt",
   "levels": [
    "b2"
   ],
@@ -3019,7 +3019,7 @@
  },
  {
   "word": "home page",
-  "phonetic": null,
+  "phonetic": "ˈhoʊm ˈpeɪdʒ",
   "levels": [
    "b2"
   ],
@@ -3040,7 +3040,7 @@
  },
  {
   "word": "hydroponics",
-  "phonetic": null,
+  "phonetic": "ˌhaɪdrəˈpɑːnɪks",
   "levels": [
    "b2"
   ],
@@ -3061,7 +3061,7 @@
  },
  {
   "word": "icon",
-  "phonetic": "ˈaɪkɒn",
+  "phonetic": "ˈaɪkɑːn",
   "levels": [
    "b1",
    "b2"
@@ -3085,7 +3085,7 @@
  },
  {
   "word": "immediately",
-  "phonetic": "ɪˈmiːdiətli",
+  "phonetic": "ɪˈmiːdiːətli",
   "levels": [
    "b1"
   ],
@@ -3111,7 +3111,7 @@
  },
  {
   "word": "insert",
-  "phonetic": null,
+  "phonetic": "ɪnˈsɜːrt",
   "levels": [
    "b2"
   ],
@@ -3162,7 +3162,7 @@
  },
  {
   "word": "instant messaging",
-  "phonetic": "ˈɪnstənt ˈmesɪʤɪŋ",
+  "phonetic": "ˈɪnstənt ˈmesɪdʒɪŋ",
   "levels": [
    "b1"
   ],
@@ -3185,7 +3185,7 @@
  },
  {
   "word": "interact",
-  "phonetic": null,
+  "phonetic": "ˌɪntəˈrækt",
   "levels": [
    "b2"
   ],
@@ -3211,7 +3211,7 @@
  },
  {
   "word": "interactive",
-  "phonetic": null,
+  "phonetic": "ˌɪntəˈræktɪv",
   "levels": [
    "b2"
   ],
@@ -3235,7 +3235,7 @@
  },
  {
   "word": "Internet",
-  "phonetic": "ˈɪntənet",
+  "phonetic": "ˈɪntərnet",
   "levels": [
    "a1",
    "b2"
@@ -3257,7 +3257,7 @@
  },
  {
   "word": "interpret",
-  "phonetic": null,
+  "phonetic": "ɪnˈtɜːrprət",
   "levels": [
    "b2"
   ],
@@ -3352,7 +3352,7 @@
  },
  {
   "word": "It’s … here",
-  "phonetic": "ɪts hɪə",
+  "phonetic": "ˈɪts ˈhiːr",
   "levels": [
    "a1"
   ],
@@ -3373,7 +3373,7 @@
  },
  {
   "word": "junk mail",
-  "phonetic": "ʤʌŋk meɪl",
+  "phonetic": "ˈdʒʌŋk ˈmeɪl",
   "levels": [
    "b1"
   ],
@@ -3396,7 +3396,7 @@
  },
  {
   "word": "key in",
-  "phonetic": null,
+  "phonetic": "ˈkiː ˈɪn",
   "levels": [
    "b2"
   ],
@@ -3420,7 +3420,7 @@
  },
  {
   "word": "keyboard",
-  "phonetic": "ˈkiːbɔːd",
+  "phonetic": "ˈkiːbɔːrd",
   "levels": [
    "a1",
    "b1"
@@ -3463,7 +3463,7 @@
  },
  {
   "word": "laptop",
-  "phonetic": "ˈlæptɒp",
+  "phonetic": "ˈlæptɑːp",
   "levels": [
    "a1",
    "b1",
@@ -3488,7 +3488,7 @@
  },
  {
   "word": "leave a message",
-  "phonetic": "liːv ə ˈmesɪʤ",
+  "phonetic": "ˈliːv ə ˈmesədʒ",
   "levels": [
    "b1"
   ],
@@ -3509,7 +3509,7 @@
  },
  {
   "word": "leave a voicemail",
-  "phonetic": "liːv ə ˈvɔɪsmeɪl",
+  "phonetic": "ˈliːv ə ˈvɔɪsmeɪl",
   "levels": [
    "a1"
   ],
@@ -3530,7 +3530,7 @@
  },
  {
   "word": "letter",
-  "phonetic": "ˈletə",
+  "phonetic": "ˈletər",
   "levels": [
    "a1"
   ],
@@ -3551,7 +3551,7 @@
  },
  {
   "word": "letter box",
-  "phonetic": "ˈletə bɒks",
+  "phonetic": "ˈletər ˈbɑːks",
   "levels": [
    "a1"
   ],
@@ -3574,7 +3574,7 @@
  },
  {
   "word": "lever",
-  "phonetic": null,
+  "phonetic": "ˈlevər",
   "levels": [
    "b2"
   ],
@@ -3673,7 +3673,7 @@
  },
  {
   "word": "link lŋk",
-  "phonetic": null,
+  "phonetic": "ˈlɪŋk ˈel",
   "levels": [
    "b2"
   ],
@@ -3698,7 +3698,7 @@
  },
  {
   "word": "list",
-  "phonetic": null,
+  "phonetic": "lɪst",
   "levels": [
    "b2"
   ],
@@ -3721,7 +3721,7 @@
  },
  {
   "word": "local",
-  "phonetic": "ˈləʊkəl",
+  "phonetic": "ˈloʊkəl",
   "levels": [
    "a1"
   ],
@@ -3748,7 +3748,7 @@
  },
  {
   "word": "locked",
-  "phonetic": "lɒkt",
+  "phonetic": "lɑːkt",
   "levels": [
    "a1"
   ],
@@ -3778,7 +3778,7 @@
  },
  {
   "word": "log in",
-  "phonetic": null,
+  "phonetic": "ˈlɔːɡ ˈɪn",
   "levels": [
    "b2"
   ],
@@ -3799,7 +3799,7 @@
  },
  {
   "word": "log in/on",
-  "phonetic": "lɒg ɪn/ɒn",
+  "phonetic": "ˈlɔːɡ ˈɪn, ˈlɔːɡ ˈɑːn",
   "levels": [
    "b1"
   ],
@@ -3820,7 +3820,7 @@
  },
  {
   "word": "log off/out",
-  "phonetic": "lɒg ɒf/aʊt",
+  "phonetic": "ˈlɔːɡ ˈɔːf, ˈlɔːɡ ˈaʊt",
   "levels": [
    "b1"
   ],
@@ -3841,7 +3841,7 @@
  },
  {
   "word": "log on",
-  "phonetic": null,
+  "phonetic": "ˈlɔːɡ ˈɑːn",
   "levels": [
    "b2"
   ],
@@ -3862,7 +3862,7 @@
  },
  {
   "word": "log out",
-  "phonetic": null,
+  "phonetic": "ˈlɔːɡ ˈaʊt",
   "levels": [
    "b2"
   ],
@@ -3883,7 +3883,7 @@
  },
  {
   "word": "log o",
-  "phonetic": null,
+  "phonetic": "ˈlɔːɡ ˈɔːf",
   "levels": [
    "b2"
   ],
@@ -3930,7 +3930,7 @@
  },
  {
   "word": "make a (phone) call",
-  "phonetic": "meɪk ə kɔːl",
+  "phonetic": "ˈmeɪk ə ˈkɔːl",
   "levels": [
    "a1"
   ],
@@ -3954,7 +3954,7 @@
  },
  {
   "word": "make phone calls",
-  "phonetic": "meɪk fəʊn kɔːlz",
+  "phonetic": "ˈmeɪk ˈfoʊn ˈkɔːlz",
   "levels": [
    "a1"
   ],
@@ -3999,7 +3999,7 @@
  },
  {
   "word": "memory stick",
-  "phonetic": "ˈmeməri stɪk",
+  "phonetic": "ˈmeməri ˈstɪk",
   "levels": [
    "a1",
    "b2"
@@ -4044,7 +4044,7 @@
  },
  {
   "word": "microchip",
-  "phonetic": null,
+  "phonetic": "ˌmaɪkroʊˈtʃɪp",
   "levels": [
    "b2"
   ],
@@ -4065,7 +4065,7 @@
  },
  {
   "word": "mobile",
-  "phonetic": "ˈməʊbaɪl",
+  "phonetic": "ˈmoʊbəl",
   "levels": [
    "a1"
   ],
@@ -4086,7 +4086,7 @@
  },
  {
   "word": "mobile device",
-  "phonetic": "ˈməʊbaɪl dɪˈvaɪs",
+  "phonetic": "ˈmoʊbəl dɪˈvaɪs",
   "levels": [
    "a1"
   ],
@@ -4107,7 +4107,7 @@
  },
  {
   "word": "mobile number",
-  "phonetic": "ˈməʊbaɪl ˈnʌmbə",
+  "phonetic": "ˈmoʊbəl ˈnʌmbər",
   "levels": [
    "b1"
   ],
@@ -4128,7 +4128,7 @@
  },
  {
   "word": "molecular biology",
-  "phonetic": null,
+  "phonetic": "məˈlekjələr baɪˈɑːlədʒi",
   "levels": [
    "b2"
   ],
@@ -4149,7 +4149,7 @@
  },
  {
   "word": "molecule",
-  "phonetic": null,
+  "phonetic": "ˈmɑːləkjuːl",
   "levels": [
    "b2"
   ],
@@ -4172,7 +4172,7 @@
  },
  {
   "word": "mostly",
-  "phonetic": "ˈməʊstli",
+  "phonetic": "ˈmoʊstli",
   "levels": [
    "b1"
   ],
@@ -4238,7 +4238,7 @@
  },
  {
   "word": "mouse mat",
-  "phonetic": "maʊs mæt",
+  "phonetic": "ˈmaʊs ˈmæt",
   "levels": [
    "b1"
   ],
@@ -4261,7 +4261,7 @@
  },
  {
   "word": "navigate",
-  "phonetic": null,
+  "phonetic": "ˈnævəɡeɪt",
   "levels": [
    "b2"
   ],
@@ -4310,7 +4310,7 @@
  },
  {
   "word": "network",
-  "phonetic": null,
+  "phonetic": "ˈnetwɜːrk",
   "levels": [
    "b2"
   ],
@@ -4336,7 +4336,7 @@
  },
  {
   "word": "notification",
-  "phonetic": null,
+  "phonetic": "ˌnoʊtəfəˈkeɪʃən",
   "levels": [
    "b2"
   ],
@@ -4362,7 +4362,7 @@
  },
  {
   "word": "on the Internet",
-  "phonetic": "ɒn ði ˈɪntənet",
+  "phonetic": "ɑːn ði ˈɪntərnet",
   "levels": [
    "b1"
   ],
@@ -4385,7 +4385,7 @@
  },
  {
   "word": "on the phone",
-  "phonetic": "ɒn ðə fəʊn",
+  "phonetic": "ɑːn ðə ˈfoʊn",
   "levels": [
    "b1"
   ],
@@ -4406,7 +4406,7 @@
  },
  {
   "word": "online",
-  "phonetic": "ˌɒnˈlaɪn",
+  "phonetic": "ˈɔːnlaɪn",
   "levels": [
    "a1"
   ],
@@ -4429,7 +4429,7 @@
  },
  {
   "word": "online gaming ˌɒnlan emŋ",
-  "phonetic": null,
+  "phonetic": "ˈɔːnlaɪn ˈɡeɪmɪŋ",
   "levels": [
    "b2"
   ],
@@ -4450,7 +4450,7 @@
  },
  {
   "word": "operating system",
-  "phonetic": "ˈɒpəreɪtɪŋ ˈsɪstəm",
+  "phonetic": "ˈɑːpəreɪtɪŋ ˈsɪstəm",
   "levels": [
    "b1"
   ],
@@ -4473,7 +4473,7 @@
  },
  {
   "word": "organ",
-  "phonetic": null,
+  "phonetic": "ˈɔːrɡən",
   "levels": [
    "b2"
   ],
@@ -4515,7 +4515,7 @@
  },
  {
   "word": "page",
-  "phonetic": null,
+  "phonetic": "peɪdʒ",
   "levels": [
    "b2"
   ],
@@ -4536,7 +4536,7 @@
  },
  {
   "word": "password",
-  "phonetic": "ˈpɑːswɜːd",
+  "phonetic": "ˈpæswɜːrd",
   "levels": [
    "b1",
    "b2"
@@ -4601,7 +4601,7 @@
  },
  {
   "word": "personal computer",
-  "phonetic": null,
+  "phonetic": "ˈpɜːrsɪnəl kəmˈpjuːtər",
   "levels": [
    "b2"
   ],
@@ -4622,7 +4622,7 @@
  },
  {
   "word": "phone box",
-  "phonetic": "fəʊn bɒks",
+  "phonetic": "ˈfoʊn ˈbɑːks",
   "levels": [
    "a1"
   ],
@@ -4643,7 +4643,7 @@
  },
  {
   "word": "phone call",
-  "phonetic": "ˈfəʊn kɔːl",
+  "phonetic": "ˈfoʊn ˈkɔːl",
   "levels": [
    "a1"
   ],
@@ -4666,7 +4666,7 @@
  },
  {
   "word": "phone case",
-  "phonetic": "fəʊn keɪs",
+  "phonetic": "ˈfoʊn ˈkeɪs",
   "levels": [
    "a1"
   ],
@@ -4687,7 +4687,7 @@
  },
  {
   "word": "phone number",
-  "phonetic": "fəʊn ˈnʌmbə",
+  "phonetic": "ˈfoʊn ˈnʌmbər",
   "levels": [
    "a1"
   ],
@@ -4708,7 +4708,7 @@
  },
  {
   "word": "phone sb back",
-  "phonetic": "fəʊn ˈsʌmbɒdi bæk",
+  "phonetic": "ˈfoʊn ˈsʌmbədi ˈbæk",
   "levels": [
    "b1"
   ],
@@ -4729,7 +4729,7 @@
  },
  {
   "word": "photo",
-  "phonetic": "ˈfəʊtəʊ",
+  "phonetic": "ˈfoʊtoʊ",
   "levels": [
    "b2"
   ],
@@ -4757,7 +4757,7 @@
  },
  {
   "word": "photo frame",
-  "phonetic": null,
+  "phonetic": "ˈfoʊtoʊ ˈfreɪm",
   "levels": [
    "b2"
   ],
@@ -4799,7 +4799,7 @@
  },
  {
   "word": "plug",
-  "phonetic": "plʌg",
+  "phonetic": "plʌɡ",
   "levels": [
    "b2"
   ],
@@ -4824,7 +4824,7 @@
  },
  {
   "word": "post",
-  "phonetic": "pəʊst",
+  "phonetic": "poʊst",
   "levels": [
    "a1",
    "b2"
@@ -4850,7 +4850,7 @@
  },
  {
   "word": "post [message]",
-  "phonetic": "pəʊst",
+  "phonetic": "poʊst",
   "levels": [
    "b1"
   ],
@@ -4875,7 +4875,7 @@
  },
  {
   "word": "power button",
-  "phonetic": "ˈpaʊə ˈbʌtən",
+  "phonetic": "ˈpaʊər ˈbʌtən",
   "levels": [
    "a1"
   ],
@@ -4896,7 +4896,7 @@
  },
  {
   "word": "press",
-  "phonetic": null,
+  "phonetic": "pres",
   "levels": [
    "b2"
   ],
@@ -4942,7 +4942,7 @@
  },
  {
   "word": "print sth out",
-  "phonetic": "prɪnt ˈsʌmθɪŋ aʊt",
+  "phonetic": "ˈprɪnt ˈsʌmθɪŋ ˈaʊt",
   "levels": [
    "b1"
   ],
@@ -4963,7 +4963,7 @@
  },
  {
   "word": "printer",
-  "phonetic": "ˈprɪntə",
+  "phonetic": "ˈprɪntər",
   "levels": [
    "b1"
   ],
@@ -4984,7 +4984,7 @@
  },
  {
   "word": "privacy settings",
-  "phonetic": null,
+  "phonetic": "ˈpraɪvəsi ˈsetɪŋz",
   "levels": [
    "b2"
   ],
@@ -5034,7 +5034,7 @@
  },
  {
   "word": "problem",
-  "phonetic": "ˈprɒbləm",
+  "phonetic": "ˈprɑːbləm",
   "levels": [
    "b2"
   ],
@@ -5063,7 +5063,7 @@
  },
  {
   "word": "profile",
-  "phonetic": null,
+  "phonetic": "ˈproʊfaɪl",
   "levels": [
    "b2"
   ],
@@ -5084,7 +5084,7 @@
  },
  {
   "word": "profile picture",
-  "phonetic": null,
+  "phonetic": "ˈproʊfaɪl ˈpɪktʃər",
   "levels": [
    "b2"
   ],
@@ -5105,7 +5105,7 @@
  },
  {
   "word": "public",
-  "phonetic": null,
+  "phonetic": "ˈpʌblɪk",
   "levels": [
    "b2"
   ],
@@ -5158,7 +5158,7 @@
  },
  {
   "word": "put sb through",
-  "phonetic": "pʊt ˈsʌmbɒdi θruː",
+  "phonetic": "ˈpʊt ˈsʌmbədi ˈθruː",
   "levels": [
    "b1"
   ],
@@ -5181,7 +5181,7 @@
  },
  {
   "word": "RAM",
-  "phonetic": null,
+  "phonetic": "ˌɑːr eɪ ˈem",
   "levels": [
    "b2"
   ],
@@ -5202,7 +5202,7 @@
  },
  {
   "word": "random access memory",
-  "phonetic": null,
+  "phonetic": "ˈrændəm ˈækses ˈmeməri",
   "levels": [
    "b2"
   ],
@@ -5223,7 +5223,7 @@
  },
  {
   "word": "rate",
-  "phonetic": null,
+  "phonetic": "reɪt",
   "levels": [
    "b2"
   ],
@@ -5247,7 +5247,7 @@
  },
  {
   "word": "react",
-  "phonetic": null,
+  "phonetic": "riˈækt",
   "levels": [
    "b2"
   ],
@@ -5272,7 +5272,7 @@
  },
  {
   "word": "regularly",
-  "phonetic": "ˈregjələli",
+  "phonetic": "ˈreɡjələrli",
   "levels": [
    "b1"
   ],
@@ -5347,7 +5347,7 @@
  },
  {
   "word": "rotate",
-  "phonetic": null,
+  "phonetic": "ˈroʊteɪt",
   "levels": [
    "b2"
   ],
@@ -5423,7 +5423,7 @@
  },
  {
   "word": "satnav",
-  "phonetic": null,
+  "phonetic": "ˈsætnæv",
   "levels": [
    "b2"
   ],
@@ -5498,7 +5498,7 @@
  },
  {
   "word": "scanner",
-  "phonetic": null,
+  "phonetic": "ˈskænər",
   "levels": [
    "b2"
   ],
@@ -5545,7 +5545,7 @@
  },
  {
   "word": "search engine",
-  "phonetic": null,
+  "phonetic": "ˈsɜːrtʃ ˈendʒən",
   "levels": [
    "b2"
   ],
@@ -5566,7 +5566,7 @@
  },
  {
   "word": "search n, v",
-  "phonetic": "sɜːtʃ",
+  "phonetic": "sɜːrtʃ",
   "levels": [
    "b1"
   ],
@@ -5589,7 +5589,7 @@
  },
  {
   "word": "selfies",
-  "phonetic": "selfis",
+  "phonetic": "ˈselfiːz",
   "levels": [
    "a1"
   ],
@@ -5612,7 +5612,7 @@
  },
  {
   "word": "send",
-  "phonetic": null,
+  "phonetic": "send",
   "levels": [
    "b2"
   ],
@@ -5637,7 +5637,7 @@
  },
  {
   "word": "send a text (message) send",
-  "phonetic": "ə tekst",
+  "phonetic": "ˈsend ə ˈtekst",
   "levels": [
    "a1"
   ],
@@ -5658,7 +5658,7 @@
  },
  {
   "word": "server",
-  "phonetic": null,
+  "phonetic": "ˈsɜːrvər",
   "levels": [
    "b2"
   ],
@@ -5679,7 +5679,7 @@
  },
  {
   "word": "share",
-  "phonetic": "ʃeə",
+  "phonetic": "ʃer",
   "levels": [
    "b2"
   ],
@@ -5705,7 +5705,7 @@
  },
  {
   "word": "SIM card",
-  "phonetic": "ˈsɪm kɑːd",
+  "phonetic": "ˌes aɪ ˈem ˈkɑːrd",
   "levels": [
    "a1"
   ],
@@ -5726,7 +5726,7 @@
  },
  {
   "word": "Skype",
-  "phonetic": null,
+  "phonetic": "skaɪp",
   "levels": [
    "b2"
   ],
@@ -5747,7 +5747,7 @@
  },
  {
   "word": "smartphone",
-  "phonetic": null,
+  "phonetic": "ˈsmɑːrtfoʊn",
   "levels": [
    "b2"
   ],
@@ -5768,7 +5768,7 @@
  },
  {
   "word": "social networking site",
-  "phonetic": "ˈsəʊʃəl ˈnetwɜːkɪŋ saɪt",
+  "phonetic": "ˈsoʊʃəl ˈnetwɜːrkɪŋ ˈsaɪt",
   "levels": [
    "b1",
    "b2"
@@ -5790,7 +5790,7 @@
  },
  {
   "word": "software",
-  "phonetic": "ˈsɒftweə",
+  "phonetic": "ˈsɔːftwer",
   "levels": [
    "b1"
   ],
@@ -5811,7 +5811,7 @@
  },
  {
   "word": "soil",
-  "phonetic": null,
+  "phonetic": "sɔɪl",
   "levels": [
    "b2"
   ],
@@ -5835,7 +5835,7 @@
  },
  {
   "word": "soware",
-  "phonetic": null,
+  "phonetic": "ˈsɔːftwer",
   "levels": [
    "b2"
   ],
@@ -5861,7 +5861,7 @@
  },
  {
   "word": "spacebar",
-  "phonetic": "ˈspeɪsbɑː",
+  "phonetic": "ˈspeɪsbɑːr",
   "levels": [
    "b1"
   ],
@@ -5905,7 +5905,7 @@
  },
  {
   "word": "speak to",
-  "phonetic": "spiːk tə",
+  "phonetic": "ˈspiːk tə",
   "levels": [
    "a1"
   ],
@@ -5951,7 +5951,7 @@
  },
  {
   "word": "spreadsheet",
-  "phonetic": null,
+  "phonetic": "ˈspredʃiːt",
   "levels": [
    "b2"
   ],
@@ -5995,7 +5995,7 @@
  },
  {
   "word": "status",
-  "phonetic": null,
+  "phonetic": "ˈstætəs",
   "levels": [
    "b2"
   ],
@@ -6016,7 +6016,7 @@
  },
  {
   "word": "stem cell research",
-  "phonetic": null,
+  "phonetic": "ˈstem ˈsel riːˈsɜːrtʃ",
   "levels": [
    "b2"
   ],
@@ -6040,7 +6040,7 @@
  },
  {
   "word": "store",
-  "phonetic": "stɔː",
+  "phonetic": "stɔːr",
   "levels": [
    "b1",
    "b2"
@@ -6068,7 +6068,7 @@
  },
  {
   "word": "structure",
-  "phonetic": null,
+  "phonetic": "ˈstrʌktʃər",
   "levels": [
    "b2"
   ],
@@ -6095,7 +6095,7 @@
  },
  {
   "word": "subscribe",
-  "phonetic": null,
+  "phonetic": "səbˈskraɪb",
   "levels": [
    "b2"
   ],
@@ -6118,7 +6118,7 @@
  },
  {
   "word": "surf the Internet",
-  "phonetic": null,
+  "phonetic": "ˈsɜːrf ði ˈɪntərnet",
   "levels": [
    "b2"
   ],
@@ -6139,7 +6139,7 @@
  },
  {
   "word": "surf the web",
-  "phonetic": "sɜːf ðə web",
+  "phonetic": "ˈsɜːrf ðə ˈweb",
   "levels": [
    "b1"
   ],
@@ -6183,7 +6183,7 @@
  },
  {
   "word": "tablet (computer)",
-  "phonetic": null,
+  "phonetic": "ˈtæblət",
   "levels": [
    "b2"
   ],
@@ -6204,7 +6204,7 @@
  },
  {
   "word": "tag",
-  "phonetic": null,
+  "phonetic": "tæɡ",
   "levels": [
    "b2"
   ],
@@ -6229,7 +6229,7 @@
  },
  {
   "word": "take a message",
-  "phonetic": "teɪk ə ˈmesɪdʒ",
+  "phonetic": "ˈteɪk ə ˈmesədʒ",
   "levels": [
    "a1"
   ],
@@ -6250,7 +6250,7 @@
  },
  {
   "word": "telephone (phone)",
-  "phonetic": "ˈtelɪfəʊn",
+  "phonetic": "ˈteləfoʊn",
   "levels": [
    "a1"
   ],
@@ -6273,7 +6273,7 @@
  },
  {
   "word": "tell someone you called tel",
-  "phonetic": "ˈsʌmwʌn juː kɔːld",
+  "phonetic": "ˈtel ˈsʌmwʌn ju ˈkɔːld",
   "levels": [
    "a1"
   ],
@@ -6368,7 +6368,7 @@
  },
  {
   "word": "theory",
-  "phonetic": null,
+  "phonetic": "ˈθɪri",
   "levels": [
    "b2"
   ],
@@ -6393,7 +6393,7 @@
  },
  {
   "word": "timeline",
-  "phonetic": null,
+  "phonetic": "ˈtaɪmlaɪn",
   "levels": [
    "b2"
   ],
@@ -6445,7 +6445,7 @@
  },
  {
   "word": "undo",
-  "phonetic": "ʌnˈduː",
+  "phonetic": "ənˈduː",
   "levels": [
    "b2"
   ],
@@ -6471,7 +6471,7 @@
  },
  {
   "word": "unitnumbers, not page numbers. 3D",
-  "phonetic": null,
+  "phonetic": "ˌθriː ˈdiː",
   "levels": [
    "b2"
   ],
@@ -6492,7 +6492,7 @@
  },
  {
   "word": "unlock",
-  "phonetic": "ʌnˈlɒk",
+  "phonetic": "ənˈlɑːk",
   "levels": [
    "a1"
   ],
@@ -6517,7 +6517,7 @@
  },
  {
   "word": "update n, v",
-  "phonetic": null,
+  "phonetic": "əpˈdeɪt",
   "levels": [
    "b2"
   ],
@@ -6538,7 +6538,7 @@
  },
  {
   "word": "upgrade",
-  "phonetic": null,
+  "phonetic": "əpˈɡreɪd",
   "levels": [
    "b2"
   ],
@@ -6563,7 +6563,7 @@
  },
  {
   "word": "upload",
-  "phonetic": "ʌpˈləʊd",
+  "phonetic": "ˈʌploʊd",
   "levels": [
    "b1",
    "b2"
@@ -6589,7 +6589,7 @@
  },
  {
   "word": "username",
-  "phonetic": "ˈjuːzəneɪm",
+  "phonetic": "ˈjuːzərneɪm",
   "levels": [
    "b1",
    "b2"
@@ -6611,7 +6611,7 @@
  },
  {
   "word": "utilise",
-  "phonetic": null,
+  "phonetic": "ˈjuːtəlaɪz",
   "levels": [
    "b2"
   ],
@@ -6634,7 +6634,7 @@
  },
  {
   "word": "video clip",
-  "phonetic": "ˈvɪdɪəʊ klɪp",
+  "phonetic": "ˈvɪdioʊ ˈklɪp",
   "levels": [
    "b1"
   ],
@@ -6681,7 +6681,7 @@
  },
  {
   "word": "virtual reality",
-  "phonetic": null,
+  "phonetic": "ˈvɜːrtʃuəl ˌriːˈæləti",
   "levels": [
    "b2"
   ],
@@ -6702,7 +6702,7 @@
  },
  {
   "word": "virus",
-  "phonetic": null,
+  "phonetic": "ˈvaɪrəs",
   "levels": [
    "b2"
   ],
@@ -6748,7 +6748,7 @@
  },
  {
   "word": "voice technology",
-  "phonetic": null,
+  "phonetic": "ˈvɔɪs tekˈnɑːlədʒi",
   "levels": [
    "b2"
   ],
@@ -6836,7 +6836,7 @@
  },
  {
   "word": "wheel",
-  "phonetic": null,
+  "phonetic": "wiːl",
   "levels": [
    "b2"
   ],
@@ -6857,7 +6857,7 @@
  },
  {
   "word": "Who’s calling?",
-  "phonetic": "huːz ˈkɔːlɪŋ",
+  "phonetic": "ˈhuːz ˈkɔːlɪŋ",
   "levels": [
    "b1"
   ],
@@ -6878,7 +6878,7 @@
  },
  {
   "word": "wi-fi",
-  "phonetic": null,
+  "phonetic": "ˈwaɪfaɪ",
   "levels": [
    "b2"
   ],
@@ -6899,7 +6899,7 @@
  },
  {
   "word": "wiki",
-  "phonetic": null,
+  "phonetic": "ˈwɪki",
   "levels": [
    "b2"
   ],
@@ -6920,7 +6920,7 @@
  },
  {
   "word": "wireless",
-  "phonetic": null,
+  "phonetic": "ˈwaɪrlɪs",
   "levels": [
    "b2"
   ],
@@ -6941,7 +6941,7 @@
  },
  {
   "word": "word-processing",
-  "phonetic": null,
+  "phonetic": "ˈwɜːrdprɑːsesɪŋ",
   "levels": [
    "b2"
   ],
@@ -6962,7 +6962,7 @@
  },
  {
   "word": "World Wide Web",
-  "phonetic": null,
+  "phonetic": "ˈwɜːrld ˈwaɪd ˈweb",
   "levels": [
    "b2"
   ],
@@ -6983,7 +6983,7 @@
  },
  {
   "word": "wrong number",
-  "phonetic": "rɒŋ ˈnʌmbə",
+  "phonetic": "ˈrɔːŋ ˈnʌmbər",
   "levels": [
    "b1"
   ],
@@ -7004,7 +7004,7 @@
  },
  {
   "word": "AI",
-  "phonetic": null,
+  "phonetic": "ˌeɪ ˈaɪ",
   "levels": [
    "c1",
    "c2"
@@ -7026,7 +7026,7 @@
  },
  {
   "word": "analogue",
-  "phonetic": null,
+  "phonetic": "ˈænəlɔːɡ",
   "levels": [
    "c1",
    "c2"
@@ -7050,7 +7050,7 @@
  },
  {
   "word": "artificial intelligence",
-  "phonetic": null,
+  "phonetic": "ˌɑːrtəˈfɪʃəl ɪnˈtelədʒəns",
   "levels": [
    "c1",
    "c2"
@@ -7074,7 +7074,7 @@
  },
  {
   "word": "biotechnology",
-  "phonetic": null,
+  "phonetic": "ˌbaɪoʊˌtekˈnɑːlədʒi",
   "levels": [
    "c1",
    "c2"
@@ -7096,7 +7096,7 @@
  },
  {
   "word": "Bluetooth™",
-  "phonetic": null,
+  "phonetic": "ˈbluːtuːθ",
   "levels": [
    "c1",
    "c2"
@@ -7118,7 +7118,7 @@
  },
  {
   "word": "cloning",
-  "phonetic": null,
+  "phonetic": "ˈkloʊnɪŋ",
   "levels": [
    "c1",
    "c2"
@@ -7142,7 +7142,7 @@
  },
  {
   "word": "designer baby",
-  "phonetic": null,
+  "phonetic": "dɪˈzaɪnər ˈbeɪbi",
   "levels": [
    "c1",
    "c2"
@@ -7164,7 +7164,7 @@
  },
  {
   "word": "desktop",
-  "phonetic": null,
+  "phonetic": "ˈdesktɑːp",
   "levels": [
    "c1",
    "c2"
@@ -7186,7 +7186,7 @@
  },
  {
   "word": "destiny",
-  "phonetic": null,
+  "phonetic": "ˈdestəni",
   "levels": [
    "c1",
    "c2"
@@ -7210,7 +7210,7 @@
  },
  {
   "word": "digital technology",
-  "phonetic": null,
+  "phonetic": "ˈdɪdʒətəl tekˈnɑːlədʒi",
   "levels": [
    "c1",
    "c2"
@@ -7232,7 +7232,7 @@
  },
  {
   "word": "disease-resistant",
-  "phonetic": null,
+  "phonetic": "dɪˌziːzrɪˈzɪstənt",
   "levels": [
    "c1",
    "c2"
@@ -7254,7 +7254,7 @@
  },
  {
   "word": "doomsday scenario",
-  "phonetic": null,
+  "phonetic": "ˈduːmzdeɪ sɪˈnerioʊ",
   "levels": [
    "c1",
    "c2"
@@ -7276,7 +7276,7 @@
  },
  {
   "word": "drastic measures",
-  "phonetic": null,
+  "phonetic": "ˈdræstɪk ˈmeʒərz",
   "levels": [
    "c1",
    "c2"
@@ -7298,7 +7298,7 @@
  },
  {
   "word": "envisage",
-  "phonetic": null,
+  "phonetic": "ɪnˈvɪzɪdʒ",
   "levels": [
    "c1",
    "c2"
@@ -7323,7 +7323,7 @@
  },
  {
   "word": "e-reader",
-  "phonetic": null,
+  "phonetic": "ˈiːriːdər",
   "levels": [
    "c1",
    "c2"
@@ -7347,7 +7347,7 @@
  },
  {
   "word": "extraterrestrial being",
-  "phonetic": null,
+  "phonetic": "ˌekstrətəˈrestriəl ˈbiːɪŋ",
   "levels": [
    "c1",
    "c2"
@@ -7371,7 +7371,7 @@
  },
  {
   "word": "flat-screen TV",
-  "phonetic": null,
+  "phonetic": "ˈflætskriːn ˌtiː ˈviː",
   "levels": [
    "c1",
    "c2"
@@ -7393,7 +7393,7 @@
  },
  {
   "word": "foresee",
-  "phonetic": null,
+  "phonetic": "fɔːrˈsiː",
   "levels": [
    "c1",
    "c2"
@@ -7419,7 +7419,7 @@
  },
  {
   "word": "games console",
-  "phonetic": null,
+  "phonetic": "ˈɡeɪmz ˈkɑːnsoʊl",
   "levels": [
    "c1",
    "c2"
@@ -7441,7 +7441,7 @@
  },
  {
   "word": "gene therapy",
-  "phonetic": null,
+  "phonetic": "ˈdʒiːn ˈθerəpi",
   "levels": [
    "c1",
    "c2"
@@ -7463,7 +7463,7 @@
  },
  {
   "word": "genetic modification",
-  "phonetic": null,
+  "phonetic": "dʒəˈnetɪk ˌmɑːdəfəˈkeɪʃən",
   "levels": [
    "c1",
    "c2"
@@ -7485,7 +7485,7 @@
  },
  {
   "word": "genetically modified food",
-  "phonetic": null,
+  "phonetic": "dʒəˈnetɪkli ˈmɑːdəfaɪd ˈfuːd",
   "levels": [
    "c1",
    "c2"
@@ -7507,7 +7507,7 @@
  },
  {
   "word": "global village",
-  "phonetic": null,
+  "phonetic": "ˈɡloʊbəl ˈvɪlədʒ",
   "levels": [
    "c1",
    "c2"
@@ -7529,7 +7529,7 @@
  },
  {
   "word": "gridlock",
-  "phonetic": null,
+  "phonetic": "ˈɡrɪdlɑːk",
   "levels": [
    "c1",
    "c2"
@@ -7554,7 +7554,7 @@
  },
  {
   "word": "hands-free",
-  "phonetic": null,
+  "phonetic": "ˌhændzˈfriː",
   "levels": [
    "c1",
    "c2"
@@ -7576,7 +7576,7 @@
  },
  {
   "word": "human genome",
-  "phonetic": null,
+  "phonetic": "ˈhjuːmən ˈdʒiːnoʊm",
   "levels": [
    "c1",
    "c2"
@@ -7598,7 +7598,7 @@
  },
  {
   "word": "interplanetary travel",
-  "phonetic": null,
+  "phonetic": "ˌɪntərˈplænəteri ˈtrævəl",
   "levels": [
    "c1",
    "c2"
@@ -7620,7 +7620,7 @@
  },
  {
   "word": "laptop (computer)",
-  "phonetic": null,
+  "phonetic": "ˈlæptɑːp",
   "levels": [
    "c1",
    "c2"
@@ -7642,7 +7642,7 @@
  },
  {
   "word": "mega-city",
-  "phonetic": null,
+  "phonetic": "ˈmeɡəsɪti",
   "levels": [
    "c1",
    "c2"
@@ -7666,7 +7666,7 @@
  },
  {
   "word": "MP3 player",
-  "phonetic": null,
+  "phonetic": "ˌem piː ˈθriː ˈpleɪər",
   "levels": [
    "c1",
    "c2"
@@ -7688,7 +7688,7 @@
  },
  {
   "word": "nanotechnology",
-  "phonetic": null,
+  "phonetic": "ˌnænoʊˌtekˈnɑːlədʒi",
   "levels": [
    "c1",
    "c2"
@@ -7710,7 +7710,7 @@
  },
  {
   "word": "nuclear family",
-  "phonetic": null,
+  "phonetic": "ˈnuːkliər ˈfæməli",
   "levels": [
    "c1",
    "c2"
@@ -7732,7 +7732,7 @@
  },
  {
   "word": "population explosion",
-  "phonetic": null,
+  "phonetic": "ˌpɑːpjəˈleɪʃən ɪkˈsploʊʒən",
   "levels": [
    "c1",
    "c2"
@@ -7754,7 +7754,7 @@
  },
  {
   "word": "router",
-  "phonetic": null,
+  "phonetic": "ˈruːtər",
   "levels": [
    "c1",
    "c2"
@@ -7776,7 +7776,7 @@
  },
  {
   "word": "satellite communications",
-  "phonetic": null,
+  "phonetic": "ˈsætəlaɪt kəˌmjuːnəˈkeɪʃənz",
   "levels": [
    "c1",
    "c2"
@@ -7798,7 +7798,7 @@
  },
  {
   "word": "smart building",
-  "phonetic": null,
+  "phonetic": "ˈsmɑːrt ˈbɪldɪŋ",
   "levels": [
    "c1",
    "c2"
@@ -7820,7 +7820,7 @@
  },
  {
   "word": "smart home",
-  "phonetic": null,
+  "phonetic": "ˈsmɑːrt ˈhoʊm",
   "levels": [
    "c1",
    "c2"
@@ -7842,7 +7842,7 @@
  },
  {
   "word": "smart ID card",
-  "phonetic": null,
+  "phonetic": "ˈsmɑːrt ˌaɪ ˈdiː ˈkɑːrd",
   "levels": [
    "c1",
    "c2"
@@ -7864,7 +7864,7 @@
  },
  {
   "word": "space tourism",
-  "phonetic": null,
+  "phonetic": "ˈspeɪs ˈtʊrɪzəm",
   "levels": [
    "c1",
    "c2"
@@ -7886,7 +7886,7 @@
  },
  {
   "word": "techie",
-  "phonetic": null,
+  "phonetic": "ˈteki",
   "levels": [
    "c1",
    "c2"
@@ -7910,7 +7910,7 @@
  },
  {
   "word": "technical",
-  "phonetic": null,
+  "phonetic": "ˈteknɪkəl",
   "levels": [
    "c1",
    "c2"
@@ -7934,7 +7934,7 @@
  },
  {
   "word": "technically",
-  "phonetic": null,
+  "phonetic": "ˈteknɪkəli",
   "levels": [
    "c1",
    "c2"
@@ -7958,7 +7958,7 @@
  },
  {
   "word": "technological",
-  "phonetic": null,
+  "phonetic": "ˌteknəˈlɑːdʒɪkəl",
   "levels": [
    "c1",
    "c2"
@@ -7983,7 +7983,7 @@
  },
  {
   "word": "technologically",
-  "phonetic": null,
+  "phonetic": "ˌteknəˈlɑːdʒɪkəli",
   "levels": [
    "c1",
    "c2"
@@ -8007,7 +8007,7 @@
  },
  {
   "word": "touchscreen",
-  "phonetic": null,
+  "phonetic": "ˈtʌtʃskriːn",
   "levels": [
    "c1",
    "c2"
@@ -8048,7 +8048,7 @@
   "meaning_en": "Provided and maintained on a remote server or platform by a provider.",
   "meaning_fa": "میزبانی‌شده",
   "note_fa": "در فناوری اطلاعات یعنی سرویس روی سرور ارائه‌دهنده اجرا می‌شود، نه روی سیستم خودتان.",
-  "phonetic": "ˈhəʊstɪd",
+  "phonetic": "ˈhoʊstɪd",
   "photo": "media/vocab/hosted.jpg",
   "pos": "adjective",
   "synonyms": [
