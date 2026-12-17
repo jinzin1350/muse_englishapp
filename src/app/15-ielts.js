@@ -70,14 +70,11 @@ function ieltsStopMedia() {
 function ieltsView() { return document.getElementById('view'); }
 
 /* Daily-review reminder card (Alireza, 2026-11-06): appears on Home only
-   when bookmarked words are due for their spaced-repetition review. */
-async function paintReviewDue() {
-  const wrap = document.getElementById('home-review-wrap');
-  if (!wrap) return;
-  let arr = [];
-  try { arr = await getSavedWords(); } catch (e) { return; }
-  if (!document.getElementById('home-review-wrap')) return;
-  const due = srsDueRows(arr).length;
+   when bookmarked words are due for their spaced-repetition review.
+   Paints instantly from the on-device rows (state / localStorage) so the
+   card is on the page right away; the fresh cloud fetch then silently
+   corrects the count when it lands (Alireza, 2026-12-17). */
+function paintReviewDueInto(wrap, due) {
   if (!due) { wrap.innerHTML = ''; return; }
   const label = due + ' saved word' + (due > 1 ? 's' : '') + ' due for review';
   if (!isDesktop()) {
@@ -91,6 +88,21 @@ async function paintReviewDue() {
     '<span class="rev-due-ico">🔁</span>' +
     '<span class="rev-due-txt">' + label + '</span>' +
     '<button class="g-b-cta" data-action="review-due-start">Review →</button></div>';
+}
+
+async function paintReviewDue() {
+  const wrap = document.getElementById('home-review-wrap');
+  if (!wrap) return;
+  /* Instant paint from the on-device rows — no network wait. */
+  const localRows = (state.savedWords && state.savedWords.length) ? state.savedWords : lsGet('savedWords');
+  if (Array.isArray(localRows) && localRows.length) {
+    paintReviewDueInto(wrap, srsDueRows(localRows).length);
+  }
+  let arr = [];
+  try { arr = await getSavedWords(); } catch (e) { return; }
+  const wrapNow = document.getElementById('home-review-wrap');
+  if (!wrapNow) return;
+  paintReviewDueInto(wrapNow, srsDueRows(arr).length);
 }
 
 function paintIeltsBanner() {
