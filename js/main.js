@@ -13561,6 +13561,12 @@ function nextStepAfterBoard(info) {
 }
 /* ---------------- quiz engine ---------------- */
 async function startQuiz(kind, dateStr) {
+  /* Diaspora VIP test (27e-paywall.js): EVERY quiz kind is VIP-only for the
+     cohort. This single gate covers all entry points — home CTA (24-events),
+     the quiz nudge (18b), review decks (mistakes/saved/srs/sentence/tricky)
+     and in-lesson buttons — after savojbolaghidiba reached a word quiz via
+     the nudge on 2026-12-16. */
+  if (typeof pwTestActive === 'function' && pwTestActive()) { pwShowUpsell('quiz'); return; }
   let m = state.lesson;
   if (dateStr) {
     const found = state.lessons.find(function (x) { return x.date === dateStr; });
@@ -16710,7 +16716,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612161907';
+var APP_VERSION = '202612170415';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

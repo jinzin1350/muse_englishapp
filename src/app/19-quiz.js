@@ -1,5 +1,11 @@
 /* ---------------- quiz engine ---------------- */
 async function startQuiz(kind, dateStr) {
+  /* Diaspora VIP test (27e-paywall.js): EVERY quiz kind is VIP-only for the
+     cohort. This single gate covers all entry points — home CTA (24-events),
+     the quiz nudge (18b), review decks (mistakes/saved/srs/sentence/tricky)
+     and in-lesson buttons — after savojbolaghidiba reached a word quiz via
+     the nudge on 2026-12-16. */
+  if (typeof pwTestActive === 'function' && pwTestActive()) { pwShowUpsell('quiz'); return; }
   let m = state.lesson;
   if (dateStr) {
     const found = state.lessons.find(function (x) { return x.date === dateStr; });
