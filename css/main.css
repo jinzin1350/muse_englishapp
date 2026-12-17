@@ -3949,6 +3949,11 @@ button.hq-xp.is-claim:active { transform: scale(.96); }
 .hm-bar{height:8px;border-radius:99px;background:#F1EDE4;overflow:hidden;margin-top:7px;}
 .hm-bar>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FFB03A,#FF7A1A);}
 .hm-btn{flex:0 0 auto;font-family:"Fredoka",sans-serif;font-size:15.5px;font-weight:600;border-radius:999px;padding:11px 18px;white-space:nowrap;}
+.rev-due{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #FBF0DC;border-radius:18px;padding:10px 14px;margin-bottom:13px;box-shadow:0 6px 20px rgba(35,43,77,.06);}
+.rev-due-ico{flex:0 0 auto;font-size:21px;line-height:1;}
+.rev-due-txt{flex:1;min-width:0;font-size:.92rem;font-weight:600;color:#232B4D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;}
+.rev-due .hm-btn{padding:8px 14px;font-size:14px;}
+.rev-due .g-b-cta{padding:.4rem .75rem;font-size:.9rem;}
 .hm-btn-solid{background:linear-gradient(180deg,#FF8A2A,#F26522);color:#fff;box-shadow:0 5px 14px rgba(242,101,34,.35);}
 .hm-btn-soft{background:#FDEBD7;color:#E8590C;}
 .hm-quests{background:linear-gradient(180deg,#FFF6E9,#FFF1DC);border-radius:28px;padding:20px 14px 8px;margin-bottom:14px;box-shadow:0 6px 20px rgba(240,140,40,.08);}

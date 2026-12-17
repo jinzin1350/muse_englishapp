@@ -9237,16 +9237,15 @@ async function paintReviewDue() {
   if (!due) { wrap.innerHTML = ''; return; }
   const label = due + ' saved word' + (due > 1 ? 's' : '') + ' due for review';
   if (!isDesktop()) {
-    wrap.innerHTML = '<div class="hm-card">' +
-      '<span class="hm-icon">🔁</span><span class="hm-main"><span class="hm-kicker">DAILY REVIEW</span>' +
-      '<span class="hm-title">' + label + '</span>' +
-      '<span class="hm-subtxt">Spaced repetition — a few minutes keeps them in your memory</span></span>' +
+    wrap.innerHTML = '<div class="rev-due">' +
+      '<span class="rev-due-ico">🔁</span>' +
+      '<span class="rev-due-txt">' + label + '</span>' +
       '<button class="hm-btn" data-action="review-due-start">Review →</button></div>';
     return;
   }
-  wrap.innerHTML = '<div class="g-banner">' +
-    '<span class="g-b-icon">🔁</span><span class="g-b-main"><b>Daily review</b>' +
-    '<span>' + label + ' — spaced repetition keeps them in your memory</span></span>' +
+  wrap.innerHTML = '<div class="rev-due">' +
+    '<span class="rev-due-ico">🔁</span>' +
+    '<span class="rev-due-txt">' + label + '</span>' +
     '<button class="g-b-cta" data-action="review-due-start">Review →</button></div>';
 }
 
@@ -16724,7 +16723,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612172314';
+var APP_VERSION = '202612172332';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
