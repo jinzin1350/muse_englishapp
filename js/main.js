@@ -10170,6 +10170,11 @@ function paintHome(v, mistakes, attempts) {
     html += installBannerHTML();
   }
 
+  // Daily-review card at the TOP of Home (Alireza, 2026-12-17): bookmarked
+  // words due for review must show on the first screen, above today's
+  // lesson — and outside «More» for simple mode. Filled by paintReviewDue().
+  html += '<div id="home-review-wrap"></div>';
+
   // 0b1 — Today's lesson + Daily quests FIRST, right under the streak
   // (2026-11-09, Alireza's order: new users must get the point of the app
   // immediately — lesson first, then the quests that send them into it).
@@ -10194,7 +10199,7 @@ function paintHome(v, mistakes, attempts) {
   const simple = homeSimpleMode();
   const catalogHTML =
     '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>' + /* podcast & shadowing library: 18c-library.js, Claude */
-    '<div id="home-review-wrap"></div><div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>' +
+    '<div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>' +
     '<div id="home-ielts-wrap"></div>' +
     '<div id="home-vocab-wrap"></div>' +
     '<div id="home-words-wrap"></div>' +
@@ -10644,10 +10649,13 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '<div id="home-streak-wrap">' + streakBannerHTML(getStreakLocal()) + '</div>';
   html += installBannerHTML();
   html += wordCounterHTML();
+  /* Daily-review card at the TOP of Home (Alireza, 2026-12-17) — above the
+     lesson grid, outside «More» for simple mode. Filled by paintReviewDue(). */
+  html += '<div id="home-review-wrap"></div>';
   const simpleD = homeSimpleMode();
   const catalogHTMLD =
     '<div id="home-library-wrap">' + libraryBannersHTML() + '</div>' + /* podcast & shadowing library: 18c-library.js, Claude */
-    '<div id="home-review-wrap"></div><div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>' +
+    '<div id="home-tricky-wrap"></div><div id="home-cards-wrap"></div>' +
     '<div id="home-ielts-wrap"></div>' +
     '<div id="home-vocab-wrap"></div>' +
     '<div id="home-words-wrap"></div>' +
@@ -16716,7 +16724,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612170415';
+var APP_VERSION = '202612172314';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
