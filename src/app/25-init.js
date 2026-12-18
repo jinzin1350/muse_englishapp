@@ -94,6 +94,7 @@ var TW_SECTIONS = [
   ['placement', '🧭', 'Placement test'],
   ['ielts', '🎓', 'IELTS Speaking'],
   ['classes', '🗓', 'Classes'],
+  ['chats', '💬', 'Student chats'],
   ['links', '🔗', 'Invite links']
 ];
 

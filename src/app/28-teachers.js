@@ -982,43 +982,22 @@ function classPromoPaint() {
 }
 
 
-/* ---------------- #/teacher-chat/<ref> AI teacher chat ----------------
-   The learner chats with an AI that answers as the teacher's persona
-   (functions/api/teacher-chat.js does the talking; the persona, scope and
-   honesty rules live in that function's system prompts).
-   HUMAN PACING (Alireza, 2026-12-17): a real teacher does not reply the
-   second a message lands. Sending NEVER calls the API — the message is
-   stored, a reply is scheduled 45–120 min later (~15%: 5–20 min), and the
-   reply is only fetched when the learner opens this view (or every 30 s
-   while it stays open) after the due time, behind a 2–5 s typing
-   indicator. Messages sent while a reply is pending join the same batch:
-   one reply answers them all. The seeded greeting is instant (it is the
-   opening message, not a reply). State per teacher lives on the device
-   only (lsGet/lsSet, key 'tchat_<ref>'): { msgs, pending, dueAt }. */
-function tccLoad(key) {
-  var raw = lsGet('tchat_' + key);
-  var rec = { msgs: [], pending: false, dueAt: 0 };
-  if (Array.isArray(raw)) rec.msgs = raw;
-  else if (raw && typeof raw === 'object') {
-    if (Array.isArray(raw.msgs)) rec.msgs = raw.msgs;
-    rec.pending = !!raw.pending;
-    rec.dueAt = +raw.dueAt || 0;
-  }
-  rec.msgs = rec.msgs.filter(function (m) { return m && (m.r === 'u' || m.r === 'a') && typeof m.t === 'string'; }).slice(-60);
-  return rec;
-}
-function tccSave(key, rec) {
-  lsSet('tchat_' + key, { msgs: rec.msgs.slice(-60), pending: !!rec.pending, dueAt: rec.dueAt || 0 });
-}
-function tccDelayMs() {
-  /* QA override: localStorage 'tchat_delay_test_ms' forces the delay. */
-  try {
-    var t = localStorage.getItem('tchat_delay_test_ms');
-    if (t) { var n = parseInt(t, 10); if (n > 0) return n; }
-  } catch (e) {}
-  if (Math.random() < 0.15) return (5 + Math.random() * 15) * 60000;  /* 5–20 min */
-  return (45 + Math.random() * 75) * 60000;                           /* 45–120 min */
-}
+/* ---------------- #/teacher-chat/<ref> REAL teacher chat ----------------
+   (Alireza, 2026-12-18 — replaces the AI persona chat of 2026-12-17; the
+   DeepSeek function functions/api/teacher-chat.js was deleted with this
+   change.) The learner messages the ACTUAL teacher: rows live in
+   teacher_chat_messages (teacher-chat-real.sql, run by Alireza) and the
+   teacher reads and replies from the portal's Student Chats section
+   (src/staff/27-teacher-chats.js), with text or a voice message. No AI,
+   no artificial delay, no typing indicator. History is server-side, so
+   it survives device changes. The seeded greeting below is a LOCAL
+   pseudo-message only — it is never inserted into the DB.
+   Pre-SQL fallback: if the table does not exist yet, the view shows a
+   friendly "being activated" notice and sending is disabled — it NEVER
+   falls back to the old AI.
+   Layout: the 6ce5c9d frame — .tcc-wrap is a flex column whose height
+   tccFit() clamps to the tab bar's top edge / the visual viewport's
+   bottom edge, so only .tcc-msgs scrolls and the input row never moves. */
 function tccGreeting(t) {
   if (t.ref_code === 'hamid-mollazadeh') return tchT(
     "Hi 👋 I'm Hamid. How can I help you? I might reply a bit late sometimes — wait for my reply.",
@@ -1027,25 +1006,77 @@ function tccGreeting(t) {
     "Hi 👋 I'm Mehrad. How can I help you? I might reply a bit late sometimes — wait for my reply.",
     'سلام 👋 من مهرادم. چجوری می‌تونم کمکت کنم؟ ممکنه بعضی وقتا با تأخیر جواب بدم، منتظر جوابم باش.');
 }
-/* The first shipped greeting (ab447df) sounded like a bot; Alireza replaced
-   it with his own wording (2026-12-17). Histories seeded with an old text
-   are migrated in place so existing learners see the new greeting too. */
-var TCC_OLD_GREETINGS = [
-  "Hi! I'm Hamid, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
-  "Hi! I'm Mehrad, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
-  'سلام! 👋 من حمیدم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!',
-  'سلام! 👋 من مهرادم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!'
-];
-function tccMigrateGreeting(t, rec) {
-  if (!rec.msgs.length) return;
-  var first = rec.msgs[0];
-  if (first.r !== 'a' || TCC_OLD_GREETINGS.indexOf(first.t) === -1) return;
-  first.t = tccGreeting(t);
+function tccTableMissing(err) {
+  if (!err) return false;
+  if (err.code === 'PGRST205') return true;
+  var msg = String(err.message || '');
+  return msg.indexOf('teacher_chat_messages') >= 0 &&
+    (msg.indexOf('schema cache') >= 0 || msg.indexOf('does not exist') >= 0);
 }
-function tccBubbleHTML(m) {
-  var mine = m.r === 'u';
+function tccFmtSecs(s) {
+  s = Math.max(0, Math.round(+s || 0));
+  return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+}
+/* One shared Audio element for teacher voice messages: starting a bubble
+   pauses whatever else was playing (same spirit as shadowing/podcast). */
+var tccAudio = null, tccAudioBtn = null;
+function tccVoiceResetBtn() {
+  if (tccAudioBtn) {
+    tccAudioBtn.textContent = '▶';
+    var f = tccAudioBtn.parentElement && tccAudioBtn.parentElement.querySelector('.tcc-vfill');
+    if (f) f.style.width = '0%';
+    tccAudioBtn = null;
+  }
+}
+function tccStopVoice() {
+  if (tccAudio) { try { tccAudio.pause(); } catch (e) {} }
+  tccVoiceResetBtn();
+}
+function tccVoiceToggle(btn) {
+  var url = btn.getAttribute('data-tcc-voice');
+  if (!url) return;
+  if (tccAudio && tccAudioBtn === btn) {
+    if (!tccAudio.paused) { tccStopVoice(); return; }
+    tccAudio.play().catch(function () {});
+    btn.textContent = '⏸';
+    return;
+  }
+  tccStopVoice();
+  tccAudio = new Audio(url);
+  tccAudioBtn = btn;
+  btn.textContent = '⏸';
+  var bub = btn.parentElement;
+  var fill = bub ? bub.querySelector('.tcc-vfill') : null;
+  var dur = bub ? bub.querySelector('.tcc-vdur') : null;
+  var knownSecs = +(btn.getAttribute('data-secs') || 0);
+  tccAudio.addEventListener('loadedmetadata', function () {
+    if (dur && isFinite(tccAudio.duration) && tccAudio.duration > 0) {
+      dur.textContent = tccFmtSecs(knownSecs || tccAudio.duration);
+    }
+  });
+  tccAudio.addEventListener('timeupdate', function () {
+    if (fill && isFinite(tccAudio.duration) && tccAudio.duration > 0) {
+      fill.style.width = Math.min(100, (tccAudio.currentTime / tccAudio.duration) * 100) + '%';
+    }
+  });
+  tccAudio.addEventListener('ended', function () { tccVoiceResetBtn(); });
+  tccAudio.play().catch(function () { tccVoiceResetBtn(); });
+}
+function tccRowHTML(m) {
+  var mine = m.sender === 'learner';
+  if (m.kind === 'voice') {
+    return '<div class="tcc-row' + (mine ? ' me' : '') + '"><div class="tcc-bub ' + (mine ? 'me' : 'tch') + ' tcc-voice">' +
+      '<button type="button" class="tcc-vplay" data-tcc-voice="' + esc(m.audio_url || '') + '" data-secs="' + (+m.audio_secs || 0) + '" aria-label="Voice message">▶</button>' +
+      '<span class="tcc-vtrack"><span class="tcc-vfill"></span></span>' +
+      '<span class="tcc-vdur">' + (m.audio_secs ? tccFmtSecs(m.audio_secs) : '--:--') + '</span>' +
+      '</div></div>';
+  }
   return '<div class="tcc-row' + (mine ? ' me' : '') + '"><div class="tcc-bub ' + (mine ? 'me' : 'tch') + '" dir="auto">' +
-    esc(m.t).replace(/\n/g, '<br>') + '</div></div>';
+    esc(m.body || '').replace(/\n/g, '<br>') + '</div></div>';
+}
+function tccGreetingRowHTML(t) {
+  return '<div class="tcc-row"><div class="tcc-bub tch" dir="auto">' +
+    esc(tccGreeting(t)).replace(/\n/g, '<br>') + '</div></div>';
 }
 async function renderTeacherChat(v, key) {
   v.innerHTML = '<div class="empty">…</div>';
@@ -1058,10 +1089,7 @@ async function renderTeacherChat(v, key) {
   }
   var tkey = t.ref_code || tchTeacherKey(t);
   trackEvent('teacher_chat_open', { teacher: tkey });
-  var rec = tccLoad(tkey);
-  tccMigrateGreeting(t, rec);
-  if (!rec.msgs.length) { rec.msgs = [{ r: 'a', t: tccGreeting(t), ts: Date.now() }]; }
-  tccSave(tkey, rec);
+  var me = state.user && state.user.id;
   var sub = t.experience_years ? tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس') : '';
   v.innerHTML =
     '<div class="tcc-wrap">' +
@@ -1069,8 +1097,9 @@ async function renderTeacherChat(v, key) {
     '<div class="tcc-head">' + tchPhotoHTML(t, 'tcc-ava') +
       '<div class="tcc-head-info"><b>' + esc(t.display_name || '') + '</b>' +
       (sub ? '<span class="muted">' + esc(sub) + '</span>' : '') + '</div></div>' +
+    '<div class="tcc-note">' + esc(tchT('The teacher sees your message and replies himself — usually within a few hours.', 'معلم پیامت رو می‌بینه و خودش جواب می‌ده؛ معمولاً ظرف چند ساعت.')) + '</div>' +
     '<div class="tcc-msgs" id="tcc-msgs"></div>' +
-    '<div class="tcc-typing" id="tcc-typing" hidden><span></span><span></span><span></span></div>' +
+    '<div class="tcc-notice" id="tcc-notice" hidden></div>' +
     '<div class="tcc-inputrow">' +
       '<input id="tcc-input" type="text" dir="auto" autocomplete="off" maxlength="800" placeholder="' + esc(tchT('Write a message…', 'پیام بنویس…')) + '">' +
       '<button class="btn btn-orange" id="tcc-send">' + esc(tchT('Send', 'ارسال')) + '</button>' +
@@ -1078,30 +1107,75 @@ async function renderTeacherChat(v, key) {
   var msgsEl = v.querySelector('#tcc-msgs');
   var input = v.querySelector('#tcc-input');
   var sendBtn = v.querySelector('#tcc-send');
-  var typing = v.querySelector('#tcc-typing');
+  var notice = v.querySelector('#tcc-notice');
+  var msgs = [];
+  var seenIds = {};
+  var notReady = false;
+
   function paint() {
-    msgsEl.innerHTML = rec.msgs.map(tccBubbleHTML).join('');
-    msgsEl.scrollTop = msgsEl.scrollHeight;
+    var nearBottom = msgsEl.scrollHeight - msgsEl.scrollTop - msgsEl.clientHeight < 140;
+    msgsEl.innerHTML = (msgs.length ? '' : tccGreetingRowHTML(t)) + msgs.map(tccRowHTML).join('');
+    if (nearBottom) msgsEl.scrollTop = msgsEl.scrollHeight;
   }
   paint();
+  msgsEl.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-tcc-voice]') : null;
+    if (btn) tccVoiceToggle(btn);
+  });
 
-  /* Fixed layout (Alireza, 2026-12-17; reworked 2026-12-18): the wrap is
-     a flex column whose height ends EXACTLY at the bottom tab bar's top
-     edge, so only .tcc-msgs scrolls and the input row never moves when
-     messages arrive or the typing indicator toggles (body scroll is
-     locked by the body.tchat-open rule in css/main.css). The first
-     version measured the wrap's top ONCE (render + 350 ms) and broke on
-     Alireza's phone: the class-promo bar paints asynchronously (after
-     state.user resolves), so when it appeared above the wrap the wrap
-     kept its stale height and the input row ended up promo-height px
-     BEHIND the tab bar. tccFit() therefore re-runs on every signal that
-     can move the chrome — rAF, delayed retries, resize, visualViewport
-     resize/scroll (Android keyboard), input focus/blur — and once a
-     second while the view is open; the height is always recomputed as
-     (bottom limit − current wrap top), so the wrap's bottom is clamped
-     to the tab bar's top edge and can never slide under it. While the
-     keyboard is open the tab bar sits behind the keyboard, so the limit
-     becomes the visual viewport's bottom edge instead. */
+  function setNotReady() {
+    if (notReady) return;
+    notReady = true;
+    if (notice) {
+      notice.hidden = false;
+      notice.textContent = tchT('Chat with the teacher is being activated — you\'ll be able to message the teacher directly very soon.', 'چت با استاد در حال فعال‌سازیه؛ به‌زودی می‌تونی مستقیم به معلم پیام بدی.');
+    }
+    if (input) input.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+  }
+  async function markRead() {
+    try {
+      await sb.from('teacher_chat_messages').update({ read_at: new Date().toISOString() })
+        .eq('learner_id', me).eq('teacher_id', t.id).eq('sender', 'teacher').is('read_at', null);
+    } catch (e) {}
+  }
+  async function load(initial) {
+    if (!sb || !me || !t.id) { setNotReady(); return; }
+    var r;
+    try {
+      r = await sb.from('teacher_chat_messages')
+        .select('id,learner_id,teacher_id,sender,kind,body,audio_url,audio_secs,read_at,created_at')
+        .eq('learner_id', me).eq('teacher_id', t.id)
+        .order('created_at', { ascending: true }).limit(500);
+      if (r.error) throw r.error;
+    } catch (e) {
+      if (tccTableMissing(e)) setNotReady();
+      return;
+    }
+    var added = false, unreadTeacher = false;
+    (r.data || []).forEach(function (row) {
+      if (seenIds[row.id]) return;
+      seenIds[row.id] = 1;
+      msgs.push(row);
+      added = true;
+      if (row.sender === 'teacher' && !row.read_at) unreadTeacher = true;
+    });
+    if (initial || added) paint();
+    if (unreadTeacher) markRead();
+  }
+
+  /* Fixed layout (Alireza, 2026-12-17; reworked 2026-12-18, commit
+     6ce5c9d): the wrap is a flex column whose height ends EXACTLY at the
+     bottom tab bar's top edge, so only .tcc-msgs scrolls and the input
+     row never moves when messages arrive (body scroll is locked by the
+     body.tchat-open rule in css/main.css). tccFit() re-runs on every
+     signal that can move the chrome — rAF, delayed retries, resize,
+     visualViewport resize/scroll (Android keyboard), input focus/blur —
+     and once a second while the view is open; the height is always
+     recomputed as (bottom limit − current wrap top), so the wrap's
+     bottom is clamped to the tab bar's top edge and can never slide
+     under it. While the keyboard is open the tab bar sits behind the
+     keyboard, so the limit becomes the visual viewport's bottom edge. */
   var wrap = v.querySelector('.tcc-wrap');
   function tccBottomLimit() {
     var vv = window.visualViewport;
@@ -1131,22 +1205,40 @@ async function renderTeacherChat(v, key) {
     input.addEventListener('focus', function () { setTimeout(tccFit, 60); setTimeout(tccFit, 300); });
     input.addEventListener('blur', function () { setTimeout(tccFit, 60); });
   }
+  function tccCleanup() {
+    clearInterval(tccFitTimer);
+    clearInterval(pollTimer);
+    tccStopVoice();
+    window.removeEventListener('resize', tccFit);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener('resize', tccFit);
+      window.visualViewport.removeEventListener('scroll', tccFit);
+    }
+  }
   var tccFitTimer = setInterval(function () {
-    if (!wrap || !document.contains(wrap)) { clearInterval(tccFitTimer); return; }
+    if (!wrap || !document.contains(wrap)) { tccCleanup(); return; }
     tccFit();
   }, 1000);
 
-  /* Sending is purely local: store the message, schedule the reply if
-     none is pending (extra messages join the pending batch), done. */
-  function send() {
+  /* Sending is a straight insert — the real teacher answers from the
+     portal. No AI call, no delay, no typing indicator. */
+  async function send() {
+    if (notReady) return;
     var text = ((input && input.value) || '').trim();
     if (!text) return;
     input.value = '';
-    rec.msgs.push({ r: 'u', t: text, ts: Date.now() });
-    if (!rec.pending) { rec.pending = true; rec.dueAt = Date.now() + tccDelayMs(); }
-    tccSave(tkey, rec);
-    paint();
-    armDueTimer();
+    try {
+      var r = await sb.from('teacher_chat_messages').insert({
+        learner_id: me, teacher_id: t.id, sender: 'learner', kind: 'text', body: text
+      }).select('id,learner_id,teacher_id,sender,kind,body,audio_url,audio_secs,read_at,created_at').single();
+      if (r.error) throw r.error;
+      var row = r.data;
+      if (row && !seenIds[row.id]) { seenIds[row.id] = 1; msgs.push(row); paint(); }
+      trackEvent('teacher_chat_msg', { teacher: tkey });
+    } catch (e) {
+      if (tccTableMissing(e)) setNotReady();
+      else if (input) input.value = text; /* hand the text back on a plain failure */
+    }
     if (input) input.focus();
   }
   if (sendBtn) sendBtn.addEventListener('click', send);
@@ -1154,65 +1246,10 @@ async function renderTeacherChat(v, key) {
     if (e.key === 'Enter') { e.preventDefault(); send(); }
   });
 
-  /* Delivery: only when a reply is due. Typing shows first (2–5 s) while
-     the API answers the whole pending batch; on failure stay pending and
-     quietly retry in 5 min — the learner sees nothing. */
-  var delivering = false;
-  async function maybeDeliver() {
-    if (delivering || !rec.pending || Date.now() < rec.dueAt) return;
-    delivering = true;
-    var dueAt = rec.dueAt;
-    if (typing) { typing.hidden = false; msgsEl.scrollTop = msgsEl.scrollHeight; }
-    var reply = null;
-    try {
-      var sess = sb ? await sb.auth.getSession() : null;
-      var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';
-      var payload = rec.msgs.slice(-20).map(function (m) {
-        return { role: m.r === 'u' ? 'user' : 'assistant', content: m.t };
-      });
-      var fetchP = fetch('/api/teacher-chat', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ teacher: tkey, messages: payload })
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) {
-          return (r.ok && d.reply) ? String(d.reply) : null;
-        });
-      }).catch(function () { return null; });
-      var typeP = new Promise(function (res) { setTimeout(res, 2000 + Math.random() * 3000); });
-      reply = await Promise.all([fetchP, typeP]).then(function (x) { return x[0]; });
-    } catch (e) { reply = null; }
-    if (typing) typing.hidden = true;
-    if (reply) {
-      rec.msgs.push({ r: 'a', t: reply, ts: dueAt });
-      rec.msgs = rec.msgs.slice(-60);
-      rec.pending = false;
-      rec.dueAt = 0;
-      tccSave(tkey, rec);
-      paint();
-      trackEvent('teacher_chat_msg', { teacher: tkey });
-    } else {
-      rec.dueAt = Date.now() + 5 * 60000;
-      tccSave(tkey, rec);
-    }
-    armDueTimer();
-    delivering = false;
-  }
-  /* While this view is open, a timer armed for the due time delivers the
-     reply right when it falls due; the 30 s interval is the backstop, and
-     opening the view always checks first. */
-  var dueTimer = null;
-  function armDueTimer() {
-    if (dueTimer) { clearTimeout(dueTimer); dueTimer = null; }
-    if (!rec.pending) return;
-    var wait = rec.dueAt - Date.now();
-    if (wait <= 0) return;
-    dueTimer = setTimeout(function () { maybeDeliver(); }, wait);
-  }
-  maybeDeliver();
-  armDueTimer();
-  var tccTimer = setInterval(function () {
-    if (!document.contains(msgsEl)) { clearInterval(tccTimer); clearInterval(tccFitTimer); if (dueTimer) clearTimeout(dueTimer); window.removeEventListener('resize', tccFit); if (window.visualViewport) { window.visualViewport.removeEventListener('resize', tccFit); window.visualViewport.removeEventListener('scroll', tccFit); } return; }
-    maybeDeliver();
-  }, 30000);
+  load(true);
+  /* Poll for the teacher's replies while the view is open. */
+  var pollTimer = setInterval(function () {
+    if (!msgsEl || !document.contains(msgsEl)) { tccCleanup(); return; }
+    load(false);
+  }, 20000);
 }
