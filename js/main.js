@@ -16810,7 +16810,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612180630';
+var APP_VERSION = '202612180625';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19398,7 +19398,9 @@ function pwTestActive() {
   if (u.isVip === undefined) { pwResolveVip(); return false; }
   return pwPayable(u.phone, u.timezone);
 }
-var PW_FREE_VIEWS = { home: 1, vip: 1, profile: 1, support: 1, landing: 1, signin: 1, signup: 1, forgot: 1, verify: 1, preview: 1, waiting: 1, admin: 1, 'admin-teacher': 1 };
+/* 'teachers' + 'my-classes' free (Alireza 2026-12-18): the class promo bar
+   sends learners to the teachers page; paying learners must be able to book. */
+var PW_FREE_VIEWS = { home: 1, vip: 1, profile: 1, support: 1, landing: 1, signin: 1, signup: 1, forgot: 1, verify: 1, preview: 1, waiting: 1, admin: 1, 'admin-teacher': 1, teachers: 1, 'my-classes': 1 };
 function pwBlockView(view, arg) {
   if (!pwTestActive()) return false;
   if (PW_FREE_VIEWS[view]) return false;
