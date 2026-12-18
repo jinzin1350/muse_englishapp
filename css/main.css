@@ -6510,3 +6510,26 @@ html[dir="rtl"] .pf2-switch input:checked + span::after{transform:translateX(-22
 .pw-modal-body{line-height:1.9;opacity:.78}
 body.pw-test #askm-fab{display:none!important}
 body.pw-test .lesson-tab:not([data-tab="words"]) .lt-ico::after{content:'🔒';font-size:10px;vertical-align:top}
+
+/* AI teacher chat (28-teachers.js #/teacher-chat, 2026-12-17) */
+.tchm3-chatbtn{display:flex;align-items:center;justify-content:center;gap:.4rem;background:#fff3e4;color:#d95d06;
+  border-radius:20px;font-size:.78rem;font-weight:800;padding:9px;margin-top:9px;text-align:center;cursor:pointer}
+.tcc-head{display:flex;align-items:center;gap:.7rem;margin:.7rem 0 1rem}
+.tcc-ava{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;font-size:1.3rem}
+.tcc-head-info{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.tcc-msgs{display:flex;flex-direction:column;gap:.45rem;direction:ltr;padding:.2rem 0 .6rem}
+.tcc-row{display:flex}
+.tcc-row.me{justify-content:flex-end}
+.tcc-bub{max-width:78%;padding:.55rem .8rem;border-radius:16px;line-height:1.75;font-size:.95rem;word-break:break-word;text-align:start}
+.tcc-bub.me{background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff;border-bottom-right-radius:6px}
+.tcc-bub.tch{background:#fff;border:1px solid #F0DECB;color:#14244B;border-bottom-left-radius:6px}
+.tcc-err{text-align:center;color:#b3261e;font-size:.85rem;padding:.1rem .5rem}
+.tcc-typing{display:flex;gap:5px;padding:.35rem .2rem .7rem}
+.tcc-typing[hidden]{display:none}
+.tcc-typing span{width:8px;height:8px;border-radius:50%;background:#c3cadb;animation:tccblink 1.2s infinite}
+.tcc-typing span:nth-child(2){animation-delay:.15s}
+.tcc-typing span:nth-child(3){animation-delay:.3s}
+@keyframes tccblink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.tcc-inputrow{display:flex;gap:.5rem;position:sticky;bottom:0;padding:.6rem 0;background:#FFF9F3}
+.tcc-inputrow input{flex:1;min-width:0;border:1px solid #F0DECB;border-radius:999px;padding:.65rem 1rem;font:inherit;background:#fff;color:#14244B}
+.tcc-inputrow .btn{flex:none;border-radius:999px}

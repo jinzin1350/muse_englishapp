@@ -432,8 +432,18 @@ async function renderTeachersMarket(v, arg) {
         '<span class="tchm3-price"><small>' + esc(tchT('From, per session', 'از هر جلسه')) + '</small><b>' + esc(fp.amt) + '</b>' + (fp.unit ? '<span>' + esc(fp.unit) + '</span>' : '') + '</span>' +
         '<span class="tchm3-go" aria-hidden="true">›</span></span>' +
         (hints[t.id] ? '<span class="tchm3-avail">' + icoCalSm + esc(tchT('Next opening: ', 'اولین وقت خالی: ')) + esc(tchDayLabel(hints[t.id])) + esc(fa ? '، ' : ' · ') + esc(tchTimeLabel(hints[t.id])) + '</span>' : '') +
+        '<span class="tchm3-chatbtn" data-tchat="' + esc(t.ref_code) + '">💬 ' + esc(tchT('Chat with the teacher', 'چت با استاد')) + '</span>' +
         '</a>';
     }).join('');
+    /* Chat-with-teacher buttons: they sit INSIDE the card link, so they must
+       not open the profile — they go to the AI teacher chat instead. */
+    host.querySelectorAll('[data-tchat]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        location.hash = '#/teacher-chat/' + el.getAttribute('data-tchat');
+      });
+    });
   }
   /* My classes (mini): next up to 2 upcoming, else the empty state. */
   var mini = v.querySelector('#tchm-mine-mini');
@@ -542,6 +552,7 @@ async function renderTeacherProfile(v, key) {
       tchStatsCardHTML(t) +
       (t.bio ? '<p class="tchm-bio">' + esc(t.bio) + '</p>' : '') +
       '</div></div>' +
+    '<button class="btn btn-orange btn-block" id="tch-chat-btn" style="margin:.9rem 0">💬 ' + esc(tchT('Chat with the teacher', 'چت با استاد')) + '</button>' +
     tchReviewsHTML(t) +
     (credit ? '<div class="card tchm-credit">🎟 ' + esc(tchT(
         'You have ' + ((credit.sessions_total || 0) - (credit.sessions_used || 0)) + ' class(es) left in your pack with this teacher — pick a time below to book the next one.',
@@ -560,6 +571,10 @@ async function renderTeacherProfile(v, key) {
     '<p class="muted" style="margin-top:0">' + esc(tchT('Times are shown in your timezone.', 'ساعت‌ها به وقت خودت نشون داده می‌شن.')) + '</p>' +
     '<div id="tchm-sched"><div class="empty">…</div></div>' +
     '<div id="tchm-result"></div>';
+  var tchChatBtn = v.querySelector('#tch-chat-btn');
+  if (tchChatBtn) tchChatBtn.addEventListener('click', function () {
+    location.hash = '#/teacher-chat/' + (t.ref_code || tchTeacherKey(t));
+  });
   v.querySelectorAll('[data-prod]').forEach(function (b) {
     b.addEventListener('click', function () {
       tchM.sel.product = b.getAttribute('data-prod');
@@ -875,4 +890,171 @@ function classPromoPaint() {
     bar.dataset.wired = '1';
     bar.addEventListener('click', function () { try { trackEvent('class_promo_tap', {}); } catch (e) {} });
   }
+}
+
+
+/* ---------------- #/teacher-chat/<ref> AI teacher chat ----------------
+   The learner chats with an AI that answers as the teacher's persona
+   (functions/api/teacher-chat.js does the talking; the persona, scope and
+   honesty rules live in that function's system prompts).
+   HUMAN PACING (Alireza, 2026-12-17): a real teacher does not reply the
+   second a message lands. Sending NEVER calls the API — the message is
+   stored, a reply is scheduled 45–120 min later (~15%: 5–20 min), and the
+   reply is only fetched when the learner opens this view (or every 30 s
+   while it stays open) after the due time, behind a 2–5 s typing
+   indicator. Messages sent while a reply is pending join the same batch:
+   one reply answers them all. The seeded greeting is instant (it is the
+   opening message, not a reply). State per teacher lives on the device
+   only (lsGet/lsSet, key 'tchat_<ref>'): { msgs, pending, dueAt }. */
+function tccLoad(key) {
+  var raw = lsGet('tchat_' + key);
+  var rec = { msgs: [], pending: false, dueAt: 0 };
+  if (Array.isArray(raw)) rec.msgs = raw;
+  else if (raw && typeof raw === 'object') {
+    if (Array.isArray(raw.msgs)) rec.msgs = raw.msgs;
+    rec.pending = !!raw.pending;
+    rec.dueAt = +raw.dueAt || 0;
+  }
+  rec.msgs = rec.msgs.filter(function (m) { return m && (m.r === 'u' || m.r === 'a') && typeof m.t === 'string'; }).slice(-60);
+  return rec;
+}
+function tccSave(key, rec) {
+  lsSet('tchat_' + key, { msgs: rec.msgs.slice(-60), pending: !!rec.pending, dueAt: rec.dueAt || 0 });
+}
+function tccDelayMs() {
+  /* QA override: localStorage 'tchat_delay_test_ms' forces the delay. */
+  try {
+    var t = localStorage.getItem('tchat_delay_test_ms');
+    if (t) { var n = parseInt(t, 10); if (n > 0) return n; }
+  } catch (e) {}
+  if (Math.random() < 0.15) return (5 + Math.random() * 15) * 60000;  /* 5–20 min */
+  return (45 + Math.random() * 75) * 60000;                           /* 45–120 min */
+}
+function tccGreeting(t) {
+  if (t.ref_code === 'hamid-mollazadeh') return tchT(
+    "Hi! I'm Hamid, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
+    'سلام! 👋 من حمیدم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!');
+  return tchT(
+    "Hi! I'm Mehrad, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
+    'سلام! 👋 من مهرادم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!');
+}
+function tccBubbleHTML(m) {
+  var mine = m.r === 'u';
+  return '<div class="tcc-row' + (mine ? ' me' : '') + '"><div class="tcc-bub ' + (mine ? 'me' : 'tch') + '" dir="auto">' +
+    esc(m.t).replace(/\n/g, '<br>') + '</div></div>';
+}
+async function renderTeacherChat(v, key) {
+  v.innerHTML = '<div class="empty">…</div>';
+  var list = await tchLoadTeachers();
+  var t = tchFindTeacher(key);
+  if (!t) {
+    v.innerHTML = '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' +
+      '<div class="empty" style="margin-top:2rem">' + esc(tchT('Teacher not found.', 'این معلم پیدا نشد.')) + '</div>';
+    return;
+  }
+  var tkey = t.ref_code || tchTeacherKey(t);
+  trackEvent('teacher_chat_open', { teacher: tkey });
+  var rec = tccLoad(tkey);
+  if (!rec.msgs.length) { rec.msgs = [{ r: 'a', t: tccGreeting(t), ts: Date.now() }]; tccSave(tkey, rec); }
+  var sub = t.experience_years ? tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس') : '';
+  v.innerHTML =
+    '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' +
+    '<div class="tcc-head">' + tchPhotoHTML(t, 'tcc-ava') +
+      '<div class="tcc-head-info"><b>' + esc(t.display_name || '') + '</b>' +
+      (sub ? '<span class="muted">' + esc(sub) + '</span>' : '') + '</div></div>' +
+    '<div class="tcc-msgs" id="tcc-msgs"></div>' +
+    '<div class="tcc-typing" id="tcc-typing" hidden><span></span><span></span><span></span></div>' +
+    '<div class="tcc-inputrow">' +
+      '<input id="tcc-input" type="text" dir="auto" autocomplete="off" maxlength="800" placeholder="' + esc(tchT('Write a message…', 'پیام بنویس…')) + '">' +
+      '<button class="btn btn-orange" id="tcc-send">' + esc(tchT('Send', 'ارسال')) + '</button>' +
+    '</div>';
+  var msgsEl = v.querySelector('#tcc-msgs');
+  var input = v.querySelector('#tcc-input');
+  var sendBtn = v.querySelector('#tcc-send');
+  var typing = v.querySelector('#tcc-typing');
+  function paint() {
+    msgsEl.innerHTML = rec.msgs.map(tccBubbleHTML).join('');
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+  paint();
+
+  /* Sending is purely local: store the message, schedule the reply if
+     none is pending (extra messages join the pending batch), done. */
+  function send() {
+    var text = ((input && input.value) || '').trim();
+    if (!text) return;
+    input.value = '';
+    rec.msgs.push({ r: 'u', t: text, ts: Date.now() });
+    if (!rec.pending) { rec.pending = true; rec.dueAt = Date.now() + tccDelayMs(); }
+    tccSave(tkey, rec);
+    paint();
+    armDueTimer();
+    if (input) input.focus();
+  }
+  if (sendBtn) sendBtn.addEventListener('click', send);
+  if (input) input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); send(); }
+  });
+
+  /* Delivery: only when a reply is due. Typing shows first (2–5 s) while
+     the API answers the whole pending batch; on failure stay pending and
+     quietly retry in 5 min — the learner sees nothing. */
+  var delivering = false;
+  async function maybeDeliver() {
+    if (delivering || !rec.pending || Date.now() < rec.dueAt) return;
+    delivering = true;
+    var dueAt = rec.dueAt;
+    if (typing) { typing.hidden = false; msgsEl.scrollTop = msgsEl.scrollHeight; }
+    var reply = null;
+    try {
+      var sess = sb ? await sb.auth.getSession() : null;
+      var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';
+      var payload = rec.msgs.slice(-20).map(function (m) {
+        return { role: m.r === 'u' ? 'user' : 'assistant', content: m.t };
+      });
+      var fetchP = fetch('/api/teacher-chat', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ teacher: tkey, messages: payload })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          return (r.ok && d.reply) ? String(d.reply) : null;
+        });
+      }).catch(function () { return null; });
+      var typeP = new Promise(function (res) { setTimeout(res, 2000 + Math.random() * 3000); });
+      reply = await Promise.all([fetchP, typeP]).then(function (x) { return x[0]; });
+    } catch (e) { reply = null; }
+    if (typing) typing.hidden = true;
+    if (reply) {
+      rec.msgs.push({ r: 'a', t: reply, ts: dueAt });
+      rec.msgs = rec.msgs.slice(-60);
+      rec.pending = false;
+      rec.dueAt = 0;
+      tccSave(tkey, rec);
+      paint();
+      trackEvent('teacher_chat_msg', { teacher: tkey });
+    } else {
+      rec.dueAt = Date.now() + 5 * 60000;
+      tccSave(tkey, rec);
+    }
+    armDueTimer();
+    delivering = false;
+  }
+  /* While this view is open, a timer armed for the due time delivers the
+     reply right when it falls due; the 30 s interval is the backstop, and
+     opening the view always checks first. */
+  var dueTimer = null;
+  function armDueTimer() {
+    if (dueTimer) { clearTimeout(dueTimer); dueTimer = null; }
+    if (!rec.pending) return;
+    var wait = rec.dueAt - Date.now();
+    if (wait <= 0) return;
+    dueTimer = setTimeout(function () { maybeDeliver(); }, wait);
+  }
+  maybeDeliver();
+  armDueTimer();
+  var tccTimer = setInterval(function () {
+    if (!document.contains(msgsEl)) { clearInterval(tccTimer); if (dueTimer) clearTimeout(dueTimer); return; }
+    maybeDeliver();
+  }, 30000);
 }
