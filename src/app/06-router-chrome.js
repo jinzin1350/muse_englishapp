@@ -207,6 +207,7 @@ function show(view, arg) {
   document.body.classList.toggle('view-vocab', view === 'vocab');
   document.body.classList.toggle('view-words', view === 'words');
   document.body.classList.toggle('view-preview', view === 'preview');
+  document.body.classList.toggle('tchat-open', view === 'teacher-chat');
   setChrome();
   paintWelcomeHeader();
   _wasDesktop = isDesktop();

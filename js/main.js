@@ -3515,6 +3515,7 @@ function show(view, arg) {
   document.body.classList.toggle('view-vocab', view === 'vocab');
   document.body.classList.toggle('view-words', view === 'words');
   document.body.classList.toggle('view-preview', view === 'preview');
+  document.body.classList.toggle('tchat-open', view === 'teacher-chat');
   setChrome();
   paintWelcomeHeader();
   _wasDesktop = isDesktop();
@@ -16807,7 +16808,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612180418';
+var APP_VERSION = '202612180423';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -20609,6 +20610,7 @@ async function renderTeacherChat(v, key) {
   tccSave(tkey, rec);
   var sub = t.experience_years ? tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس') : '';
   v.innerHTML =
+    '<div class="tcc-wrap">' +
     '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' +
     '<div class="tcc-head">' + tchPhotoHTML(t, 'tcc-ava') +
       '<div class="tcc-head-info"><b>' + esc(t.display_name || '') + '</b>' +
@@ -20618,7 +20620,7 @@ async function renderTeacherChat(v, key) {
     '<div class="tcc-inputrow">' +
       '<input id="tcc-input" type="text" dir="auto" autocomplete="off" maxlength="800" placeholder="' + esc(tchT('Write a message…', 'پیام بنویس…')) + '">' +
       '<button class="btn btn-orange" id="tcc-send">' + esc(tchT('Send', 'ارسال')) + '</button>' +
-    '</div>';
+    '</div></div>';
   var msgsEl = v.querySelector('#tcc-msgs');
   var input = v.querySelector('#tcc-input');
   var sendBtn = v.querySelector('#tcc-send');
@@ -20628,6 +20630,24 @@ async function renderTeacherChat(v, key) {
     msgsEl.scrollTop = msgsEl.scrollHeight;
   }
   paint();
+
+  /* Fixed layout (Alireza, 2026-12-17): size the wrap ONCE to exactly the
+     visible area between the app chrome above it and the bottom tab bar,
+     so only .tcc-msgs scrolls and the input row never moves when messages
+     arrive or the typing indicator toggles (body scroll is locked by the
+     body.tchat-open rule in css/main.css). */
+  var wrap = v.querySelector('.tcc-wrap');
+  function tccFit() {
+    if (!wrap || !document.contains(wrap)) return;
+    var bottom = window.innerHeight;
+    var tab = document.querySelector('.tabbar');
+    if (tab && window.innerWidth < 1024) { var tr = tab.getBoundingClientRect(); if (tr.height) bottom = tr.top; }
+    var top = wrap.getBoundingClientRect().top;
+    wrap.style.height = Math.max(240, bottom - top) + 'px';
+  }
+  tccFit();
+  setTimeout(tccFit, 350);
+  window.addEventListener('resize', tccFit);
 
   /* Sending is purely local: store the message, schedule the reply if
      none is pending (extra messages join the pending batch), done. */
@@ -20705,7 +20725,7 @@ async function renderTeacherChat(v, key) {
   maybeDeliver();
   armDueTimer();
   var tccTimer = setInterval(function () {
-    if (!document.contains(msgsEl)) { clearInterval(tccTimer); if (dueTimer) clearTimeout(dueTimer); return; }
+    if (!document.contains(msgsEl)) { clearInterval(tccTimer); if (dueTimer) clearTimeout(dueTimer); window.removeEventListener('resize', tccFit); return; }
     maybeDeliver();
   }, 30000);
 }
