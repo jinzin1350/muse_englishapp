@@ -7,7 +7,7 @@
 //              Gentle limits (2026-12-13, in push_claim_due): one at a time, 3 h apart, two a day of any kind,
 //              not while the learner is in the app, fewer for learners who stay away (see supabase/push.sql).
 //              Each reminder has three wordings, one per day in turn; the three share one slot on the
-//              phone (tag muse-daily, Topic daily), so a newer one replaces an unread older one.
+//              phone (tag muse-daily, Topic daily; no Topic on Apple), so a newer one replaces an unread older one.
 //   welcome    signed-in learner, right after subscribing: one confirmation to the new device
 //   test       signed-in learner: a test to all of their devices
 //   broadcast  admin only: {title, body, url, level?, country? ('IR' | 'XX' = outside Iran)}
@@ -199,7 +199,10 @@ async function sendDetailed(targets: Target[], extra: { title?: string; body?: s
       const tag = sched ? 'muse-daily' : own ? 'muse-' + t.kind : 'muse-' + t.log_id.slice(0, 8);
       const payload = { id: t.log_id, k: t.kind, t: m.t, b: m.b, u: m.u, tag };
       const r = await sendPush({ endpoint: t.endpoint, p256dh: t.p256dh, auth: t.auth }, payload, keys,
-        { ttl: m.ttl, urgency: 'normal', topic: sched ? 'daily' : OWN_KINDS.has(t.kind) ? t.kind : undefined });
+        // Apple's push service rejects Topic 'daily' with 400 BadWebPushTopic (push_log, Dec 14-17, 2026),
+        // so Apple endpoints get no Topic; the tag muse-daily in the payload still keeps one slot on the phone.
+        { ttl: m.ttl, urgency: 'normal',
+          topic: t.endpoint.includes('web.push.apple.com') ? undefined : sched ? 'daily' : OWN_KINDS.has(t.kind) ? t.kind : undefined });
       results.push({ id: t.log_id, status: r.status, error: r.error, gone: r.gone, title: m.t, body: m.b, url: m.u });
     }
   }
