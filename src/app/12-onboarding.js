@@ -361,6 +361,33 @@ async function enterApp() {
       sb.rpc('set_referred_by', { p_code: rc }).then(function () {}, function () {});
     }
   } catch (e) {}
+  // Signup-source attribution (Alireza, 2026-12-17): save this device's
+  // first-touch source (localStorage 'muse_attr', captured in 00-core.js)
+  // on the profile, once, via the set_signup_attribution RPC — profiles
+  // has no user UPDATE policy, so like referred_by this goes through a
+  // security-definer setter (signup-attribution.sql, run by Alireza).
+  // Only for FRESH profiles, so an old account opening the app on a new
+  // device never gets a bogus source. Until the SQL runs, the RPC errors:
+  // stay completely silent and retry on the next launch (flag unset).
+  try {
+    if (prof && prof.created_at && !localStorage.getItem('muse_attr_saved')) {
+      const rawAttr = localStorage.getItem('muse_attr');
+      const ageMs = Date.now() - new Date(prof.created_at).getTime();
+      if (rawAttr && ageMs >= 0 && ageMs < 30 * 86400000) {
+        const attr = JSON.parse(rawAttr);
+        sb.rpc('set_signup_attribution', {
+          p_source: attrSourceKey(attr),
+          p_utm_source: attr.utm_source || null,
+          p_utm_medium: attr.utm_medium || null,
+          p_utm_campaign: attr.utm_campaign || null,
+          p_referrer: attr.referrer || null,
+          p_landing: attr.landing || null
+        }).then(function (r) {
+          if (r && !r.error) { try { localStorage.setItem('muse_attr_saved', '1'); } catch (e) {} }
+        }, function () {});
+      }
+    }
+  } catch (e) {}
   const adminEmails = APP_CONFIG.ADMIN_EMAILS || [];
   const isAdmin = adminEmails.indexOf((u.email || '').toLowerCase()) !== -1;
   state.user = {

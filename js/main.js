@@ -112,6 +112,50 @@ function getRefCode() {
 }
 getRefCode();
 
+/* Signup-source attribution (Alireza, 2026-12-17): FIRST TOUCH wins.
+   The first time this device loads the site we snapshot how the visitor
+   arrived — the UTM tags on the link, the referring site and the landing
+   page — into localStorage 'muse_attr', and never overwrite it. After
+   signup, enterApp() (12-onboarding.js) saves it on the profile via the
+   set_signup_attribution RPC, so every user carries the source they
+   signed up through. */
+function captureAttribution() {
+  try {
+    if (localStorage.getItem('muse_attr')) return;
+    const q = new URLSearchParams(window.location.search);
+    const cut = function (s, n) { return (s || '').trim().slice(0, n); };
+    localStorage.setItem('muse_attr', JSON.stringify({
+      utm_source: cut(q.get('utm_source'), 120),
+      utm_medium: cut(q.get('utm_medium'), 120),
+      utm_campaign: cut(q.get('utm_campaign'), 120),
+      referrer: cut(document.referrer, 300),
+      landing: cut(window.location.pathname, 300),
+      ts: Date.now()
+    }));
+  } catch (e) { /* ignore */ }
+}
+captureAttribution();
+
+/* Friendly source key for an attribution record: the UTM source when the
+   link was tagged, else the referring site, else 'direct'. */
+function attrSourceKey(attr) {
+  try {
+    if (!attr) return 'direct';
+    const utm = (attr.utm_source || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (utm) return utm;
+    const ref = attr.referrer || '';
+    if (!ref) return 'direct';
+    let host = '';
+    try { host = new URL(ref).hostname.toLowerCase(); } catch (e) { host = String(ref).toLowerCase(); }
+    if (host.indexOf('instagram') >= 0) return 'instagram';
+    if (host.indexOf('google') >= 0) return 'google';
+    if (host.indexOf('t.me') >= 0 || host.indexOf('telegram') >= 0) return 'telegram';
+    if (host.indexOf('youtube') >= 0 || host.indexOf('youtu.be') >= 0) return 'youtube';
+    if (host.indexOf('facebook') >= 0 || host.indexOf('fb.') >= 0) return 'facebook';
+    return host.replace(/^www\./, '') || 'direct';
+  } catch (e) { return 'direct'; }
+}
+
 /* ---------------- Teacher referral + analytics (phase 1) ----------------
    - Teachers get a ref_code; students who sign up via ?ref=CODE are linked
      through profiles.referred_by (existing text-code mechanism).
@@ -3579,7 +3623,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=df31b926';
+var STAFF_JS_URL = '/js/staff.js?v=01a864c4';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -5876,6 +5920,33 @@ async function enterApp() {
     const rc = getRefCode();
     if (rc && (!prof || !prof.referred_by)) {
       sb.rpc('set_referred_by', { p_code: rc }).then(function () {}, function () {});
+    }
+  } catch (e) {}
+  // Signup-source attribution (Alireza, 2026-12-17): save this device's
+  // first-touch source (localStorage 'muse_attr', captured in 00-core.js)
+  // on the profile, once, via the set_signup_attribution RPC — profiles
+  // has no user UPDATE policy, so like referred_by this goes through a
+  // security-definer setter (signup-attribution.sql, run by Alireza).
+  // Only for FRESH profiles, so an old account opening the app on a new
+  // device never gets a bogus source. Until the SQL runs, the RPC errors:
+  // stay completely silent and retry on the next launch (flag unset).
+  try {
+    if (prof && prof.created_at && !localStorage.getItem('muse_attr_saved')) {
+      const rawAttr = localStorage.getItem('muse_attr');
+      const ageMs = Date.now() - new Date(prof.created_at).getTime();
+      if (rawAttr && ageMs >= 0 && ageMs < 30 * 86400000) {
+        const attr = JSON.parse(rawAttr);
+        sb.rpc('set_signup_attribution', {
+          p_source: attrSourceKey(attr),
+          p_utm_source: attr.utm_source || null,
+          p_utm_medium: attr.utm_medium || null,
+          p_utm_campaign: attr.utm_campaign || null,
+          p_referrer: attr.referrer || null,
+          p_landing: attr.landing || null
+        }).then(function (r) {
+          if (r && !r.error) { try { localStorage.setItem('muse_attr_saved', '1'); } catch (e) {} }
+        }, function () {});
+      }
     }
   } catch (e) {}
   const adminEmails = APP_CONFIG.ADMIN_EMAILS || [];
@@ -16736,7 +16807,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612180413';
+var APP_VERSION = '202612180418';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

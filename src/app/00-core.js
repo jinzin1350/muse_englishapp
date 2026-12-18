@@ -111,6 +111,50 @@ function getRefCode() {
 }
 getRefCode();
 
+/* Signup-source attribution (Alireza, 2026-12-17): FIRST TOUCH wins.
+   The first time this device loads the site we snapshot how the visitor
+   arrived — the UTM tags on the link, the referring site and the landing
+   page — into localStorage 'muse_attr', and never overwrite it. After
+   signup, enterApp() (12-onboarding.js) saves it on the profile via the
+   set_signup_attribution RPC, so every user carries the source they
+   signed up through. */
+function captureAttribution() {
+  try {
+    if (localStorage.getItem('muse_attr')) return;
+    const q = new URLSearchParams(window.location.search);
+    const cut = function (s, n) { return (s || '').trim().slice(0, n); };
+    localStorage.setItem('muse_attr', JSON.stringify({
+      utm_source: cut(q.get('utm_source'), 120),
+      utm_medium: cut(q.get('utm_medium'), 120),
+      utm_campaign: cut(q.get('utm_campaign'), 120),
+      referrer: cut(document.referrer, 300),
+      landing: cut(window.location.pathname, 300),
+      ts: Date.now()
+    }));
+  } catch (e) { /* ignore */ }
+}
+captureAttribution();
+
+/* Friendly source key for an attribution record: the UTM source when the
+   link was tagged, else the referring site, else 'direct'. */
+function attrSourceKey(attr) {
+  try {
+    if (!attr) return 'direct';
+    const utm = (attr.utm_source || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    if (utm) return utm;
+    const ref = attr.referrer || '';
+    if (!ref) return 'direct';
+    let host = '';
+    try { host = new URL(ref).hostname.toLowerCase(); } catch (e) { host = String(ref).toLowerCase(); }
+    if (host.indexOf('instagram') >= 0) return 'instagram';
+    if (host.indexOf('google') >= 0) return 'google';
+    if (host.indexOf('t.me') >= 0 || host.indexOf('telegram') >= 0) return 'telegram';
+    if (host.indexOf('youtube') >= 0 || host.indexOf('youtu.be') >= 0) return 'youtube';
+    if (host.indexOf('facebook') >= 0 || host.indexOf('fb.') >= 0) return 'facebook';
+    return host.replace(/^www\./, '') || 'direct';
+  } catch (e) { return 'direct'; }
+}
+
 /* ---------------- Teacher referral + analytics (phase 1) ----------------
    - Teachers get a ref_code; students who sign up via ?ref=CODE are linked
      through profiles.referred_by (existing text-code mechanism).

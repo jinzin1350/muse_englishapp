@@ -336,6 +336,23 @@ function adminPushHTML(u) {
   return '🔔 On · nothing sent yet';
 }
 
+/* Signup source per user (Alireza 2026-12-17): read in a SEPARATE tolerant
+   query — until signup-attribution.sql runs, the columns do not exist, the
+   query errors, and the panel simply shows no source (never breaks). */
+let _adminSrcMap = null;
+const ADMIN_SRC_FA = {
+  instagram: 'اینستاگرام', google: 'گوگل', telegram: 'تلگرام',
+  youtube: 'یوتیوب', facebook: 'فیسبوک', direct: 'مستقیم'
+};
+function adminSrcHTML(u) {
+  if (!_adminSrcMap) return '';
+  const x = _adminSrcMap[u.id];
+  if (!x || !x.signup_source) return '';
+  const label = ADMIN_SRC_FA[x.signup_source] || x.signup_source;
+  return '🌐 منبع: <b>' + esc(label) + '</b>' +
+    (x.utm_campaign ? ' <span class="muted" style="font-size:0.75rem">(' + esc(x.utm_campaign) + ')</span>' : '');
+}
+
 async function loadAdminUsers() {
   const list = $('#admin-list');
   try {
@@ -364,12 +381,20 @@ async function loadAdminUsers() {
       refKeys.map(function (k) { return '📣 ' + esc(k) + ': <b>' + refCounts[k] + '</b>'; }).join(' &nbsp;·&nbsp; ') + '</p></div>'
     : '';
   _adminPushMap = null; _adminPushMissing = false;
+  _adminSrcMap = null;
   if (sb && !(state.user && state.user.demo)) {
     try {
       const pr = await sb.rpc('push_admin_status');
       if (pr.error) _adminPushMissing = true;
       else { _adminPushMap = {}; (pr.data || []).forEach(function (x) { _adminPushMap[x.user_id] = x; }); }
     } catch (e) { _adminPushMissing = true; }
+    try {
+      const ids = users.map(function (u) { return u.id; });
+      if (ids.length) {
+        const sr = await sb.from('profiles').select('id,signup_source,utm_campaign').in('id', ids);
+        if (!sr.error) { _adminSrcMap = {}; (sr.data || []).forEach(function (x) { _adminSrcMap[x.id] = x; }); }
+      }
+    } catch (e) { _adminSrcMap = null; }
   }
   const pushNote = _adminPushMissing
     ? '<div class="card plain"><p class="muted" style="margin:0">🔔 The Notifications status is off — run <b>push-admin-status-rpc.sql</b> (your_files) in Supabase to enable it.</p></div>'
@@ -381,6 +406,7 @@ async function loadAdminUsers() {
         '<div class="user-email">' + esc(u.email) + (pending ? '<span class="pending-tag">PENDING</span>' : '') + (u.is_vip ? '<span class="vip-tag">⭐ VIP</span>' : '') + (u.referred_by ? '<span class="ref-tag">📣 ' + esc(u.referred_by) + '</span>' : '') + '</div>' +
         '<div class="user-date">joined ' + esc(String(u.created_at || '').slice(0, 10)) + '</div>' +
         '<div class="user-push" style="font-size:0.8rem;margin-top:0.15rem">' + adminPushHTML(u) + '</div>' +
+        (adminSrcHTML(u) ? '<div class="user-src" style="font-size:0.8rem;margin-top:0.15rem">' + adminSrcHTML(u) + '</div>' : '') +
       '</div>' +
       '<select class="level-select" data-user-id="' + esc(u.id) + '" aria-label="Set level for ' + esc(u.email) + '">' +
         '<option value="">— set level —</option>' +
