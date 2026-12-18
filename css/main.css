@@ -6528,13 +6528,19 @@ body.pw-test .lesson-tab:not([data-tab="words"]) .lt-ico::after{content:'🔒';f
 /* AI teacher chat (28-teachers.js #/teacher-chat, 2026-12-17) */
 .tchm3-chatbtn{display:flex;align-items:center;justify-content:center;gap:.4rem;background:#fff3e4;color:#d95d06;
   border-radius:20px;font-size:.78rem;font-weight:800;padding:9px;margin-top:9px;text-align:center;cursor:pointer}
-/* Fixed chat layout (Alireza, 2026-12-17): the Ask Muse FAB overlaps the
-   send button here, and the page must not bounce — the wrap is sized once
-   by tccFit() to the visible area between the app chrome and the bottom
-   tab bar; only .tcc-msgs scrolls, the input row never moves. */
+/* Fixed chat layout (Alireza, 2026-12-17; reworked 2026-12-18): the Ask
+   Muse FAB overlaps the send button here, and the page must not bounce —
+   the wrap is a flex column sized from the viewport (dvh, like .chtv):
+   the CSS height below is the pre-JS fallback (header 66 + two-line promo
+   64 + #view padding .9rem + tab bar 81 + safe-area, so it can only ever
+   be too SHORT, never under the tab bar); tccFit() in 28-teachers.js then
+   keeps the height exact — bottom clamped to the tab bar's top edge, or
+   to the visual viewport's bottom edge while the keyboard is open. Only
+   .tcc-msgs scrolls; the input row never moves. */
 body.tchat-open #askm-fab{display:none!important}
 body.tchat-open{overflow:hidden}
-.tcc-wrap{display:flex;flex-direction:column}
+.tcc-wrap{display:flex;flex-direction:column;height:calc(100dvh - 66px - 64px - .9rem - 81px - env(safe-area-inset-bottom))}
+@media (min-width:1024px){.tcc-wrap{height:calc(100dvh - 66px - 64px - .9rem)}}
 .tcc-wrap>.tchm2-back{flex:none}
 .tcc-head{display:flex;align-items:center;gap:.7rem;margin:.7rem 0 1rem;flex:none}
 .tcc-ava{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;font-size:1.3rem}

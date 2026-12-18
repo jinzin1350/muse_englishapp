@@ -16810,7 +16810,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612180645';
+var APP_VERSION = '202612180653';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -20724,23 +20724,56 @@ async function renderTeacherChat(v, key) {
   }
   paint();
 
-  /* Fixed layout (Alireza, 2026-12-17): size the wrap ONCE to exactly the
-     visible area between the app chrome above it and the bottom tab bar,
-     so only .tcc-msgs scrolls and the input row never moves when messages
-     arrive or the typing indicator toggles (body scroll is locked by the
-     body.tchat-open rule in css/main.css). */
+  /* Fixed layout (Alireza, 2026-12-17; reworked 2026-12-18): the wrap is
+     a flex column whose height ends EXACTLY at the bottom tab bar's top
+     edge, so only .tcc-msgs scrolls and the input row never moves when
+     messages arrive or the typing indicator toggles (body scroll is
+     locked by the body.tchat-open rule in css/main.css). The first
+     version measured the wrap's top ONCE (render + 350 ms) and broke on
+     Alireza's phone: the class-promo bar paints asynchronously (after
+     state.user resolves), so when it appeared above the wrap the wrap
+     kept its stale height and the input row ended up promo-height px
+     BEHIND the tab bar. tccFit() therefore re-runs on every signal that
+     can move the chrome — rAF, delayed retries, resize, visualViewport
+     resize/scroll (Android keyboard), input focus/blur — and once a
+     second while the view is open; the height is always recomputed as
+     (bottom limit − current wrap top), so the wrap's bottom is clamped
+     to the tab bar's top edge and can never slide under it. While the
+     keyboard is open the tab bar sits behind the keyboard, so the limit
+     becomes the visual viewport's bottom edge instead. */
   var wrap = v.querySelector('.tcc-wrap');
+  function tccBottomLimit() {
+    var vv = window.visualViewport;
+    if (window.innerWidth >= 1024) return vv ? (vv.offsetTop + vv.height) : window.innerHeight;
+    if (vv && vv.height < window.innerHeight - 80) return vv.offsetTop + vv.height;
+    var tab = document.querySelector('.tabbar');
+    if (tab) { var tr = tab.getBoundingClientRect(); if (tr.height) return tr.top; }
+    return vv ? (vv.offsetTop + vv.height) : window.innerHeight;
+  }
   function tccFit() {
     if (!wrap || !document.contains(wrap)) return;
-    var bottom = window.innerHeight;
-    var tab = document.querySelector('.tabbar');
-    if (tab && window.innerWidth < 1024) { var tr = tab.getBoundingClientRect(); if (tr.height) bottom = tr.top; }
     var top = wrap.getBoundingClientRect().top;
-    wrap.style.height = Math.max(240, bottom - top) + 'px';
+    wrap.style.height = Math.max(200, tccBottomLimit() - top) + 'px';
   }
   tccFit();
-  setTimeout(tccFit, 350);
+  if (window.requestAnimationFrame) requestAnimationFrame(tccFit);
+  setTimeout(tccFit, 150);
+  setTimeout(tccFit, 450);
+  setTimeout(tccFit, 1000);
+  setTimeout(tccFit, 2000);
   window.addEventListener('resize', tccFit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', tccFit);
+    window.visualViewport.addEventListener('scroll', tccFit);
+  }
+  if (input) {
+    input.addEventListener('focus', function () { setTimeout(tccFit, 60); setTimeout(tccFit, 300); });
+    input.addEventListener('blur', function () { setTimeout(tccFit, 60); });
+  }
+  var tccFitTimer = setInterval(function () {
+    if (!wrap || !document.contains(wrap)) { clearInterval(tccFitTimer); return; }
+    tccFit();
+  }, 1000);
 
   /* Sending is purely local: store the message, schedule the reply if
      none is pending (extra messages join the pending batch), done. */
@@ -20818,7 +20851,7 @@ async function renderTeacherChat(v, key) {
   maybeDeliver();
   armDueTimer();
   var tccTimer = setInterval(function () {
-    if (!document.contains(msgsEl)) { clearInterval(tccTimer); if (dueTimer) clearTimeout(dueTimer); window.removeEventListener('resize', tccFit); return; }
+    if (!document.contains(msgsEl)) { clearInterval(tccTimer); clearInterval(tccFitTimer); if (dueTimer) clearTimeout(dueTimer); window.removeEventListener('resize', tccFit); if (window.visualViewport) { window.visualViewport.removeEventListener('resize', tccFit); window.visualViewport.removeEventListener('scroll', tccFit); } return; }
     maybeDeliver();
   }, 30000);
 }
