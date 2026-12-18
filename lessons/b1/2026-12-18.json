@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-18",
+  "theme": "review day",
+  "level": "b1",
+  "cefr": "B1",
+  "review": true,
+  "review_of": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "behaviour",
+      "pos": "noun",
+      "meaning": "The way someone acts.",
+      "example": "His behaviour was very polite.",
+      "example_fa": "رفتار او بسیار مؤدبانه بود.",
+      "pronunciation": "bih-HAYV-yur",
+      "persian": "رفتار",
+      "photo": "media/b1/2026-12-17/photos/behaviour.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/behaviour.mp3"
+    },
+    {
+      "word": "because",
+      "pos": "conjunction",
+      "meaning": "For the reason that.",
+      "example": "I am happy because it's sunny.",
+      "example_fa": "خوشحالم چون هوا آفتابی است.",
+      "pronunciation": "bih-KOZ",
+      "persian": "زیرا، چون",
+      "photo": "media/b1/2026-12-17/photos/because.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/because.mp3"
+    },
+    {
+      "word": "BBC",
+      "pos": "abbreviation",
+      "meaning": "British Broadcasting Corporation, a UK public broadcaster.",
+      "example": "I watch the news on the BBC.",
+      "example_fa": "من اخبار را از بی‌بی‌سی تماشا می‌کنم.",
+      "pronunciation": "bee-bee-SEE",
+      "persian": "بی‌بی‌سی (شبکه رادیو و تلویزیون بریتانیا)",
+      "photo": "media/b1/2026-12-15/photos/bbc.jpg",
+      "word_audio": "media/b1/2026-12-15/word-audio/bbc.mp3"
+    },
+    {
+      "word": "be held up",
+      "pos": "phrasal verb",
+      "meaning": "Be delayed or stopped.",
+      "example": "I was held up in traffic this morning.",
+      "example_fa": "امروز صبح در ترافیک معطل شدم.",
+      "pronunciation": "bee HELD UP",
+      "persian": "معطل شدن، گیر افتادن",
+      "photo": "media/b1/2026-12-15/photos/be-held-up.jpg",
+      "word_audio": "media/b1/2026-12-15/word-audio/be-held-up.mp3"
+    },
+    {
+      "word": "because of",
+      "pos": "prepositional phrase",
+      "meaning": "As a result of; due to.",
+      "example": "We stayed home because of the rain.",
+      "example_fa": "به خاطر باران در خانه ماندیم.",
+      "pronunciation": "bih-KOZ uv",
+      "persian": "به دلیل، به خاطر",
+      "photo": "media/b1/2026-12-17/photos/because-of.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/because-of.mp3"
+    },
+    {
+      "word": "environment",
+      "pos": "noun",
+      "meaning": "The natural world around us.",
+      "example": "We must protect our environment.",
+      "example_fa": "ما باید از محیط زیستمان محافظت کنیم.",
+      "pronunciation": "in-VY-run-munt",
+      "persian": "محیط زیست",
+      "photo": "media/b1/2026-12-16/photos/environment.jpg",
+      "word_audio": "media/b1/2026-12-16/word-audio/environment.mp3"
+    },
+    {
+      "word": "be in touch",
+      "pos": "phrase",
+      "meaning": "Communicate with someone regularly.",
+      "example": "Let's be in touch next week.",
+      "example_fa": "هفتهٔ آینده با هم در تماس باشیم.",
+      "pronunciation": "bee in TUCH",
+      "persian": "در تماس بودن",
+      "photo": "media/b1/2026-12-15/photos/be-in-touch.jpg",
+      "word_audio": "media/b1/2026-12-15/word-audio/be-in-touch.mp3"
+    },
+    {
+      "word": "belief",
+      "pos": "noun",
+      "meaning": "A strong feeling that something is true.",
+      "example": "His belief in freedom is strong.",
+      "example_fa": "باور او به آزادی قوی است.",
+      "pronunciation": "bih-LEEF",
+      "persian": "باور، اعتقاد",
+      "photo": "media/b1/2026-12-17/photos/belief.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/belief.mp3"
+    },
+    {
+      "word": "be (just) about to",
+      "pos": "phrase",
+      "meaning": "To be going to do something very soon.",
+      "example": "I was just about to leave when you called.",
+      "example_fa": "درست در شرف رفتن بودم که تو تماس گرفتی.",
+      "pronunciation": "bee JUST uh-BOWT too",
+      "persian": "در شرف انجام کاری بودن",
+      "photo": "media/b1/2026-12-15/photos/be-about-to.jpg",
+      "word_audio": "media/b1/2026-12-15/word-audio/be-about-to.mp3"
+    },
+    {
+      "word": "waves (in the sea)",
+      "pos": "noun",
+      "meaning": "Moving lines of water on the surface of the sea.",
+      "example": "The big waves were perfect for surfing.",
+      "example_fa": "موج‌های بزرگ برای موج‌سواری عالی بودند.",
+      "pronunciation": "WAYVZ",
+      "persian": "موج (دریا)",
+      "photo": "media/b1/2026-12-17/photos/waves-in-the-sea.jpg",
+      "word_audio": "media/b1/2026-12-17/word-audio/waves-in-the-sea.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-18/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day at the Sea",
+    "audio": "media/b1/2026-12-18/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-18/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Held Up by the Waves",
+    "audio": "media/b1/2026-12-18/shadowing.mp3",
+    "transcript": "media/b1/2026-12-18/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-18/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-18/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-18/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'behaviour' mean?",
+      "options": [
+        "Communicate with someone regularly.",
+        "Be delayed or stopped.",
+        "The way someone acts.",
+        "A strong feeling that something is true."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'because' mean?",
+      "options": [
+        "Communicate with someone regularly.",
+        "British Broadcasting Corporation, a UK public broadcaster.",
+        "For the reason that.",
+        "A strong feeling that something is true."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'BBC' mean?",
+      "options": [
+        "The way someone acts.",
+        "A strong feeling that something is true.",
+        "To be going to do something very soon.",
+        "British Broadcasting Corporation, a UK public broadcaster."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'be held up' mean?",
+      "options": [
+        "Be delayed or stopped.",
+        "Moving lines of water on the surface of the sea.",
+        "The natural world around us.",
+        "For the reason that."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'because of' mean?",
+      "options": [
+        "As a result of; due to.",
+        "Be delayed or stopped.",
+        "The natural world around us.",
+        "The way someone acts."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'environment' mean?",
+      "options": [
+        "Communicate with someone regularly.",
+        "A strong feeling that something is true.",
+        "Be delayed or stopped.",
+        "The natural world around us."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'be in touch' mean?",
+      "options": [
+        "The natural world around us.",
+        "For the reason that.",
+        "Communicate with someone regularly.",
+        "A strong feeling that something is true."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'belief' mean?",
+      "options": [
+        "As a result of; due to.",
+        "For the reason that.",
+        "The natural world around us.",
+        "A strong feeling that something is true."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'be (just) about to' mean?",
+      "options": [
+        "To be going to do something very soon.",
+        "British Broadcasting Corporation, a UK public broadcaster.",
+        "The natural world around us.",
+        "A strong feeling that something is true."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'waves (in the sea)' mean?",
+      "options": [
+        "Be delayed or stopped.",
+        "A strong feeling that something is true.",
+        "The natural world around us.",
+        "Moving lines of water on the surface of the sea."
+      ],
+      "answer": 3
+    }
+  ]
+}

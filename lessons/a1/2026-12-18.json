@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-18",
+  "theme": "review day",
+  "level": "a1",
+  "cefr": "A1",
+  "review": true,
+  "review_of": [
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17"
+  ],
+  "review_window_words": 15,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "weigh",
+      "pos": "verb",
+      "meaning": "To measure how heavy something or someone is.",
+      "example": "The doctor will weigh the baby.",
+      "example_fa": "دکتر نوزاد را وزن خواهد کرد.",
+      "pronunciation": "WAY",
+      "persian": "وزن کردن",
+      "photo": "media/a1/2026-12-15/photos/weigh.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/weigh.mp3"
+    },
+    {
+      "word": "uncle",
+      "pos": "noun",
+      "meaning": "Your mother's or father's brother.",
+      "example": "My uncle lives in a big house.",
+      "example_fa": "عمویم در یک خانهٔ بزرگ زندگی می‌کند.",
+      "pronunciation": "UNG-kul",
+      "persian": "عمو، دایی",
+      "photo": "media/a1/2026-12-15/photos/uncle.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/uncle.mp3"
+    },
+    {
+      "word": "like",
+      "pos": "verb",
+      "meaning": "To find something pleasant or enjoyable.",
+      "example": "I like ice cream.",
+      "example_fa": "من بستنی دوست دارم.",
+      "pronunciation": "LIKE",
+      "persian": "دوست داشتن",
+      "photo": "media/a1/2026-12-16/photos/like.jpg",
+      "word_audio": "media/a1/2026-12-16/word-audio/like.mp3"
+    },
+    {
+      "word": "motor racing",
+      "pos": "noun",
+      "meaning": "the sport of racing cars",
+      "example": "Motor racing is a very exciting sport.",
+      "example_fa": "اتومبیل‌رانی ورزش بسیار هیجان‌انگیزی است.",
+      "pronunciation": "MOH-tur RAY-sing",
+      "persian": "اتومبیل‌رانی",
+      "photo": "media/a1/2026-12-16/photos/motor racing.jpg",
+      "word_audio": "media/a1/2026-12-16/word-audio/motor racing.mp3"
+    },
+    {
+      "word": "pitch",
+      "pos": "noun",
+      "meaning": "an area of ground for playing sports.",
+      "example": "The football pitch was wet.",
+      "example_fa": "زمین فوتبال خیس بود.",
+      "pronunciation": "PITCH",
+      "persian": "زمین بازی (ورزشی)",
+      "photo": "media/a1/2026-12-16/photos/pitch.jpg",
+      "word_audio": "media/a1/2026-12-16/word-audio/pitch.mp3"
+    },
+    {
+      "word": "Australian",
+      "pos": "adjective, noun",
+      "meaning": "From Australia, or a person from Australia.",
+      "example": "My friend is Australian.",
+      "example_fa": "دوست من استرالیایی است.",
+      "pronunciation": "os-TRAY-lee-un",
+      "persian": "استرالیایی",
+      "photo": "media/a1/2026-12-17/photos/Australian.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/Australian.mp3"
+    },
+    {
+      "word": "kayaking",
+      "pos": "noun",
+      "meaning": "The sport of travelling in a small, narrow boat.",
+      "example": "We went kayaking on the lake last summer.",
+      "example_fa": "ما تابستان گذشته در دریاچه کایاک‌سواری کردیم.",
+      "pronunciation": "KY-ak-ing",
+      "persian": "قایقرانی با کایاک",
+      "photo": "media/a1/2026-12-16/photos/kayaking.jpg",
+      "word_audio": "media/a1/2026-12-16/word-audio/kayaking.mp3"
+    },
+    {
+      "word": "single",
+      "pos": "adjective",
+      "meaning": "Not married or in a relationship.",
+      "example": "She is a single mother.",
+      "example_fa": "او یک مادر مجرد است.",
+      "pronunciation": "SING-gul",
+      "persian": "مجرد",
+      "photo": "media/a1/2026-12-15/photos/single.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/single.mp3"
+    },
+    {
+      "word": "separated",
+      "pos": "adjective",
+      "meaning": "living apart from your husband or wife",
+      "example": "My parents are separated now.",
+      "example_fa": "پدر و مادرم حالا جدا از هم زندگی می‌کنند.",
+      "pronunciation": "SEP-uh-ray-tid",
+      "persian": "جدا شده (از همسر)",
+      "photo": "media/a1/2026-12-15/photos/separated.jpg",
+      "word_audio": "media/a1/2026-12-15/word-audio/separated.mp3"
+    },
+    {
+      "word": "Australasia",
+      "pos": "noun",
+      "meaning": "Region including Australia, New Zealand, and nearby islands.",
+      "example": "Australasia is a beautiful part of the world.",
+      "example_fa": "استرالزی بخش زیبایی از جهان است.",
+      "pronunciation": "os-truh-LAY-zhuh",
+      "persian": "استرالزی",
+      "photo": "media/a1/2026-12-17/photos/Australasia.jpg",
+      "word_audio": "media/a1/2026-12-17/word-audio/Australasia.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-18/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day Family Sports and Travel",
+    "audio": "media/a1/2026-12-18/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-18/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-18/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "Review Day: Sports, Family and Travel",
+    "audio": "media/a1/2026-12-18/shadowing.mp3",
+    "transcript": "media/a1/2026-12-18/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-18/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-18/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-18/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'weigh' mean?",
+      "options": [
+        "Not married or in a relationship.",
+        "an area of ground for playing sports.",
+        "the sport of racing cars",
+        "To measure how heavy something or someone is."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'uncle' mean?",
+      "options": [
+        "Your mother's or father's brother.",
+        "The sport of travelling in a small, narrow boat.",
+        "Region including Australia, New Zealand, and nearby islands.",
+        "From Australia, or a person from Australia."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'like' mean?",
+      "options": [
+        "To find something pleasant or enjoyable.",
+        "Not married or in a relationship.",
+        "From Australia, or a person from Australia.",
+        "an area of ground for playing sports."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'motor racing' mean?",
+      "options": [
+        "Your mother's or father's brother.",
+        "the sport of racing cars",
+        "Region including Australia, New Zealand, and nearby islands.",
+        "living apart from your husband or wife"
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'pitch' mean?",
+      "options": [
+        "From Australia, or a person from Australia.",
+        "The sport of travelling in a small, narrow boat.",
+        "an area of ground for playing sports.",
+        "To find something pleasant or enjoyable."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'Australian' mean?",
+      "options": [
+        "From Australia, or a person from Australia.",
+        "an area of ground for playing sports.",
+        "To measure how heavy something or someone is.",
+        "Your mother's or father's brother."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'kayaking' mean?",
+      "options": [
+        "Region including Australia, New Zealand, and nearby islands.",
+        "the sport of racing cars",
+        "To measure how heavy something or someone is.",
+        "The sport of travelling in a small, narrow boat."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'single' mean?",
+      "options": [
+        "living apart from your husband or wife",
+        "an area of ground for playing sports.",
+        "Not married or in a relationship.",
+        "To measure how heavy something or someone is."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'separated' mean?",
+      "options": [
+        "Not married or in a relationship.",
+        "From Australia, or a person from Australia.",
+        "living apart from your husband or wife",
+        "To measure how heavy something or someone is."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'Australasia' mean?",
+      "options": [
+        "the sport of racing cars",
+        "Region including Australia, New Zealand, and nearby islands.",
+        "Your mother's or father's brother.",
+        "To measure how heavy something or someone is."
+      ],
+      "answer": 1
+    }
+  ]
+}
