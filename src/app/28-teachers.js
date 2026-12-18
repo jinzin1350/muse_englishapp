@@ -932,11 +932,26 @@ function tccDelayMs() {
 }
 function tccGreeting(t) {
   if (t.ref_code === 'hamid-mollazadeh') return tchT(
-    "Hi! I'm Hamid, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
-    'سلام! 👋 من حمیدم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!');
+    "Hi 👋 I'm Hamid. How can I help you? I might reply a bit late sometimes — wait for my reply.",
+    'سلام 👋 من حمیدم. چجوری می‌تونم کمکت کنم؟ ممکنه بعضی وقتا با تأخیر جواب بدم، منتظر جوابم باش.');
   return tchT(
-    "Hi! I'm Mehrad, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
-    'سلام! 👋 من مهرادم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!');
+    "Hi 👋 I'm Mehrad. How can I help you? I might reply a bit late sometimes — wait for my reply.",
+    'سلام 👋 من مهرادم. چجوری می‌تونم کمکت کنم؟ ممکنه بعضی وقتا با تأخیر جواب بدم، منتظر جوابم باش.');
+}
+/* The first shipped greeting (ab447df) sounded like a bot; Alireza replaced
+   it with his own wording (2026-12-17). Histories seeded with an old text
+   are migrated in place so existing learners see the new greeting too. */
+var TCC_OLD_GREETINGS = [
+  "Hi! I'm Hamid, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
+  "Hi! I'm Mehrad, your English teacher. Ask me anything about English — word meanings, grammar, pronunciation — or let's practice some conversation!",
+  'سلام! 👋 من حمیدم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!',
+  'سلام! 👋 من مهرادم، معلم زبان. هر سؤالی درباره‌ی انگلیسی داری بپرس — معنی لغت، گرامر، تلفظ… یا اگه دوست داری یه کم مکالمه تمرین کنیم!'
+];
+function tccMigrateGreeting(t, rec) {
+  if (!rec.msgs.length) return;
+  var first = rec.msgs[0];
+  if (first.r !== 'a' || TCC_OLD_GREETINGS.indexOf(first.t) === -1) return;
+  first.t = tccGreeting(t);
 }
 function tccBubbleHTML(m) {
   var mine = m.r === 'u';
@@ -955,7 +970,9 @@ async function renderTeacherChat(v, key) {
   var tkey = t.ref_code || tchTeacherKey(t);
   trackEvent('teacher_chat_open', { teacher: tkey });
   var rec = tccLoad(tkey);
-  if (!rec.msgs.length) { rec.msgs = [{ r: 'a', t: tccGreeting(t), ts: Date.now() }]; tccSave(tkey, rec); }
+  tccMigrateGreeting(t, rec);
+  if (!rec.msgs.length) { rec.msgs = [{ r: 'a', t: tccGreeting(t), ts: Date.now() }]; }
+  tccSave(tkey, rec);
   var sub = t.experience_years ? tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس') : '';
   v.innerHTML =
     '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' +
