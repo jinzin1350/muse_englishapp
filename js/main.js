@@ -2259,6 +2259,8 @@ function markStep(dateStr, step, extra) {
        debounced push of the whole progress blob to user_kv; the pull side
        merges per date, so studying on any device counts everywhere. */
     try { kvSchedulePush('ela_progress_v1'); } catch (e) {}
+    /* Class promo bar copy follows lesson progress (28-teachers.js). */
+    try { classPromoSync(); } catch (e) {}
   } catch (e) {}
 }
 function dayDoneCount(dateStr) {
@@ -16808,7 +16810,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612180423';
+var APP_VERSION = '202612180630';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -20501,7 +20503,64 @@ function teacherClassCardHTML() {
    Always visible while signed in (Alireza 2026-12-12: no dismiss button —
    the bar must always be there so learners see it). Copy is benefit text
    with NO price (Alireza 2026-12-12: a number is not attractive up here).
-   Painted from show() in 06-router-chrome.js. */
+   Painted from show() in 06-router-chrome.js.
+   CONTEXT-AWARE COPY (Alireza 2026-12-18): the line follows what the learner
+   just did, and the button invites a try (the 15-min trial session) instead
+   of a commitment. Variants, first match wins:
+     'done'    — today's lesson is done (words + quiz) and the learner is on
+                 Home or the lesson
+     'streak'  — an unbroken run of 3+ study days (shows the real number)
+     'done'    — today's lesson is done (any other view)
+     'default' — invite to a trial session
+   No discount or refund is promised: none exists yet. */
+var CP_MIN_STREAK = 3;
+/* Unbroken run of streak days (words + quiz) ending today, or yesterday when
+   today is not done yet. Uses the device's lesson progress (synced across
+   devices via user_kv) and the local streak record, whichever is longer, so
+   a consumed streak freeze still counts. 0 when the run is broken. */
+function cpStreakDays() {
+  var dates = {};
+  try { dates = getStreakDayDates() || {}; } catch (e) {}
+  var d = new Date();
+  if (!dates[fmtDate(d)]) d.setDate(d.getDate() - 1);
+  var run = 0;
+  while (dates[fmtDate(d)] && run < 3650) { run++; d.setDate(d.getDate() - 1); }
+  try {
+    var s = getStreakLocal() || {};
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    if (s.last_streak_date === todayStr() || s.last_streak_date === fmtDate(y)) {
+      run = Math.max(run, s.current_streak || 0);
+    }
+  } catch (e) {}
+  return run;
+}
+function cpTodayDone() {
+  try { var p = getDayProgress(todayStr()); return !!(p && p.words && p.quiz); }
+  catch (e) { return false; }
+}
+function classPromoCopy() {
+  var done = cpTodayDone();
+  var streak = cpStreakDays();
+  var view = (state && state.view) || '';
+  var mins = (CLASS_PRODUCTS.trial && CLASS_PRODUCTS.trial.minutes) || 15;
+  var faMins = faNum(String(mins));
+  var variant = 'default';
+  if (done && (view === 'home' || view === 'lesson')) variant = 'done';
+  else if (streak >= CP_MIN_STREAK) variant = 'streak';
+  else if (done) variant = 'done';
+  var txt;
+  if (variant === 'done') {
+    txt = tchT("Today's lesson done! Now speak out loud with a real teacher for " + mins + ' minutes',
+      'امروزو خوندی 👏 حالا ' + faMins + ' دقیقه با یه معلم واقعی بلند حرف بزن');
+  } else if (variant === 'streak') {
+    txt = tchT(streak + ' days in a row! Time to actually speak with a real teacher',
+      faNum(String(streak)) + ' روزه پشت هم داری می‌خونی. وقتشه یه بار واقعی حرف بزنی');
+  } else {
+    txt = tchT('A ' + mins + '-minute session with a real teacher — see if it helps you',
+      'یه جلسه‌ی ' + faMins + ' دقیقه‌ای با یه معلم واقعی؛ ببین به کارت میاد یا نه');
+  }
+  return { variant: variant, txt: txt, streak: streak };
+}
 function classPromoSync() {
   classPromoPaint();
 }
@@ -20514,16 +20573,18 @@ function classPromoPaint() {
   if (show && hdr && hdr.classList.contains('hidden')) show = false;
   if (!show) { bar.classList.add('hidden'); return; }
   var fa = tchFa();
+  var c = classPromoCopy();
   bar.setAttribute('dir', fa ? 'rtl' : 'ltr');
-  var txt = esc(tchT('Private classes with a teacher — speak English with confidence',
-    'کلاس خصوصی با معلم — سریع‌تر و روان‌تر صحبت کن'));
+  bar.dataset.variant = c.variant;
   bar.innerHTML = '<span class="cp-ico" aria-hidden="true">🎓</span>' +
-    '<span class="cp-txt">' + txt + '</span>' +
-    '<span class="cp-cta">' + esc(tchT('Book', 'رزرو کن')) + (fa ? ' ‹' : ' ›') + '</span>';
+    '<span class="cp-txt">' + esc(c.txt) + '</span>' +
+    '<span class="cp-cta">' + esc(tchT('Try a session', 'یه جلسه امتحان کن')) + (fa ? ' ‹' : ' ›') + '</span>';
   bar.classList.remove('hidden');
   if (!bar.dataset.wired) {
     bar.dataset.wired = '1';
-    bar.addEventListener('click', function () { try { trackEvent('class_promo_tap', {}); } catch (e) {} });
+    bar.addEventListener('click', function () {
+      try { trackEvent('class_promo_tap', { variant: bar.dataset.variant || '' }); } catch (e) {}
+    });
   }
 }
 

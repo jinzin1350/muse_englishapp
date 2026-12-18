@@ -73,6 +73,8 @@ function markStep(dateStr, step, extra) {
        debounced push of the whole progress blob to user_kv; the pull side
        merges per date, so studying on any device counts everywhere. */
     try { kvSchedulePush('ela_progress_v1'); } catch (e) {}
+    /* Class promo bar copy follows lesson progress (28-teachers.js). */
+    try { classPromoSync(); } catch (e) {}
   } catch (e) {}
 }
 function dayDoneCount(dateStr) {

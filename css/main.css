@@ -6391,7 +6391,7 @@ html.askm-on,html.askm-on body{overflow:hidden}
 #class-promo.hidden{display:none}
 #class-promo .cp-ico{font-size:1rem;flex:none}
 #class-promo .cp-price{font-weight:800;color:#ffb35c}
-#class-promo .cp-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#class-promo .cp-txt{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.45}
 #class-promo .cp-cta{flex:none;background:linear-gradient(135deg,#ffa51a,#f35b0b);color:#fff;font-weight:800;
   border-radius:999px;padding:.12rem .7rem;font-size:.78rem;box-shadow:0 2px 8px rgba(243,91,11,.4)}
 @media (min-width:1024px){ body.logged-in #class-promo{margin-left:216px} }
