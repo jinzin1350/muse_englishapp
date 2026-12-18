@@ -16810,7 +16810,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612180625';
+var APP_VERSION = '202612180645';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -20563,6 +20563,35 @@ function classPromoCopy() {
   }
   return { variant: variant, txt: txt, streak: streak };
 }
+/* One-time motion on the bar (Alireza 2026-12-18): the button shines once
+   on the first paint of a visit (per browser tab session), and the bar
+   bounces once when its message changes (e.g. right after today's lesson is
+   finished). CSS in css/main.css (.cp-shine / .cp-bump) turns both off for
+   prefers-reduced-motion. */
+var cpLastKey = null;
+function classPromoMotion(bar, c) {
+  try {
+    var cta = bar.querySelector('.cp-cta');
+    var seen = false;
+    try { seen = sessionStorage.getItem('cp_shine_seen') === '1'; } catch (e) {}
+    if (cta && !seen) {
+      cta.classList.add('cp-shine');
+      try { sessionStorage.setItem('cp_shine_seen', '1'); } catch (e) {}
+    }
+    var key = c.variant + '|' + (c.variant === 'streak' ? c.streak : '');
+    if (cpLastKey !== null && cpLastKey !== key) {
+      bar.classList.remove('cp-bump');
+      void bar.offsetWidth;  /* restart the animation */
+      bar.classList.add('cp-bump');
+      bar.addEventListener('animationend', function done(e) {
+        if (e.target !== bar) return;
+        bar.classList.remove('cp-bump');
+        bar.removeEventListener('animationend', done);
+      });
+    }
+    cpLastKey = key;
+  } catch (e) {}
+}
 function classPromoSync() {
   classPromoPaint();
 }
@@ -20582,6 +20611,7 @@ function classPromoPaint() {
     '<span class="cp-txt">' + esc(c.txt) + '</span>' +
     '<span class="cp-cta">' + esc(tchT('Try a session', 'یه جلسه امتحان کن')) + (fa ? ' ‹' : ' ›') + '</span>';
   bar.classList.remove('hidden');
+  classPromoMotion(bar, c);
   if (!bar.dataset.wired) {
     bar.dataset.wired = '1';
     bar.addEventListener('click', function () {
