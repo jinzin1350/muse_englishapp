@@ -1,0 +1,2177 @@
+[
+ {
+  "t": 3.1,
+  "en": "Hey!",
+  "fa": "سلام!"
+ },
+ {
+  "t": 3.4,
+  "en": "Hey!",
+  "fa": "سلام!"
+ },
+ {
+  "t": 3.7,
+  "en": "Hold on a second.",
+  "fa": "یه لحظه صبر کن."
+ },
+ {
+  "t": 11.8,
+  "en": "Hey, I got something for you.",
+  "fa": "هی، یه چیزی برات دارم."
+ },
+ {
+  "t": 13.4,
+  "en": "What's this?",
+  "fa": "این چیه؟"
+ },
+ {
+  "t": 15.1,
+  "en": "812 bucks.",
+  "fa": "۸۱۲ دلار."
+ },
+ {
+  "t": 15.6,
+  "en": "Well, I don't know what Big Leon told you, but it's an even thousand if you want me for the whole night.",
+  "fa": "خب، نمی‌دونم لئون بزرگ چی بهت گفته، ولی اگه من رو برای کل شب می‌خوای، می‌شه هزار دلار تخت."
+ },
+ {
+  "t": 22.2,
+  "en": "What is this for?",
+  "fa": "این برای چیه؟"
+ },
+ {
+  "t": 23.2,
+  "en": "Well, I'm making money now, and this is paying you back for headshots, electric bills, and so many slices of pizza I can't even count.",
+  "fa": "خب، الان دارم پول درمیارم و این پس‌دادنِ پول عکس‌های تبلیغاتی، قبض‌های برق و اون‌همه تیکه پیتزاییه که حتی نمی‌تونم بشمرمشون."
+ },
+ {
+  "t": 30.9,
+  "en": "I love you, man.",
+  "fa": "دوستت دارم رفیق."
+ },
+ {
+  "t": 31.9,
+  "en": "Well, thanks, man.",
+  "fa": "خب، مرسی رفیق."
+ },
+ {
+  "t": 34.1,
+  "en": "Now I can get my pony.",
+  "fa": "حالا می‌تونم اسب کوچولوم رو بخرم."
+ },
+ {
+  "t": 36.3,
+  "en": "Hey, this is a little extra something for, you know, always being there for me.",
+  "fa": "هی، اینم یه چیز کوچیک اضافه، برای اینکه، می‌دونی، همیشه کنارم بودی."
+ },
+ {
+  "t": 41.9,
+  "en": "Wow, I don't know what to say.",
+  "fa": "وای، نمی‌دونم چی بگم."
+ },
+ {
+  "t": 50.0,
+  "en": "Wow, I don't know what to say.",
+  "fa": "وای، نمی‌دونم چی بگم."
+ },
+ {
+  "t": 53.5,
+  "en": "What do you say?",
+  "fa": "چی می‌گی؟"
+ },
+ {
+  "t": 54.4,
+  "en": "I don't know.",
+  "fa": "نمی‌دونم."
+ },
+ {
+  "t": 58.0,
+  "en": "It's a bracelet, isn't it?",
+  "fa": "دستبنده، مگه نه؟"
+ },
+ {
+  "t": 59.4,
+  "en": "And it's a grave, too.",
+  "fa": "و روش هم حکاکی شده."
+ },
+ {
+  "t": 60.6,
+  "en": "Check it out.",
+  "fa": "ببینش."
+ },
+ {
+  "t": 62.4,
+  "en": "To my best bud.",
+  "fa": "«برای بهترین رفیقم»."
+ },
+ {
+  "t": 69.5,
+  "en": "Thanks, best bud.",
+  "fa": "مرسی، بهترین رفیقم."
+ },
+ {
+  "t": 71.8,
+  "en": "Put it on!",
+  "fa": "دستت کن!"
+ },
+ {
+  "t": 72.6,
+  "en": "Oh, now?",
+  "fa": "اوه، الان؟"
+ },
+ {
+  "t": 76.8,
+  "en": "No, no, I think something this night should be safe for a special occasion.",
+  "fa": "نه، نه، فکر کنم چیزی به این خوبی باید برای یه مناسبت خاص نگه داشته بشه."
+ },
+ {
+  "t": 79.7,
+  "en": "Oh, no, no, that's the beauty part.",
+  "fa": "اوه نه، نه، قشنگیش همینه."
+ },
+ {
+  "t": 81.1,
+  "en": "It goes with everything.",
+  "fa": "به همه‌چیز میاد."
+ },
+ {
+  "t": 83.2,
+  "en": "You put this on, you're good to go.",
+  "fa": "این رو دستت کنی، دیگه آماده‌ای."
+ },
+ {
+  "t": 91.1,
+  "en": "Oh, man, you are so wearing that bracelet.",
+  "fa": "اوه رفیق، تو واقعاً اون دستبند رو دستت می‌کنی."
+ },
+ {
+  "t": 96.4,
+  "en": "I so am.",
+  "fa": "واقعاً می‌کنم."
+ },
+ {
+  "t": 99.2,
+  "en": "Hope, do you have any idea what this will do for your sex life?",
+  "fa": "هی، می‌دونی این چه بلایی سر زندگی جنسیت میاره؟"
+ },
+ {
+  "t": 101.7,
+  "en": "Well, it'll probably slow it down at first, but once I get used to the extra weight, I'll be back on track.",
+  "fa": "خب، اولش احتمالاً یه کم کندش می‌کنه، ولی وقتی به وزنش عادت کنم، دوباره برمی‌گردم سر فرم."
+ },
+ {
+  "t": 156.7,
+  "en": "And if I want to call for a reference on your last job…",
+  "fa": "و اگه بخوام برای شغل قبلیت زنگ بزنم و معرفی‌نامه بگیرم…"
+ },
+ {
+  "t": 160.0,
+  "en": "Oh, that's there on the bottom, see the manager?",
+  "fa": "اوه، اون پایین هست، مدیر رو می‌بینی؟"
+ },
+ {
+  "t": 162.8,
+  "en": "Chandler Bing?",
+  "fa": "چندلر بینگ؟"
+ },
+ {
+  "t": 163.7,
+  "en": "All right, let's see if you're as good in person as you are on paper.",
+  "fa": "باشه، ببینیم حضوری هم به اندازهٔ روی کاغذ خوب هستی یا نه."
+ },
+ {
+  "t": 167.8,
+  "en": "Make me a salad.",
+  "fa": "برام یه سالاد درست کن."
+ },
+ {
+  "t": 168.8,
+  "en": "A salad?",
+  "fa": "سالاد؟"
+ },
+ {
+  "t": 169.2,
+  "en": "Really, I could do something more complicated, if you like.",
+  "fa": "واقعاً، اگه دوست داشته باشی می‌تونم یه چیز پیچیده‌تر درست کنم."
+ },
+ {
+  "t": 172.8,
+  "en": "No, just a salad will be fine.",
+  "fa": "نه، فقط یه سالاد کافیه."
+ },
+ {
+  "t": 176.4,
+  "en": "You've got it.",
+  "fa": "چشم، حتماً."
+ },
+ {
+  "t": 177.4,
+  "en": "Now,",
+  "fa": "حالا،"
+ },
+ {
+  "t": 177.9,
+  "en": "I want you to tell me what you're doing while you're doing it.",
+  "fa": "می‌خوام موقع انجامش بهم بگی داری چی کار می‌کنی."
+ },
+ {
+  "t": 182.4,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 183.1,
+  "en": "Well, I'm tearing the lettuce.",
+  "fa": "خب، دارم کاهو رو پاره می‌کنم."
+ },
+ {
+  "t": 185.3,
+  "en": "Uh-huh.",
+  "fa": "آها."
+ },
+ {
+  "t": 185.8,
+  "en": "Is it dirty?",
+  "fa": "کثیفه؟"
+ },
+ {
+  "t": 186.7,
+  "en": "Oh, no, no, don't worry.",
+  "fa": "اوه نه، نه، نگران نباش."
+ },
+ {
+  "t": 188.4,
+  "en": "I'm going to wash it.",
+  "fa": "می‌شورمش."
+ },
+ {
+  "t": 189.9,
+  "en": "Don't.",
+  "fa": "نشور."
+ },
+ {
+  "t": 190.3,
+  "en": "I like it dirty.",
+  "fa": "دوست دارم کثیف باشه."
+ },
+ {
+  "t": 195.4,
+  "en": "Your call.",
+  "fa": "به انتخاب خودته."
+ },
+ {
+  "t": 196.2,
+  "en": "So, uh, what are you going to do next?",
+  "fa": "خب، اه، بعدش می‌خوای چی کار کنی؟"
+ },
+ {
+  "t": 199.2,
+  "en": "Well, I thought that I would cut up the tomatoes.",
+  "fa": "خب، فکر کردم گوجه‌ها رو خرد کنم."
+ },
+ {
+  "t": 203.2,
+  "en": "Are they firm?",
+  "fa": "سفتن؟"
+ },
+ {
+  "t": 207.1,
+  "en": "They're all right.",
+  "fa": "بد نیستن."
+ },
+ {
+  "t": 208.3,
+  "en": "You sure they haven't gone bad?",
+  "fa": "مطمئنی خراب نشدن؟"
+ },
+ {
+  "t": 210.3,
+  "en": "You sure they're not very, very bad?",
+  "fa": "مطمئنی خیلی خیلی خراب نیستن؟"
+ },
+ {
+  "t": 216.7,
+  "en": "No, really, they're okay.",
+  "fa": "نه، واقعاً خوبن."
+ },
+ {
+  "t": 218.0,
+  "en": "You're going to slice them up real nice?",
+  "fa": "قراره خیلی قشنگ برششون بزنی؟"
+ },
+ {
+  "t": 221.4,
+  "en": "Actually, I was going to do them julienne.",
+  "fa": "راستش قرار بود خلالی برش بزنم."
+ },
+ {
+  "t": 224.3,
+  "en": "Uh…",
+  "fa": "اه…"
+ },
+ {
+  "t": 235.8,
+  "en": "Hello.",
+  "fa": "سلام."
+ },
+ {
+  "t": 237.7,
+  "en": "No, Rich was not here right now.",
+  "fa": "نه، ریچ الان اینجا نیست."
+ },
+ {
+  "t": 239.5,
+  "en": "Can I take a message?",
+  "fa": "می‌تونم پیام بگیرم؟"
+ },
+ {
+  "t": 240.6,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 241.2,
+  "en": "And how do we spell Kasey?",
+  "fa": "کیسی رو چطور هجی می‌کنن؟"
+ },
+ {
+  "t": 242.6,
+  "en": "Is it like at the bat or and the sunshine band?",
+  "fa": "مثل «کیسی در خفاش»ه یا «کیسی و گروه سان‌شاین»؟"
+ },
+ {
+  "t": 246.5,
+  "en": "Okay, bye-bye.",
+  "fa": "باشه، خداحافظ."
+ },
+ {
+  "t": 250.2,
+  "en": "Hey, who is this Kasey?",
+  "fa": "هی، این کیسی کیه؟"
+ },
+ {
+  "t": 251.4,
+  "en": "Oh, some guy.",
+  "fa": "اوه، یه پسره."
+ },
+ {
+  "t": 252.0,
+  "en": "She met at the movies.",
+  "fa": "تو سینما باهاش آشنا شده."
+ },
+ {
+  "t": 253.1,
+  "en": "Oh, really?",
+  "fa": "اوه، واقعاً؟"
+ },
+ {
+  "t": 253.7,
+  "en": "What does he want with her?",
+  "fa": "از اون چی می‌خواد؟"
+ },
+ {
+  "t": 255.1,
+  "en": "Well, I'm guessing he wants to do a little dance.",
+  "fa": "خب، حدس می‌زنم می‌خواد یه کم برقصه."
+ },
+ {
+  "t": 260.0,
+  "en": "You know, make a little love.",
+  "fa": "می‌دونی، یه کم عشق‌بازی کنه."
+ },
+ {
+  "t": 265.1,
+  "en": "Well, pretty much get down tonight.",
+  "fa": "خب، تقریباً امشب حسابی خوش بگذرونه."
+ },
+ {
+  "t": 273.1,
+  "en": "I don't know.",
+  "fa": "نمی‌دونم."
+ },
+ {
+  "t": 273.8,
+  "en": "I don't get it.",
+  "fa": "نمی‌فهمم."
+ },
+ {
+  "t": 274.7,
+  "en": "I don't get it.",
+  "fa": "نمی‌فهمم."
+ },
+ {
+  "t": 275.6,
+  "en": "I mean, like two months ago, Rachel and I were like this close.",
+  "fa": "یعنی، مثلاً دو ماه پیش، من و ریچل این‌قدر به هم نزدیک بودیم."
+ },
+ {
+  "t": 279.2,
+  "en": "Right now, what?",
+  "fa": "الان چی؟"
+ },
+ {
+  "t": 280.1,
+  "en": "I'm taking messages from guys.",
+  "fa": "دارم از پسرها براش پیام می‌گیرم."
+ },
+ {
+  "t": 281.8,
+  "en": "She met at the movies?",
+  "fa": "پسری که تو سینما باهاش آشنا شده؟"
+ },
+ {
+  "t": 283.1,
+  "en": "I mean, this Kasey, she ould be taking down my messages, you know?",
+  "fa": "یعنی، این کیسی باید پیام‌های من رو می‌گرفت، می‌دونی؟"
+ },
+ {
+  "t": 286.9,
+  "en": "Or Rachel and I ould be together, and we ould get some kind of message service.",
+  "fa": "یا من و ریچل باید با هم می‌بودیم و یه جور سرویس پیام‌گیری می‌گرفتیم."
+ },
+ {
+  "t": 293.1,
+  "en": "Hang in there.",
+  "fa": "تحمل کن."
+ },
+ {
+  "t": 293.9,
+  "en": "It's going to happen.",
+  "fa": "قراره اتفاق بیفته."
+ },
+ {
+  "t": 295.2,
+  "en": "Well, okay.",
+  "fa": "خب، باشه."
+ },
+ {
+  "t": 295.9,
+  "en": "Now, how do you know that?",
+  "fa": "حالا، تو از کجا می‌دونی؟"
+ },
+ {
+  "t": 297.5,
+  "en": "Because",
+  "fa": "چون"
+ },
+ {
+  "t": 297.9,
+  "en": "she is your lobster.",
+  "fa": "اون خرچنگِ توئه."
+ },
+ {
+  "t": 302.0,
+  "en": "Oh, she's going somewhere.",
+  "fa": "اوه، داره می‌ره یه جایی."
+ },
+ {
+  "t": 304.4,
+  "en": "Come",
+  "fa": "بی‌"
+ },
+ {
+  "t": 306.0,
+  "en": "on, you guys.",
+  "fa": "خیال بچه‌ها."
+ },
+ {
+  "t": 306.7,
+  "en": "It's a known fact that lobsters fall in love and mate for life.",
+  "fa": "یه حقیقت شناخته‌شده‌ست که خرچنگ‌ها عاشق می‌شن و تا آخر عمر با یه جفت می‌مونن."
+ },
+ {
+  "t": 310.3,
+  "en": "And you know what?",
+  "fa": "و می‌دونی چیه؟"
+ },
+ {
+  "t": 311.3,
+  "en": "You can actually see old lobster couples walking around their tank, you know, holding claws.",
+  "fa": "واقعاً می‌تونی زوج‌های پیر خرچنگ رو ببینی که تو مخزنشون راه می‌رن و، می‌دونی، چنگال‌های هم رو گرفتن."
+ },
+ {
+  "t": 322.2,
+  "en": "Hey, you feeling better?",
+  "fa": "هی، حالت بهتره؟"
+ },
+ {
+  "t": 323.4,
+  "en": "Yeah, I think that fifth shower actually got the interview off me.",
+  "fa": "آره، فکر کنم اون دوش پنجم واقعاً مصاحبه رو از تنم شست."
+ },
+ {
+  "t": 328.4,
+  "en": "So, do you have any other possibilities?",
+  "fa": "خب، احتمال‌های دیگه‌ای هم داری؟"
+ },
+ {
+  "t": 330.5,
+  "en": "Oh, yeah.",
+  "fa": "اوه، آره."
+ },
+ {
+  "t": 330.9,
+  "en": "Well, there is the possibility that I won't make rent.",
+  "fa": "خب، این احتمال هست که اجاره رو نتونم بدم."
+ },
+ {
+  "t": 333.7,
+  "en": "Well, if you want, I can lend you some money.",
+  "fa": "خب، اگه بخوای می‌تونم یه کم پول بهت قرض بدم."
+ },
+ {
+  "t": 335.9,
+  "en": "No, no, no, because if I ouldn't pay you back right away, then I'd feel guilty and tense every time I saw you.",
+  "fa": "نه، نه، نه، چون اگه نتونم فوری پسش بدم، هر بار ببینمت احساس گناه و استرس می‌کنم."
+ },
+ {
+  "t": 341.5,
+  "en": "Oh, okay.",
+  "fa": "اوه، باشه."
+ },
+ {
+  "t": 342.0,
+  "en": "Well, then why don't you borrow it from mom and dad?",
+  "fa": "خب، پس چرا از مامان و بابا قرض نمی‌گیری؟"
+ },
+ {
+  "t": 344.6,
+  "en": "If you ould feel guilty and tense around them already, you might as well make some money off of them.",
+  "fa": "اگه قراره پیش اونا هم احساس گناه و استرس داشته باشی، حداقل یه پولی ازشون دربیار."
+ },
+ {
+  "t": 351.3,
+  "en": "You know, the man's got a point.",
+  "fa": "می‌دونی، حرفش منطقیه."
+ },
+ {
+  "t": 354.3,
+  "en": "What is that sparkly thing?",
+  "fa": "اون چیز برق‌برقی چیه؟"
+ },
+ {
+  "t": 356.9,
+  "en": "That thing?",
+  "fa": "اون؟"
+ },
+ {
+  "t": 358.1,
+  "en": "It's a... it's",
+  "fa": "اون یه... یه"
+ },
+ {
+  "t": 362.8,
+  "en": "a little flashy.",
+  "fa": "یه کم تو چشم می‌زنه."
+ },
+ {
+  "t": 364.9,
+  "en": "No, no.",
+  "fa": "نه، نه."
+ },
+ {
+  "t": 365.5,
+  "en": "No, no.",
+  "fa": "نه، نه."
+ },
+ {
+  "t": 366.2,
+  "en": "It's not flashy, not for a good fella.",
+  "fa": "تو چشم نمی‌زنه، نه برای یه آدم حسابی."
+ },
+ {
+  "t": 372.1,
+  "en": "Man, that is sharp.",
+  "fa": "وای، خیلی خفنه."
+ },
+ {
+  "t": 373.2,
+  "en": "That must have cost you quite a few doubloons.",
+  "fa": "حتماً کلی پول پاش دادی."
+ },
+ {
+  "t": 376.9,
+  "en": "So,",
+  "fa": "خب،"
+ },
+ {
+  "t": 384.2,
+  "en": "what's this?",
+  "fa": "این چیه؟"
+ },
+ {
+  "t": 385.0,
+  "en": "Some of your old stuff.",
+  "fa": "بعضی از وسایل قدیمیت."
+ },
+ {
+  "t": 386.6,
+  "en": "Well, sweetie, we have a surprise for you.",
+  "fa": "خب عزیزم، یه سورپرایز برات داریم."
+ },
+ {
+  "t": 389.6,
+  "en": "We're turning your room into a gym.",
+  "fa": "داریم اتاقت رو به باشگاه تبدیل می‌کنیم."
+ },
+ {
+  "t": 394.3,
+  "en": "Wow, that is a surprise.",
+  "fa": "وای، واقعاً سورپرایزه."
+ },
+ {
+  "t": 395.8,
+  "en": "Just one little question out.",
+  "fa": "فقط یه سؤال کوچیک."
+ },
+ {
+  "t": 397.6,
+  "en": "Why not Ross' room?",
+  "fa": "چرا اتاق راس نه؟"
+ },
+ {
+  "t": 398.8,
+  "en": "Gosh, we talked about that, but your brother has so many science trophies and plaques and merit badges.",
+  "fa": "وای، دربارش حرف زدیم، ولی برادرت این‌همه جام و پلاک علمی و مدال افتخار داره."
+ },
+ {
+  "t": 405.4,
+  "en": "Well, we didn't want to disturb them.",
+  "fa": "خب، نمی‌خواستیم به همشون بزنیم."
+ },
+ {
+  "t": 407.7,
+  "en": "Oh, God forbid.",
+  "fa": "اوه، خدا نکنه."
+ },
+ {
+  "t": 414.1,
+  "en": "Rachel, oh, we were so sorry to hear about",
+  "fa": "ریچل، اوه، خیلی متأسف شدیم که شنیدیم"
+ },
+ {
+  "t": 417.9,
+  "en": "your parents splitting up, dear.",
+  "fa": "پدر و مادرت دارن از هم جدا می‌شن، عزیزم."
+ },
+ {
+  "t": 419.4,
+  "en": "Oh, well, you know, they're just separated.",
+  "fa": "اوه، خب، می‌دونی، اونا فقط از هم جدا زندگی می‌کنن."
+ },
+ {
+  "t": 421.6,
+  "en": "So, you know, never know.",
+  "fa": "پس، می‌دونی، هیچ‌وقت معلوم نیست."
+ },
+ {
+  "t": 422.8,
+  "en": "We'll see.",
+  "fa": "خواهیم دید."
+ },
+ {
+  "t": 423.3,
+  "en": "Well, I can't say any of us were surprised.",
+  "fa": "خب، نمی‌تونم بگم هیچ‌کدوممون تعجب کردیم."
+ },
+ {
+  "t": 427.9,
+  "en": "Your parents have been unhappy ever since we've known them.",
+  "fa": "پدر و مادرت از وقتی می‌شناسیمشون با هم خوشحال نبودن."
+ },
+ {
+  "t": 431.6,
+  "en": "Especially after that incident in Hawaii.",
+  "fa": "مخصوصاً بعد از اون اتفاق هاوایی."
+ },
+ {
+  "t": 437.3,
+  "en": "Incident?",
+  "fa": "اتفاق؟"
+ },
+ {
+  "t": 437.9,
+  "en": "Uh, no, no, no, no.",
+  "fa": "اه، نه، نه، نه، نه."
+ },
+ {
+  "t": 439.2,
+  "en": "I must be thinking of someone else.",
+  "fa": "حتماً دارم با یکی دیگه اشتباه می‌گیرم."
+ },
+ {
+  "t": 441.6,
+  "en": "Maybe me.",
+  "fa": "شاید من."
+ },
+ {
+  "t": 443.2,
+  "en": "So, don't you have some folding to do?",
+  "fa": "خب، تو یه کم تا کردن نداری؟"
+ },
+ {
+  "t": 445.8,
+  "en": "Go fold, dear.",
+  "fa": "برو تا کن عزیزم."
+ },
+ {
+  "t": 446.8,
+  "en": "Fold.",
+  "fa": "تا کن."
+ },
+ {
+  "t": 447.1,
+  "en": "You fold.",
+  "fa": "تو تا کن."
+ },
+ {
+  "t": 447.7,
+  "en": "Do",
+  "fa": "می‌خوای..."
+ },
+ {
+  "t": 451.1,
+  "en": "you want to refill?",
+  "fa": "دوباره پر کنم؟"
+ },
+ {
+  "t": 452.2,
+  "en": "No, I'm all right.  dash.",
+  "fa": "نه، خوبم."
+ },
+ {
+  "t": 453.7,
+  "en": "OK. Oh.",
+  "fa": "باشه. اوه."
+ },
+ {
+  "t": 455.7,
+  "en": "OK.",
+  "fa": "باشه."
+ },
+ {
+  "t": 455.8,
+  "en": "You got to give me a second.",
+  "fa": "باید یه لحظه بهم فرصت بدی."
+ },
+ {
+  "t": 457.2,
+  "en": "I want to get this just right.",
+  "fa": "می‌خوام این دقیقاً درست از آب دربیاد."
+ },
+ {
+  "t": 463.9,
+  "en": "Dude, 11 o'clock.",
+  "fa": "رفیق، ساعت یازده."
+ },
+ {
+  "t": 465.1,
+  "en": "Totally hot babe checking you out.",
+  "fa": "یه دختر خیلی جذاب داره نگات می‌کنه."
+ },
+ {
+  "t": 469.5,
+  "en": "That was really good.",
+  "fa": "اون واقعاً خوب بود."
+ },
+ {
+  "t": 470.9,
+  "en": "I think I'm ready for my penis now.",
+  "fa": "فکر کنم الان آماده‌ام."
+ },
+ {
+  "t": 482.1,
+  "en": "I know what you're thinking.",
+  "fa": "می‌دونم داری به چی فکر می‌کنی."
+ },
+ {
+  "t": 483.4,
+  "en": "Dave Tom is founder of Wendy's.",
+  "fa": "دیو تام بنیان‌گذار وندیزه."
+ },
+ {
+  "t": 487.1,
+  "en": "I'm Gail.",
+  "fa": "من گیلم."
+ },
+ {
+  "t": 488.1,
+  "en": "Channeling.",
+  "fa": "دارم احضار روح می‌کنم."
+ },
+ {
+  "t": 489.2,
+  "en": "To",
+  "fa": "باید"
+ },
+ {
+  "t": 493.1,
+  "en": "be somewhere, but it was nice meeting you.",
+  "fa": "یه جایی باشم، ولی از آشناییت خوشحال شدم."
+ },
+ {
+  "t": 503.3,
+  "en": "Oh, this is excellent.",
+  "fa": "اوه، این عالیه."
+ },
+ {
+  "t": 504.2,
+  "en": "You know,  he could have got me a VCR.",
+  "fa": "می‌دونی، می‌تونست برام یه ویدیوپلیر بگیره."
+ },
+ {
+  "t": 505.8,
+  "en": "He could have got me a set of golf clubs,  but no, he has to get me the woman repeller.",
+  "fa": "می‌تونست یه دست چوب گلف بگیره، ولی نه، باید اون دخترفراری‌دهنده رو برام می‌گرفت."
+ },
+ {
+  "t": 511.2,
+  "en": "The eyesore from the Liberace House of Crap.",
+  "fa": "اون چیز زشت و زننده از خونهٔ آشغال‌های لیبراچی."
+ },
+ {
+  "t": 514.7,
+  "en": "Not that bad.",
+  "fa": "اون‌قدرها هم بد نیست."
+ },
+ {
+  "t": 515.5,
+  "en": "Oh, yeah, easy for you to say.",
+  "fa": "اوه آره، گفتنش برای تو راحته."
+ },
+ {
+  "t": 517.1,
+  "en": "You don't have to walk around  sporting some reject from the Mr.",
+  "fa": "تو مجبور نیستی دور و بر راه بری و یه چیز ردشده از مجموعهٔ آقای"
+ },
+ {
+  "t": 520.7,
+  "en": "T.",
+  "fa": "تی"
+ },
+ {
+  "t": 520.8,
+  "en": "Collection.",
+  "fa": "رو به نمایش بذاری."
+ },
+ {
+  "t": 521.4,
+  "en": "Channeling.",
+  "fa": "دارم احضار روح می‌کنم."
+ },
+ {
+  "t": 522.0,
+  "en": "Channeling.",
+  "fa": "دارم احضار روح می‌کنم."
+ },
+ {
+  "t": 522.6,
+  "en": "I pity the fool who puts on my jewelry.",
+  "fa": "دلم برای احمقی که جواهرات من رو بندازه می‌سوزه."
+ },
+ {
+  "t": 524.8,
+  "en": "I do.",
+  "fa": "من همین کار رو می‌کنم."
+ },
+ {
+  "t": 525.1,
+  "en": "I do.",
+  "fa": "من همین کار رو می‌کنم."
+ },
+ {
+  "t": 525.4,
+  "en": "I pity the fool that...",
+  "fa": "دلم برای اون احمقی می‌سوزه که..."
+ },
+ {
+  "t": 526.6,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 529.2,
+  "en": "Hey man, we were just doing some impressions over here.",
+  "fa": "هی رفیق، ما فقط داشتیم اینجا ادا درمی‌آوردیم."
+ },
+ {
+  "t": 532.2,
+  "en": "Do your Marcel Marcel.",
+  "fa": "ادای مارسل رو دربیار، مارسل."
+ },
+ {
+  "t": 536.6,
+  "en": "That's actually good.",
+  "fa": "اون واقعاً خوبه."
+ },
+ {
+  "t": 547.1,
+  "en": "Look at that guy.",
+  "fa": "به اون پسر نگاه کن."
+ },
+ {
+  "t": 548.1,
+  "en": "I mean, how long has he been talking to her?",
+  "fa": "یعنی، چقدره داره باهاش حرف می‌زنه؟"
+ },
+ {
+  "t": 550.5,
+  "en": "It's like back off, buddy.",
+  "fa": "انگار، بی‌خیال شو رفیق."
+ },
+ {
+  "t": 552.0,
+  "en": "She's a waitress, not a geisha.",
+  "fa": "اون پیشخدمته، گیشا نیست."
+ },
+ {
+  "t": 555.3,
+  "en": "I think she's OK.",
+  "fa": "فکر کنم اون حالش خوبه."
+ },
+ {
+  "t": 558.2,
+  "en": "Look at that.",
+  "fa": "به اون نگاه کن."
+ },
+ {
+  "t": 558.9,
+  "en": "Look at that.",
+  "fa": "به اون نگاه کن."
+ },
+ {
+  "t": 559.5,
+  "en": "See how  she's pushing him away and he won't budge?",
+  "fa": "می‌بینی چطور داره اون رو پس می‌زنه و اون تکون نمی‌خوره؟"
+ },
+ {
+  "t": 562.1,
+  "en": "All right, I'm going to do something.",
+  "fa": "باشه، می‌خوام یه کاری کنم."
+ },
+ {
+  "t": 565.9,
+  "en": "Get a condo right on the mountain side.  ski in, ski out.",
+  "fa": "یه آپارتمان درست کنار کوه بگیر؛ با اسکی برو تو، با اسکی بیا بیرون."
+ },
+ {
+  "t": 568.9,
+  "en": "It's great.",
+  "fa": "عالیه."
+ },
+ {
+  "t": 571.3,
+  "en": "Excuse me.",
+  "fa": "ببخشید."
+ },
+ {
+  "t": 572.3,
+  "en": "Are you Rachel?",
+  "fa": "شما ریچلی؟"
+ },
+ {
+  "t": 573.8,
+  "en": "What?",
+  "fa": "چی؟"
+ },
+ {
+  "t": 575.8,
+  "en": "Ross Keller.",
+  "fa": "راس کلر."
+ },
+ {
+  "t": 578.5,
+  "en": "God, in your ad, you said you were pretty, but wow.",
+  "fa": "خدا، تو آگهیت گفتی خوشگلی، ولی وای."
+ },
+ {
+  "t": 582.9,
+  "en": "What are you doing?",
+  "fa": "داری چی کار می‌کنی؟"
+ },
+ {
+  "t": 584.5,
+  "en": "Oh my God, is this the wrong day?",
+  "fa": "اوه خدای من، امروز روز اشتباهیه؟"
+ },
+ {
+  "t": 588.6,
+  "en": "I don't believe it.",
+  "fa": "باورم نمی‌شه."
+ },
+ {
+  "t": 589.6,
+  "en": "Well, hey, I guess if it works out, we'll have someone to tell the grandkids.",
+  "fa": "خب، هی، حدس می‌زنم اگه جور بشه، کسی رو داریم که برای نوه‌ها تعریف کنیم."
+ },
+ {
+  "t": 593.4,
+  "en": "You sure will.",
+  "fa": "حتماً خواهی داشت."
+ },
+ {
+  "t": 595.6,
+  "en": "I've got to go.",
+  "fa": "باید برم."
+ },
+ {
+  "t": 596.5,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 597.2,
+  "en": "Take care.",
+  "fa": "مراقب خودت باش."
+ },
+ {
+  "t": 597.9,
+  "en": "OK.",
+  "fa": "باشه."
+ },
+ {
+  "t": 599.3,
+  "en": "See you later.  真好,好,好.",
+  "fa": "بعداً می‌بینمت."
+ },
+ {
+  "t": 599.9,
+  "en": "Nice meeting you.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 603.7,
+  "en": "你好,你也很歡迎.",
+  "fa": "چی؟ چی؟"
+ },
+ {
+  "t": 606.6,
+  "en": "What? 什麼?",
+  "fa": "داشتم نجاتت می‌دادم."
+ },
+ {
+  "t": 607.2,
+  "en": "I was saving you. 我給你救了你.",
+  "fa": "نجاتم بدی از اون گفت‌وگوی دلپذیر با اون مرد جالب؟"
+ },
+ {
+  "t": 609.0,
+  "en": "Save me from the pleasant conversation 給你救了我. with the interesting man? 給你救了我.",
+  "fa": "اوه، از جایی که من بودم این‌طوری به نظر می‌رسید."
+ },
+ {
+  "t": 614.6,
+  "en": "Oh, see from where I was 給你救了你.",
+  "fa": "باشه راس، به من گوش کن."
+ },
+ {
+  "t": 616.8,
+  "en": "OK, Ross, listen to me. 我聽到你.",
+  "fa": "من مال تو نیستم که نجاتم بدی. ولی تو هستی. چی؟"
+ },
+ {
+  "t": 618.9,
+  "en": "I am not yours to save. 但我不是你的救援。 But you are. 但你 你是我的老闆。 What? 但是你 你你是我的老闆。",
+  "fa": "باشه، می‌دونی چیه؟"
+ },
+ {
+  "t": 628.0,
+  "en": "OK, you know what? 妳知道什麼?",
+  "fa": "داری دوباره مثل اون پسر قرار کورکورانه رفتار می‌کنی؟"
+ },
+ {
+  "t": 628.9,
+  "en": "Are you being like the blind date guy 又一個 blind date guy again?",
+  "fa": "نه، نه، تو خرچنگ منی. ببین،"
+ },
+ {
+  "t": 632.4,
+  "en": "No, no, you're my lobster. 你是我的老闆。 See,",
+  "fa": "خرچنگ‌ها، تو مخزن، وقتی پیر می‌شن، راه می‌رن و چنگال‌های هم رو می‌گیرن"
+ },
+ {
+  "t": 637.1,
+  "en": "lobsters, in the tank, when they're old, 當他們長大時, they walk around holding the claws in",
+  "fa": "تو مخزن، می‌دونی؟"
+ },
+ {
+  "t": 648.6,
+  "en": "the tank, 你知道嗎?",
+  "fa": "با گرفتن و..."
+ },
+ {
+  "t": 650.8,
+  "en": "With the holding and...",
+  "fa": "فیبز، می‌خوای تو کل ماجرای خرچنگ کمکم کنی؟"
+ },
+ {
+  "t": 652.2,
+  "en": "Febes, do you want to help me out with the whole lobster thing?",
+  "fa": "چنگال‌ها رو دوباره نشون بده."
+ },
+ {
+  "t": 656.1,
+  "en": "Do the claws again.",
+  "fa": "خرچنگ‌ها رو دوباره انجام بده."
+ },
+ {
+  "t": 661.1,
+  "en": "再做 the lobsters.",
+  "fa": "باشه، بیا حرف بزنیم."
+ },
+ {
+  "t": 662.5,
+  "en": "OK, let's talk.",
+  "fa": "ما چی؟"
+ },
+ {
+  "t": 663.8,
+  "en": "What about us?",
+  "fa": "راس، «مایی» وجود نداره، باشه؟"
+ },
+ {
+  "t": 665.0,
+  "en": "Ross, there is no us, OK?",
+  "fa": "نه، ولی..."
+ },
+ {
+  "t": 667.1,
+  "en": "No, but...",
+  "fa": "نه، به من گوش کن."
+ },
+ {
+  "t": 668.0,
+  "en": "No, listen to me.",
+  "fa": "من عاشقت شدم و له شدم."
+ },
+ {
+  "t": 669.5,
+  "en": "I fell for you, and I get clobbered.",
+  "fa": "بعد تو عاشق من می‌شی و باز یه جوری من له می‌شم."
+ },
+ {
+  "t": 672.6,
+  "en": "You then fall for me, and I again somehow get clobbered.",
+  "fa": "از له شدن خسته شدم."
+ },
+ {
+  "t": 677.5,
+  "en": "I'm tired of being clobbered.",
+  "fa": "می‌دونی، اصلاً ارزشش رو نداره."
+ },
+ {
+  "t": 680.0,
+  "en": "You know, it's just not worth it.",
+  "fa": "خب، ولی..."
+ },
+ {
+  "t": 682.8,
+  "en": "Well, but...",
+  "fa": "نه، ولی راس، ما هیچ‌وقت قرار نیست با هم باشیم، باشه، به جز اون."
+ },
+ {
+  "t": 683.9,
+  "en": "No, but Ross, we are never going to happen, OK, except that.",
+  "fa": "به جز... به جز چی؟"
+ },
+ {
+  "t": 690.6,
+  "en": "Except... except that what?",
+  "fa": "نه، نه، به جز اون."
+ },
+ {
+  "t": 694.9,
+  "en": "No, no, except that.",
+  "fa": "هی رفیق، نگاه کن، بهترین رفیقمه."
+ },
+ {
+  "t": 710.7,
+  "en": "Hey, man, look, it's my best bud.",
+  "fa": "چطوری؟"
+ },
+ {
+  "t": 712.7,
+  "en": "How you doing?",
+  "fa": "وای، واقعاً داری تو اون کار مارسل"
+ },
+ {
+  "t": 715.8,
+  "en": "Wow, you are really getting good at that Marcel",
+  "fa": "مارسل خوب می‌شی."
+ },
+ {
+  "t": 717.7,
+  "en": "Marcell thing.",
+  "fa": "هی، گوش کن، چی می‌گی یه کم توپ بازی کنیم؟"
+ },
+ {
+  "t": 720.6,
+  "en": "Hey, listen, what do you say we play some ball?",
+  "fa": "تو و من، ها؟"
+ },
+ {
+  "t": 722.6,
+  "en": "You and me, huh?",
+  "fa": "چی می‌گی؟"
+ },
+ {
+  "t": 723.2,
+  "en": "What do you say?",
+  "fa": "باشه، اون تخت منه."
+ },
+ {
+  "t": 727.0,
+  "en": "OK, that's my bed.",
+  "fa": "اگه این‌قدر از دستبند بدت میومد چندلر، می‌تونستی فقط بگی."
+ },
+ {
+  "t": 730.3,
+  "en": "If you hated the bracelet so much, Chandler, you ould have just said so.",
+  "fa": "خب، اینکه دستبند رو دستم کردم، با اینکه ازش بدم میومد، چیزی دربارهٔ دوستیمون و اینکه چقدر برام مهمه نمی‌گه؟"
+ },
+ {
+  "t": 733.5,
+  "en": "Well, isn't the fact that I wore the bracelet, even though I hated it, say something about our friendship and how much it means to me?",
+  "fa": "خب، اینکه به دستبند توهین کردی و من رو مسخره کردی چی؟"
+ },
+ {
+  "t": 739.4,
+  "en": "Well, what about the fact that you insulted the bracelet and you made fun of me?",
+  "fa": "باشه، خب، اون قسمتیه که من یه آدم عوضی‌ام."
+ },
+ {
+  "t": 743.0,
+  "en": "OK, well, that's the part where I'm a wank.",
+  "fa": "ولی امیدوار بودم روی اون تمرکز نکنیم."
+ },
+ {
+  "t": 746.5,
+  "en": "But I was hoping we wouldn't focus on that.",
+  "fa": "هی، بی‌خیال رفیق."
+ },
+ {
+  "t": 749.9,
+  "en": "Hey, come on, man.",
+  "fa": "صد بار گفتم متأسفم."
+ },
+ {
+  "t": 751.1,
+  "en": "I said I was sorry like a hundred times.",
+  "fa": "قول می‌دم هیچ‌وقت از... مچم درش نمیارم."
+ },
+ {
+  "t": 753.9,
+  "en": "I promise I will never take it off my... wrist.",
+  "fa": "اگه می‌خوای اون تو بمونی و عصبانی باشی، می‌دونی، فقط... همون تو بمون."
+ },
+ {
+  "t": 761.1,
+  "en": "If you want to stay in there and be mad, you know, you just... you stay in there.",
+  "fa": "می‌دونی چیه؟"
+ },
+ {
+  "t": 766.2,
+  "en": "You know what?",
+  "fa": "اینجا روی زانوهام هستم و این کوسن‌های مبل رو به‌عنوان نماد غم و پشیمونیم بالا گرفتم،"
+ },
+ {
+  "t": 768.6,
+  "en": "I am here on my knees, holding up these couch cushions as a symbol of my sorrow and regret,",
+  "fa": "درست مثل دوران کتاب مقدس."
+ },
+ {
+  "t": 777.7,
+  "en": "much like I did in biblical times.",
+  "fa": "هرچند الان ممکنه عصبانیت کرده باشی."
+ },
+ {
+  "t": 780.8,
+  "en": "Though you may have it angered now.",
+  "fa": "می‌دونی، اون اشتفی گراف باسن خوبی داره."
+ },
+ {
+  "t": 790.0,
+  "en": "You know, that Steffi graph has quite a tush.",
+  "fa": "فقط می‌گم اونجاست."
+ },
+ {
+  "t": 794.1,
+  "en": "I'm just saying it's right there.",
+  "fa": "هی بچه‌ها."
+ },
+ {
+  "t": 797.4,
+  "en": "Hey, guys.",
+  "fa": "سلام عزیزم."
+ },
+ {
+  "t": 798.4,
+  "en": "Hi, darling.",
+  "fa": "نوه‌م کجاست؟"
+ },
+ {
+  "t": 800.6,
+  "en": "Where's my grandson?",
+  "fa": "نیاوردیش؟"
+ },
+ {
+  "t": 801.8,
+  "en": "You didn't bring him?",
+  "fa": "نه، امروز پیش کرول و سوزانه."
+ },
+ {
+  "t": 803.2,
+  "en": "No, he's at Carol's and Susan's today.",
+  "fa": "یه زن تو دفترم لزبینه."
+ },
+ {
+  "t": 805.5,
+  "en": "A woman in my office is a lesbian.",
+  "fa": "فقط می‌گم."
+ },
+ {
+  "t": 809.5,
+  "en": "I'm just saying.",
+  "fa": "اون تبلیغ بانک خونگی هست که تو رو از خنده می‌ترکونه."
+ },
+ {
+  "t": 813.3,
+  "en": "There's that house bank commercial that cracks you up.",
+  "fa": "کجا"
+ },
+ {
+  "t": 817.4,
+  "en": "Where",
+  "fa": "بودی؟"
+ },
+ {
+  "t": 821.8,
+  "en": "have you been?",
+  "fa": "جهنم عاطفی."
+ },
+ {
+  "t": 822.6,
+  "en": "Emotional hell.",
+  "fa": "خب، پول رو بهت قرض دادن؟"
+ },
+ {
+  "t": 823.5,
+  "en": "So did they lend you the money yet?",
+  "fa": "نه، ولی احتمالاً چون هنوز ازشون نخواسته."
+ },
+ {
+  "t": 825.6,
+  "en": "No, but that's probably because they haven't asked them yet.",
+  "fa": "بی‌خیال مونیکا، انجامش بده."
+ },
+ {
+  "t": 829.2,
+  "en": "Come on, Monica, do it.",
+  "fa": "هی بچه‌ها، مونیکا یه خبری داره."
+ },
+ {
+  "t": 830.6,
+  "en": "Hey, you guys, Monica has some news.",
+  "fa": "ام، آره."
+ },
+ {
+  "t": 834.7,
+  "en": "Um, yeah.",
+  "fa": "گوش کنید، متأسفم که قبلاً بهتون نگفتم"
+ },
+ {
+  "t": 835.3,
+  "en": "Listen, I'm sorry I didn't tell you",
+  "fa": "این رو، ولی دیگه سر کارم نیستم."
+ },
+ {
+  "t": 837.7,
+  "en": "this before, but I'm no longer at my job.",
+  "fa": "مجبور شدم ترکش کنم."
+ },
+ {
+  "t": 842.4,
+  "en": "I had to leave it. 为什么? 因为 她们 做了我.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 848.2,
+  "en": "为什么?",
+  "fa": "اخراج شدی؟"
+ },
+ {
+  "t": 848.5,
+  "en": "You were fired?",
+  "fa": "می‌خوای چی کار کنی؟ جودی، جودی، آروم باش."
+ },
+ {
+  "t": 849.7,
+  "en": "What are you going to do? 朱迪,朱迪,放松.",
+  "fa": "داریم دربارهٔ سازدهنی کوچولومون حرف می‌زنیم."
+ },
+ {
+  "t": 852.4,
+  "en": "This is our little harmonica we're talking about.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 860.0,
+  "en": "朱迪,放松,放松.",
+  "fa": "اون از پس‌اندازش استفاده می‌کنه."
+ },
+ {
+  "t": 860.8,
+  "en": "She dips into her savings.",
+  "fa": "برای همین اونجاست."
+ },
+ {
+  "t": 862.9,
+  "en": "That's what it's there for.",
+  "fa": "اون خوب می‌شه."
+ },
+ {
+  "t": 865.1,
+  "en": "She's gonna be fine.",
+  "fa": "و اگه یه کم اضافه خواستی، می‌دونی کجا پیداش کنی."
+ },
+ {
+  "t": 866.8,
+  "en": "And if you need a little extra, you know where to find it.",
+  "fa": "چیز بزرگ‌تری اون پشت هست؟"
+ },
+ {
+  "t": 872.7,
+  "en": "Anything larger back there?",
+  "fa": "باورم نمی‌شه."
+ },
+ {
+  "t": 876.3,
+  "en": "I can't believe it.",
+  "fa": "دیگه تمومش می‌کنی؟"
+ },
+ {
+  "t": 877.6,
+  "en": "Would you stop already?",
+  "fa": "از انبار تلخی بیا بیرون و تو کاه بازی کن."
+ },
+ {
+  "t": 879.2,
+  "en": "Get out of the bitter barn and play in the hay.",
+  "fa": "اوه، حق با توئه."
+ },
+ {
+  "t": 882.4,
+  "en": "Oh, you're right.",
+  "fa": "باید تو کاه بازی کنم."
+ },
+ {
+  "t": 883.6,
+  "en": "I should play in the hay.",
+  "fa": "این رو فراموش کن که تازه ۴۰۰ دلار دادم تا یه دستبندی رو جایگزین کنم که از اول ازش بدم میومد."
+ },
+ {
+  "t": 885.3,
+  "en": "Forget about the fact I just dropped $400 to replace a bracelet that I hated to begin with.",
+  "fa": "کاه رو بیارید."
+ },
+ {
+  "t": 891.5,
+  "en": "Bring on the hay.",
+  "fa": "من"
+ },
+ {
+  "t": 892.6,
+  "en": "I've",
+  "fa": "یه چیزی دارم که قراره تو رو"
+ },
+ {
+  "t": 896.6,
+  "en": "got something that's gonna make you",
+  "fa": "خوشحال کنه."
+ },
+ {
+  "t": 897.7,
+  "en": "happy.",
+  "fa": "حدس بزن گانتر چی پیدا کرد."
+ },
+ {
+  "t": 898.2,
+  "en": "Guess a gunter found.",
+  "fa": "حالا"
+ },
+ {
+  "t": 901.6,
+  "en": "Now",
+  "fa": "تو مجبوری."
+ },
+ {
+  "t": 907.2,
+  "en": "you have to.",
+  "fa": "چی کار کنم، ها؟"
+ },
+ {
+  "t": 911.0,
+  "en": "What am I gonna do, huh?",
+  "fa": "هی."
+ },
+ {
+  "t": 913.5,
+  "en": "Hey.",
+  "fa": "هی."
+ },
+ {
+  "t": 916.4,
+  "en": "Hey.",
+  "fa": "چرا تو مجبوری؟"
+ },
+ {
+  "t": 918.8,
+  "en": "How come you have to?",
+  "fa": "خب، این یکی برای توئه."
+ },
+ {
+  "t": 921.9,
+  "en": "Well, this one's for you.",
+  "fa": "بی‌خیال."
+ },
+ {
+  "t": 924.6,
+  "en": "Come on.",
+  "fa": "نه، نمی‌تونم."
+ },
+ {
+  "t": 925.4,
+  "en": "No, I can't.",
+  "fa": "نه، نه."
+ },
+ {
+  "t": 928.9,
+  "en": "No, no.",
+  "fa": "گوش کن، می‌دونم این چقدر برات مهمه، و همچنین می‌دونم این دربارهٔ چیزی بیشتر از جواهره."
+ },
+ {
+  "t": 929.3,
+  "en": "Listen, I know ive how much this means to you, and I also know that this is about more than just jewelry.",
+  "fa": "دربارهٔ تو و منه و اینکه بهترین رفیق هم هستیم."
+ },
+ {
+  "t": 934.7,
+  "en": "It's about you and me and the fact that we're best buds.",
+  "fa": "وای."
+ },
+ {
+  "t": 939.6,
+  "en": "Wow.",
+  "fa": "این دوستی‌یه؟"
+ },
+ {
+  "t": 940.0,
+  "en": "Is this friendship?",
+  "fa": "فکر کنم آره."
+ },
+ {
+  "t": 941.8,
+  "en": "I think so.",
+  "fa": "ببینش."
+ },
+ {
+  "t": 944.1,
+  "en": "Check it out.",
+  "fa": "ما رفیق‌های دستبندی هستیم."
+ },
+ {
+  "t": 944.8,
+  "en": "We're bracelet buddies.",
+  "fa": "این‌طوری صدامون می‌کنن."
+ },
+ {
+  "t": 947.5,
+  "en": "That's what they'll call us.",
+  "fa": "بفرما."
+ },
+ {
+  "t": 951.9,
+  "en": "Here you go.",
+  "fa": "هر وقت دوست داشتی می‌تونی پس بدی."
+ },
+ {
+  "t": 952.5,
+  "en": "You can pay me back whenever you like.",
+  "fa": "چک‌های دایناسوری داری؟"
+ },
+ {
+  "t": 955.6,
+  "en": "You have dinosaur checks?",
+  "fa": "آره."
+ },
+ {
+  "t": 958.1,
+  "en": "Yeah.",
+  "fa": "آره."
+ },
+ {
+  "t": 958.4,
+  "en": "Yeah.",
+  "fa": "یعنی، پولت رو می‌گیری و یه چیز کوچیک هم یاد می‌گیری."
+ },
+ {
+  "t": 958.8,
+  "en": "I mean, you get your money and you learn a little something.",
+  "fa": "چه اشکالی داره؟"
+ },
+ {
+  "t": 962.5,
+  "en": "What's wrong with that?",
+  "fa": "هیچی."
+ },
+ {
+  "t": 963.9,
+  "en": "Nothing.",
+  "fa": "هیچی."
+ },
+ {
+  "t": 964.4,
+  "en": "Nothing.",
+  "fa": "هی، تو یه دایناسور خسیسی."
+ },
+ {
+  "t": 964.9,
+  "en": "Hey, you're a cheapasaurus.",
+  "fa": "شوخی می‌کنم."
+ },
+ {
+  "t": 969.5,
+  "en": "I'm kidding.",
+  "fa": "شوخی می‌کنم."
+ },
+ {
+  "t": 970.3,
+  "en": "I'm kidding.",
+  "fa": "ممنون."
+ },
+ {
+  "t": 971.0,
+  "en": "Thank you.",
+  "fa": "خیلی سپاسگزارم."
+ },
+ {
+  "t": 971.7,
+  "en": "I'm very grateful.",
+  "fa": "هی مون، این چیه؟"
+ },
+ {
+  "t": 972.8,
+  "en": "Hey, Mon, what is this?",
+  "fa": "اوه، ام، اون مایو دبیرستانم بود."
+ },
+ {
+  "t": 976.3,
+  "en": "Oh, um, that was my bathing suit from high school.",
+  "fa": "اون موقع یه کم بزرگ‌تر بودم."
+ },
+ {
+  "t": 979.6,
+  "en": "I was a little bigger then.",
+  "fa": "اوه، فکر کردم اون چیزیه که وقتی بارون میومد باهاش کانکتیکات رو می‌پوشوندن."
+ },
+ {
+  "t": 982.5,
+  "en": "Oh, I thought that's what they used to cover Connecticut when it rained.",
+  "fa": "هی مونیکا، تو این ویدیو چی هست؟"
+ },
+ {
+  "t": 987.4,
+  "en": "Hey, Monaco, what's on this video, too?",
+  "fa": "اوه نه، گرفتی من رو."
+ },
+ {
+  "t": 989.4,
+  "en": "Oh, no, you got me.",
+  "fa": "تو بذارش."
+ },
+ {
+  "t": 990.4,
+  "en": "You put it in.",
+  "fa": "اوه."
+ },
+ {
+  "t": 994.4,
+  "en": "Oh.",
+  "fa": "سلام."
+ },
+ {
+  "t": 995.9,
+  "en": "Hi.",
+  "fa": "سلام."
+ },
+ {
+  "t": 997.4,
+  "en": "Hi.",
+  "fa": "اوه، تو جکی؟"
+ },
+ {
+  "t": 1001.3,
+  "en": "Oh, are you Jack?",
+  "fa": "باشه."
+ },
+ {
+  "t": 1003.2,
+  "en": "Okay.",
+  "fa": "می‌بینم ریچل داره با قدرت میاد بالا."
+ },
+ {
+  "t": 1003.5,
+  "en": "I see Rachel's coming up in powerful.",
+  "fa": "خوشگل به نظر نمی‌رسه جک؟"
+ },
+ {
+  "t": 1006.1,
+  "en": "Doesn't she look pretty, Jack?",
+  "fa": "این رو بگیر."
+ },
+ {
+  "t": 1008.3,
+  "en": "You get this.",
+  "fa": "دماغت چشه؟"
+ },
+ {
+  "t": 1014.8,
+  "en": "What is with your nose?",
+  "fa": "مجبور شدن کوچیکش کنن به خاطر انحراف تیغهٔ بینیم."
+ },
+ {
+  "t": 1018.9,
+  "en": "They had to reduce it because of my deviated septum.",
+  "fa": "مجبور شدن کوچیکش کنن به خاطر انحراف تیغهٔ بینیم."
+ },
+ {
+  "t": 1021.0,
+  "en": "They had to reduce it because of my deviated septum.",
+  "fa": "باشه، اشتباه کردم."
+ },
+ {
+  "t": 1023.1,
+  "en": "OK, I was wrong.",
+  "fa": "باشه، اشتباه کردم."
+ },
+ {
+  "t": 1023.7,
+  "en": "OK, I was wrong.",
+  "fa": "اون چیزیه که باهاش کانکتیکات رو می‌پوشوندن."
+ },
+ {
+  "t": 1024.4,
+  "en": "That's what they used to cover Connecticut.",
+  "fa": "می‌دونی این چیه؟"
+ },
+ {
+  "t": 1027.8,
+  "en": "You know what this is?",
+  "fa": "این ماییم که داریم برای جشن فارغ‌التحصیلی آماده می‌شیم."
+ },
+ {
+  "t": 1028.9,
+  "en": "This is us getting ready for the prom.",
+  "fa": "می‌دونی چیه بچه‌ها، مجبور نیستیم این رو تماشا کنیم."
+ },
+ {
+  "t": 1030.8,
+  "en": "You know what, you guys, we don't have to watch this.",
+  "fa": "مجبور نیستیم این رو تماشا کنیم."
+ },
+ {
+  "t": 1033.4,
+  "en": "We don't have to watch this.",
+  "fa": "آره، بی‌خیال."
+ },
+ {
+  "t": 1034.8,
+  "en": "Yeah, come on.",
+  "fa": "بی‌خیال."
+ },
+ {
+  "t": 1035.5,
+  "en": "Come on.",
+  "fa": "از مونیکا فیلم گرفتی؟"
+ },
+ {
+  "t": 1035.8,
+  "en": "Did you get a shot of Monaco?",
+  "fa": "مونیکا کجاست؟"
+ },
+ {
+  "t": 1037.3,
+  "en": "Where's Monaco?",
+  "fa": "اینجام بابا."
+ },
+ {
+  "t": 1038.0,
+  "en": "Over here, Dad.",
+  "fa": "اینجام بابا."
+ },
+ {
+  "t": 1038.8,
+  "en": "Over here, Dad.",
+  "fa": "صبر کن، چطور زوم رو کم کنم؟"
+ },
+ {
+  "t": 1040.9,
+  "en": "Wait, how do you zoom out?",
+  "fa": "صبر کن، چطور زوم رو کم کنم؟"
+ },
+ {
+  "t": 1044.7,
+  "en": "Wait, how do you zoom out?",
+  "fa": "اونجاست."
+ },
+ {
+  "t": 1045.4,
+  "en": "There she is.",
+  "fa": "اونجاست."
+ },
+ {
+  "t": 1045.7,
+  "en": "There she is.",
+  "fa": "یه دختره مونیکا رو خورد."
+ },
+ {
+  "t": 1050.5,
+  "en": "Some girl ate Monaco.",
+  "fa": "یه دختره مونیکا رو خورد."
+ },
+ {
+  "t": 1055.6,
+  "en": "Some girl ate Monaco.",
+  "fa": "خب، واقعاً چند تا دوربین روی تو هست؟"
+ },
+ {
+  "t": 1056.4,
+  "en": "So how many cameras are actually on you?",
+  "fa": "خب، واقعاً چند تا دوربین روی تو هست؟"
+ },
+ {
+  "t": 1057.9,
+  "en": "So how many cameras are actually on you?",
+  "fa": "رفیق، فکر کنم روی تو سس مایونز ریختم."
+ },
+ {
+  "t": 1070.4,
+  "en": "Dude, I think I got mayonnaise on you.",
+  "fa": "رفیق، فکر کنم روی تو سس مایونز ریختم."
+ },
+ {
+  "t": 1071.3,
+  "en": "Dude, I think I got mayonnaise on you.",
+  "fa": "اوه، اشکالی نداره."
+ },
+ {
+  "t": 1072.2,
+  "en": "Oh, that's OK.",
+  "fa": "فقط شونه‌ست."
+ },
+ {
+  "t": 1072.5,
+  "en": "It's just the shoulder.",
+  "fa": "لباسم نیست."
+ },
+ {
+  "t": 1073.0,
+  "en": "It's not my dress.",
+  "fa": "فقط شونه‌ست."
+ },
+ {
+  "t": 1073.5,
+  "en": "It's just the shoulder.",
+  "fa": "لباسم نیست."
+ },
+ {
+  "t": 1074.0,
+  "en": "It's not my dress.",
+  "fa": "آره."
+ },
+ {
+  "t": 1081.5,
+  "en": "Yeah.",
+  "fa": "ترسو."
+ },
+ {
+  "t": 1082.0,
+  "en": "Coward.",
+  "fa": "اوه."
+ },
+ {
+  "t": 1098.7,
+  "en": "Oh.",
+  "fa": "اون"
+ },
+ {
+  "t": 1098.8,
+  "en": "It's",
+  "fa": "امشب قشنگه. [صدای نامفهوم]"
+ },
+ {
+  "t": 1103.0,
+  "en": "pretty tonight. pipes are cold. 你不带多н気 太挺了 今天.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1110.0,
+  "en": "你们会融会的七点就好了.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1111.7,
+  "en": "我们会融会, 我们会融会. 要受优兴现在, do 什么行业国族.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1119.8,
+  "en": "我们干脹。 A,",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1128.0,
+  "en": "look. 其实我都不知道,你 z.",
+  "fa": "ببین."
+ },
+ {
+  "t": 1129.2,
+  "en": "So, what are you going to do 你们会做什么?",
+  "fa": "خب، می‌خوای چی کار کنی؟"
+ },
+ {
+  "t": 1133.8,
+  "en": "Some work on your music?",
+  "fa": "یه کم روی موزیکت کار کنی؟"
+ },
+ {
+  "t": 1137.5,
+  "en": "ですか?",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1146.7,
+  "en": "317 times. 名字在纸上。 His name was in the paper. 名字在纸上。 Where's Chip?",
+  "fa": "۳۱۷ بار. اسمش تو روزنامه بود. چیپ کجاست؟"
+ },
+ {
+  "t": 1150.9,
+  "en": "Where's he here yet?",
+  "fa": "اون هنوز اینجاست؟"
+ },
+ {
+  "t": 1152.2,
+  "en": "Where's Chip?",
+  "fa": "چیپ کجاست؟"
+ },
+ {
+  "t": 1153.1,
+  "en": "He'll be here OK.",
+  "fa": "اون میاد، باشه."
+ },
+ {
+  "t": 1154.2,
+  "en": "He'll be here OK. 你们可以在这里, take a chill pill.",
+  "fa": "اون میاد، باشه. یه قرص آروم‌بخش بخور."
+ },
+ {
+  "t": 1159.5,
+  "en": "There. 这里。",
+  "fa": "اونجا."
+ },
+ {
+  "t": 1165.3,
+  "en": "I just told Rachel that Roy touched my boom. 刚才Rachel that Roy touched my boom.",
+  "fa": "تازه به ریچل گفتم که روی به پشتم دست زد."
+ },
+ {
+  "t": 1170.9,
+  "en": "I can't go to my own prom without a date. 我们可以去我的 own prom without a date.",
+  "fa": "نمی‌تونم بدون همراه برم جشن فارغ‌التحصیلی خودم."
+ },
+ {
+  "t": 1173.3,
+  "en": "I can't.",
+  "fa": "نمی‌تونم."
+ },
+ {
+  "t": 1173.6,
+  "en": "It's too late. 还没到.",
+  "fa": "دیگه دیره."
+ },
+ {
+  "t": 1174.2,
+  "en": "It's too late.",
+  "fa": "دیگه دیره."
+ },
+ {
+  "t": 1178.9,
+  "en": "Oh, I'm gonna kick chiptap. 太挺了.",
+  "fa": "اوه، چیپ رو می‌زنم له می‌کنم."
+ },
+ {
+  "t": 1183.8,
+  "en": "Wonderful idea.",
+  "fa": "ایدهٔ فوق‌العاده‌ایه."
+ },
+ {
+  "t": 1186.0,
+  "en": "你们会带Rachel to the prom.",
+  "fa": "تو ریچل رو می‌بری به جشن."
+ },
+ {
+  "t": 1189.6,
+  "en": "Doubtful.",
+  "fa": "بعیده."
+ },
+ {
+  "t": 1190.2,
+  "en": "Jack, get me that.",
+  "fa": "جک، اون رو برام بیار."
+ },
+ {
+  "t": 1191.6,
+  "en": "Talk to your son.",
+  "fa": "با پسرت حرف بزن."
+ },
+ {
+  "t": 1197.4,
+  "en": "Your mother's",
+  "fa": "مادرت"
+ },
+ {
+  "t": 1198.0,
+  "en": "right.",
+  "fa": "حق داره."
+ },
+ {
+  "t": 1198.3,
+  "en": "Take her.",
+  "fa": "اون رو ببر."
+ },
+ {
+  "t": 1198.9,
+  "en": "You can wear my tux. 她们会想要过去用我的衣服.",
+  "fa": "می‌تونی تاکسیدوی من رو بپوشی."
+ },
+ {
+  "t": 1200.8,
+  "en": "Dad, she won't want to go with me. 她们会想要过去用我。 Of course she would, you're a collage man. 当然她会,你真的很凶手。 I don't know.",
+  "fa": "بابا، اون نمی‌خواد با من بره. البته که می‌خواد، تو یه مرد دانشگاهی هستی. نمی‌دونم."
+ },
+ {
+  "t": 1207.4,
+  "en": "Come on.",
+  "fa": "بی‌خیال."
+ },
+ {
+  "t": 1218.9,
+  "en": "Okay.",
+  "fa": "باشه."
+ },
+ {
+  "t": 1219.2,
+  "en": "Hold my board. 来吧,行吧.",
+  "fa": "تخته‌م رو نگه دار."
+ },
+ {
+  "t": 1220.5,
+  "en": "Atta boy, atta boy. 插上我的红包.",
+  "fa": "آفرین پسر، آفرین پسر."
+ },
+ {
+  "t": 1222.1,
+  "en": "OK, you guys, I think we've seen enough.",
+  "fa": "باشه بچه‌ها، فکر کنم به اندازهٔ کافی دیدیم."
+ },
+ {
+  "t": 1224.6,
+  "en": "Let's turn it off. 个人,我们已经看好了.",
+  "fa": "خاموشش کنیم."
+ },
+ {
+  "t": 1226.4,
+  "en": "OK, fine.",
+  "fa": "باشه، خوبه."
+ },
+ {
+  "t": 1227.0,
+  "en": "Well, I'am not gonna watch, right?",
+  "fa": "خب، من قرار نیست تماشا کنم، درسته؟"
+ },
+ {
+  "t": 1230.7,
+  "en": "行吧,我们会看",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1238.0,
+  "en": ",好?",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1238.6,
+  "en": "Be cool, just be cool.",
+  "fa": "خونسرد باش، فقط خونسرد باش."
+ },
+ {
+  "t": 1253.4,
+  "en": "Okay, Dad.",
+  "fa": "باشه بابا."
+ },
+ {
+  "t": 1254.1,
+  "en": "Rachel, ready or not?",
+  "fa": "ریچل، آماده‌ای یا نه؟"
+ },
+ {
+  "t": 1255.5,
+  "en": "Here comes your night in shining.",
+  "fa": "شوالیهٔ تو با زره درخشان داره میاد."
+ },
+ {
+  "t": 1258.6,
+  "en": "Oh, no.",
+  "fa": "اوه، نه."
+ },
+ {
+  "t": 1269.0,
+  "en": "Press the button.",
+  "fa": "دکمه رو فشار بده."
+ },
+ {
+  "t": 1270.5,
+  "en": "Which button, Jack?",
+  "fa": "کدوم دکمه جک؟"
+ },
+ {
+  "t": 1272.3,
+  "en": "The button, the button.",
+  "fa": "دکمه، دکمه."
+ },
+ {
+  "t": 1279.2,
+  "en": "Can't believe you did that.",
+  "fa": "باورم نمی‌شه اون کار رو کردی."
+ },
+ {
+  "t": 1284.8,
+  "en": "Yeah, well.",
+  "fa": "آره، خب."
+ },
+ {
+  "t": 1316.9,
+  "en": "I may not know",
+  "fa": "شاید هیچ‌کدوم از رقص‌های شیک تو رو بلد نباشم،"
+ },
+ {
+  "t": 1318.0,
+  "en": "any of your flash dances, but I know slouch on the dance floor. 哦, right.",
+  "fa": "ولی می‌دونم چطور تو زمین رقص بدرخشم. اوه، درسته."
+ },
+ {
+  "t": 1329.3,
+  "en": "Oh, Jack. 哦, Judy.",
+  "fa": "اوه جک. اوه جودی."
+ }
+]
