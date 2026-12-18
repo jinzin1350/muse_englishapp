@@ -6612,3 +6612,20 @@ body.tchat-open{overflow:hidden}
 .twch-live[hidden]{display:none}
 .twch-err{color:#b3261e;font-size:.85rem;padding:.35rem .2rem 0;min-height:0}
 .twch-err:empty{padding:0}
+
+/* ===== Teacher-recruitment banner on the public landing (Muse, 2026-12-18; index.html LANDING block, links to /teach/) ===== */
+.teach-banner{background:#14244B;color:#fff;padding:72px 20px;text-align:center}
+.teach-banner-in{max-width:880px;margin:0 auto}
+.teach-banner-eyebrow{display:inline-block;background:rgba(255,150,0,.16);color:#FFB35C;border:1px solid rgba(255,150,0,.45);border-radius:999px;padding:7px 18px;font-size:14.5px;font-weight:700;margin-bottom:22px}
+.teach-banner-h{color:#fff;font-size:clamp(27px,4.2vw,44px);line-height:1.35;font-weight:800;margin:0 0 18px}
+.teach-banner-sub{color:rgba(255,255,255,.84);font-size:clamp(16px,2vw,19.5px);line-height:1.9;max-width:680px;margin:0 auto 34px}
+.teach-banner-ctas{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap}
+.teach-banner-cta{background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff!important;padding:16px 42px;border-radius:999px;font-weight:800;text-decoration:none;font-size:18px;box-shadow:0 10px 26px rgba(245,93,7,.4)}
+.teach-banner-cta:hover{filter:brightness(1.06)}
+.teach-banner-more{color:#fff!important;font-weight:700;text-decoration:none;font-size:16.5px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:3px}
+.teach-banner-more:hover{border-bottom-color:#FFB35C}
+@media (max-width:640px){
+  .teach-banner{padding:52px 18px}
+  .teach-banner-ctas{flex-direction:column;gap:18px}
+  .teach-banner-cta{display:block;width:100%;max-width:420px;padding:17px 20px}
+}
