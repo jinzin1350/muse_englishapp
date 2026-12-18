@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "ninja-foodi-air-fry-oven",
+      "name_fa": "فر و سرخ‌کن ۸ کاره نینجا فودی",
+      "name_en": "Ninja Foodi 8-in-1 Digital Air Fry Oven SP101C",
+      "price_cad": 159.98,
+      "regular_cad": 259.99,
+      "discount_pct": 38,
+      "added_fa": "جمعه، ۱۸ دسامبر ۲۰۲۶",
+      "image": "img/ninja-foodi-air-fry-oven.jpg",
+      "url": "https://www.amazon.ca/dp/B07SCGY2H6?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "۸ کار در یک دستگاه؛ جمع‌شونده و کم‌جا، امتیاز ۴.۴ از بیش از ۲۵ هزار خریدار"
+    },
+    {
+      "id": "hoto-24-in-1-screwdriver",
+      "name_fa": "ست پیچ‌گوشتی دقیق ۲۴ در ۱ هوتو",
+      "name_en": "HOTO 24 in 1 Mini Screwdriver Set, Magnetic Torx Bit Set, Slate Grey",
+      "price_cad": 13.99,
+      "regular_cad": null,
+      "discount_pct": 53,
+      "added_fa": "جمعه، ۱۸ دسامبر ۲۰۲۶",
+      "image": "img/hoto-24-in-1-screwdriver.jpg",
+      "url": "https://www.amazon.ca/dp/B08X6WNPLL?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "۲۴ سری مغناطیسی برای گوشی، لپ‌تاپ و عینک؛ با کد 3YENL7JB"
+    },
+    {
       "id": "chivalz-6l-humidifier",
       "name_fa": "رطوبت‌ساز ۶ لیتری چیوالز",
       "name_en": "CHIVALZ 6L Cool Mist Humidifier",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "شوینده ملایم پوست چرب و حساس، بدون عطر، با سرامید و نیاسینامید"
-    },
-    {
-      "id": "kasa-smart-plug-mini-4pack",
-      "name_fa": "پریز هوشمند کاسا تی‌پی‌لینک، بستهٔ ۴تایی",
-      "name_en": "Kasa Smart Plug Mini by TP-Link (HS103P4) 4-Pack",
-      "price_cad": 34.09,
-      "regular_cad": 44.99,
-      "discount_pct": 24,
-      "added_fa": "دوشنبه، ۱۴ دسامبر ۲۰۲۶",
-      "image": "img/kasa-smart-plug-mini-4pack.jpg",
-      "url": "https://www.amazon.ca/dp/B07RCNB2L3?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "کنترل چراغ و وسایل خانه با موبایل و صدا، بدون نیاز به هاب؛ شروع سادهٔ خانهٔ هوشمند"
-    },
-    {
-      "id": "cosori-lite-21qt-mini-air-fryer",
-      "name_fa": "سرخ‌کن بدون روغن کوچک کوسوری لایت ۲٫۱ کوارت",
-      "name_en": "COSORI Lite 2.1 Qt Small Air Fryer",
-      "price_cad": 59.95,
-      "regular_cad": 79.99,
-      "discount_pct": 25,
-      "added_fa": "دوشنبه، ۱۴ دسامبر ۲۰۲۶",
-      "image": "img/cosori-lite-21qt-mini-air-fryer.jpg",
-      "url": "https://www.amazon.ca/dp/B0CKZ5PJZD?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "جمع‌وجور و کم‌صدا، ایده‌آل برای یک تا دو نفر و آشپزخانه‌های کوچک؛ پخت ترد با ۹۷٪ روغن کمتر"
     }
   ],
-  "updated_fa": "پنجشنبه ۲۶ آذر"
+  "updated_fa": "جمعه ۲۷ آذر"
 }
