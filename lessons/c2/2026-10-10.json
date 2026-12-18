@@ -9,7 +9,7 @@
       "pos": "noun",
       "meaning": "the gradual decline of an online platform as it starts prioritizing profit over its users' experience",
       "example": "Once the network effects kicked in, the platform shifted from delighting users to extracting value, a textbook case of enshittification.",
-      "pronunciation": "en-shit-ih-fih-KAY-shun",
+      "pronunciation": "ɪnˌʃɪtəfəˈkeɪʃən",
       "persian": "فرایند تباهی تدریجی یک پلتفرم آنلاین وقتی سود را بر تجربهٔ کاربران ترجیح می‌دهد",
       "photo": "media/c2/2026-10-10/photos/enshittification.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/enshittification.mp3"
@@ -19,7 +19,7 @@
       "pos": "adjective",
       "meaning": "(of an AI system) able to act independently, pursuing goals and completing tasks on its own",
       "example": "The assistant's agentic capabilities allow it to book flights, file expenses, and chase invoices without being told each step.",
-      "pronunciation": "ay-JEN-tik",
+      "pronunciation": "eɪˈdʒentɪk",
       "persian": "(دربارهٔ سیستم هوش مصنوعی) دارای عاملیت؛ توانایی عمل مستقل و انجام کارها بدون دستور گام‌به‌گام",
       "photo": "media/c2/2026-10-10/photos/agentic.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/agentic.mp3"
@@ -29,7 +29,7 @@
       "pos": "adjective",
       "meaning": "able to understand and produce several kinds of input at once, such as text, images, and audio",
       "example": "Multimodal models can read a chart, listen to a lecture, and draft a summary in a single pass.",
-      "pronunciation": "mul-tee-MOH-dul",
+      "pronunciation": "ˌmʌltiˈmoʊdəl",
       "persian": "چندوجهی؛ توانایی درک و تولید هم‌زمان چند نوع ورودی مثل متن، تصویر و صدا",
       "photo": "media/c2/2026-10-10/photos/multimodal.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/multimodal.mp3"
@@ -39,7 +39,7 @@
       "pos": "noun",
       "meaning": "the process of splitting text into small pieces (tokens) that a language model can process",
       "example": "Subword tokenization lets models handle rare words gracefully by breaking them into familiar pieces.",
-      "pronunciation": "toh-kuh-nai-ZAY-shun",
+      "pronunciation": "ˌtoʊkənəˈzeɪʃən",
       "persian": "توکن‌سازی؛ فرایند خردکردن متن به واحدهای کوچکی که مدل زبانی می‌تواند پردازش کند",
       "photo": "media/c2/2026-10-10/photos/tokenization.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/tokenization.mp3"
@@ -49,7 +49,7 @@
       "pos": "noun",
       "meaning": "embedding hidden signals in AI-generated content so it can later be identified as machine-made",
       "example": "Watermarking generated text offers regulators a fragile but useful tool for spotting synthetic content.",
-      "pronunciation": "WAW-tur-mahr-king",
+      "pronunciation": "ˈwɔːtərmɑːrkɪŋ",
       "persian": "واترمارک‌گذاری؛ قراردادن نشانه‌های پنهان در محتوای تولیدشده با هوش مصنوعی تا بعداً قابل شناسایی باشد",
       "photo": "media/c2/2026-10-10/photos/watermarking.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/watermarking.mp3"
@@ -59,7 +59,7 @@
       "pos": "noun",
       "meaning": "running software in an isolated, controlled environment to test it without risk",
       "example": "The team tests every suspicious attachment by sandboxing it on an isolated virtual machine.",
-      "pronunciation": "SAND-box-ing",
+      "pronunciation": "ˈsændbɑːksɪŋ",
       "persian": "سندباکسینگ؛ اجرای نرم‌افزار در محیطی ایزوله و کنترل‌شده برای آزمایش بدون ریسک",
       "photo": "media/c2/2026-10-10/photos/sandboxing.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/sandboxing.mp3"
@@ -69,7 +69,7 @@
       "pos": "noun",
       "meaning": "compressing an AI model by using simpler numbers, trading a little accuracy for much smaller size and faster speed",
       "example": "Through quantization, the lab squeezed a flagship model onto a laptop with barely any loss in quality.",
-      "pronunciation": "kwon-tih-ZAY-shun",
+      "pronunciation": "ˌkwɑːntəˈzeɪʃən",
       "persian": "کوانتیزه‌سازی؛ فشرده‌سازی مدل هوش مصنوعی با اعداد ساده‌تر در ازای کمی افت دقت",
       "photo": "media/c2/2026-10-10/photos/quantization.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/quantization.mp3"
@@ -79,7 +79,7 @@
       "pos": "adjective",
       "meaning": "(of a model) able to handle a task it was never explicitly trained to do",
       "example": "Remarkably, the model answered zero-shot, solving tasks it had never seen during training.",
-      "pronunciation": "ZEE-roh-shot",
+      "pronunciation": "ˈzɪroʊ ˌʃɑːt",
       "persian": "(دربارهٔ مدل) صفرشات؛ توانایی انجام کاری که مدل هرگز صراحتاً برای آن آموزش ندیده است",
       "photo": "media/c2/2026-10-10/photos/zero-shot.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/zero-shot.mp3"
@@ -89,7 +89,7 @@
       "pos": "noun",
       "meaning": "writing software by describing what you want in plain language and letting AI generate the code",
       "example": "Vibe coding has lowered the barrier to software, though purists still insist on understanding every line.",
-      "pronunciation": "VYBE KOH-ding",
+      "pronunciation": "ˈvaɪb ˈkoʊdɪŋ",
       "persian": "وایب‌کدینگ؛ نوشتن نرم‌افزار با توصیف خواسته به زبان ساده و سپردن تولید کد به هوش مصنوعی",
       "photo": "media/c2/2026-10-10/photos/vibe-coding.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/vibe-coding.mp3"
@@ -99,7 +99,7 @@
       "pos": "noun",
       "meaning": "the degradation of an AI model that is trained mostly on AI-generated data",
       "example": "If the web fills with synthetic text, future models risk model collapse as they train on their own output.",
-      "pronunciation": "MOD-ul kuh-LAPS",
+      "pronunciation": "ˈmɑːdəl kəˈlæps",
       "persian": "فروپاشی مدل؛ افت کیفیت مدل هوش مصنوعی وقتی عمدتاً با دادهٔ تولیدشده توسط هوش مصنوعی آموزش ببیند",
       "photo": "media/c2/2026-10-10/photos/model-collapse.jpg",
       "word_audio": "media/c2/2026-10-10/word-audio/model-collapse.mp3"
