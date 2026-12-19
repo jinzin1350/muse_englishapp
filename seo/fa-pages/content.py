@@ -24,6 +24,16 @@ PAGES.append({
               ["icon-photos", "۹٬۱۴۱ لغت", "با معنی فارسی"], ["badge-xp", "۱۰۰٪ رایگان", "بدون اشتراک"]],
     "hand": ["یاد بگیر", "تمرین کن", "پیشرفت کن"],
     "today": {"h2": "درس‌های امروز", "sub": "درس تازهٔ امروز برای هر شش سطح. درس‌ها به انگلیسی ساده‌اند و بدون ثبت‌نام هم باز می‌شوند.", "see": "آرشیو درس‌ها ←", "href": "/blog/"},
+    # Teacher-recruitment band right after the hero (Muse's request 2026-12-19). Same copy as the
+    # app landing's banner in index.html (.teach-banner, commit 4781ae3); /teach/ is a separate page.
+    "teach_banner": {
+        "eyebrow": "فرصت همکاری برای مدرس‌ها",
+        "h2": "مدرس زبانی؟ از هر جای دنیا درس بده و به دلار درآمد داشته باش",
+        "sub": "به هزاران زبان‌آموز فارسی‌زبانِ خارج از ایران درس بده؛ سهم تو از هر کلاس ۷۵٪ است و درآمدت به دلار کانادا محاسبه می‌شود.",
+        "cta": "ثبت‌نام مدرس",
+        "more": "جزئیات و شرایط ←",
+        "href": "/teach/?utm_source=site&utm_medium=fa-home-banner&utm_campaign=teacher-recruit",
+    },
     "status": "ready",
     "primary_keyword": "اپلیکیشن آموزش زبان انگلیسی رایگان",
     "secondary_keywords": ["اپلیکیشن آموزش زبان انگلیسی", "آموزش زبان انگلیسی رایگان", "یادگیری زبان انگلیسی با موبایل"],

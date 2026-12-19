@@ -168,6 +168,18 @@ def today_section(t):
     return ('<section class="lsec" id="today"><div class="lwrap"><div class="lsec-head"><div><h2>%s</h2><p class="lsec-sub">%s</p></div>'
             '<a class="lsee" href="%s">%s</a></div>%s</div></section>') % (inline(t["h2"]), inline(t["sub"]), esc(t["href"]), inline(t["see"]), grid)
 
+def teach_banner(t):
+    """Full-width navy band for teacher recruitment, right after the hero (mirrors .teach-banner in
+    css/main.css on the app landing; links to the standalone /teach/ page). No JS, no images."""
+    return ('<section class="teach-banner" aria-labelledby="teach-banner-h"><div class="teach-banner-in">'
+            '<span class="teach-banner-eyebrow">%s</span>'
+            '<h2 class="teach-banner-h" id="teach-banner-h">%s</h2>'
+            '<p class="teach-banner-sub">%s</p>'
+            '<div class="teach-banner-ctas"><a class="teach-banner-cta" href="%s">%s</a>'
+            '<a class="teach-banner-more" href="%s">%s</a></div>'
+            '</div></section>') % (inline(t["eyebrow"]), inline(t["h2"]), inline(t["sub"]),
+                                   esc(t["href"]), inline(t["cta"]), esc(t["href"]), inline(t["more"]))
+
 def hero_visual(p):
     if p["path"] == "/fa/":
         phone = re.search(r'<div class="lphone">.*?</div></div></div>', LANDING, re.S).group(0)
@@ -239,6 +251,8 @@ def page(p, css_v):
             % ("".join(copy), hero_visual(p)))
 
     body = []
+    if p.get("teach_banner"):
+        body.append(teach_banner(p["teach_banner"]))
     if home and p.get("today"):
         body.append(today_section(p["today"]))
     for n, s in enumerate(p["sections"]):
@@ -400,6 +414,23 @@ bdi{unicode-bidi:isolate}
 .lfa-sec-txt{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
 .lfa-sec-txt b{font-family:"Fredoka","Vazirmatn",system-ui,sans-serif;font-size:19px;color:#1c2430}
 .lfa-sec-txt span{color:#5b6472;font-size:14.5px;line-height:1.75}
+/* Teacher-recruitment band after the /fa/ home hero (same look as .teach-banner in css/main.css). */
+.teach-banner{background:#14244B;color:#fff;padding:72px 20px;text-align:center}
+.teach-banner-in{max-width:880px;margin:0 auto}
+.teach-banner-eyebrow{display:inline-block;background:rgba(255,150,0,.16);color:#FFB35C;border:1px solid rgba(255,150,0,.45);border-radius:999px;padding:7px 18px;font-size:14.5px;font-weight:700;line-height:1.6;margin-bottom:22px}
+#landing .teach-banner-h{color:#fff;font-size:clamp(27px,4.2vw,44px);line-height:1.5;font-weight:800;margin:0 auto 18px;max-width:820px;text-wrap:balance}
+.teach-banner-sub{color:rgba(255,255,255,.84);font-size:clamp(16px,2vw,19.5px);line-height:1.9;max-width:680px;margin:0 auto 34px}
+.teach-banner-ctas{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap}
+#landing .teach-banner-cta{background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff;padding:16px 42px;border-radius:999px;font-weight:800;text-decoration:none;font-size:18px;line-height:1.5;box-shadow:0 10px 26px rgba(245,93,7,.4)}
+#landing .teach-banner-cta:hover{filter:brightness(1.06)}
+#landing .teach-banner-more{color:#fff;font-weight:700;text-decoration:none;font-size:16.5px;border-bottom:2px solid rgba(255,255,255,.4);padding-bottom:3px}
+#landing .teach-banner-more:hover{border-bottom-color:#FFB35C}
+#landing .teach-banner a:focus-visible{outline:3px solid #FFB35C;outline-offset:4px}
+@media(max-width:640px){
+  .teach-banner{padding:52px 18px}
+  .teach-banner-ctas{flex-direction:column;gap:18px}
+  #landing .teach-banner-cta{display:block;width:100%;max-width:420px;padding:17px 20px}
+}
 @media(max-width:1020px){.lfa-feats,.lfa-feats.lfa-five,.lfa-feats.lfa-six{grid-template-columns:repeat(2,1fr)}}
 /* Ten menu links fit one row only on wide screens; below that the menu sits behind the ☰ button. */
 @media(max-width:1280px){
