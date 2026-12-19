@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-19",
+  "theme": "food and cooking",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "baker(’ s)",
+      "pos": "noun",
+      "meaning": "A shop where bread and cakes are made and sold.",
+      "example": "I bought fresh bread at the baker's.",
+      "example_fa": "من نان تازه از نانوایی خریدم.",
+      "pronunciation": "ˈbeɪkərz",
+      "persian": "نانوایی، شیرینی فروشی",
+      "photo": "media/a1/2026-12-19/photos/bakers.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/bakers.mp3"
+    },
+    {
+      "word": "band",
+      "pos": "noun",
+      "meaning": "A group of musicians who play music together.",
+      "example": "My favorite band is playing tonight.",
+      "example_fa": "گروه موسیقی مورد علاقه‌ام امشب اجرا دارد.",
+      "pronunciation": "bænd",
+      "persian": "گروه موسیقی",
+      "photo": "media/a1/2026-12-19/photos/band.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/band.mp3"
+    },
+    {
+      "word": "bank clerk",
+      "pos": "noun",
+      "meaning": "A person who works at a bank counter.",
+      "example": "The bank clerk helped me with my money.",
+      "example_fa": "کارمند بانک در مورد پولم به من کمک کرد.",
+      "pronunciation": "ˈbæŋk ˈklərk",
+      "persian": "کارمند بانک",
+      "photo": "media/a1/2026-12-19/photos/bank-clerk.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/bank-clerk.mp3"
+    },
+    {
+      "word": "bar",
+      "pos": "noun",
+      "meaning": "A place where you can buy and drink alcohol.",
+      "example": "Let's meet at the bar for a drink.",
+      "example_fa": "بیا برای یک نوشیدنی در بار همدیگر را ببینیم.",
+      "pronunciation": "bɑr",
+      "persian": "بار، میخانه",
+      "photo": "media/a1/2026-12-19/photos/bar.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/bar.mp3"
+    },
+    {
+      "word": "basket",
+      "pos": "noun",
+      "meaning": "A container made of woven material.",
+      "example": "She put the fruit in a basket.",
+      "example_fa": "او میوه را در یک سبد گذاشت.",
+      "pronunciation": "ˈbæskət",
+      "persian": "سبد",
+      "photo": "media/a1/2026-12-19/photos/basket.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/basket.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-19/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Walk Through Town",
+    "audio": "media/a1/2026-12-19/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-19/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-19/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day in Town",
+    "audio": "media/a1/2026-12-19/shadowing.mp3",
+    "transcript": "media/a1/2026-12-19/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-19/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-19/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-19/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'baker(’ s)' mean?",
+      "options": [
+        "A group of musicians who play music together.",
+        "A place where you can buy and drink alcohol.",
+        "A container made of woven material.",
+        "A shop where bread and cakes are made and sold."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'band' mean?",
+      "options": [
+        "A person who works at a bank counter.",
+        "A shop where bread and cakes are made and sold.",
+        "A container made of woven material.",
+        "A group of musicians who play music together."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'bank clerk' mean?",
+      "options": [
+        "A place where you can buy and drink alcohol.",
+        "A container made of woven material.",
+        "A person who works at a bank counter.",
+        "A group of musicians who play music together."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'bar' mean?",
+      "options": [
+        "A shop where bread and cakes are made and sold.",
+        "A group of musicians who play music together.",
+        "A person who works at a bank counter.",
+        "A place where you can buy and drink alcohol."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'basket' mean?",
+      "options": [
+        "A container made of woven material.",
+        "A place where you can buy and drink alcohol.",
+        "A person who works at a bank counter.",
+        "A group of musicians who play music together."
+      ],
+      "answer": 0
+    }
+  ]
+}

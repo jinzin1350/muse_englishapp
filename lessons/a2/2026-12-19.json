@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-19",
+  "theme": "emotions & character",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "black",
+      "pos": "adjective",
+      "meaning": "Having very dark skin.",
+      "example": "Many black people live in this city.",
+      "example_fa": "بسیاری از سیاه‌پوستان در این شهر زندگی می‌کنند.",
+      "pronunciation": "blæk",
+      "persian": "سیاه پوست",
+      "photo": "media/a2/2026-12-19/photos/black.jpg",
+      "word_audio": "media/a2/2026-12-19/word-audio/black.mp3"
+    },
+    {
+      "word": "blond(e)",
+      "pos": "adjective",
+      "meaning": "Having light-colored or yellow hair.",
+      "example": "She has beautiful blond hair.",
+      "example_fa": "او موهای بلوند زیبایی دارد.",
+      "pronunciation": "blɑnd",
+      "persian": "بلوند، مو بور",
+      "photo": "media/a2/2026-12-19/photos/blond(e).jpg",
+      "word_audio": "media/a2/2026-12-19/word-audio/blond(e).mp3"
+    },
+    {
+      "word": "broad",
+      "pos": "adjective",
+      "meaning": "Wide; covering a large area.",
+      "example": "He has broad shoulders.",
+      "example_fa": "او شانه‌های پهنی دارد.",
+      "pronunciation": "brɔd",
+      "persian": "پهن، گسترده",
+      "photo": "media/a2/2026-12-19/photos/broad.jpg",
+      "word_audio": "media/a2/2026-12-19/word-audio/broad.mp3"
+    },
+    {
+      "word": "brown",
+      "pos": "adjective",
+      "meaning": "a color like coffee or earth",
+      "example": "She has brown hair and eyes.",
+      "example_fa": "او موها و چشم‌های قهوه‌ای دارد.",
+      "pronunciation": "braʊn",
+      "persian": "قهوه‌ای",
+      "photo": "media/a2/2026-12-19/photos/brown.jpg",
+      "word_audio": "media/a2/2026-12-19/word-audio/brown.mp3"
+    },
+    {
+      "word": "calm (person)",
+      "pos": "adjective",
+      "meaning": "Not excited, angry, or nervous.",
+      "example": "She is a very calm person.",
+      "example_fa": "او آدم بسیار آرامی است.",
+      "pronunciation": "kɑm",
+      "persian": "آرام، خونسرد",
+      "photo": "media/a2/2026-12-19/photos/calm (person).jpg",
+      "word_audio": "media/a2/2026-12-19/word-audio/calm (person).mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-19/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Describing People",
+    "audio": "media/a2/2026-12-19/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-19/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-19/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "People Around Us",
+    "audio": "media/a2/2026-12-19/shadowing.mp3",
+    "transcript": "media/a2/2026-12-19/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-19/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-19/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-19/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'black' mean?",
+      "options": [
+        "a color like coffee or earth",
+        "Having light-colored or yellow hair.",
+        "Wide; covering a large area.",
+        "Having very dark skin."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'blond(e)' mean?",
+      "options": [
+        "Having light-colored or yellow hair.",
+        "a color like coffee or earth",
+        "Wide; covering a large area.",
+        "Not excited, angry, or nervous."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'broad' mean?",
+      "options": [
+        "Wide; covering a large area.",
+        "a color like coffee or earth",
+        "Having light-colored or yellow hair.",
+        "Not excited, angry, or nervous."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'brown' mean?",
+      "options": [
+        "Having very dark skin.",
+        "a color like coffee or earth",
+        "Wide; covering a large area.",
+        "Having light-colored or yellow hair."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'calm (person)' mean?",
+      "options": [
+        "Not excited, angry, or nervous.",
+        "a color like coffee or earth",
+        "Having light-colored or yellow hair.",
+        "Having very dark skin."
+      ],
+      "answer": 0
+    }
+  ]
+}
