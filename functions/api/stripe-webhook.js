@@ -100,6 +100,28 @@ export async function onRequestPost(context) {
           status: 'booked',
         });
         if (!ok1 || !ok2) return reply('{"error":"db_update_failed"}', 500);
+        /* Google Meet (2026-12-19): create the meeting space for each
+           booking that just became booked. Best-effort only — a Meet
+           failure must never fail the Stripe webhook (Stripe would retry
+           the whole event); /api/meet-sync also backfills missing links. */
+        try {
+          const internal = env.MEET_INTERNAL_SECRET || '';
+          if (internal) {
+            const br = await fetch(SB_URL + '/rest/v1/bookings?order_id=eq.' + oid +
+              '&status=eq.booked&select=id', { headers: sbHeaders });
+            if (br.ok) {
+              const rows = await br.json();
+              const origin = new URL(context.request.url).origin;
+              for (const row of rows) {
+                await fetch(origin + '/api/meet-booking', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'X-Meet-Internal': internal },
+                  body: JSON.stringify({ booking_id: row.id, action: 'ensure' }),
+                }).catch(function () {});
+              }
+            }
+          }
+        } catch (e) {}
       }
     } else if (evt.type === 'checkout.session.completed' && obj.mode === 'subscription') {
       const uid = obj.client_reference_id || (obj.metadata && obj.metadata.user_id) || '';
