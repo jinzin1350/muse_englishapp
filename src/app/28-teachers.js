@@ -135,7 +135,11 @@ function tchNormalizeTeacher(t) {
     display_name: t.display_name || '', photo_url: t.photo_url || '',
     bio: t.bio || '', specialty: t.specialty || '',
     experience_years: (t.experience_years === undefined ? null : t.experience_years),
-    student_count: (t.student_count === undefined ? null : t.student_count)
+    student_count: (t.student_count === undefined ? null : t.student_count),
+    /* Teacher tier (teacher-onboarding.sql, 2026-12-19): 1 = highest.
+       null until the migration runs — the seller gate then falls back to
+       the founding-only rule below. */
+    tier: (t.tier === undefined || t.tier === null) ? null : +t.tier
   };
 }
 async function tchLoadTeachers() {
@@ -144,14 +148,14 @@ async function tchLoadTeachers() {
   if (sb) {
     try {
       var r = await sb.from('teachers')
-        .select('id,user_id,ref_code,display_name,photo_url,bio,specialty,experience_years,status')
+        .select('id,user_id,ref_code,display_name,photo_url,bio,specialty,experience_years,status,tier')
         .eq('status', 'approved').order('display_name', { ascending: true });
       if (!r.error && r.data) list = r.data;
     } catch (e) {}
     if (!list) {
       try {
         var r2 = await sb.from('teachers')
-          .select('id,user_id,ref_code,display_name,photo_url,bio,experience_years,status')
+          .select('id,user_id,ref_code,display_name,photo_url,bio,experience_years,status,tier')
           .eq('status', 'approved').order('display_name', { ascending: true });
         if (!r2.error && r2.data) list = r2.data;
       } catch (e) {}
@@ -178,8 +182,18 @@ async function tchLoadTeachers() {
     }
   }
   list = (list || []).map(tchNormalizeTeacher).filter(function (t) { return t.id || t.ref_code; });
-  /* Marketplace launch (Alireza, 2026-12-11): only Mehrad and Hamid sell classes for now. */
-  list = list.filter(function (t) { return t.ref_code === 'mehrad' || t.ref_code === 'hamid-mollazadeh'; });
+  /* Seller gate. Marketplace launch (Alireza, 2026-12-11): only Mehrad and
+     Hamid sold classes. Teacher tiers (Alireza, 2026-12-19): the founding
+     two stay bookable forever; every NEW teacher joins this public list at
+     Grade 2 (15+ teaching hours in the app — teachers.tier <= 2, kept fresh
+     by refresh_my_teacher_tier()). Grade 3 teachers teach their own referred
+     students but are not publicly bookable. Until teacher-onboarding.sql
+     runs, tier is null and the founding-only launch rule applies unchanged. */
+  var TCH_FOUNDING = { 'mehrad': 1, 'hamid-mollazadeh': 1 };
+  list = list.filter(function (t) {
+    if (TCH_FOUNDING[t.ref_code]) return true;
+    return t.tier !== null && t.tier <= 2;
+  });
   /* Mehrad is pinned first (the founding teacher), then by name. */
   list.sort(function (a, b) {
     var am = a.ref_code === 'mehrad' ? 0 : 1, bm = b.ref_code === 'mehrad' ? 0 : 1;
@@ -661,6 +675,24 @@ async function tchBumpSessions(orderId, delta) {
     await sb.from('class_orders').update({ sessions_used: next }).eq('id', orderId);
   } catch (e) {}
 }
+/* Google Meet (2026-12-19): ask the server to create ('ensure') or end
+   ('cancel') the meeting space for a booking. Fire-and-forget — the
+   endpoint stays dark (503) until the Workspace secrets land, and the
+   /api/meet-sync watcher backfills any booking whose link is missing,
+   so a failed call here loses nothing. */
+async function tchMeetSync(bookingId, action) {
+  if (!bookingId || !sb || !state.user) return;
+  try {
+    var sess = await sb.auth.getSession();
+    var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';
+    if (!tok) return;
+    await fetch('/api/meet-booking', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ booking_id: bookingId, action: action || 'ensure' })
+    });
+  } catch (e) {}
+}
 async function tchDoCheckout(v, t) {
   var sel = tchM.sel;
   var res = v.querySelector('#tchm-result');
@@ -681,9 +713,10 @@ async function tchDoCheckout(v, t) {
       var ins = await sb.from('bookings').insert({
         order_id: sel.orderId, teacher_id: t.id, learner_id: state.user.id,
         starts_at: sel.slot, duration_min: 50, kind: 'package', status: 'booked'
-      });
+      }).select('id').single();
       if (ins.error) throw ins.error;
       await tchBumpSessions(sel.orderId, +1);
+      tchMeetSync(ins.data && ins.data.id, 'ensure');
       trackEvent('class_booking_created', { product: 'package', method: 'credit' });
       tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Booked! Your class is on ', 'رزرو شد! کلاست ')) +
         '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +
@@ -778,6 +811,22 @@ async function renderMyClasses(v) {
   });
   var orderById = {};
   orders.forEach(function (o) { orderById[o.id] = o; });
+  /* Session transcripts (Google Meet, 2026-12-19): the server watcher
+     stores the finished class transcript in class_session_transcripts.
+     Feature-detected — until google-meet-classes.sql runs, the query
+     errors and past classes render exactly as before. */
+  var transcripts = {};
+  try {
+    var pastIds = bookings.filter(function (b) { return new Date(b.starts_at).getTime() < now; })
+      .map(function (b) { return b.id; });
+    if (pastIds.length) {
+      var trRes = await sb.from('class_session_transcripts').select('booking_id,transcript')
+        .in('booking_id', pastIds);
+      if (!trRes.error && trRes.data) trRes.data.forEach(function (r) {
+        if (r.transcript) transcripts[r.booking_id] = r.transcript;
+      });
+    }
+  } catch (e) {}
   function rowHTML(b) {
     var canCancel = (b.status === 'booked' || b.status === 'pending_payment') &&
       (new Date(b.starts_at).getTime() - now > 48 * 3600000);
@@ -790,6 +839,8 @@ async function renderMyClasses(v) {
       (b.meet_url && b.status === 'booked' ? '<a class="btn btn-orange btn-block" href="' + esc(b.meet_url) + '" target="_blank" rel="noopener" style="margin-top:.6rem">' + esc(tchT('Join the class', 'ورود به کلاس')) + '</a>' : '') +
       (canPay ? '<button class="btn btn-orange btn-block" data-tchm-pay="' + esc(ord.id) + '" style="margin-top:.6rem">' + esc(tchT('Pay now', 'پرداخت')) + '</button>' : '') +
       (canCancel ? '<button class="btn btn-ghost btn-block" data-tchm-cancel="' + esc(b.id) + '" style="margin-top:.5rem">' + esc(tchT('Cancel (free, 48h+)', 'لغو کلاس (رایگان، ۴۸ ساعت قبل)')) + '</button>' : '') +
+      (transcripts[b.id] ? '<button class="btn btn-ghost btn-block" data-tchm-transcript="' + esc(b.id) + '" style="margin-top:.5rem">' + esc(tchT('Session transcript', 'متن جلسه')) + '</button>' +
+        '<div class="tchm-transcript" id="tchm-tr-' + esc(b.id) + '" hidden style="margin-top:.5rem;white-space:pre-wrap;text-align:start;max-height:300px;overflow:auto;font-size:.9rem;line-height:1.7">' + esc(transcripts[b.id]) + '</div>' : '') +
       '</div>';
   }
   var html = '';
@@ -833,6 +884,12 @@ async function renderMyClasses(v) {
       }
     });
   });
+  host.querySelectorAll('[data-tchm-transcript]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = host.querySelector('#tchm-tr-' + btn.getAttribute('data-tchm-transcript'));
+      if (box) box.hidden = !box.hidden;
+    });
+  });
   host.querySelectorAll('[data-tchm-cancel]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
       var id = btn.getAttribute('data-tchm-cancel');
@@ -844,6 +901,7 @@ async function renderMyClasses(v) {
         if (up.error) throw up.error;
         if (b.order_id && b.kind === 'package') await tchBumpSessions(b.order_id, -1);
         trackEvent('class_booking_cancelled', {});
+        tchMeetSync(id, 'cancel');
         renderMyClasses(v);
       } catch (e) {
         btn.disabled = false;

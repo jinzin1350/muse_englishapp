@@ -472,8 +472,12 @@ async function thPageHome(c) {
       '<button class="th-qbtn" data-thgo="reports"><span>📊</span><b>Class report</b><small>Progress, scores, weak spots</small></button>' +
       '<button class="th-qbtn" data-thgo="activity"><span>⚡</span><b>Activity</b><small>Who did what, and when</small></button>' +
       '<button class="th-qbtn" data-thgo="links"><span>🔗</span><b>Invite students</b><small>Sign-up and placement links</small></button>' +
-    '</div><div id="th-home-body">' + thLoading() + '</div>';
+    '</div><div id="tw-onb-host"></div><div id="th-home-body">' + thLoading() + '</div>';
   thWireGo(c);
+  /* Onboarding card: tier, progress, checklist, bring-your-own-students
+     (src/staff/29-teacher-onboarding.js). Renders independently of the bundle
+     below so a brand-new teacher with zero students still sees it. */
+  twOnbRenderHomeCard(document.getElementById('tw-onb-host'));
   var host = document.getElementById('th-home-body');
   var B;
   try { B = await thBundle(14); } catch (e) { host.innerHTML = thEmpty('⚠️', 'Couldn\u2019t load the data', esc((e && e.message) || '')); return; }

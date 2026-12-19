@@ -40,6 +40,38 @@ function apTappWaLink(num) {
   var digits = String(num || '').replace(/\D/g, '');
   return digits ? 'https://wa.me/' + digits : '';
 }
+/* Interview invite (2026-12-19): shown while an application is «در حال بررسی».
+   Ready-made Persian WhatsApp message: intro + the model (75% teacher share,
+   prices fixed by us, free cancellation until 48h before) + 3 proposed
+   15-minute video-call slots — the next three days at 18:00 Tehran time.
+   WhatsApp opens with the text prefilled, so the admin can edit the slots
+   before sending; if the fa-IR/Tehran formatting is unavailable the slots
+   fall back to [زمان N] placeholders the admin fills in by hand. */
+function apTappTehranSlot(daysAhead) {
+  try {
+    var d = new Date(Date.now() + daysAhead * 86400000);
+    return new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long' }).format(d) +
+      '، ساعت ۱۸:۰۰ (به وقت تهران)';
+  } catch (e) { return ''; }
+}
+function apTappInterviewText(x) {
+  var faNums = ['۱', '۲', '۳'];
+  var slots = [1, 2, 3].map(function (n) {
+    return faNums[n - 1] + ') ' + (apTappTehranSlot(n) || '[زمان ' + faNums[n - 1] + ']');
+  });
+  return 'سلام' + (x.full_name ? ' ' + x.full_name : '') + ' عزیز 🌹\n' +
+    'من از تیم Muse English پیام می‌دم. درخواست تدریست رو دیدیم و خوشحال می‌شیم یه مصاحبه‌ی کوتاه ویدیویی (۱۵ دقیقه) باهات داشته باشیم.\n\n' +
+    'مدل همکاری ما:\n' +
+    '• سهم شما از هر کلاس ۷۵٪ هست\n' +
+    '• قیمت‌ها رو ما ثابت تعیین می‌کنیم\n' +
+    '• لغو کلاس تا ۴۸ ساعت قبل رایگانه\n\n' +
+    'برای مصاحبه کدوم‌یک از این وقت‌ها برات مناسبه؟\n' + slots.join('\n') + '\n' +
+    'اگه هیچ‌کدوم مناسب نیست، یه وقت دیگه پیشنهاد بده 🙏';
+}
+function apTappInterviewLink(x) {
+  var wa = apTappWaLink(x.whatsapp);
+  return wa ? wa + '?text=' + encodeURIComponent(apTappInterviewText(x)) : '';
+}
 function apTappPaint(host) {
   var rows = AP_TAPPS || [];
   var newCount = rows.filter(function (x) { return x.status === 'new'; }).length;
@@ -74,6 +106,10 @@ function apTappPaint(host) {
         (x.intro_video_url ? ' · 🎥 <a href="' + esc(x.intro_video_url) + '" target="_blank" rel="noopener">Intro video</a>' : '') +
       '</div>' +
       (x.bio ? '<p style="margin-top:.5rem;white-space:pre-wrap">' + esc(x.bio) + '</p>' : '') +
+      (x.status === 'reviewing' && wa
+        ? '<div style="margin-top:.55rem"><a class="btn btn-sm" href="' + esc(apTappInterviewLink(x)) + '" target="_blank" rel="noopener">📅 Send interview invite on WhatsApp</a>' +
+          ' <span class="muted" style="font-size:.82rem">Ready-made message: intro + the model + 3 proposed times (edit before sending).</span></div>'
+        : '') +
       '<div style="display:flex;gap:.5rem;margin-top:.6rem;align-items:center">' +
         '<input data-tapp-note="' + x.id + '" type="text" placeholder="Admin note…" value="' + esc(x.admin_note || '') + '" style="flex:1;padding:.45rem .6rem;border:1px solid var(--line,#ddd);border-radius:8px">' +
         '<button class="btn btn-ghost btn-sm" data-tapp-save="' + x.id + '" type="button">Save note</button>' +

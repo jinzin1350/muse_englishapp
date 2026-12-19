@@ -1982,7 +1982,10 @@ async function apRenderTeachers(v) {
   apWireChrome(v);
   const host = v.querySelector('#ap-teachers-host');
   try {
-    const t = await sb.from('teachers').select('id,user_id,ref_code,display_name,status,requested_at,photo_url,experience_years,bio').order('requested_at', { ascending: true });
+    /* tier comes with teacher-onboarding.sql; fall back to the plain select
+       until Alireza runs it. */
+    let t = await sb.from('teachers').select('id,user_id,ref_code,display_name,status,requested_at,photo_url,experience_years,bio,tier').order('requested_at', { ascending: true });
+    if (t.error) t = await sb.from('teachers').select('id,user_id,ref_code,display_name,status,requested_at,photo_url,experience_years,bio').order('requested_at', { ascending: true });
     if (t.error) throw t.error;
     const teachers = t.data || [];
     const ids = teachers.map(function (x) { return x.user_id; });
@@ -1994,6 +1997,26 @@ async function apRenderTeachers(v) {
     const ur = await sb.rpc('admin_user_stats');
     const counts = {};
     (ur.data || []).forEach(function (u) { if (u.referred_by) counts[u.referred_by] = (counts[u.referred_by] || 0) + 1; });
+    /* Teaching hours per teacher, computed live from completed bookings
+       (29-teacher-onboarding.js holds the ladder: 15h / 35h / 60h). */
+    const hoursByTeacher = {};
+    try {
+      const bk = await sb.from('bookings').select('teacher_id,duration_min,status')
+        .in('status', TEACHER_TIER_CFG.countedStatuses).limit(5000);
+      if (!bk.error) (bk.data || []).forEach(function (b) {
+        hoursByTeacher[b.teacher_id] = (hoursByTeacher[b.teacher_id] || 0) + (b.duration_min || 0);
+      });
+    } catch (e) {}
+    const apTierLine = function (x) {
+      const hrs = Math.round(((hoursByTeacher[x.id] || 0) / 60) * 10) / 10;
+      const gi = twOnbGradeFor(hrs);
+      let s = '⭐ Grade ' + gi.grade + ' · ' + twOnbH(hrs) + ' teaching hours';
+      if (gi.certified) s += ' · 🏆 100% Certified — premium pricing unlocked';
+      else s += ' · ' + twOnbH(gi.remaining) + ' h to ' + gi.next.label;
+      if (twOnbIsFounding(x)) s += ' · founding teacher (always bookable)';
+      else if (x.tier != null && x.tier !== gi.grade) s += ' · stored tier: Grade ' + x.tier + ' (refreshes when the teacher opens the portal)';
+      return '<div style="font-size:0.8rem;margin-top:0.2rem">' + s + '</div>';
+    };
     const pending = teachers.filter(function (x) { return x.status === 'pending'; });
     const active = teachers.filter(function (x) { return x.status === 'approved'; });
     const rejected = teachers.filter(function (x) { return x.status === 'rejected'; });
@@ -2019,7 +2042,7 @@ async function apRenderTeachers(v) {
               '</div></div>'
             : '<div class="muted" style="font-size:0.8rem">⚠️ No public profile yet — students see a default card.</div>';
           return '<div class="tch-admin-row"><div style="flex:1;min-width:0"><b>' + esc(x.display_name) + '</b><br>' +
-            '<span class="muted" style="font-size:0.8rem"><code>' + esc(x.ref_code) + '</code> · ' + (counts[x.ref_code] || 0) + ' students</span>' +
+            '<span class="muted" style="font-size:0.8rem"><code>' + esc(x.ref_code) + '</code> · ' + (counts[x.ref_code] || 0) + ' students</span>' + apTierLine(x) +
             '<div style="margin-top:0.45rem">' + profHtml + '</div></div>' +
             '<div class="tch-admin-actions"><button class="btn btn-ghost btn-sm" data-apt-reject="' + x.id + '">Remove</button></div></div>';
         }).join('') + '</div>' : '') +

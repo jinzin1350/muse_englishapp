@@ -58,10 +58,14 @@ async function twPageClasses(c) {
   var isAdmin = !!(state.user && state.user.isAdmin);
   c.innerHTML = twPageHead('PAID CLASSES', 'Classes',
     'Your booked paid classes, meeting links and weekly availability. The platform commission is 25%.') +
+    '<div id="tcls-onb"></div>' +
     '<div id="tcls-bookings"><div class="tw-emptybox"><p class="muted">Loading…</p></div></div>' +
     '<div id="tcls-avail"></div>' +
+    '<div id="tcls-myprices"></div>' +
     (isAdmin ? '<div id="tcls-prices"></div><div id="tcls-admin"></div>' : '');
   var t = await twClsResolveTeacher();
+  /* Tier note + certified premium-price editor (29-teacher-onboarding.js). */
+  twOnbPaintClasses(c, t);
   twClsPaintBookings(c, t);
   twClsPaintAvail(c, t);
   if (isAdmin) { twClsPaintPrices(c); twClsPaintAdmin(c); }
@@ -83,6 +87,16 @@ async function twClsPaintBookings(c, t) {
     rows = r.data || [];
   } catch (e) { twClsNotEnabled(host); return; }
   var profs = await twClsProfiles(rows.map(function (b) { return b.learner_id; }));
+  /* Session transcripts (Google Meet, 2026-12-19): stored by the server
+     watcher in class_session_transcripts. Feature-detected — until
+     google-meet-classes.sql runs, the query errors and nothing changes. */
+  var transcripts = {};
+  try {
+    var tr = await sb.from('class_session_transcripts')
+      .select('booking_id,transcript,recording_url')
+      .in('booking_id', rows.map(function (b) { return b.id; }));
+    if (!tr.error && tr.data) tr.data.forEach(function (r) { transcripts[r.booking_id] = r; });
+  } catch (e) {}
   var ro = twReadOnly();
   if (!rows.length) {
     host.innerHTML = '<div class="tw-emptybox"><div class="tw-empty-ill">🗓</div><b>No class bookings yet</b>' +
@@ -103,7 +117,14 @@ async function twClsPaintBookings(c, t) {
         '<div class="tw-linkrow"><input type="url" class="tw-input" placeholder="Meeting link (Google Meet / Zoom)" ' +
           'value="' + esc(b.meet_url || '') + '" data-tcls-meet="' + esc(b.id) + '"' + (ro ? ' disabled' : '') + '>' +
           (ro ? '' : '<button class="tw-btn tw-btn-orange tw-btn-sm" data-tcls-savemeet="' + esc(b.id) + '">Save link</button>') +
+          (b.meet_url ? '<a class="tw-btn tw-btn-sm" href="' + esc(b.meet_url) + '" target="_blank" rel="noopener">Open meeting</a>' : '') +
         '</div>' + (actions ? '<div style="margin-top:.5rem">' + actions + '</div>' : '') +
+        (transcripts[b.id] && transcripts[b.id].transcript ?
+          '<details style="margin-top:.6rem"><summary style="cursor:pointer"><b>Session transcript</b></summary>' +
+          (transcripts[b.id].recording_url ?
+            '<p style="margin:.4rem 0"><a href="' + esc(transcripts[b.id].recording_url) + '" target="_blank" rel="noopener">▶ Session recording</a></p>' : '') +
+          '<div style="white-space:pre-wrap;max-height:340px;overflow:auto;margin-top:.4rem;font-size:.9rem;line-height:1.6">' +
+            esc(transcripts[b.id].transcript) + '</div></details>' : '') +
         '</div></div>';
     }).join('');
   if (ro) return;
@@ -385,6 +406,22 @@ async function twClsPaintAdmin(c) {
         if (r.error) throw r.error;
         await sb.from('bookings').update({ status: 'booked' })
           .eq('order_id', id).eq('status', 'pending_payment');
+        /* Google Meet (2026-12-19): create the meeting space for each
+           booking that just became booked. Fire-and-forget — the endpoint
+           is dark until the Workspace secrets land, and /api/meet-sync
+           backfills any booking whose link is missing. */
+        try {
+          var rb = await sb.from('bookings').select('id').eq('order_id', id).eq('status', 'booked');
+          var sessM = await sb.auth.getSession();
+          var tokM = (sessM && sessM.data && sessM.data.session && sessM.data.session.access_token) || '';
+          if (!rb.error && rb.data && tokM) rb.data.forEach(function (row) {
+            fetch('/api/meet-booking', {
+              method: 'POST',
+              headers: { Authorization: 'Bearer ' + tokM, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ booking_id: row.id, action: 'ensure' })
+            }).catch(function () {});
+          });
+        } catch (e) {}
         twShowSection('classes');
       } catch (e) { btn.disabled = false; btn.textContent = 'Mark paid — retry'; }
     });
