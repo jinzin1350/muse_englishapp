@@ -4,7 +4,7 @@
    js/config.js). The teacher_applications table is insert-only for anon;
    only admins can read. SQL: teacher-applications.sql (run by Alireza). */
 (function () {
-  var SB_URL = 'https://hxkxowjbnbfyqiifuydn.supabase.co';
+  var SB_URL = 'https://museenglishapp.com/sb';
   var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh4a3hvd2pibmJmeXFpaWZ1eWRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA3NDM5MzQsImV4cCI6MjEwNjMxOTkzNH0.M0fviKDLncJomoldPABR5BDhQjLIdM8WowfoT-FA8ik';
 
   var form = document.getElementById('teacher-form');
