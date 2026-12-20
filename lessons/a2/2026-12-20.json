@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-20",
+  "theme": "food & cooking",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "fish and chips",
+      "pos": "noun phrase",
+      "meaning": "A popular British dish of fried fish and potatoes.",
+      "example": "Let's get fish and chips for lunch.",
+      "example_fa": "بیا برای ناهار ماهی و سیب‌زمینی سرخ‌کرده بگیریم.",
+      "pronunciation": "ˈfɪʃ ənd ˈtʃɪps",
+      "persian": "ماهی و سیب‌زمینی سرخ‌کرده",
+      "photo": "media/a2/2026-12-20/photos/fish-and-chips.jpg",
+      "word_audio": "media/a2/2026-12-20/word-audio/fish-and-chips.mp3"
+    },
+    {
+      "word": "grill n, v",
+      "pos": "noun/verb",
+      "meaning": "to cook food directly over heat.",
+      "example": "Let's grill some chicken for dinner.",
+      "example_fa": "بیا برای شام کمی مرغ گریل کنیم.",
+      "pronunciation": "ɡrɪl",
+      "persian": "کباب کردن، گریل",
+      "photo": "media/a2/2026-12-20/photos/grill-n-v.jpg",
+      "word_audio": "media/a2/2026-12-20/word-audio/grill-n-v.mp3"
+    },
+    {
+      "word": "hen",
+      "pos": "noun",
+      "meaning": "A female chicken, kept for eggs or meat.",
+      "example": "The hen laid an egg this morning.",
+      "example_fa": "مرغ امروز صبح یک تخم گذاشت.",
+      "pronunciation": "hɛn",
+      "persian": "مرغ",
+      "photo": "media/a2/2026-12-20/photos/hen.jpg",
+      "word_audio": "media/a2/2026-12-20/word-audio/hen.mp3"
+    },
+    {
+      "word": "horrible",
+      "pos": "adjective",
+      "meaning": "Very bad or unpleasant.",
+      "example": "The food tasted horrible.",
+      "example_fa": "غذا مزه افتضاحی داشت.",
+      "pronunciation": "ˈhɔrəbəl",
+      "persian": "وحشتناک، افتضاح",
+      "photo": "media/a2/2026-12-20/photos/horrible.jpg",
+      "word_audio": "media/a2/2026-12-20/word-audio/horrible.mp3"
+    },
+    {
+      "word": "ingredients",
+      "pos": "noun",
+      "meaning": "All the foods used to make a dish.",
+      "example": "What are the ingredients for this cake?",
+      "example_fa": "مواد لازم این کیک چیست؟",
+      "pronunciation": "ɪnˈɡridiənts",
+      "persian": "مواد لازم، ترکیبات",
+      "photo": "media/a2/2026-12-20/photos/ingredients.jpg",
+      "word_audio": "media/a2/2026-12-20/word-audio/ingredients.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-20/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Food and Cooking at Home",
+    "audio": "media/a2/2026-12-20/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-20/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-20/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Cooking Day at Home",
+    "audio": "media/a2/2026-12-20/shadowing.mp3",
+    "transcript": "media/a2/2026-12-20/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-20/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-20/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-20/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'fish and chips' mean?",
+      "options": [
+        "A female chicken, kept for eggs or meat.",
+        "All the foods used to make a dish.",
+        "A popular British dish of fried fish and potatoes.",
+        "Very bad or unpleasant."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'grill n, v' mean?",
+      "options": [
+        "Very bad or unpleasant.",
+        "to cook food directly over heat.",
+        "All the foods used to make a dish.",
+        "A popular British dish of fried fish and potatoes."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'hen' mean?",
+      "options": [
+        "A female chicken, kept for eggs or meat.",
+        "All the foods used to make a dish.",
+        "Very bad or unpleasant.",
+        "A popular British dish of fried fish and potatoes."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'horrible' mean?",
+      "options": [
+        "Very bad or unpleasant.",
+        "A female chicken, kept for eggs or meat.",
+        "A popular British dish of fried fish and potatoes.",
+        "to cook food directly over heat."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'ingredients' mean?",
+      "options": [
+        "All the foods used to make a dish.",
+        "to cook food directly over heat.",
+        "A female chicken, kept for eggs or meat.",
+        "Very bad or unpleasant."
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-20",
+  "theme": "cities & daily life",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "cloth",
+      "pos": "noun",
+      "meaning": "Material used for making clothes or cleaning.",
+      "example": "Use a clean cloth to wipe the table.",
+      "example_fa": "از یک پارچه تمیز برای پاک کردن میز استفاده کن.",
+      "pronunciation": "klɔθ",
+      "persian": "پارچه، دستمال",
+      "photo": "media/a1/2026-12-20/photos/cloth.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/cloth.mp3"
+    },
+    {
+      "word": "coffee maker",
+      "pos": "noun",
+      "meaning": "A machine that makes coffee.",
+      "example": "My new coffee maker brews quickly.",
+      "example_fa": "قهوه‌ساز جدید من سریع دم می‌کند.",
+      "pronunciation": "ˈkɑfi ˈmeɪkər",
+      "persian": "قهوه ساز",
+      "photo": "media/a1/2026-12-20/photos/coffee-maker.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/coffee-maker.mp3"
+    },
+    {
+      "word": "coffee table",
+      "pos": "noun",
+      "meaning": "A low table in a living room.",
+      "example": "Put your cup on the coffee table.",
+      "example_fa": "فنجانت را روی میز جلو مبلی بگذار.",
+      "pronunciation": "ˈkɑfi ˈteɪbəl",
+      "persian": "میز جلو مبلی",
+      "photo": "media/a1/2026-12-20/photos/coffee-table.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/coffee-table.mp3"
+    },
+    {
+      "word": "comb",
+      "pos": "noun",
+      "meaning": "A tool with teeth for styling hair.",
+      "example": "I need a comb for my hair.",
+      "example_fa": "برای موهایم به یک شانه نیاز دارم.",
+      "pronunciation": "koʊm",
+      "persian": "شانه",
+      "photo": "media/a1/2026-12-20/photos/comb.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/comb.mp3"
+    },
+    {
+      "word": "cook",
+      "pos": "verb",
+      "meaning": "To prepare food by heating it.",
+      "example": "I like to cook dinner for my family.",
+      "example_fa": "دوست دارم برای خانواده‌ام شام بپزم.",
+      "pronunciation": "kʊk",
+      "persian": "آشپزی کردن",
+      "photo": "media/a1/2026-12-20/photos/cook.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/cook.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-20/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Happy Home Morning",
+    "audio": "media/a1/2026-12-20/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-20/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-20/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Morning at Home",
+    "audio": "media/a1/2026-12-20/shadowing.mp3",
+    "transcript": "media/a1/2026-12-20/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-20/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-20/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-20/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'cloth' mean?",
+      "options": [
+        "A machine that makes coffee.",
+        "Material used for making clothes or cleaning.",
+        "A tool with teeth for styling hair.",
+        "To prepare food by heating it."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'coffee maker' mean?",
+      "options": [
+        "A low table in a living room.",
+        "To prepare food by heating it.",
+        "A machine that makes coffee.",
+        "Material used for making clothes or cleaning."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'coffee table' mean?",
+      "options": [
+        "A low table in a living room.",
+        "Material used for making clothes or cleaning.",
+        "To prepare food by heating it.",
+        "A tool with teeth for styling hair."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'comb' mean?",
+      "options": [
+        "To prepare food by heating it.",
+        "A machine that makes coffee.",
+        "Material used for making clothes or cleaning.",
+        "A tool with teeth for styling hair."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'cook' mean?",
+      "options": [
+        "A tool with teeth for styling hair.",
+        "To prepare food by heating it.",
+        "A low table in a living room.",
+        "A machine that makes coffee."
+      ],
+      "answer": 1
+    }
+  ]
+}
