@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-21",
+  "theme": "health & body",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "neck",
+      "pos": "noun",
+      "meaning": "The part of the body connecting head and shoulders.",
+      "example": "My neck hurts from sleeping badly.",
+      "example_fa": "گردنم از بد خوابیدن درد می‌کند.",
+      "pronunciation": "nɛk",
+      "persian": "گردن",
+      "photo": "media/a1/2026-12-21/photos/neck.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/neck.mp3"
+    },
+    {
+      "word": "pain",
+      "pos": "noun",
+      "meaning": "A bad feeling in your body when you are hurt.",
+      "example": "I have a lot of pain in my leg.",
+      "example_fa": "درد زیادی در پایم دارم.",
+      "pronunciation": "peɪn",
+      "persian": "درد",
+      "photo": "media/a1/2026-12-21/photos/pain.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/pain.mp3"
+    },
+    {
+      "word": "relax",
+      "pos": "verb",
+      "meaning": "To rest and feel calm.",
+      "example": "I like to relax after work.",
+      "example_fa": "دوست دارم بعد از کار استراحت کنم.",
+      "pronunciation": "rɪˈlæks",
+      "persian": "استراحت کردن، آرام شدن",
+      "photo": "media/a1/2026-12-21/photos/relax.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/relax.mp3"
+    },
+    {
+      "word": "sick",
+      "pos": "adjective",
+      "meaning": "Feeling ill or unwell.",
+      "example": "I feel sick, I think I have a cold.",
+      "example_fa": "احساس بیماری می‌کنم، فکر می‌کنم سرما خورده‌ام.",
+      "pronunciation": "sɪk",
+      "persian": "بیمار، ناخوش",
+      "photo": "media/a1/2026-12-21/photos/sick.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/sick.mp3"
+    },
+    {
+      "word": "side",
+      "pos": "noun",
+      "meaning": "A part of your body between your ribs and hip.",
+      "example": "I have a pain in my side.",
+      "example_fa": "در پهلویم درد دارم.",
+      "pronunciation": "saɪd",
+      "persian": "پهلو",
+      "photo": "media/a1/2026-12-21/photos/side.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/side.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-21/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Health and Your Body",
+    "audio": "media/a1/2026-12-21/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-21/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-21/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day to Feel Better",
+    "audio": "media/a1/2026-12-21/shadowing.mp3",
+    "transcript": "media/a1/2026-12-21/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-21/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-21/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-21/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'neck' mean?",
+      "options": [
+        "To rest and feel calm.",
+        "Feeling ill or unwell.",
+        "The part of the body connecting head and shoulders.",
+        "A part of your body between your ribs and hip."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'pain' mean?",
+      "options": [
+        "A bad feeling in your body when you are hurt.",
+        "To rest and feel calm.",
+        "The part of the body connecting head and shoulders.",
+        "Feeling ill or unwell."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'relax' mean?",
+      "options": [
+        "To rest and feel calm.",
+        "A part of your body between your ribs and hip.",
+        "The part of the body connecting head and shoulders.",
+        "Feeling ill or unwell."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'sick' mean?",
+      "options": [
+        "The part of the body connecting head and shoulders.",
+        "To rest and feel calm.",
+        "A bad feeling in your body when you are hurt.",
+        "Feeling ill or unwell."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'side' mean?",
+      "options": [
+        "To rest and feel calm.",
+        "The part of the body connecting head and shoulders.",
+        "A bad feeling in your body when you are hurt.",
+        "A part of your body between your ribs and hip."
+      ],
+      "answer": 3
+    }
+  ]
+}
