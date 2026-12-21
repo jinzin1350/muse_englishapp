@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "oral-b-pro-500-plus-2026-12-20",
+      "name_fa": "مسواک برقی اورال-بی پرو ۵۰۰ پلاس",
+      "name_en": "Oral-B Pro 500+ Electric Toothbrush with 2 Brush Heads, Black",
+      "price_cad": 37.21,
+      "regular_cad": 49.99,
+      "discount_pct": 26,
+      "added_fa": "دوشنبه، ۲۱ دسامبر ۲۰۲۶",
+      "image": "img/oral-b-pro-500-plus-2026-12-20.jpg",
+      "url": "https://www.amazon.ca/dp/B0B5B4GK81?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "دو سری یدک و تایمر دو دقیقه‌ای؛ شروع اقتصادی برای مسواک برقی"
+    },
+    {
+      "id": "fire-tv-stick-4k-2026-12-20",
+      "name_fa": "فایر تی‌وی استیک ۴K آمازون",
+      "name_en": "Amazon Fire TV Stick 4K (newest model)",
+      "price_cad": 34.99,
+      "regular_cad": 79.99,
+      "discount_pct": 56,
+      "added_fa": "دوشنبه، ۲۱ دسامبر ۲۰۲۶",
+      "image": "img/fire-tv-stick-4k-2026-12-20.jpg",
+      "url": "https://www.amazon.ca/dp/B0CJLF8H4L?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "پخش ۴K با وای‌فای ۶ و دالبی ویژن؛ تلویزیون معمولی رو هوشمند می‌کنه"
+    },
+    {
       "id": "echo-show-8-3rd-gen",
       "name_fa": "نمایشگر هوشمند اکو شو ۸ (نسل سوم)",
       "name_en": "Amazon Echo Show 8 (3rd Gen, 2023 release) Smart Display with Alexa",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "۲۴ سری مغناطیسی برای گوشی، لپ‌تاپ و عینک؛ با کد 3YENL7JB"
-    },
-    {
-      "id": "chivalz-6l-humidifier",
-      "name_fa": "رطوبت‌ساز ۶ لیتری چیوالز",
-      "name_en": "CHIVALZ 6L Cool Mist Humidifier",
-      "price_cad": 53.9,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "پنجشنبه، ۱۷ دسامبر ۲۰۲۶",
-      "image": "img/chivalz-6l-humidifier.jpg",
-      "url": "https://www.amazon.ca/dp/B0CYT6GBZ4?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "مخزن ۶ لیتری تا ۵۰ ساعت کار، فقط ۲۶ دسی‌بل صدا؛ برای هوای خشک زمستان کانادا"
-    },
-    {
-      "id": "grace-stella-under-eye-mask-24",
-      "name_fa": "ماسک زیر چشم گریس اند استلا (۲۴ جفت)",
-      "name_en": "grace & stella Under Eye Mask (24 Pairs, Pink)",
-      "price_cad": 19.45,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "پنجشنبه، ۱۷ دسامبر ۲۰۲۶",
-      "image": "img/grace-stella-under-eye-mask-24.jpg",
-      "url": "https://www.amazon.ca/dp/B01DZ7C502?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "پچ ژلی آبرسان برای پف و تیرگی زیر چشم؛ ۲۴ جفت، امتیاز ۴٫۳ از بیش از ۴۴ هزار نظر"
     }
   ],
-  "updated_fa": "یکشنبه ۲۹ آذر"
+  "updated_fa": "دوشنبه ۳۰ آذر"
 }
