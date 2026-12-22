@@ -215,8 +215,7 @@ function show(view, arg) {
   try { document.querySelectorAll('.dh-pl-audio').forEach(function (a) { a.pause(); }); } catch (e) {}
   const v = $('#view');
   window.scrollTo(0, 0);
-  if (pwBlockView(view, arg)) renderPaywall(v);   /* diaspora VIP test (27e-paywall.js) */
-  else if (view === 'landing') renderLanding(v);
+  if (view === 'landing') renderLanding(v);
   else if (view === 'signin') renderSignin(v);
   else if (view === 'signup') renderSignup(v);
   else if (view === 'forgot') renderForgot(v);   /* 09b-password-reset.js, Claude */
@@ -269,7 +268,6 @@ function show(view, arg) {
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
   classPromoSync();  /* class promo bar (src/app/28-teachers.js) */
   notifCampMaybe();  /* notification popup, Home only, rules in src/app/28-notif-campaign.js */
-  pwAfterShow(view);  /* diaspora VIP test notice + body class (27e-paywall.js) */
 }
 
 /* ---------------- chrome (headers / profile menu / nav) ---------------- */
