@@ -19,5 +19,5 @@ const APP_CONFIG = {
   PUSH_VAPID_PUBLIC_KEY: "BDbueGZLavEpK1YoJpReVVAFW1dJqXenTmO1RQf2S30Xy8Y0rIfd_BxrVOZGZEUamz6Rbt_uqDqFj5JiX5ZcYzY",
 
   // The admin's email address — only this user sees the Admin panel
-  ADMIN_EMAILS: ["engi.alireza@gmail.com", "farahani.mehradd@gmail.com", "mehrahmadi@gmail.com"]
+  ADMIN_EMAILS: ["engi.alireza@gmail.com", "farahani_mehrad@yahoo.com", "mehrahmadi@gmail.com"]
 };
