@@ -60,6 +60,7 @@ async function twPageClasses(c) {
     'Your booked paid classes, meeting links and weekly availability. The platform commission is 25%.') +
     '<div id="tcls-onb"></div>' +
     '<div id="tcls-bookings"><div class="tw-emptybox"><p class="muted">Loading…</p></div></div>' +
+    '<div id="tcls-groups"></div>' +
     '<div id="tcls-avail"></div>' +
     '<div id="tcls-myprices"></div>' +
     (isAdmin ? '<div id="tcls-prices"></div><div id="tcls-admin"></div>' : '');
@@ -67,6 +68,8 @@ async function twPageClasses(c) {
   /* Tier note + certified premium-price editor (29-teacher-onboarding.js). */
   twOnbPaintClasses(c, t);
   twClsPaintBookings(c, t);
+  /* Semi-private group classes (22b-teacher-groups.js). */
+  if (typeof twGrpPaint === 'function') twGrpPaint(c, t);
   twClsPaintAvail(c, t);
   if (isAdmin) { twClsPaintPrices(c); twClsPaintAdmin(c); }
 }
@@ -112,7 +115,7 @@ async function twClsPaintBookings(c, t) {
       }
       return '<div class="tw-linkcard"><div class="tw-link-main">' +
         '<b>' + esc(twClsWhen(b.starts_at)) + '</b> · ' + esc(b.kind || '') + ' · ' + esc(b.duration_min || 50) + ' min' +
-        '<p class="muted" style="margin:.2rem 0">' + esc(twClsLearnerLabel(profs, b.learner_id)) +
+        '<p class="muted" style="margin:.2rem 0">' + (b.group_id ? '👥 Group session' : esc(twClsLearnerLabel(profs, b.learner_id))) +
         ' · Status: <b>' + esc(b.status) + '</b></p>' +
         '<div class="tw-linkrow"><input type="url" class="tw-input" placeholder="Meeting link (Google Meet / Zoom)" ' +
           'value="' + esc(b.meet_url || '') + '" data-tcls-meet="' + esc(b.id) + '"' + (ro ? ' disabled' : '') + '>' +
@@ -225,6 +228,14 @@ var TWP_PRICE_KEYS = [
   ['pack4', 'Pack of 4 classes'], ['pack8', 'Pack of 8 classes']
 ];
 var TWP_PRICE_DEFAULTS = { trial: [50000, 500], single: [350000, 2500], pack4: [1260000, 9000], pack8: [2240000, 16000] };
+/* Group seat prices (plan v2 §3; columns from group-classes.sql). */
+var TWP_GROUP_KEYS = [
+  ['group_single', 'Group seat · single session (60 min)'],
+  ['group_pack4', 'Group seat · pack of 4 sessions'],
+  ['group_pack8', 'Group seat · pack of 8 sessions']
+];
+var TWP_GROUP_SESSIONS = { group_single: 1, group_pack4: 4, group_pack8: 8 };
+var TWP_GROUP_DEFAULTS = { group_single: [570000, 1100], group_pack4: [1900000, 3900], group_pack8: [3600000, 6800] };
 async function twClsPaintPrices(c) {
   var host = c.querySelector('#tcls-prices');
   if (!host) return;
@@ -260,6 +271,14 @@ async function twClsPaintPrices(c) {
     if (v == null) v = TWP_PRICE_DEFAULTS[key][cur === 'irr' ? 0 : 1];
     return v;
   }
+  /* Group seat columns exist only after group-classes.sql has run. */
+  var grpCols = !!(globalRow && ('group_single_irr' in globalRow));
+  function effGroupVal(tid, key, cur) {
+    var v = tid ? rawVal(teacherRows[tid], key, cur) : null;
+    if (v == null) v = rawVal(globalRow, key, cur);
+    if (v == null) v = TWP_GROUP_DEFAULTS[key][cur === 'irr' ? 0 : 1];
+    return v;
+  }
   host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.6rem 0 .6rem">Admin — class prices</h3>' +
     '<div class="tw-linkcard"><div class="tw-link-main" style="width:100%">' +
     '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.2rem 0 .6rem">' +
@@ -278,6 +297,15 @@ async function twClsPaintPrices(c) {
         '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') +
+    '<div id="twp-group-block"><h4 style="margin:1rem 0 .3rem">Group seat prices (per seat)</h4>' +
+    '<p class="muted" style="margin:.2rem 0 .5rem">Staircase rule: a bigger pack may never cost more per session than a smaller one — saving is refused when it would. A teacher with no group prices of their own sells seats at 60% of their own private prices (or the global group prices when they have no private prices either).</p>' +
+    TWP_GROUP_KEYS.map(function (pk) {
+      var k = pk[0];
+      return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
+        '<b style="min-width:180px">' + pk[1] + '</b>' +
+        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-g-' + k + '-irr" style="width:130px"></label>' +
+        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-g-' + k + '-cad" style="width:90px"></label></div>';
+    }).join('') + '</div>' +
     '<button class="tw-btn tw-btn-orange" id="twp-save" style="margin-top:.6rem">Save prices</button> ' +
     '<button class="tw-btn" id="twp-reset" style="margin-top:.6rem" hidden>Reset to global prices</button> ' +
     '<span class="muted" id="twp-msg"></span>' +
@@ -296,6 +324,20 @@ async function twClsPaintPrices(c) {
       if (irrEl) irrEl.value = effVal(tid, k, 'irr');
       if (cadEl) cadEl.value = effVal(tid, k, 'cad') / 100;
     });
+    TWP_GROUP_KEYS.forEach(function (pk) {
+      var k = pk[0];
+      var irrEl = host.querySelector('#twp-g-' + k + '-irr');
+      var cadEl = host.querySelector('#twp-g-' + k + '-cad');
+      if (irrEl) { irrEl.value = effGroupVal(tid, k, 'irr'); irrEl.disabled = !grpCols; }
+      if (cadEl) { cadEl.value = effGroupVal(tid, k, 'cad') / 100; cadEl.disabled = !grpCols; }
+    });
+    var gBlock = host.querySelector('#twp-group-block');
+    if (gBlock && !grpCols && !gBlock.querySelector('.twp-grp-note')) {
+      var gn = document.createElement('p');
+      gn.className = 'muted twp-grp-note';
+      gn.textContent = 'Group price columns are not in the database yet — run group-classes.sql to enable them.';
+      gBlock.appendChild(gn);
+    }
     var hasOwn = !!(tid && teacherRows[tid]);
     if (resetBtn) resetBtn.hidden = !hasOwn;
     if (note) {
@@ -321,6 +363,36 @@ async function twClsPaintPrices(c) {
       if (!(irr >= 0) || !(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
       payload[k + '_irr'] = irr;
       payload[k + '_cad'] = Math.round(cadD * 100);
+    }
+    /* Group seat prices + the staircase rule (plan v2 §3): per-session
+       price of a bigger pack must not exceed the smaller pack's, in each
+       currency separately. Refuse to save when it would. */
+    if (grpCols) {
+      var gVals = {};
+      for (var gi = 0; gi < TWP_GROUP_KEYS.length; gi++) {
+        var gk = TWP_GROUP_KEYS[gi][0];
+        var gIrrEl = host.querySelector('#twp-g-' + gk + '-irr');
+        var gCadEl = host.querySelector('#twp-g-' + gk + '-cad');
+        var gIrr = parseInt(gIrrEl && gIrrEl.value, 10);
+        var gCadD = parseFloat(gCadEl && gCadEl.value);
+        if (!(gIrr >= 0) || !(gCadD >= 0)) { if (msg) msg.textContent = 'Check the group price numbers first.'; return; }
+        gVals[gk] = { irr: gIrr, cad: Math.round(gCadD * 100) };
+      }
+      var stairBad = '';
+      ['irr', 'cad'].forEach(function (cur) {
+        var per = function (k) { return TWP_GROUP_SESSIONS[k] ? gVals[k][cur] / TWP_GROUP_SESSIONS[k] : 0; };
+        if (per('group_pack4') > per('group_single')) stairBad = 'Pack of 4';
+        if (per('group_pack8') > per('group_pack4')) stairBad = 'Pack of 8';
+      });
+      if (stairBad) {
+        if (msg) msg.textContent = '⚠️ Staircase rule: the ' + stairBad +
+          ' group price is higher per session than the smaller pack. Lower it first — nothing was saved.';
+        return;
+      }
+      TWP_GROUP_KEYS.forEach(function (pk) {
+        payload[pk[0] + '_irr'] = gVals[pk[0]].irr;
+        payload[pk[0] + '_cad'] = gVals[pk[0]].cad;
+      });
     }
     saveBtn.disabled = true;
     try {

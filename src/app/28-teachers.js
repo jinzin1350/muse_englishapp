@@ -351,9 +351,13 @@ async function renderTeachersMarket(v, arg) {
       '<div class="tchm3-feat f-vid">' + icoVideo + esc(tchT('Live & online', 'آنلاین و زنده')) + '</div>' +
       '<div class="tchm3-feat f-ppl">' + icoPeople + esc(tchT('Professional teachers', 'معلمان حرفه‌ای')) + '</div>' +
     '</div>' +
-    '<div class="tchm3-sec"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
+    '<div class="tchm3-mode" role="tablist">' +
+      '<button class="tchm3-modebtn on" data-tchmode="private">' + esc(tchT('Private', 'خصوصی')) + '</button>' +
+      '<button class="tchm3-modebtn" data-tchmode="group">' + esc(tchT('Group', 'گروهی')) + '</button></div>' +
+    '<div class="tchm3-sec" id="tchm-sec-teachers"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
       '<a class="tchm3-all" href="#/teachers">' + seeAll + '</a></div>' +
     '<div id="tchm-list"><div class="empty">…</div></div>' +
+    '<div id="tchm-groups" hidden></div>' +
     '<a class="tchm3-vip" href="#/vip">' +
       '<span class="tchm3-vip-txt"><span class="tchm3-vip-pill">👑 Muse VIP</span>' +
       '<p>' + esc(tchT('Access to the best teachers, more time slots and special features', 'دسترسی به بهترین معلمان، زمان‌های بیشتر و امکانات ویژه')) + '</p></span>' +
@@ -495,6 +499,26 @@ async function renderTeachersMarket(v, arg) {
       }).join('');
     } else { mini.innerHTML = mineEmptyHTML; wireBookNew(); }
   }
+  /* Private | Group mode toggle (group classes: src/app/27f-group-classes.js). */
+  var modeBtns = v.querySelectorAll('[data-tchmode]');
+  modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-tchmode');
+      modeBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
+      var gl = v.querySelector('#tchm-groups');
+      var tl = v.querySelector('#tchm-list');
+      var sec = v.querySelector('#tchm-sec-teachers');
+      if (mode === 'group') {
+        if (tl) tl.hidden = true;
+        if (sec) sec.hidden = true;
+        if (gl) { gl.hidden = false; grpRenderGroups(v); }
+      } else {
+        if (tl) tl.hidden = false;
+        if (sec) sec.hidden = false;
+        if (gl) gl.hidden = true;
+      }
+    });
+  });
 }
 
 /* ---------------- #/teachers/<id> profile + booking ---------------- */
@@ -862,7 +886,11 @@ async function renderMyClasses(v) {
   if (past.length) {
     html += '<div class="section-title"><h2>' + esc(tchT('Past', 'قبلی‌ها')) + '</h2></div>' + past.map(rowHTML).join('');
   }
+  html += '<div id="tchm-mygroups"></div>';
   host.innerHTML = html;
+  /* Group classes section (src/app/27f-group-classes.js) — renders only
+     when the learner actually has group seats. */
+  try { await grpPaintMyGroups(v); } catch (e) {}
   host.querySelectorAll('[data-tchm-pay]').forEach(function (btn) {
     btn.addEventListener('click', async function () {
       var oid = btn.getAttribute('data-tchm-pay');

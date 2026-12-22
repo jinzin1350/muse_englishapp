@@ -41,7 +41,7 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes', 'teacher-chat'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes', 'teacher-chat', 'group-claim'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
@@ -264,6 +264,7 @@ function show(view, arg) {
   else if (view === 'teachers') renderTeachersMarket(v, arg);   /* class marketplace: src/app/28-teachers.js */
   else if (view === 'my-classes') renderMyClasses(v);           /* class marketplace: src/app/28-teachers.js */
   else if (view === 'teacher-chat') renderTeacherChat(v, arg);  /* AI teacher chat: src/app/28-teachers.js */
+  else if (view === 'group-claim') renderGroupClaim(v, arg);    /* group class guest seat claim: src/app/27f-group-classes.js */
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
   classPromoSync();  /* class promo bar (src/app/28-teachers.js) */

@@ -30,6 +30,9 @@ const PRODUCT_NAMES = {
   single: 'Muse English — Private class (50 min)',
   pack4: 'Muse English — Pack of 4 private classes',
   pack8: 'Muse English — Pack of 8 private classes',
+  group_single: 'Muse English — Group class seat (1 session, 60 min)',
+  group_pack4: 'Muse English — Group class seat (pack of 4 sessions)',
+  group_pack8: 'Muse English — Group class seat (pack of 8 sessions)',
 };
 
 function json(body, status) {

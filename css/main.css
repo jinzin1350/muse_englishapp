@@ -6562,6 +6562,42 @@ body.tchat-open{overflow:hidden}
 .tcc-inputrow input{flex:1;min-width:0;border:1px solid #F0DECB;border-radius:999px;padding:.65rem 1rem;font:inherit;background:#fff;color:#14244B}
 .tcc-inputrow .btn{flex:none;border-radius:999px}
 
+/* ===== Semi-private GROUP classes (2026-12-22, plan v2; learner:
+   src/app/27f-group-classes.js, portal: src/staff/22b-teacher-groups.js).
+   Mine — marketplace family styles. */
+.tchm3-mode{display:flex;gap:.5rem;margin:.4rem 0 1rem}
+.tchm3-modebtn{flex:1;padding:.6rem 1rem;border-radius:999px;border:1.5px solid #F0DECB;background:#fff;color:#14244B;font:inherit;font-weight:700;cursor:pointer}
+.tchm3-modebtn.on{background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff;border-color:transparent}
+.grp-card{background:#fff;border:1px solid #F0DECB;border-radius:18px;padding:1rem;margin-bottom:.8rem;box-shadow:0 2px 10px rgba(20,36,75,.05)}
+.grp-card-head{display:flex;gap:.7rem;align-items:center}
+.grp-topic{font-weight:800;color:#112551;font-size:1.02rem}
+.grp-band{font-size:.78rem;font-weight:700;color:#C77F0A;background:#FFF0D6;border-radius:99px;padding:.12rem .55rem;white-space:nowrap}
+.grp-fit{font-size:.78rem;font-weight:700;color:#1d7a3a;background:#E4F6E9;border-radius:99px;padding:.12rem .55rem;white-space:nowrap}
+.grp-meta{color:#677187;font-size:.9rem;line-height:1.8;margin-top:.45rem}
+.grp-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.6rem;flex-wrap:wrap}
+.grp-price{font-weight:800;color:#112551}
+.grp-buybtn{border:0;border-radius:999px;background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff;font:inherit;font-weight:700;padding:.55rem 1.3rem;cursor:pointer}
+.grp-waitbtn{border:1.5px solid #F0DECB;border-radius:999px;background:#fff;color:#14244B;font:inherit;font-weight:700;padding:.55rem 1.2rem;cursor:pointer}
+.grp-waitbtn:disabled{opacity:.65;cursor:default}
+.grp-seatrow{display:flex;align-items:center;gap:.8rem;margin:.8rem 0}
+.grp-seatbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid #F0DECB;background:#fff;font-size:1.15rem;font-weight:800;color:#14244B;cursor:pointer}
+.grp-seatbtn:disabled{opacity:.4;cursor:default}
+.grp-seatnum{font-size:1.25rem;font-weight:800;min-width:2ch;text-align:center;color:#112551}
+.grp-consent{display:flex;gap:.55rem;align-items:flex-start;background:#FFF9F3;border:1px solid #F0DECB;border-radius:12px;padding:.65rem .8rem;line-height:1.8;font-size:.92rem;margin:.7rem 0;cursor:pointer}
+.grp-consent input{margin-top:.35rem;flex:none}
+.grp-total{font-weight:800;color:#112551;margin:.4rem 0}
+.grp-claimlink{display:flex;gap:.5rem;align-items:center;margin:.4rem 0}
+.grp-claimlink input{flex:1;min-width:0;border:1px solid #F0DECB;border-radius:10px;padding:.45rem .7rem;font-size:.82rem;background:#FFF9F3;color:#14244B}
+.grp-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.grp-actbtn{border:1.5px solid #F0DECB;border-radius:999px;background:#fff;color:#14244B;font:inherit;font-weight:700;padding:.45rem 1rem;cursor:pointer;font-size:.9rem}
+.grp-actbtn.primary{border-color:transparent;background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff}
+.grp-status{font-size:.92rem;line-height:1.8;color:#44506B;margin-top:.3rem}
+.twgrp-member{padding:.3rem 0;border-bottom:1px dashed #EFE6D6;font-size:.92rem}
+.twgrp-member:last-child{border-bottom:0}
+.twgrp-session{padding:.35rem 0;border-bottom:1px dashed #EFE6D6;font-size:.92rem}
+.twgrp-session:last-child{border-bottom:0}
+.twgrp-move select{max-width:220px}
+
 /* ===== Real teacher chat (2026-12-18; learner: src/app/28-teachers.js,
    portal: src/staff/27-teacher-chats.js). Mine — not Claude's askm-/push
    blocks. Learner expectation line + activation notice + voice bubbles,
