@@ -211,7 +211,6 @@ async function grpRenderGroups(v) {
       'هنوز گروهی باز نشده — معلم‌ها به‌زودی اولین گروه‌ها رو باز می‌کنن!')) + '</div>';
     return;
   }
-  await grpLoadCounts();
   var tMap = {};
   try {
     var ids = [];
@@ -222,6 +221,13 @@ async function grpRenderGroups(v) {
       if (!tr.error && tr.data) tr.data.forEach(function (t) { tMap[t.id] = t; });
     }
   } catch (e) {}
+  await grpPaintGroupCards(v, host, groups, tMap);
+}
+/* Paint group cards into a host element and wire the buy / waitlist
+   buttons. Shared by the teachers list page and the teacher detail page —
+   the buy flow (grpOpenBuy) is exactly the same in both places. */
+async function grpPaintGroupCards(v, host, groups, tMap) {
+  await grpLoadCounts();
   /* Which of these groups is the learner already on the waitlist for? */
   var myWait = {};
   if (state.user && !state.user.demo) {
@@ -241,6 +247,30 @@ async function grpRenderGroups(v) {
   host.querySelectorAll('[data-grp-wait]').forEach(function (btn) {
     btn.addEventListener('click', function () { grpJoinWaitlist(btn, groups); });
   });
+}
+/* Teacher detail page (#/teachers/<id>): only THIS teacher's open groups,
+   same visibility rule as the list page. The #tchm-tgroups host stays
+   hidden and empty when the teacher has no open groups. */
+async function grpRenderTeacherGroups(v, t) {
+  var host = v.querySelector('#tchm-tgroups');
+  if (!host || !t || !t.id || !sb) return;
+  await grpLoadPricing();
+  var groups = null;
+  try {
+    var r = await sb.from('group_classes').select('*')
+      .eq('teacher_id', t.id)
+      .in('status', ['open', 'formed', 'running'])
+      .gte('first_session_at', new Date(Date.now() - 7 * 86400000).toISOString())
+      .order('first_session_at', { ascending: true });
+    if (r.error) throw r.error;
+    groups = r.data || [];
+  } catch (e) { return; }
+  if (!groups.length) return;
+  var tMap = {}; tMap[t.id] = t;
+  host.innerHTML = '<div class="tchm2-sec"><h2>' + esc(tchT('Group classes', 'کلاس‌های گروهی')) + '</h2></div>' +
+    '<div id="tchm-tgroups-list"></div>';
+  host.hidden = false;
+  await grpPaintGroupCards(v, host.querySelector('#tchm-tgroups-list'), groups, tMap);
 }
 function grpCardHTML(g, t, myWait) {
   var product = GRP_PRODUCT_BY_SESSIONS[g.sessions_count] || 'group_single';

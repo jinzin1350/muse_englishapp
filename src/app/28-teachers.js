@@ -605,6 +605,7 @@ async function renderTeacherProfile(v, key) {
             (tchPerSessionNote(k, t.id) ? '<small>' + esc(tchPerSessionNote(k, t.id)) + '</small>' : '') + '</span><span class="tchm2-prod-price">' + tchPriceHTML(k, t.id) + '</span></button>';
         }).join('')) +
     '</div>' +
+    '<div id="tchm-tgroups" hidden></div>' +
     '<div class="tchm2-sec"><h2>' + esc(tchT('Pick a time', 'ساعت رو انتخاب کن')) + '</h2></div>' +
     '<p class="muted" style="margin-top:0">' + esc(tchT('Times are shown in your timezone.', 'ساعت‌ها به وقت خودت نشون داده می‌شن.')) + '</p>' +
     '<div id="tchm-sched"><div class="empty">…</div></div>' +
@@ -622,6 +623,9 @@ async function renderTeacherProfile(v, key) {
     });
   });
   tchPaintSched(v, t);
+  /* This teacher's open group classes, above the private booking section
+     (src/app/27f-group-classes.js — renders nothing when there are none). */
+  grpRenderTeacherGroups(v, t);
 }
 async function tchPaintSched(v, t) {
   var host = v.querySelector('#tchm-sched');
