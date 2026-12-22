@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-22",
+  "theme": "review day",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "cook",
+      "pos": "verb",
+      "meaning": "To prepare food by heating it.",
+      "example": "I like to cook dinner for my family.",
+      "example_fa": "دوست دارم برای خانواده‌ام شام بپزم.",
+      "pronunciation": "kʊk",
+      "persian": "آشپزی کردن",
+      "photo": "media/a1/2026-12-20/photos/cook.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/cook.mp3"
+    },
+    {
+      "word": "sick",
+      "pos": "adjective",
+      "meaning": "Feeling ill or unwell.",
+      "example": "I feel sick, I think I have a cold.",
+      "example_fa": "احساس بیماری می‌کنم، فکر می‌کنم سرما خورده‌ام.",
+      "pronunciation": "sɪk",
+      "persian": "بیمار، ناخوش",
+      "photo": "media/a1/2026-12-21/photos/sick.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/sick.mp3"
+    },
+    {
+      "word": "bar",
+      "pos": "noun",
+      "meaning": "A place where you can buy and drink alcohol.",
+      "example": "Let's meet at the bar for a drink.",
+      "example_fa": "بیا برای یک نوشیدنی در بار همدیگر را ببینیم.",
+      "pronunciation": "bɑr",
+      "persian": "بار، میخانه",
+      "photo": "media/a1/2026-12-19/photos/bar.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/bar.mp3"
+    },
+    {
+      "word": "relax",
+      "pos": "verb",
+      "meaning": "To rest and feel calm.",
+      "example": "I like to relax after work.",
+      "example_fa": "دوست دارم بعد از کار استراحت کنم.",
+      "pronunciation": "rɪˈlæks",
+      "persian": "استراحت کردن، آرام شدن",
+      "photo": "media/a1/2026-12-21/photos/relax.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/relax.mp3"
+    },
+    {
+      "word": "cloth",
+      "pos": "noun",
+      "meaning": "Material used for making clothes or cleaning.",
+      "example": "Use a clean cloth to wipe the table.",
+      "example_fa": "از یک پارچه تمیز برای پاک کردن میز استفاده کن.",
+      "pronunciation": "klɔθ",
+      "persian": "پارچه، دستمال",
+      "photo": "media/a1/2026-12-20/photos/cloth.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/cloth.mp3"
+    },
+    {
+      "word": "pain",
+      "pos": "noun",
+      "meaning": "A bad feeling in your body when you are hurt.",
+      "example": "I have a lot of pain in my leg.",
+      "example_fa": "درد زیادی در پایم دارم.",
+      "pronunciation": "peɪn",
+      "persian": "درد",
+      "photo": "media/a1/2026-12-21/photos/pain.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/pain.mp3"
+    },
+    {
+      "word": "coffee table",
+      "pos": "noun",
+      "meaning": "A low table in a living room.",
+      "example": "Put your cup on the coffee table.",
+      "example_fa": "فنجانت را روی میز جلو مبلی بگذار.",
+      "pronunciation": "ˈkɑfi ˈteɪbəl",
+      "persian": "میز جلو مبلی",
+      "photo": "media/a1/2026-12-20/photos/coffee-table.jpg",
+      "word_audio": "media/a1/2026-12-20/word-audio/coffee-table.mp3"
+    },
+    {
+      "word": "side",
+      "pos": "noun",
+      "meaning": "A part of your body between your ribs and hip.",
+      "example": "I have a pain in my side.",
+      "example_fa": "در پهلویم درد دارم.",
+      "pronunciation": "saɪd",
+      "persian": "پهلو",
+      "photo": "media/a1/2026-12-21/photos/side.jpg",
+      "word_audio": "media/a1/2026-12-21/word-audio/side.mp3"
+    },
+    {
+      "word": "baker(’ s)",
+      "pos": "noun",
+      "meaning": "A shop where bread and cakes are made and sold.",
+      "example": "I bought fresh bread at the baker's.",
+      "example_fa": "من نان تازه از نانوایی خریدم.",
+      "pronunciation": "ˈbeɪkərz",
+      "persian": "نانوایی، شیرینی فروشی",
+      "photo": "media/a1/2026-12-19/photos/bakers.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/bakers.mp3"
+    },
+    {
+      "word": "basket",
+      "pos": "noun",
+      "meaning": "A container made of woven material.",
+      "example": "She put the fruit in a basket.",
+      "example_fa": "او میوه را در یک سبد گذاشت.",
+      "pronunciation": "ˈbæskət",
+      "persian": "سبد",
+      "photo": "media/a1/2026-12-19/photos/basket.jpg",
+      "word_audio": "media/a1/2026-12-19/word-audio/basket.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-22/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Rest and Feel Better",
+    "audio": "media/a1/2026-12-22/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-22/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-22/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "Rest and Feel Better",
+    "audio": "media/a1/2026-12-22/shadowing.mp3",
+    "transcript": "media/a1/2026-12-22/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-22/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-22/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-22/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'cook' mean?",
+      "options": [
+        "A shop where bread and cakes are made and sold.",
+        "A part of your body between your ribs and hip.",
+        "To prepare food by heating it.",
+        "A container made of woven material."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'sick' mean?",
+      "options": [
+        "A part of your body between your ribs and hip.",
+        "Feeling ill or unwell.",
+        "To prepare food by heating it.",
+        "A container made of woven material."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'bar' mean?",
+      "options": [
+        "A bad feeling in your body when you are hurt.",
+        "To prepare food by heating it.",
+        "A place where you can buy and drink alcohol.",
+        "A shop where bread and cakes are made and sold."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'relax' mean?",
+      "options": [
+        "Material used for making clothes or cleaning.",
+        "To rest and feel calm.",
+        "A place where you can buy and drink alcohol.",
+        "A bad feeling in your body when you are hurt."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'cloth' mean?",
+      "options": [
+        "A container made of woven material.",
+        "Feeling ill or unwell.",
+        "Material used for making clothes or cleaning.",
+        "To prepare food by heating it."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'pain' mean?",
+      "options": [
+        "A part of your body between your ribs and hip.",
+        "A place where you can buy and drink alcohol.",
+        "To prepare food by heating it.",
+        "A bad feeling in your body when you are hurt."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'coffee table' mean?",
+      "options": [
+        "A place where you can buy and drink alcohol.",
+        "A part of your body between your ribs and hip.",
+        "Feeling ill or unwell.",
+        "A low table in a living room."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'side' mean?",
+      "options": [
+        "Material used for making clothes or cleaning.",
+        "A bad feeling in your body when you are hurt.",
+        "A part of your body between your ribs and hip.",
+        "Feeling ill or unwell."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'baker(’ s)' mean?",
+      "options": [
+        "A low table in a living room.",
+        "A bad feeling in your body when you are hurt.",
+        "A part of your body between your ribs and hip.",
+        "A shop where bread and cakes are made and sold."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'basket' mean?",
+      "options": [
+        "A container made of woven material.",
+        "A shop where bread and cakes are made and sold.",
+        "Material used for making clothes or cleaning.",
+        "To prepare food by heating it."
+      ],
+      "answer": 0
+    }
+  ],
+  "review": true,
+  "review_of": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21"
+  ],
+  "review_window_words": 15,
+  "review_sampled": 10
+}

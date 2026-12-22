@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-22",
+  "theme": "review day",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "bus station",
+      "pos": "noun",
+      "meaning": "A place where buses start and end journeys.",
+      "example": "Let's meet at the bus station.",
+      "example_fa": "بیایید در ایستگاه اتوبوس همدیگر را ببینیم.",
+      "pronunciation": "ˈbʌs ˈsteɪʃən",
+      "persian": "ایستگاه اتوبوس",
+      "photo": "media/b1/2026-12-19/photos/bus-station.jpg",
+      "word_audio": "media/b1/2026-12-19/word-audio/bus-station.mp3"
+    },
+    {
+      "word": "in the past",
+      "pos": "phrase",
+      "meaning": "Before the present time.",
+      "example": "In the past, people wrote letters more often.",
+      "example_fa": "در گذشته، مردم بیشتر نامه می‌نوشتند.",
+      "pronunciation": "ɪn ðə pæst",
+      "persian": "در گذشته",
+      "photo": "media/b1/2026-12-21/photos/in-the-past.jpg",
+      "word_audio": "media/b1/2026-12-21/word-audio/in-the-past.mp3"
+    },
+    {
+      "word": "in a hurry",
+      "pos": "phrase",
+      "meaning": "Moving or doing something quickly.",
+      "example": "I'm in a hurry, so I can't talk now.",
+      "example_fa": "عجله دارم، پس الان نمی‌توانم صحبت کنم.",
+      "pronunciation": "ɪn ə ˈhəri",
+      "persian": "با عجله",
+      "photo": "media/b1/2026-12-19/photos/in-a-hurry.jpg",
+      "word_audio": "media/b1/2026-12-19/word-audio/in-a-hurry.mp3"
+    },
+    {
+      "word": "below",
+      "pos": "preposition",
+      "meaning": "In a lower place or position than.",
+      "example": "The temperature is below zero today.",
+      "example_fa": "دما امروز زیر صفر است.",
+      "pronunciation": "bɪˈloʊ",
+      "persian": "زیر، پایین",
+      "photo": "media/b1/2026-12-20/photos/below.jpg",
+      "word_audio": "media/b1/2026-12-20/word-audio/below.mp3"
+    },
+    {
+      "word": "belong to",
+      "pos": "phrasal verb",
+      "meaning": "To be owned by someone.",
+      "example": "This book belongs to me.",
+      "example_fa": "این کتاب متعلق به من است.",
+      "pronunciation": "bɪˈlɔŋ tə",
+      "persian": "متعلق بودن به",
+      "photo": "media/b1/2026-12-20/photos/belong-to.jpg",
+      "word_audio": "media/b1/2026-12-20/word-audio/belong-to.mp3"
+    },
+    {
+      "word": "lab",
+      "pos": "noun",
+      "meaning": "A room for scientific experiments (short for laboratory).",
+      "example": "We do science experiments in the school lab.",
+      "example_fa": "ما در آزمایشگاه مدرسه آزمایش‌های علمی انجام می‌دهیم.",
+      "pronunciation": "læb",
+      "persian": "آزمایشگاه (کوتاه شده)",
+      "photo": "media/b1/2026-12-21/photos/lab.jpg",
+      "word_audio": "media/b1/2026-12-21/word-audio/lab.mp3"
+    },
+    {
+      "word": "get stuck get",
+      "pos": "phrase",
+      "meaning": "Unable to move or make progress.",
+      "example": "We got stuck in traffic for an hour.",
+      "example_fa": "ما یک ساعت در ترافیک گیر افتادیم.",
+      "pronunciation": "ɡet stʌk",
+      "persian": "گیر افتادن",
+      "photo": "media/b1/2026-12-19/photos/get-stuck.jpg",
+      "word_audio": "media/b1/2026-12-19/word-audio/get-stuck.mp3"
+    },
+    {
+      "word": "enjoy (+ -ing)",
+      "pos": "verb",
+      "meaning": "To like doing something.",
+      "example": "I enjoy playing football with friends.",
+      "example_fa": "من از فوتبال بازی کردن با دوستان لذت می‌برم.",
+      "pronunciation": "ɪnˈdʒɔɪ",
+      "persian": "لذت بردن از انجام کاری",
+      "photo": "media/b1/2026-12-21/photos/enjoy-ing.jpg",
+      "word_audio": "media/b1/2026-12-21/word-audio/enjoy-ing.mp3"
+    },
+    {
+      "word": "look sth up",
+      "pos": "phrasal verb",
+      "meaning": "find information in a book or on a computer.",
+      "example": "I need to look up this word in the dictionary.",
+      "example_fa": "باید این کلمه را در فرهنگ لغت جستجو کنم.",
+      "pronunciation": "ˈlʊk ˈsʌmθɪŋ ˈʌp",
+      "persian": "جستجو کردن (در کتاب/اینترنت)",
+      "photo": "media/b1/2026-12-21/photos/look-sth-up.jpg",
+      "word_audio": "media/b1/2026-12-21/word-audio/look-sth-up.mp3"
+    },
+    {
+      "word": "male",
+      "pos": "adjective",
+      "meaning": "Belonging to the sex that is not female.",
+      "example": "There are more male students than female.",
+      "example_fa": "تعداد دانش‌آموزان پسر از دخترها بیشتر است.",
+      "pronunciation": "meɪl",
+      "persian": "مذکر، نر",
+      "photo": "media/b1/2026-12-21/photos/male.jpg",
+      "word_audio": "media/b1/2026-12-21/word-audio/male.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-22/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day at the Bus Station",
+    "audio": "media/b1/2026-12-22/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-22/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Bus Station Morning",
+    "audio": "media/b1/2026-12-22/shadowing.mp3",
+    "transcript": "media/b1/2026-12-22/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-22/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-22/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-22/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'bus station' mean?",
+      "options": [
+        "A place where buses start and end journeys.",
+        "To be owned by someone.",
+        "To like doing something.",
+        "In a lower place or position than."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'in the past' mean?",
+      "options": [
+        "find information in a book or on a computer.",
+        "Belonging to the sex that is not female.",
+        "To like doing something.",
+        "Before the present time."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'in a hurry' mean?",
+      "options": [
+        "In a lower place or position than.",
+        "Moving or doing something quickly.",
+        "Unable to move or make progress.",
+        "Belonging to the sex that is not female."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'below' mean?",
+      "options": [
+        "find information in a book or on a computer.",
+        "In a lower place or position than.",
+        "Belonging to the sex that is not female.",
+        "A room for scientific experiments (short for laboratory)."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'belong to' mean?",
+      "options": [
+        "Moving or doing something quickly.",
+        "To be owned by someone.",
+        "To like doing something.",
+        "Belonging to the sex that is not female."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'lab' mean?",
+      "options": [
+        "A room for scientific experiments (short for laboratory).",
+        "find information in a book or on a computer.",
+        "To be owned by someone.",
+        "Moving or doing something quickly."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'get stuck get' mean?",
+      "options": [
+        "To like doing something.",
+        "find information in a book or on a computer.",
+        "Unable to move or make progress.",
+        "A place where buses start and end journeys."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'enjoy (+ -ing)' mean?",
+      "options": [
+        "find information in a book or on a computer.",
+        "To like doing something.",
+        "Moving or doing something quickly.",
+        "Before the present time."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'look sth up' mean?",
+      "options": [
+        "Moving or doing something quickly.",
+        "In a lower place or position than.",
+        "find information in a book or on a computer.",
+        "A place where buses start and end journeys."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'male' mean?",
+      "options": [
+        "find information in a book or on a computer.",
+        "Belonging to the sex that is not female.",
+        "A room for scientific experiments (short for laboratory).",
+        "Unable to move or make progress."
+      ],
+      "answer": 1
+    }
+  ],
+  "review": true,
+  "review_of": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10
+}
