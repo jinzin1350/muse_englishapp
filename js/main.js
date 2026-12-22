@@ -16810,7 +16810,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612192039';
+var APP_VERSION = '202612221319';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -18929,7 +18929,7 @@ function scenarioCardsHTML() {
      2026-12-16, same formula as Friends).
    Each episode = per-line studio clips on R2 (media/series/<id>/<ep>/lNN.mp3)
    + transcript EN/FA + episode vocab + idioms + a short quiz. */
-var SERIES_IDS = ['friends', 'modern-family', 'the-diplomat'];
+var SERIES_IDS = ['friends', 'modern-family', 'the-diplomat', 'house-of-cards'];
 var _seriesCache = {};
 function seriesLoad(id) {
   if (_seriesCache[id]) return Promise.resolve(_seriesCache[id]);

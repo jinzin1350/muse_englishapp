@@ -8,7 +8,7 @@
      2026-12-16, same formula as Friends).
    Each episode = per-line studio clips on R2 (media/series/<id>/<ep>/lNN.mp3)
    + transcript EN/FA + episode vocab + idioms + a short quiz. */
-var SERIES_IDS = ['friends', 'modern-family', 'the-diplomat'];
+var SERIES_IDS = ['friends', 'modern-family', 'the-diplomat', 'house-of-cards'];
 var _seriesCache = {};
 function seriesLoad(id) {
   if (_seriesCache[id]) return Promise.resolve(_seriesCache[id]);

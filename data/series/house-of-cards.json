@@ -1,0 +1,407 @@
+{
+ "id": "house-of-cards",
+ "titleEn": "House of Cards",
+ "titleFa": "خانه‌ی پوشالی",
+ "art": "media/series/house-of-cards.webp",
+ "hero": "media/series/house-of-cards-hero.webp?v=1",
+ "charOrder": [
+  "frank",
+  "claire-u",
+  "zoe",
+  "doug",
+  "peter",
+  "christina",
+  "remy"
+ ],
+ "characters": {
+  "frank": {
+   "fa": "فرانک آندروود",
+   "name": "Frank Underwood",
+   "voice": "avocado_v2:MAI_03",
+   "who": "نماینده‌ی کنگره‌ی آمریکا؛ سیاستمداری جاه‌طلب و بی‌رحم",
+   "trait": "حسابگر، صبور و استاد بازی قدرت"
+  },
+  "claire-u": {
+   "fa": "کلر آندروود",
+   "name": "Claire Underwood",
+   "voice": "avocado_v2:marisol",
+   "who": "همسر فرانک و مدیر یک سازمان غیرانتفاعی",
+   "trait": "سرد، شیک و به‌اندازه‌ی فرانک جاه‌طلب"
+  },
+  "zoe": {
+   "fa": "زویی بارنز",
+   "name": "Zoe Barnes",
+   "voice": "avocado_v2:marisol",
+   "who": "خبرنگار جوان و جاه‌طلب واشنگتن",
+   "trait": "تیز، بی‌پروا و تشنه‌ی خبر داغ"
+  },
+  "doug": {
+   "fa": "داگ استمپر",
+   "name": "Doug Stamper",
+   "voice": "avocado_v2:MAI_03",
+   "who": "رئیس دفتر و دست راست فرانک",
+   "trait": "وفادارِ مطلق، ساکت و بی‌رحم"
+  },
+  "peter": {
+   "fa": "پیتر روسو",
+   "name": "Peter Russo",
+   "voice": "avocado_v2:MAI_03",
+   "who": "نماینده‌ی کنگره از پنسیلوانیا",
+   "trait": "بااستعداد ولی گرفتار اعتیاد و ضعف‌های خودش"
+  },
+  "christina": {
+   "fa": "کریستینا گالاگر",
+   "name": "Christina Gallagher",
+   "voice": "avocado_v2:marisol",
+   "who": "دستیار و معشوقه‌ی پیتر روسو",
+   "trait": "باوجدان، وفادار و آسیب‌پذیر"
+  },
+  "remy": {
+   "fa": "رمی دانتون",
+   "name": "Remy Danton",
+   "voice": "avocado_v2:MAI_03",
+   "who": "لابی‌گر بانفوذ واشنگتن",
+   "trait": "آرام، ثروتمند و بازی‌خوان"
+  }
+ },
+ "episodes": [
+  {
+   "slug": "s01e01-full",
+   "n": 1,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۱ — فصل ۱",
+   "titleEn": "S1E1 · Chapter 1 (Full Episode)",
+   "situationFa": "قسمت کامل 1 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e01.mp3",
+    "transcript": "data/series/house-of-cards-s01e01.json",
+    "dur": 3148
+   },
+   "vocab": [
+    {
+     "en": "allegiance",
+     "ex": "We are no longer bound by allegiances.",
+     "fa": "وفاداری"
+    },
+    {
+     "en": "retribution",
+     "ex": "Retribution?",
+     "fa": "انتقام / مجازات تلافی‌جویانه"
+    },
+    {
+     "en": "autonomy",
+     "ex": "Do I have absolute autonomy and authority on this?",
+     "fa": "خودمختاری / اختیار کامل"
+    },
+    {
+     "en": "escrow",
+     "ex": "We've got 12 million sitting in escrow for an empty lot we can't build on.",
+     "fa": "حساب امانی (سپرده نزد شخص ثالث)"
+    },
+    {
+     "en": "inauguration",
+     "ex": "But you've got to come back down for the inauguration.",
+     "fa": "مراسم تحلیف"
+    },
+    {
+     "en": "discretion",
+     "ex": "I promise you, absolute discretion.",
+     "fa": "احتیاط و رازداری"
+    },
+    {
+     "en": "legislation",
+     "ex": "We have Donald Blythe drafting the legislation.",
+     "fa": "قانون‌گذاری / لایحه"
+    },
+    {
+     "en": "vetted",
+     "ex": "little favor to ask do you think i can get just two more tickets",
+     "fa": "بررسی و تأیید صلاحیت‌شده"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "beside the point",
+     "fa": "ربطی به موضوع نداشتن",
+     "note": "وقتی چیزی مهم یا مرتبط با بحث اصلی نیست به کار می‌رود.",
+     "ex": "That's beside the point."
+    },
+    {
+     "en": "put someone out to pasture",
+     "fa": "کسی را کنار گذاشتن و بازنشسته کردن",
+     "note": "برای کسی که دیگر به درد کار نمی‌خورد و او را به حاشیه می‌رانند.",
+     "ex": "Former governor of Pennsylvania, he did his duty in delivering the keystone state, bless his heart, and now they're about to put him out to pasture."
+    },
+    {
+     "en": "as tough as a two-dollar steak",
+     "fa": "خیلی سرسخت و مقاوم",
+     "note": "برای آدم بسیار سخت‌جان و سرسخت به کار می‌رود (در متن ویسپر «stake» آمده).",
+     "ex": "But more important than that, she's as tough as a two dollar stake."
+    },
+    {
+     "en": "do one's time",
+     "fa": "دوران خدمت/وظیفه را گذراندن",
+     "note": "یعنی مدت لازم را در یک پست یا شرایط سخت سپری کرده باشی و حالا نوبت پاداش باشد.",
+     "ex": "I've done my time."
+    },
+    {
+     "en": "hook someone up",
+     "fa": "کسی را به چیزی/کسی وصل کردن، جور کردن",
+     "note": "در گفتار روزمره یعنی برای کسی امکان یا ارتباطی فراهم کردن.",
+     "ex": "I can hook you up."
+    },
+    {
+     "en": "win by double digits",
+     "fa": "با اختلاف دورقمی بردن",
+     "note": "در انتخابات و ورزش، یعنی با اختلاف ده امتیاز یا بیشتر پیروز شدن.",
+     "ex": "Yes, we were pleased to win by double digits."
+    },
+    {
+     "en": "think long and hard",
+     "fa": "خیلی و با دقت فکر کردن",
+     "note": "برای تصمیمی که با تأمل و بررسی زیاد گرفته شده است.",
+     "ex": "Garrett has thought long and hard about this, and he's decided we need you to stay in Congress."
+    },
+    {
+     "en": "if it had been up to me",
+     "fa": "اگر دست من بود / اگر تصمیم با من بود",
+     "note": "برای گفتن اینکه اگر اختیار با گوینده بود، طور دیگری عمل می‌کرد.",
+     "ex": "Sorry, Frank, if it had been up to me, I wouldn't have waited this long to tell you."
+    },
+    {
+     "en": "have one's hands full",
+     "fa": "سر شلوغ بودن، دست پر بودن",
+     "note": "وقتی کسی آن‌قدر کار دارد که وقت اضافه ندارد.",
+     "ex": "Um, I know you're going to have your hands full at the White House, so..."
+    },
+    {
+     "en": "rub shoulders with someone",
+     "fa": "با کسی دمخور/هم‌نشین شدن",
+     "note": "یعنی با آدم‌های مهم و بانفوذ معاشرت و رفت‌وآمد داشتن.",
+     "ex": "So you can blog about rubbing shoulders with the big boys?"
+    },
+    {
+     "en": "training wheels",
+     "fa": "چرخ‌های کمکی (کنایه از مربی تازه‌کارها بودن)",
+     "note": "برای کسی که مجبور است دست تازه‌کارها را بگیرد و راهشان بیندازد.",
+     "ex": "Look, no offense, Zoe, but I don't have time to be anyone's training wheels."
+    },
+    {
+     "en": "lend a hand",
+     "fa": "کمک کردن، دست یاری دادن",
+     "note": "پیشنهاد کمک در انجام کاری.",
+     "ex": "No, I was actually offering to lend a hand."
+    },
+    {
+     "en": "look someone in the eye",
+     "fa": "تو چشم کسی نگاه کردن",
+     "note": "کنایه از روبه‌رو شدن صادقانه و بدون ترس با کسی.",
+     "ex": "He didn't have the courage to look me in the eye."
+    },
+    {
+     "en": "see something coming",
+     "fa": "از قبل پیش‌بینی کردن / حدس زدن اتفاقی",
+     "note": "وقتی اتفاقی قابل پیش‌بینی بوده و کسی باید زودتر می‌فهمید.",
+     "ex": "And how could you not see this coming?"
+    },
+    {
+     "en": "take a step back",
+     "fa": "یک قدم عقب رفتن و از دور نگاه کردن",
+     "note": "برای مکث کردن و دیدن تصویر کلی قبل از تصمیم.",
+     "ex": "Take a step back."
+    },
+    {
+     "en": "the bigger picture",
+     "fa": "تصویر کلی",
+     "note": "یعنی نگاه کلی و بلندمدت به موضوع، نه جزئیات لحظه‌ای.",
+     "ex": "Look at the bigger picture."
+    },
+    {
+     "en": "one bite at a time",
+     "fa": "لقمه‌لقمه / قدم‌به‌قدم",
+     "note": "کار بزرگ را با قدم‌های کوچک انجام دادن؛ اشاره به خوردن نهنگ لقمه‌لقمه.",
+     "ex": "One bite at a time."
+    },
+    {
+     "en": "errand boy",
+     "fa": "پادو / مأمور انجام کارهای کوچک",
+     "note": "کسی که برای دیگران کارهای خرد و دستورات را انجام می‌دهد.",
+     "ex": "You mean an errand boy?"
+    },
+    {
+     "en": "carve someone up and toss them to the dogs",
+     "fa": "کسی را تکه‌تکه کردن و جلوی سگ‌ها انداختن",
+     "note": "کنایه از نابود کردن کامل و بی‌رحمانه‌ی یک نفر.",
+     "ex": "When I carve him up and toss him to the dogs, only then will he confront that brutal and escapable truth."
+    },
+    {
+     "en": "between you and me",
+     "fa": "بین خودمان بماند",
+     "note": "برای گفتن حرفی محرمانه و خصوصی.",
+     "ex": "But really, between you and me, I think Francis is relieved."
+    },
+    {
+     "en": "first things first",
+     "fa": "اول کارهای مهم‌تر",
+     "note": "یعنی اول به مهم‌ترین کار برسیم.",
+     "ex": "First things first, the seating chart for the inauguration."
+    },
+    {
+     "en": "over the moon",
+     "fa": "از خوشحالی بال درآوردن",
+     "note": "برای خوشحالی بسیار زیاد.",
+     "ex": "Claire will be over the moon."
+    },
+    {
+     "en": "keep someone posted",
+     "fa": "کسی را در جریان گذاشتن",
+     "note": "یعنی مرتب خبر و به‌روزرسانی دادن.",
+     "ex": "Keep me posted."
+    },
+    {
+     "en": "let someone go",
+     "fa": "کسی را اخراج کردن",
+     "note": "در محیط کار یعنی عذر کارمند را خواستن.",
+     "ex": "Evelyn, we're going to let some people go."
+    },
+    {
+     "en": "hold one's tongue",
+     "fa": "زبان نگه داشتن / حرفی نزدن",
+     "note": "خودداری از گفتن چیزی با وجود میل به گفتنش.",
+     "ex": "Claire, I have held my tongue about this whole international thing for a while."
+    },
+    {
+     "en": "mutual admiration society",
+     "fa": "انجمن تحسین متقابل",
+     "note": "به شوخی برای دو نفر که مدام از هم تعریف می‌کنند.",
+     "ex": "We're a part of a mutual admiration society."
+    },
+    {
+     "en": "undivided attention",
+     "fa": "توجه کامل و بدون تقسیم",
+     "note": "یعنی همه‌ی توجه آدم فقط روی یک چیز باشد.",
+     "ex": "Well, you certainly have my undivided attention."
+    },
+    {
+     "en": "sleep on something",
+     "fa": "یک شب رویش خوابیدن و بعد تصمیم گرفتن",
+     "note": "تصمیم مهم را به بعد از یک مکث و فکر واگذار کردن.",
+     "ex": "I hope you'll understand that I want to sleep on all this."
+    },
+    {
+     "en": "needless to say",
+     "fa": "نیازی به گفتن نیست / بدیهی است",
+     "note": "برای چیزی که آن‌قدر روشن است که گفتنش لازم نیست.",
+     "ex": "Needless to say."
+    },
+    {
+     "en": "catch up with someone",
+     "fa": "(نتیجه‌ی کارها) دامن کسی را گرفتن",
+     "note": "وقتی پیامد رفتارهای گذشته سرانجام سراغ آدم می‌آید.",
+     "ex": "cannot keep doing this peter"
+    },
+    {
+     "en": "say it to my face",
+     "fa": "جلوی خودم بگو / به رویم بگو",
+     "note": "برای به چالش کشیدن کسی که پشت سر حرف می‌زند.",
+     "ex": "你會 自然 醜火! yes say it to my face say it to my face yes that was long you"
+    },
+    {
+     "en": "irons in the fire",
+     "fa": "چند کار/فرصت هم‌زمان در جریان داشتن",
+     "note": "یعنی چند پروژه یا فرصت را هم‌زمان در دست داشتن.",
+     "ex": "do you think we can arrange two more at our table for the jefferson ball boom the holberns why on earth would you want them there i'm going to need her money for the cwi the staff cuts are just not enough i'll talk to vesquez how are we doing good progress irons in the fire i like irons but i love fire what"
+    },
+    {
+     "en": "help me help you",
+     "fa": "کمکم کن تا کمکت کنم",
+     "note": "درخواست همکاری متقابل برای رسیدن به هدف مشترک.",
+     "ex": "of things forget what they promised you donald they want your name because it carries weight well my name comes with my ideas i understand but you've got to be reasonable this isn't the great debate it's about passing meaningful reform maybe not everything you would have hoped help me help you that's gonna take time i those ideas i've been developing if it's time you need i will buy you time you've got to promise me your next at bat is gonna give me something i can work with okay frank"
+    },
+    {
+     "en": "come up together",
+     "fa": "با هم بالا آمدن / هم‌دوره بودن",
+     "note": "برای دو نفر که مسیر حرفه‌ای‌شان را با هم شروع کرده و رشد کرده‌اند.",
+     "ex": "would you want michael gong kathy you and i came up together the former ferris committee needs a secretary we can work with someone who isn't afraid to stand up to walker when he's wrong we need you"
+    },
+    {
+     "en": "count on someone",
+     "fa": "روی کسی حساب کردن",
+     "note": "یعنی به کسی اعتماد و تکیه داشتن.",
+     "ex": "he announces his education initiative on monday half of the address is based on i understand do we need to take it out we're fine but you just got through saying he has to start over i didn't choose blithe you did you put him in my lap and asked me to work a miracle and i will now have a little faith linda let me work with donald on this i know what can be accomplished in a hundred days all right frank we're counting on you good a"
+    },
+    {
+     "en": "get by",
+     "fa": "روزگار را گذراندن / با سختی سر کردن",
+     "note": "یعنی با حداقل امکانات زندگی را پیش بردن.",
+     "ex": "so how are things in the city of brotherly love we're getting by good good oh i'm sorry i made that neat did you want this perfect"
+    },
+    {
+     "en": "the whole nine yards",
+     "fa": "همه‌چیز را کامل و تا آخر انجام دادن",
+     "note": "یعنی انجام کامل و بی‌کم‌وکاست یک کار.",
+     "ex": "start going over that get graphics work on tables charts the whole nine yards"
+    },
+    {
+     "en": "two pennies to rub together",
+     "fa": "آه در بساط نداشتن",
+     "note": "برای فقر شدید؛ یعنی حتی دو سکه هم نداشتن.",
+     "ex": "more than frank house tricks i can't kick you want to go on it now why don't you set me up outside outside it's recent out here well a little cold never hurt anybody anything you say frank it'll be right up my one guilty pleasure is a good rack of ribs even at 7 30 in the morning i the whole place to myself freddy sometimes opens up just for me where i come from in south carolina people didn't have two pennies to rub together rack of ribs is a luxury like"
+    },
+    {
+     "en": "Christmas in July",
+     "fa": "شادی و نعمت غیرمنتظره",
+     "note": "برای اتفاق خوب و پربرکتی که بیرون از فصل و انتظارش رخ می‌دهد.",
+     "ex": "christmas in july"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا فرانک پست وزارت خارجه را از دست داد؟",
+     "options": [
+      "چون خودش از این پست انصراف داد",
+      "چون واکر و لیندا تصمیم گرفتند او برای حفظ اکثریت در کنگره بماند",
+      "چون در انتخابات داخلی حزب شکست خورد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک برای شروع نقشه‌اش اول سراغ چه کسی می‌رود؟",
+     "options": [
+      "دونالد بلایث",
+      "مایکل کرن، نامزد وزارت خارجه",
+      "رئیس‌جمهور واکر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "زوئی بارنز در خانه‌ی فرانک چه پیشنهادی به او داد؟",
+     "options": [
+      "برای کمپین او کار کند",
+      "منبع ناشناس او شود و اطلاعاتش را بدون پرسش چاپ کند",
+      "با کلیر مصاحبه کند"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "کلیر در سازمان غیرانتفاعی‌اش چه تصمیم سختی گرفت؟",
+     "options": [
+      "سازمان را تعطیل کرد",
+      "برای گسترش بین‌المللی، نیمی از کارکنان را اخراج کرد",
+      "کمک مالی سندکورپ را برگرداند"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک برای به دست آوردن وفاداری پیتر روسو چه کار کرد؟",
+     "options": [
+      "به او یک پست مهم پیشنهاد داد",
+      "با پرونده‌ی رانندگی در حالت مستی و تخلف‌هایش او را تحت فشار گذاشت و وفاداری مطلق خواست",
+      "به او پول قرض داد"
+     ],
+     "answer": 1
+    }
+   ]
+  }
+ ]
+}
