@@ -6648,6 +6648,21 @@ body.tchat-open{overflow:hidden}
 .twch-live[hidden]{display:none}
 .twch-err{color:#b3261e;font-size:.85rem;padding:.35rem .2rem 0;min-height:0}
 .twch-err:empty{padding:0}
+/* Teacher-initiated compose (2026-12-22): toolbar + roster picker */
+.twch-tbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;background:#FFF6EA;border:1px solid #F0DECB;border-radius:14px;padding:.6rem .8rem;margin-bottom:.7rem}
+.twch-tbar-note{margin:0 0 .7rem}
+.twch-csearchrow{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem}
+.twch-csearchrow input[type="text"]{flex:1;min-width:200px;border:1px solid #E7DFCF;border-radius:999px;padding:.6rem 1rem;font:inherit;background:#fff;color:#14244B}
+.twch-call{display:flex;align-items:center;gap:.4rem;font-weight:600;font-size:.9rem;color:#14244B;cursor:pointer}
+.twch-call input{width:17px;height:17px;accent-color:#F55D07}
+.twch-cselinfo{font-size:.85rem;color:#677187;margin-bottom:.5rem;min-height:1.1em}
+.twch-roster{max-height:38vh;overflow-y:auto;border:1px solid #EFE6D6;border-radius:14px;padding:.45rem;margin-bottom:.2rem}
+.twch-crow{display:flex;align-items:center;gap:.7rem;padding:.5rem .55rem;border-radius:10px;cursor:pointer}
+.twch-crow:hover{background:#FFF6EA}
+.twch-crow input{width:17px;height:17px;accent-color:#F55D07;flex:none}
+.twch-composer textarea{width:100%;box-sizing:border-box;border:1px solid #E7DFCF;border-radius:14px;padding:.7rem .9rem;font:inherit;background:#fff;color:#14244B;resize:vertical}
+.twch-csendrow{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.55rem}
+.twch-cstatus{font-size:.88rem;color:#677187}
 
 /* ===== Teacher-recruitment banner on the public landing (Muse, 2026-12-18; index.html LANDING block, links to /teach/) ===== */
 .teach-banner{background:#14244B;color:#fff;padding:72px 20px;text-align:center}

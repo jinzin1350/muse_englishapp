@@ -7,11 +7,21 @@
    bucket -> kind='voice' row). English LTR UI like the rest of the
    dashboard. Every query degrades to a muted "not enabled yet" note if
    the table does not exist yet. Polls every 20 s while the section is
-   open. */
+   open.
+   Teacher-initiated messaging (2026-12-22, Alireza's order): the
+   "New message" compose flow lets the teacher START a conversation
+   with one, some, or all of their linked students (the roster is
+   profiles.referred_by = the teacher's ref_code — the same link the
+   follow-up system uses). There are no thread rows to create: a
+   conversation IS the (teacher_id, learner_id) pair in
+   teacher_chat_messages, so a broadcast is simply one sender='teacher'
+   text row per student in their own 1:1 thread. Text only — voice
+   stays a per-thread reply tool. */
 
 var TWCH = {
   timer: null, scope: null, learnerId: null, threadTeacher: null,
-  threadIds: {}, profiles: {}, teacherNames: {}
+  threadIds: {}, profiles: {}, teacherNames: {},
+  roster: null, csel: {}, csending: false
 };
 
 function twchStopPoll() {
@@ -106,10 +116,31 @@ async function twPageStudentChats(c) {
   TWCH.threadTeacher = null;
   c.innerHTML = twPageHead('STUDENT CHATS', 'Student chats',
     'Messages from your students. Open a conversation to reply with text or a voice message.') +
-    '<div class="twch-root"><div id="twch-list"><div class="tw-emptybox"><p class="muted">Loading…</p></div></div></div>';
+    '<div class="twch-root"><div id="twch-toolbar"></div>' +
+    '<div id="twch-list"><div class="tw-emptybox"><p class="muted">Loading…</p></div></div></div>';
   TWCH.scope = await twchScope();
+  twchPaintToolbar(c);
   await twchPaintList(c);
   twchStartPoll(function () { if (!TWCH.learnerId) twchPaintList(c, true); });
+}
+
+/* "New message" toolbar: teacher-initiated compose. Only meaningful
+   with one concrete teacher in scope (own dashboard or admin view-as);
+   the all-teachers admin view gets a hint instead. */
+function twchPaintToolbar(c) {
+  var host = c.querySelector('#twch-toolbar');
+  if (!host) return;
+  var scope = TWCH.scope;
+  if (!scope || scope.none) { host.innerHTML = ''; return; }
+  if (scope.all) {
+    host.innerHTML = '<p class="muted twch-tbar-note">To send a new message as a teacher, pick that teacher from the switcher above first.</p>';
+    return;
+  }
+  host.innerHTML = '<div class="twch-tbar">' +
+    '<span class="muted">Start a conversation with one, some, or all of your linked students.</span>' +
+    '<button type="button" class="tw-btn tw-btn-orange" id="twch-new">✉ New message</button></div>';
+  var btn = host.querySelector('#twch-new');
+  if (btn) btn.addEventListener('click', function () { twchOpenCompose(c); });
 }
 
 async function twchFetchRows(scope) {
@@ -177,6 +208,202 @@ async function twchPaintList(c, silent) {
       var parts = b.getAttribute('data-twch-open').split('|');
       twchOpenThread(c, parts[0], parts[1]);
     });
+  });
+}
+
+/* ---------------- compose: teacher-initiated message ----------------
+   Audience = the teacher's LINKED students only:
+   profiles.referred_by = teachers.ref_code (the follow-up system's
+   link). Sending inserts one sender='teacher' text row per selected
+   student into teacher_chat_messages — the row itself starts/continues
+   that student's 1:1 thread, and the teacher INSERT policy
+   (tcm_teacher_insert) already allows a teacher's first message: it
+   checks only sender='teacher' + own teacher_id. */
+
+async function twchLoadRoster(scope) {
+  var ref = scope.teacher && scope.teacher.ref_code;
+  if (!ref && scope.teacherId) {
+    try {
+      var rt = await sb.from('teachers').select('ref_code').eq('id', scope.teacherId).maybeSingle();
+      if (!rt.error && rt.data) ref = rt.data.ref_code;
+    } catch (e) {}
+  }
+  if (!ref) return { rows: [], ref: null };
+  var r = await sb.from('profiles')
+    .select('id,display_name,level,email')
+    .eq('referred_by', ref)
+    .order('display_name', { ascending: true })
+    .limit(1000);
+  if (r.error) throw r.error;
+  return { rows: r.data || [], ref: ref };
+}
+
+function twchComposeRowsHTML(list) {
+  if (!list.length) return '<p class="muted" style="padding:.4rem .2rem">No students match your search.</p>';
+  return list.map(function (p) {
+    var name = twchLearnerName(p, p.id);
+    return '<label class="twch-crow">' +
+      '<input type="checkbox" data-twch-sel="' + esc(p.id) + '"' + (TWCH.csel[p.id] ? ' checked' : '') + '>' +
+      twAvatar(name) +
+      '<span class="twch-main"><span class="twch-nameline"><b>' + esc(name) + '</b>' +
+      (p.level ? '<span class="twch-lvl">' + esc(String(p.level).toUpperCase()) + '</span>' : '') +
+      '</span>' + (p.email ? '<span class="twch-prev">' + esc(p.email) + '</span>' : '') + '</span>' +
+      '</label>';
+  }).join('');
+}
+
+async function twchOpenCompose(c) {
+  twchStopPoll();
+  TWCH.learnerId = null;
+  TWCH.threadTeacher = null;
+  TWCH.roster = null;
+  TWCH.csel = {};
+  TWCH.csending = false;
+  var scope = TWCH.scope;
+  var tName = (scope && scope.teacher && scope.teacher.display_name) || 'the teacher';
+  c.innerHTML = twPageHead('STUDENT CHATS', 'Student chats', '') +
+    '<div class="twch-root"><div class="twch-thread">' +
+    '<div class="twch-thead"><button type="button" class="tw-btn tw-btn-white tw-btn-sm" id="twch-cback">← All chats</button>' +
+    '<span class="twch-main"><b>New message</b>' +
+    '<span class="twch-prev">As ' + esc(tName) + ' · each student receives it in their private chat with you</span></span></div>' +
+    '<div id="twch-cbody-wrap"><p class="muted">Loading your students…</p></div>' +
+    '</div></div>';
+  c.querySelector('#twch-cback').addEventListener('click', function () { twPageStudentChats(c); });
+  var wrap = c.querySelector('#twch-cbody-wrap');
+  var loaded;
+  try { loaded = await twchLoadRoster(scope); }
+  catch (e) {
+    wrap.innerHTML = twchTableMissing(e)
+      ? '<div class="tw-emptybox"><b>Not enabled yet</b><p class="muted">Student chats are not available yet (database migration pending).</p></div>'
+      : '<div class="tw-emptybox"><b>Could not load your students</b><p class="muted">' + esc(e.message || String(e)) + '</p></div>';
+    return;
+  }
+  TWCH.roster = loaded.rows;
+  if (!loaded.ref) {
+    wrap.innerHTML = '<div class="tw-emptybox"><div class="tw-empty-ill">✉</div><b>No referral code on this teacher</b>' +
+      '<p class="muted">Linked students are matched by the teacher\'s referral code, and this teacher does not have one yet.</p></div>';
+    return;
+  }
+  if (!TWCH.roster.length) {
+    wrap.innerHTML = '<div class="tw-emptybox"><div class="tw-empty-ill">✉</div><b>No linked students yet</b>' +
+      '<p class="muted">Students who sign up with your referral link (code: ' + esc(loaded.ref) + ') or pick you as their teacher will appear here.</p></div>';
+    return;
+  }
+  wrap.innerHTML =
+    '<div class="twch-csearchrow">' +
+      '<input id="twch-csearch" type="text" autocomplete="off" placeholder="Search students by name or email…">' +
+      '<label class="twch-call"><input type="checkbox" id="twch-call"> Select all</label>' +
+    '</div>' +
+    '<div class="twch-cselinfo" id="twch-cselinfo"></div>' +
+    '<div class="twch-roster" id="twch-roster"></div>' +
+    '<div class="twch-composer">' +
+      '<textarea id="twch-cmsg" rows="4" maxlength="2000" placeholder="Write your message…"></textarea>' +
+      '<div class="twch-csendrow">' +
+        '<span class="twch-cstatus" id="twch-cstatus"></span>' +
+        '<button type="button" class="tw-btn tw-btn-orange" id="twch-csend">Send</button>' +
+      '</div>' +
+      '<div class="twch-err" id="twch-cerr"></div>' +
+    '</div>';
+  var rosterHost = wrap.querySelector('#twch-roster');
+  var searchEl = wrap.querySelector('#twch-csearch');
+  var allEl = wrap.querySelector('#twch-call');
+  var infoEl = wrap.querySelector('#twch-cselinfo');
+  var msgEl = wrap.querySelector('#twch-cmsg');
+  var sendBtn = wrap.querySelector('#twch-csend');
+  var statusEl = wrap.querySelector('#twch-cstatus');
+  var errEl = wrap.querySelector('#twch-cerr');
+
+  function filtered() {
+    var q = ((searchEl && searchEl.value) || '').trim().toLowerCase();
+    if (!q) return TWCH.roster;
+    return TWCH.roster.filter(function (p) {
+      var name = twchLearnerName(p, p.id).toLowerCase();
+      return name.indexOf(q) >= 0 || String(p.email || '').toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function selectedIds() {
+    return TWCH.roster.filter(function (p) { return TWCH.csel[p.id]; })
+      .map(function (p) { return p.id; });
+  }
+  function paintRoster() {
+    var list = filtered();
+    rosterHost.innerHTML = twchComposeRowsHTML(list);
+    Array.prototype.forEach.call(rosterHost.querySelectorAll('[data-twch-sel]'), function (box) {
+      box.addEventListener('change', function () {
+        if (box.checked) TWCH.csel[box.getAttribute('data-twch-sel')] = true;
+        else delete TWCH.csel[box.getAttribute('data-twch-sel')];
+        paintInfo();
+      });
+    });
+    if (allEl) {
+      allEl.checked = list.length > 0 && list.every(function (p) { return TWCH.csel[p.id]; });
+    }
+    paintInfo();
+  }
+  function paintInfo() {
+    var n = selectedIds().length;
+    infoEl.textContent = n
+      ? (n + ' of ' + TWCH.roster.length + ' students selected')
+      : ('No students selected · ' + TWCH.roster.length + ' linked students');
+    sendBtn.disabled = TWCH.csending || !n || !((msgEl.value || '').trim());
+  }
+  if (searchEl) searchEl.addEventListener('input', paintRoster);
+  if (allEl) allEl.addEventListener('change', function () {
+    filtered().forEach(function (p) {
+      if (allEl.checked) TWCH.csel[p.id] = true; else delete TWCH.csel[p.id];
+    });
+    paintRoster();
+  });
+  if (msgEl) msgEl.addEventListener('input', paintInfo);
+  paintRoster();
+
+  sendBtn.addEventListener('click', async function () {
+    if (TWCH.csending) return;
+    var text = ((msgEl && msgEl.value) || '').trim();
+    var ids = selectedIds();
+    if (!text || !ids.length) return;
+    var audience = ids.length === 1 ? 'one'
+      : (ids.length === TWCH.roster.length ? 'all' : 'some');
+    TWCH.csending = true;
+    sendBtn.disabled = true;
+    msgEl.disabled = true;
+    errEl.textContent = '';
+    var ok = 0, failed = 0, firstErr = '';
+    for (var i = 0; i < ids.length; i++) {
+      statusEl.textContent = 'Sending… (' + (i + 1) + '/' + ids.length + ')';
+      try {
+        var r = await sb.from('teacher_chat_messages').insert({
+          learner_id: ids[i], teacher_id: scope.teacherId,
+          sender: 'teacher', kind: 'text', body: text
+        });
+        if (r.error) throw r.error;
+        ok++;
+      } catch (e) {
+        failed++;
+        if (!firstErr) firstErr = (e && e.message) || String(e);
+      }
+    }
+    try { trackEvent('teacher_msg_send', { audience: audience, n: ok }); } catch (e) {}
+    TWCH.csending = false;
+    msgEl.disabled = false;
+    if (ok === 1 && audience === 'one') {
+      twchOpenThread(c, scope.teacherId, ids[0]);
+      return;
+    }
+    statusEl.textContent = ok
+      ? ('✓ Sent to ' + ok + (ok === 1 ? ' student.' : ' students.'))
+      : '';
+    errEl.textContent = failed
+      ? ((ok ? '' : 'Nothing was sent. ') + failed + (failed === 1 ? ' student' : ' students') +
+         ' could not be sent' + (firstErr ? (': ' + firstErr) : '.'))
+      : '';
+    if (ok) {
+      TWCH.csel = {};
+      msgEl.value = '';
+      paintRoster();
+      statusEl.textContent = '✓ Sent to ' + ok + (ok === 1 ? ' student.' : ' students.') +
+        ' Replies will appear in each student\'s conversation in the list.';
+    }
   });
 }
 
