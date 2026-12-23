@@ -16802,7 +16802,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612222347';
+var APP_VERSION = '202612230216';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19455,9 +19455,9 @@ function grpTopicLabel(topic) {
   return t ? tchT(t.en, t.fa) : (topic || '');
 }
 function grpTzLabel(tz) {
-  if (tz === 'Asia/Tehran') return tchT('Tehran time group', 'گروه ساعت تهران');
-  if (tz === 'America/Toronto') return tchT('Toronto time group', 'گروه ساعت تورنتو');
-  return tchT('Group time: ' + tz, 'ساعت گروه: ' + tz);
+  if (tz === 'Asia/Tehran') return tchT('Tehran time', 'گروه ساعت تهران');
+  if (tz === 'America/Toronto') return tchT('Toronto time', 'گروه ساعت تورنتو');
+  return tchT('Time zone: ' + tz, 'ساعت گروه: ' + tz);
 }
 function grpDaysLabel(g) {
   var days = (g.schedule && g.schedule.days) || [];
@@ -19611,30 +19611,37 @@ function grpCardHTML(g, t, myWait) {
   var open = grpSalesOpen(g) && !full;
   var match = grpBandMatch(g);
   var first = g.first_session_at;
+  var nSess = g.sessions_count || 1;
+  var seatsTxt = taken === null
+    ? tchT(g.capacity + ' seats', faNum(String(g.capacity)) + ' صندلی')
+    : tchT(taken + ' of ' + g.capacity + ' seats filled',
+        faNum(String(taken)) + ' از ' + faNum(String(g.capacity)) + ' صندلی پر شده');
+  var perNote = grpPerSessionNote(product, g.teacher_id);
   return '<div class="card grp-card">' +
-    '<div class="grp-card-head">' + (t ? tchPhotoHTML(tchNormalizeTeacher(t), 'grp-ava') : '') +
-      '<div class="grp-card-t"><b>' + esc(t ? (t.display_name || '') : '') + '</b>' +
-      '<span class="muted">' + esc(grpTopicLabel(g.topic)) + ' · ' + esc((GRP_BANDS[g.level_band] || {}).label || '') + '</span></div>' +
+    '<div class="grp-titlerow"><span class="grp-topic">' + esc(grpTopicLabel(g.topic)) + '</span>' +
+      '<span class="grp-band">' + esc((GRP_BANDS[g.level_band] || {}).label || '') + '</span>' +
       (match ? '<span class="grp-fit">' + esc(tchT('Fits your level', 'مناسب سطح تو')) + '</span>' : '') +
     '</div>' +
-    '<div class="grp-meta">' +
-      '<span>🗓 ' + esc(grpDaysLabel(g)) + ' · ' + esc(tchWhenLabel(first)) + '</span>' +
-      '<span>🌍 ' + esc(grpTzLabel(g.tz)) + '</span>' +
-      '<span>👥 ' + (taken === null
-        ? esc(tchT(g.capacity + ' seats', faNum(String(g.capacity)) + ' صندلی'))
-        : esc(tchT(taken + ' of ' + g.capacity + ' seats filled',
-            faNum(String(taken)) + ' از ' + faNum(String(g.capacity)) + ' صندلی پر شده'))) + '</span>' +
-      '<span>🎥 ' + esc(tchT('Camera optional · ' + (g.sessions_count || 1) + ' session(s) · 60 min',
-        'دوربین اختیاری · ' + faNum(String(g.sessions_count || 1)) + ' جلسه · ۶۰ دقیقه')) + '</span>' +
+    (t ? '<div class="grp-teacher">' + tchPhotoHTML(tchNormalizeTeacher(t), 'grp-ava') +
+      '<span>' + esc(tchT('with ', 'با ')) + '<b>' + esc(t.display_name || '') + '</b></span></div>' : '') +
+    '<div class="grp-specs">' +
+      '<div class="grp-spec"><span class="grp-ico">📅</span><span>' + esc(grpDaysLabel(g)) + ' · ' + esc(tchDayLabel(first)) + '</span></div>' +
+      '<div class="grp-spec"><span class="grp-ico">🕐</span><span>' + esc(tchTimeLabel(first)) + ' · ' + esc(grpTzLabel(g.tz)) + '</span></div>' +
+      '<div class="grp-spec"><span class="grp-ico">👥</span><span>' + esc(seatsTxt) + '</span></div>' +
+      '<div class="grp-spec"><span class="grp-ico">🗓</span><span>' + esc(tchT(
+        nSess + (nSess > 1 ? ' sessions' : ' session') + ' · 60 min each',
+        faNum(String(nSess)) + ' جلسه · هر جلسه ۶۰ دقیقه')) + '</span></div>' +
+      '<div class="grp-spec"><span class="grp-ico">🎥</span><span>' + esc(tchT('Camera optional', 'دوربین اختیاری')) + '</span></div>' +
     '</div>' +
-    '<div class="grp-card-foot"><span class="grp-price">' + grpPriceHTML(product, g.teacher_id) +
-      '<small>' + esc(tchT('per seat', 'هر صندلی')) + (grpPerSessionNote(product, g.teacher_id) ? ' · ' + esc(grpPerSessionNote(product, g.teacher_id)) : '') + '</small></span>' +
-      (open
-        ? '<button class="btn btn-orange" data-grp-buy="' + esc(g.id) + '">' + esc(tchT('Book a seat', 'رزرو صندلی')) + '</button>'
-        : (myWait[g.id]
-          ? '<span class="grp-waited">🔔 ' + esc(tchT('You are on the list', 'توی لیستی')) + '</span>'
-          : '<button class="btn btn-ghost" data-grp-wait="' + esc(g.id) + '">' + esc(tchT('Notify me', 'خبرم کن')) + '</button>')) +
+    '<div class="grp-pricebox"><div class="grp-pricemain"><span class="grp-price">' + grpPriceHTML(product, g.teacher_id) + '</span>' +
+      '<span class="muted">' + esc(tchT('per seat', 'برای هر صندلی')) + '</span></div>' +
+      (perNote ? '<div class="grp-persess muted">' + esc(perNote) + '</div>' : '') +
     '</div>' +
+    (open
+      ? '<button class="btn btn-orange btn-block tchm2-book grp-cta" data-grp-buy="' + esc(g.id) + '">' + esc(tchT('Book a seat', 'رزرو صندلی')) + '</button>'
+      : (myWait[g.id]
+        ? '<div class="grp-waited">🔔 ' + esc(tchT('You are on the list', 'توی لیستی')) + '</div>'
+        : '<button class="grp-waitbtn btn-block" data-grp-wait="' + esc(g.id) + '">' + esc(tchT('Notify me', 'خبرم کن')) + '</button>')) +
     '<div class="grp-buybox" id="grp-buy-' + esc(g.id) + '"></div>' +
     '</div>';
 }
@@ -19673,14 +19680,15 @@ function grpOpenBuy(v, g, t) {
     box.innerHTML = '<div class="grp-confirm"><p>' + esc(tchT(
       'Your level is ' + lv + ' and this group is ' + ((GRP_BANDS[g.level_band] || {}).label || '') + '. Continue?',
       'سطح ثبت‌شده‌ی تو ' + lv + ' است و این گروه ' + ((GRP_BANDS[g.level_band] || {}).label || '') + ' است. ادامه می‌دهی؟')) + '</p>' +
-      '<div class="grp-row"><button class="btn btn-orange" id="grp-mismatch-yes">' + esc(tchT('Yes, continue', 'بله، ادامه بده')) + '</button>' +
-      '<button class="btn btn-ghost" id="grp-mismatch-no">' + esc(tchT('Cancel', 'انصراف')) + '</button></div></div>';
+      '<div class="grp-row"><button class="grp-buybtn" id="grp-mismatch-yes">' + esc(tchT('Yes, continue', 'بله، ادامه بده')) + '</button>' +
+      '<button class="grp-waitbtn" id="grp-mismatch-no">' + esc(tchT('Cancel', 'انصراف')) + '</button></div></div>';
     box.querySelector('#grp-mismatch-yes').addEventListener('click', function () { grpPaintBuyForm(v, g, t); });
     box.querySelector('#grp-mismatch-no').addEventListener('click', function () { box.innerHTML = ''; });
     return;
   }
   grpPaintBuyForm(v, g, t);
 }
+function grpStepN(n) { return tchFa() ? faNum(String(n)) : String(n); }
 function grpPaintBuyForm(v, g, t) {
   var box = v.querySelector('#grp-buy-' + g.id);
   if (!box) return;
@@ -19696,25 +19704,45 @@ function grpPaintBuyForm(v, g, t) {
     var cad = tot / 100;
     return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
   }
+  function bookLabel(n) {
+    return tchT('Book ' + n + (n > 1 ? ' seats' : ' seat') + ' — ' + totalLabel(n),
+      'رزرو ' + faNum(String(n)) + ' صندلی — ' + totalLabel(n));
+  }
   box.innerHTML = '<div class="grp-buyform">' +
-    '<label class="grp-seats">' + esc(tchT('How many seats?', 'چند صندلی؟')) +
-      ' <span class="muted">' + esc(tchT('extra seats are for a friend/partner — they get a claim link', 'صندلی اضافه برای دوست یا همسرته — لینک دعوت می‌گیرن')) + '</span></label>' +
-    '<div class="grp-row"><button type="button" class="tchm-time" id="grp-minus">−</button>' +
-      '<b id="grp-n">1</b>' +
-      '<button type="button" class="tchm-time" id="grp-plus">+</button>' +
-      '<span class="grp-total">' + esc(tchT('Total: ', 'جمع: ')) + '<b id="grp-total">' + esc(totalLabel(1)) + '</b></span></div>' +
-    '<label class="grp-consent"><input type="checkbox" id="grp-consent"> ' +
-      esc(tchT('The sessions are recorded, and the recording and transcript are visible to all members of this group.',
-        'جلسه ضبط می‌شود و ضبط و متن جلسه برای همه‌ی اعضای همین گروه قابل دیدن است.')) + '</label>' +
-    '<button class="btn btn-orange btn-block" id="grp-do-buy" disabled>' + esc(tchT('Book seat(s)', 'رزرو صندلی')) + '</button>' +
-    '<div id="grp-buy-result"></div></div>';
+    '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(1) + '</span>' +
+      esc(tchT('How many seats?', 'چند صندلی می‌خوای؟')) + '</div>' +
+      '<p class="grp-stepnote muted">' + esc(tchT(
+        'Extra seats are for a friend or partner — after you book, you get an invite link to send them.',
+        'صندلی اضافه برای دوست یا همراهته — بعد از خرید، یه لینک دعوت می‌گیری که براش بفرستی.')) + '</p>' +
+      '<div class="grp-stepper"><button type="button" class="grp-seatbtn" id="grp-minus">−</button>' +
+        '<span class="grp-seatnum" id="grp-n">1</span>' +
+        '<button type="button" class="grp-seatbtn" id="grp-plus">+</button></div></div>' +
+    '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(2) + '</span>' +
+      esc(tchT('Session recording', 'ضبط جلسه')) + '</div>' +
+      '<label class="grp-consent need" id="grp-consent-row"><input type="checkbox" id="grp-consent"> ' +
+        esc(tchT('I agree the sessions are recorded, and the recording and transcript are visible only to members of this group.',
+          'قبول می‌کنم جلسه ضبط بشه و ضبط و متنش فقط برای اعضای همین گروه قابل دیدن باشه.')) + '</label></div>' +
+    '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(3) + '</span>' +
+      esc(tchT('Confirm your booking', 'تأیید رزرو')) + '</div>' +
+      '<button class="btn btn-orange btn-block tchm2-book grp-finalbtn" id="grp-do-buy" disabled></button>' +
+      '<div id="grp-buy-result"></div></div></div>';
   var n = 1;
-  var nEl = box.querySelector('#grp-n'), totEl = box.querySelector('#grp-total');
+  var nEl = box.querySelector('#grp-n');
   var buyBtn = box.querySelector('#grp-do-buy'), consent = box.querySelector('#grp-consent');
-  function sync() { nEl.textContent = tchFa() ? faNum(String(n)) : String(n); totEl.textContent = totalLabel(n); }
-  box.querySelector('#grp-minus').addEventListener('click', function () { n = Math.max(1, n - 1); sync(); });
-  box.querySelector('#grp-plus').addEventListener('click', function () { n = Math.min(maxSeats, n + 1); sync(); });
-  if (consent) consent.addEventListener('change', function () { buyBtn.disabled = !consent.checked; });
+  var minusBtn = box.querySelector('#grp-minus'), plusBtn = box.querySelector('#grp-plus');
+  function sync() {
+    nEl.textContent = tchFa() ? faNum(String(n)) : String(n);
+    buyBtn.textContent = bookLabel(n);
+    minusBtn.disabled = n <= 1;
+    plusBtn.disabled = n >= maxSeats;
+  }
+  minusBtn.addEventListener('click', function () { n = Math.max(1, n - 1); sync(); });
+  plusBtn.addEventListener('click', function () { n = Math.min(maxSeats, n + 1); sync(); });
+  if (consent) consent.addEventListener('change', function () {
+    buyBtn.disabled = !consent.checked;
+    var row = box.querySelector('#grp-consent-row');
+    if (row) row.classList.toggle('need', !consent.checked);
+  });
   sync();
   buyBtn.addEventListener('click', function () { grpDoBuy(v, g, product, n, buyBtn, box); });
 }

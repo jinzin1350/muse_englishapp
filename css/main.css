@@ -6592,6 +6592,28 @@ body.tchat-open{overflow:hidden}
 .grp-actbtn{border:1.5px solid #F0DECB;border-radius:999px;background:#fff;color:#14244B;font:inherit;font-weight:700;padding:.45rem 1rem;cursor:pointer;font-size:.9rem}
 .grp-actbtn.primary{border-color:transparent;background:linear-gradient(100deg,#FFA029,#F55D07);color:#fff}
 .grp-status{font-size:.92rem;line-height:1.8;color:#44506B;margin-top:.3rem}
+/* Group card + buy box redesign (2026-12-22, Alireza: hierarchy + steps) */
+.grp-titlerow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.grp-teacher{display:flex;align-items:center;gap:.55rem;margin-top:.55rem;color:#44506B;font-size:.95rem}
+.grp-ava{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+.grp-specs{margin-top:.7rem;border-top:1px solid #F6ECDD;padding-top:.5rem}
+.grp-spec{display:flex;align-items:center;gap:.55rem;padding:.26rem 0;color:#44506B;font-size:.94rem;line-height:1.7}
+.grp-ico{flex:none;width:1.4rem;text-align:center}
+.grp-pricebox{margin-top:.65rem;border-top:1px solid #F6ECDD;padding-top:.65rem}
+.grp-pricemain{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap}
+.grp-price{font-size:1.3rem}
+.grp-persess{font-size:.85rem;margin-top:.15rem}
+.grp-cta{margin-top:.85rem}
+.grp-waited{margin-top:.85rem;text-align:center;font-weight:700;color:#1d7a3a;background:#E4F6E9;border-radius:14px;padding:.8rem;font-size:.95rem}
+.grp-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.grp-buyform{border-top:1px solid #F6ECDD;margin-top:.9rem}
+.grp-step{margin-top:1rem}
+.grp-steptitle{display:flex;align-items:center;gap:.5rem;font-weight:800;color:#112551}
+.grp-stepn{flex:none;width:24px;height:24px;border-radius:50%;background:#F55D07;color:#fff;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.grp-stepnote{margin:.35rem 0 0;line-height:1.8;font-size:.9rem}
+.grp-stepper{display:flex;align-items:center;gap:.9rem;margin-top:.55rem}
+.grp-consent.need{border-color:#F2B25C;background:#FFF4E3}
+.grp-finalbtn:disabled{background:#EAE4D8!important;box-shadow:none!important;color:#98A0B3!important;opacity:1;cursor:not-allowed}
 .twgrp-member{padding:.3rem 0;border-bottom:1px dashed #EFE6D6;font-size:.92rem}
 .twgrp-member:last-child{border-bottom:0}
 .twgrp-session{padding:.35rem 0;border-bottom:1px dashed #EFE6D6;font-size:.92rem}
