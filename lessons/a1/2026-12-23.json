@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-23",
+  "theme": "family & relationships",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "battery",
+      "pos": "noun",
+      "meaning": "A device that provides power for electronic things.",
+      "example": "My phone battery is low.",
+      "example_fa": "باتری گوشی‌ام ضعیف است.",
+      "pronunciation": "ˈbædəri",
+      "persian": "باتری",
+      "photo": "media/a1/2026-12-23/photos/battery.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/battery.mp3"
+    },
+    {
+      "word": "Be careful",
+      "pos": "phrase",
+      "meaning": "Pay attention to avoid danger or mistakes.",
+      "example": "Be careful when you cross the road.",
+      "example_fa": "وقتی از خیابان رد می‌شوی، مراقب باش.",
+      "pronunciation": "bi ˈkerfəl",
+      "persian": "مراقب باش، مواظب باش",
+      "photo": "media/a1/2026-12-23/photos/be-careful.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/be-careful.mp3"
+    },
+    {
+      "word": "beard",
+      "pos": "noun",
+      "meaning": "Hair growing on a man's chin and cheeks.",
+      "example": "My father has a long beard.",
+      "example_fa": "پدرم ریش بلندی دارد.",
+      "pronunciation": "bɪrd",
+      "persian": "ریش",
+      "photo": "media/a1/2026-12-23/photos/beard.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/beard.mp3"
+    },
+    {
+      "word": "beautiful",
+      "pos": "adjective",
+      "meaning": "Very pleasing to the senses; lovely.",
+      "example": "She is a beautiful woman.",
+      "example_fa": "او زن زیبایی است.",
+      "pronunciation": "ˈbjudɪfəl",
+      "persian": "زیبا، قشنگ",
+      "photo": "media/a1/2026-12-23/photos/beautiful.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/beautiful.mp3"
+    },
+    {
+      "word": "beauty",
+      "pos": "noun",
+      "meaning": "The quality of being beautiful.",
+      "example": "Her beauty is admired by everyone.",
+      "example_fa": "زیبایی او مورد تحسین همه است.",
+      "pronunciation": "ˈbjudi",
+      "persian": "زیبایی",
+      "photo": "media/a1/2026-12-23/photos/beauty.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/beauty.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-23/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Family and Beauty",
+    "audio": "media/a1/2026-12-23/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-23/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-23/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Beautiful Day at Home",
+    "audio": "media/a1/2026-12-23/shadowing.mp3",
+    "transcript": "media/a1/2026-12-23/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-23/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-23/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-23/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'battery' mean?",
+      "options": [
+        "A device that provides power for electronic things.",
+        "The quality of being beautiful.",
+        "Hair growing on a man's chin and cheeks.",
+        "Very pleasing to the senses; lovely."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'Be careful' mean?",
+      "options": [
+        "Pay attention to avoid danger or mistakes.",
+        "Hair growing on a man's chin and cheeks.",
+        "Very pleasing to the senses; lovely.",
+        "The quality of being beautiful."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'beard' mean?",
+      "options": [
+        "Pay attention to avoid danger or mistakes.",
+        "The quality of being beautiful.",
+        "Hair growing on a man's chin and cheeks.",
+        "Very pleasing to the senses; lovely."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'beautiful' mean?",
+      "options": [
+        "A device that provides power for electronic things.",
+        "The quality of being beautiful.",
+        "Pay attention to avoid danger or mistakes.",
+        "Very pleasing to the senses; lovely."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'beauty' mean?",
+      "options": [
+        "Pay attention to avoid danger or mistakes.",
+        "Hair growing on a man's chin and cheeks.",
+        "The quality of being beautiful.",
+        "Very pleasing to the senses; lovely."
+      ],
+      "answer": 2
+    }
+  ]
+}

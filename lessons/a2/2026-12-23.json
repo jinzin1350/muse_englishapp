@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-23",
+  "theme": "travel & transport",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "complain",
+      "pos": "verb",
+      "meaning": "To say you are unhappy about something.",
+      "example": "I need to complain about the service.",
+      "example_fa": "باید درباره خدمات شکایت کنم.",
+      "pronunciation": "kəmˈpleɪn",
+      "persian": "شکایت کردن",
+      "photo": "media/a2/2026-12-23/photos/complain.jpg",
+      "word_audio": "media/a2/2026-12-23/word-audio/complain.mp3"
+    },
+    {
+      "word": "complaint",
+      "pos": "noun",
+      "meaning": "A statement that you are unhappy.",
+      "example": "I made a complaint about the food.",
+      "example_fa": "درباره غذا شکایتی ثبت کردم.",
+      "pronunciation": "kəmˈpleɪnt",
+      "persian": "شکایت",
+      "photo": "media/a2/2026-12-23/photos/complaint.jpg",
+      "word_audio": "media/a2/2026-12-23/word-audio/complaint.mp3"
+    },
+    {
+      "word": "crash into sth",
+      "pos": "phrasal verb",
+      "meaning": "To hit something very hard, causing damage.",
+      "example": "The car crashed into the wall.",
+      "example_fa": "ماشین به دیوار برخورد کرد.",
+      "pronunciation": "kræʃ ˈɪntu",
+      "persian": "به چیزی برخورد کردن",
+      "photo": "media/a2/2026-12-23/photos/crash-into-sth.jpg",
+      "word_audio": "media/a2/2026-12-23/word-audio/crash-into-sth.mp3"
+    },
+    {
+      "word": "cruise",
+      "pos": "noun",
+      "meaning": "A holiday on a ship, visiting different places.",
+      "example": "We went on a cruise to the Caribbean.",
+      "example_fa": "ما به سفری دریایی به کارائیب رفتیم.",
+      "pronunciation": "kruz",
+      "persian": "سفر دریایی",
+      "photo": "media/a2/2026-12-23/photos/cruise.jpg",
+      "word_audio": "media/a2/2026-12-23/word-audio/cruise.mp3"
+    },
+    {
+      "word": "cycle",
+      "pos": "verb",
+      "meaning": "To ride a bicycle.",
+      "example": "We like to cycle in the park.",
+      "example_fa": "ما دوست داریم در پارک دوچرخه‌سواری کنیم.",
+      "pronunciation": "ˈsaɪkəl",
+      "persian": "دوچرخه‌سواری کردن",
+      "photo": "media/a2/2026-12-23/photos/cycle.jpg",
+      "word_audio": "media/a2/2026-12-23/word-audio/cycle.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-23/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Funny Cruise Trip",
+    "audio": "media/a2/2026-12-23/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-23/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-23/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "The Cruise and the Bicycle",
+    "audio": "media/a2/2026-12-23/shadowing.mp3",
+    "transcript": "media/a2/2026-12-23/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-23/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-23/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-23/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'complain' mean?",
+      "options": [
+        "A holiday on a ship, visiting different places.",
+        "A statement that you are unhappy.",
+        "To say you are unhappy about something.",
+        "To ride a bicycle."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'complaint' mean?",
+      "options": [
+        "A holiday on a ship, visiting different places.",
+        "A statement that you are unhappy.",
+        "To hit something very hard, causing damage.",
+        "To ride a bicycle."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'crash into sth' mean?",
+      "options": [
+        "A holiday on a ship, visiting different places.",
+        "To ride a bicycle.",
+        "A statement that you are unhappy.",
+        "To hit something very hard, causing damage."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'cruise' mean?",
+      "options": [
+        "To say you are unhappy about something.",
+        "To hit something very hard, causing damage.",
+        "To ride a bicycle.",
+        "A holiday on a ship, visiting different places."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'cycle' mean?",
+      "options": [
+        "A statement that you are unhappy.",
+        "To hit something very hard, causing damage.",
+        "To ride a bicycle.",
+        "To say you are unhappy about something."
+      ],
+      "answer": 2
+    }
+  ]
+}

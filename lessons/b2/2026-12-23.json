@@ -1,0 +1,194 @@
+{
+  "date": "2026-12-23",
+  "theme": "technology",
+  "level": "b2",
+  "cefr": "B2",
+  "words": [
+    {
+      "word": "enable",
+      "pos": "verb",
+      "meaning": "To make it possible for something to happen.",
+      "example": "This app enables you to learn languages easily.",
+      "pronunciation": "ɪˈneɪbəl",
+      "persian": "قادر ساختن، ممکن ساختن",
+      "photo": "media/b2/2026-12-23/photos/enable.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/enable.mp3"
+    },
+    {
+      "word": "enter",
+      "pos": "verb",
+      "meaning": "To go or come into a place.",
+      "example": "Please enter the room quietly.",
+      "pronunciation": "ˈentər",
+      "persian": "وارد شدن",
+      "photo": "media/b2/2026-12-23/photos/enter.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/enter.mp3"
+    },
+    {
+      "word": "ergonomics",
+      "pos": "noun",
+      "meaning": "The study of designing equipment for comfort and efficiency.",
+      "example": "Good office ergonomics prevents back pain.",
+      "pronunciation": "ˌɝɡəˈnɑmɪks",
+      "persian": "ارگونومی",
+      "photo": "media/b2/2026-12-23/photos/ergonomics.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/ergonomics.mp3"
+    },
+    {
+      "word": "establish",
+      "pos": "verb",
+      "meaning": "To set up or create something, like a company.",
+      "example": "They want to establish a new business.",
+      "pronunciation": "ɪˈstæblɪʃ",
+      "persian": "تاسیس کردن، برقرار کردن",
+      "photo": "media/b2/2026-12-23/photos/establish.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/establish.mp3"
+    },
+    {
+      "word": "experiment",
+      "pos": "noun",
+      "meaning": "A scientific test to discover something new.",
+      "example": "Scientists conducted an experiment to test the new drug.",
+      "pronunciation": "ɪkˈsperəmənt",
+      "persian": "آزمایش",
+      "photo": "media/b2/2026-12-23/photos/experiment.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/experiment.mp3"
+    },
+    {
+      "word": "extract v",
+      "pos": "verb",
+      "meaning": "To take out information or a substance.",
+      "example": "We need to extract data from the report.",
+      "pronunciation": "ɪkˈstrækt",
+      "persian": "استخراج کردن",
+      "photo": "media/b2/2026-12-23/photos/extract-v.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/extract-v.mp3"
+    },
+    {
+      "word": "FAQ",
+      "pos": "noun",
+      "meaning": "Frequently Asked Questions; a list of common questions.",
+      "example": "Check the FAQ section for answers.",
+      "pronunciation": "ˌef eɪ ˈkju",
+      "persian": "سوالات متداول",
+      "photo": "media/b2/2026-12-23/photos/faq.jpg",
+      "word_audio": "media/b2/2026-12-23/word-audio/faq.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b2/2026-12-23/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Technology at Work",
+    "audio": "media/b2/2026-12-23/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b2/2026-12-23/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Maya Establishes a Technology Studio",
+    "audio": "media/b2/2026-12-23/shadowing.mp3",
+    "transcript": "media/b2/2026-12-23/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/b2/2026-12-23/shadowing-sentences/001.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/002.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/003.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/004.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/005.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/006.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/007.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/008.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/009.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/010.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/011.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/012.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/013.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/014.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/015.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/016.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/017.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/018.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/019.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/020.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/021.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/022.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/023.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/024.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/025.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/026.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/027.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/028.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/029.mp3",
+      "media/b2/2026-12-23/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'enable' mean?",
+      "options": [
+        "To go or come into a place.",
+        "To set up or create something, like a company.",
+        "The study of designing equipment for comfort and efficiency.",
+        "To make it possible for something to happen."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'enter' mean?",
+      "options": [
+        "To go or come into a place.",
+        "To set up or create something, like a company.",
+        "To make it possible for something to happen.",
+        "Frequently Asked Questions; a list of common questions."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'ergonomics' mean?",
+      "options": [
+        "To make it possible for something to happen.",
+        "Frequently Asked Questions; a list of common questions.",
+        "The study of designing equipment for comfort and efficiency.",
+        "A scientific test to discover something new."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'establish' mean?",
+      "options": [
+        "Frequently Asked Questions; a list of common questions.",
+        "To set up or create something, like a company.",
+        "To take out information or a substance.",
+        "To go or come into a place."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'experiment' mean?",
+      "options": [
+        "The study of designing equipment for comfort and efficiency.",
+        "To set up or create something, like a company.",
+        "Frequently Asked Questions; a list of common questions.",
+        "A scientific test to discover something new."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'extract v' mean?",
+      "options": [
+        "The study of designing equipment for comfort and efficiency.",
+        "To take out information or a substance.",
+        "To go or come into a place.",
+        "To set up or create something, like a company."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'FAQ' mean?",
+      "options": [
+        "The study of designing equipment for comfort and efficiency.",
+        "To make it possible for something to happen.",
+        "To set up or create something, like a company.",
+        "Frequently Asked Questions; a list of common questions."
+      ],
+      "answer": 3
+    }
+  ]
+}
