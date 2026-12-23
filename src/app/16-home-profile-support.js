@@ -712,6 +712,7 @@ function renderProfile(v) {
 
   var help = pf2Section('❓', 'Help',
     '<div class="pf2-card">' +
+    pf2Row(pf2Ico('📲') + '<span class="pf2-lbl">نصب اپ روی گوشی</span>', 'href="#/install"') +
     pf2Row(pf2Ico('💬') + '<span class="pf2-lbl">Support — ask a question <span class="sup-badge hidden" data-sup-badge></span></span>', 'href="#/support"') +
     '</div>');
 
@@ -928,3 +929,83 @@ async function renderSupport(v) {
   });
 }
 
+
+/* ---------------- install guide (#/install) ----------------
+   2026-12-23, Alireza's order: learners keep asking how to install the
+   app, so the same step-by-step guide that lives on /install/ also lives
+   inside the app, linked from Profile > Help. Static help page only —
+   the install-popup system (INSTALL_POPUPS_OFF) is untouched. */
+function insArt(kind) {
+  var frame = '<rect x="14" y="4" width="92" height="142" rx="14" fill="#fff" stroke="#c9cfdd" stroke-width="2"/>';
+  var home = '<rect x="14" y="4" width="92" height="142" rx="14" fill="#26355e" stroke="#c9cfdd" stroke-width="2"/><g fill="#3c4c78"><rect x="24" y="18" width="16" height="16" rx="4"/><rect x="66" y="18" width="16" height="16" rx="4"/><rect x="24" y="48" width="16" height="16" rx="4"/><rect x="66" y="48" width="16" height="16" rx="4"/><rect x="24" y="78" width="16" height="16" rx="4"/><rect x="66" y="78" width="16" height="16" rx="4"/></g><rect x="42" y="44" width="24" height="24" rx="7" fill="#14244B" stroke="#f5821f" stroke-width="2.5"/><text x="54" y="61" font-size="13" text-anchor="middle" fill="#fff" font-weight="bold" font-family="sans-serif">M</text><text x="54" y="76" font-size="5.5" text-anchor="middle" fill="#fff" font-family="sans-serif">Muse English</text><rect x="24" y="112" width="72" height="20" rx="10" fill="#3c4c78"/>';
+  var site = '<circle cx="34" cy="52" r="11" fill="#14244B"/><text x="34" y="56.5" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold" font-family="sans-serif">M</text><rect x="50" y="46" width="44" height="5" rx="2.5" fill="#d8dde9"/><rect x="50" y="55" width="34" height="5" rx="2.5" fill="#e6eaf2"/><rect x="24" y="74" width="72" height="26" rx="8" fill="#eef1f8"/>';
+  var arts = {
+    'a-open': frame + '<rect x="14" y="4" width="92" height="26" rx="13" fill="#eef1f8"/><rect x="24" y="13" width="72" height="9" rx="4.5" fill="#fff" stroke="#c9cfdd"/><text x="60" y="20.5" font-size="6.5" text-anchor="middle" fill="#14244B" font-family="sans-serif">museenglishapp.com</text>' + site,
+    'a-dots': frame + '<rect x="14" y="4" width="92" height="26" rx="13" fill="#eef1f8"/><rect x="24" y="13" width="60" height="9" rx="4.5" fill="#fff" stroke="#c9cfdd"/><circle cx="97" cy="17" r="9" fill="none" stroke="#f5821f" stroke-width="2.5"/><circle cx="97" cy="12.5" r="1.8" fill="#14244B"/><circle cx="97" cy="17" r="1.8" fill="#14244B"/><circle cx="97" cy="21.5" r="1.8" fill="#14244B"/>' + site,
+    'a-menu': frame + '<rect x="30" y="12" width="68" height="126" rx="10" fill="#fff" stroke="#c9cfdd" stroke-width="1.5"/><rect x="38" y="24" width="44" height="5" rx="2.5" fill="#d8dde9"/><rect x="38" y="38" width="52" height="5" rx="2.5" fill="#d8dde9"/><rect x="34" y="52" width="60" height="22" rx="7" fill="#fff4e8" stroke="#f5821f" stroke-width="1.8"/><text x="64" y="66.5" font-size="8.5" text-anchor="middle" fill="#14244B" font-weight="bold">نصب برنامه</text><rect x="38" y="86" width="48" height="5" rx="2.5" fill="#d8dde9"/><rect x="38" y="100" width="40" height="5" rx="2.5" fill="#d8dde9"/>',
+    'a-dialog': '<rect x="14" y="4" width="92" height="142" rx="14" fill="#f2f3f7" stroke="#c9cfdd" stroke-width="2"/><rect x="24" y="38" width="72" height="76" rx="12" fill="#fff" stroke="#d8dde9"/><rect x="50" y="48" width="20" height="20" rx="5" fill="#14244B"/><text x="60" y="62.5" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold" font-family="sans-serif">M</text><text x="60" y="80" font-size="7" text-anchor="middle" fill="#14244B" font-family="sans-serif">Muse English</text><rect x="34" y="90" width="52" height="14" rx="7" fill="#f5821f"/><text x="60" y="100" font-size="8" text-anchor="middle" fill="#fff" font-weight="bold">نصب</text>',
+    'home': home,
+    'i-open': frame + site + '<rect x="24" y="122" width="72" height="10" rx="5" fill="#fff" stroke="#c9cfdd"/><text x="60" y="129.5" font-size="6" text-anchor="middle" fill="#14244B" font-family="sans-serif">museenglishapp.com</text>',
+    'i-share': frame + '<rect x="24" y="24" width="72" height="5" rx="2.5" fill="#d8dde9"/><rect x="24" y="36" width="52" height="5" rx="2.5" fill="#e6eaf2"/><rect x="24" y="56" width="72" height="26" rx="8" fill="#eef1f8"/><rect x="24" y="122" width="72" height="10" rx="5" fill="#fff" stroke="#c9cfdd"/><circle cx="88" cy="127" r="10" fill="none" stroke="#f5821f" stroke-width="2.2"/><path d="M88 121.5 v7 M84.8 124.3 l3.2 -3.2 3.2 3.2" stroke="#14244B" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M84 126.5 v4 a1.5 1.5 0 0 0 1.5 1.5 h5 a1.5 1.5 0 0 0 1.5 -1.5 v-4" stroke="#14244B" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+    'i-sheet': '<rect x="14" y="4" width="92" height="142" rx="14" fill="#f2f3f7" stroke="#c9cfdd" stroke-width="2"/><rect x="20" y="34" width="80" height="112" rx="12" fill="#fff" stroke="#d8dde9"/><rect x="28" y="48" width="46" height="5" rx="2.5" fill="#d8dde9"/><rect x="28" y="64" width="56" height="5" rx="2.5" fill="#d8dde9"/><rect x="24" y="78" width="72" height="24" rx="8" fill="#fff4e8" stroke="#f5821f" stroke-width="1.8"/><text x="60" y="93.5" font-size="7" text-anchor="middle" fill="#14244B" font-weight="bold">افزودن به صفحه‌ی اصلی</text><rect x="28" y="114" width="50" height="5" rx="2.5" fill="#d8dde9"/><rect x="28" y="128" width="42" height="5" rx="2.5" fill="#d8dde9"/>',
+    'i-add': frame + '<rect x="20" y="14" width="34" height="13" rx="6.5" fill="#fff4e8" stroke="#f5821f" stroke-width="1.6"/><text x="37" y="23.5" font-size="7.5" text-anchor="middle" fill="#14244B" font-weight="bold">افزودن</text><rect x="24" y="44" width="22" height="22" rx="6" fill="#14244B"/><text x="35" y="59" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold" font-family="sans-serif">M</text><rect x="52" y="50" width="42" height="5" rx="2.5" fill="#d8dde9"/><rect x="52" y="59" width="30" height="5" rx="2.5" fill="#e6eaf2"/><rect x="24" y="80" width="72" height="5" rx="2.5" fill="#e6eaf2"/><rect x="24" y="92" width="60" height="5" rx="2.5" fill="#e6eaf2"/>'
+  };
+  return '<svg viewBox="0 0 120 150" aria-hidden="true">' + (arts[kind] || '') + '</svg>';
+}
+
+function insStepHTML(n, title, body, art) {
+  var nums = ['۱', '۲', '۳', '۴', '۵'];
+  return '<div class="ins-step"><span class="ins-num">' + nums[n - 1] + '</span>' +
+    '<div class="ins-step-body"><h3>' + title + '</h3><p>' + body + '</p></div>' +
+    '<div class="ins-art">' + insArt(art) + '</div></div>';
+}
+
+function renderInstall(v) {
+  var url = '<span class="ins-url" dir="ltr">museenglishapp.com</span>';
+  var android =
+    insStepHTML(1, 'سایت رو توی کروم باز کن', 'مرورگر <b>کروم (Chrome)</b> رو باز کن و آدرس ' + url + ' رو بنویس و وارد سایت شو.', 'a-open') +
+    insStepHTML(2, 'روی سه‌نقطه‌ی بالای صفحه بزن', 'بالای صفحه، سمت راست نوار آدرس، روی علامت <b>سه‌نقطه (⋮)</b> بزن تا منوی کروم باز بشه.', 'a-dots') +
+    insStepHTML(3, '«نصب برنامه» رو انتخاب کن', 'توی منویی که باز می‌شه، گزینه‌ی <b>«نصب برنامه»</b> رو پیدا کن و روش بزن. (توی بعضی گوشی‌ها اسمش <b>«افزودن به صفحه‌ی اصلی»</b> هست.)', 'a-menu') +
+    insStepHTML(4, 'روی «نصب» بزن', 'یه پنجره باز می‌شه که آیکون و اسم اپ رو نشون می‌ده. روی دکمه‌ی <b>«نصب»</b> بزن و چند ثانیه صبر کن.', 'a-dialog') +
+    insStepHTML(5, 'تمومه! 🎉', 'آیکون <b>Muse English</b> حالا روی صفحه‌ی اصلی گوشیته. از این به بعد کافیه روی همون آیکون بزنی؛ اپ تمام‌صفحه باز می‌شه.', 'home');
+  var ios =
+    insStepHTML(1, 'سایت رو توی سافاری باز کن', 'مرورگر <b>سافاری (Safari)</b> رو باز کن و آدرس ' + url + ' رو بنویس و وارد سایت شو.', 'i-open') +
+    insStepHTML(2, 'روی دکمه‌ی اشتراک‌گذاری بزن', 'پایین صفحه، روی آیکون <b>اشتراک‌گذاری</b> بزن: یه مربع که یه فلش رو به بالا ازش بیرون اومده.', 'i-share') +
+    insStepHTML(3, '«افزودن به صفحه‌ی اصلی» رو پیدا کن', 'یه لیست از پایین باز می‌شه. لیست رو یکم بکش بالا و روی <b>«افزودن به صفحه‌ی اصلی»</b> (Add to Home Screen) بزن.', 'i-sheet') +
+    insStepHTML(4, 'روی «افزودن» بزن', 'بالای صفحه‌ی جدید، روی <b>«افزودن» (Add)</b> بزن. اسم و آیکون اپ رو همون‌جا می‌بینی؛ دست نزن، خودش درسته.', 'i-add') +
+    insStepHTML(5, 'تمومه! 🎉', 'آیکون <b>Muse English</b> حالا روی صفحه‌ی اصلی آیفونته. از این به بعد روی همون آیکون بزن؛ اپ تمام‌صفحه و بدون نوار مرورگر باز می‌شه.', 'home');
+
+  var ua = '';
+  try { ua = navigator.userAgent || ''; } catch (e) {}
+  var isIOS = /iphone|ipad|ipod/i.test(ua);
+  var standalone = false;
+  try {
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) standalone = true;
+    if (window.navigator && window.navigator.standalone) standalone = true;
+  } catch (e) {}
+
+  v.innerHTML = '<div class="ins-wrap" dir="rtl" lang="fa">' +
+    '<h1 class="ins-title">📲 نصب اپ Muse English</h1>' +
+    '<p class="ins-intro">نصبش فقط ۳۰ ثانیه طول می‌کشه و نیازی به اپ‌استور یا گوگل‌پلی نداره. آیکون اپ میاد روی صفحه‌ی اصلی گوشیت و از اون به بعد، اپ تمام‌صفحه و سریع باز می‌شه.</p>' +
+    (standalone ? '<div class="ins-done">✅ اپ همین حالا روی گوشی تو نصبه! داری از داخل خود اپ این صفحه رو می‌بینی.</div>' : '') +
+    '<div class="ins-tabs">' +
+    '<button type="button" class="ins-tab' + (isIOS ? '' : ' on') + '" data-ins-tab="android">🤖 اندروید (کروم)</button>' +
+    '<button type="button" class="ins-tab' + (isIOS ? ' on' : '') + '" data-ins-tab="ios">🍎 آیفون (سافاری)</button>' +
+    '</div>' +
+    '<div class="ins-platform' + (isIOS ? ' hidden' : '') + '" data-ins-platform="android"><h2 class="ins-h2">نصب روی اندروید — با مرورگر کروم</h2>' + android + '</div>' +
+    '<div class="ins-platform' + (isIOS ? '' : ' hidden') + '" data-ins-platform="ios"><h2 class="ins-h2">نصب روی آیفون — با مرورگر سافاری</h2>' +
+    '<p class="ins-note">⚠️ مهم: روی آیفون نصب فقط با <b>سافاری</b> ممکنه؛ کرومِ آیفون این گزینه رو نداره.</p>' + ios + '</div>' +
+    '<div class="ins-faq"><h2 class="ins-h2">سؤالات پرتکرار</h2>' +
+    '<details><summary>چرا نصب کنم؟ چه فرقی با سایت داره؟</summary><p>با نصب کردن، اپ مثل یه برنامه‌ی واقعی روی گوشیته: با یه ضربه از صفحه‌ی اصلی باز می‌شه، تمام‌صفحه‌ست، سریع‌تر لود می‌شه و حجم خیلی کمی می‌گیره. درس‌ها و حسابت دقیقاً همون‌های سایت هستن.</p></details>' +
+    '<details><summary>از اپ‌استور یا گوگل‌پلی هم هست؟</summary><p>نه — Muse English از خودِ سایت نصب می‌شه و همیشه آخرین نسخه رو داری؛ برای آپدیت لازم نیست دوباره دانلود کنی.</p></details>' +
+    '<details><summary>نصب نشد، چیکار کنم؟</summary><p>مطمئن شو از مرورگر درست استفاده می‌کنی: اندروید با کروم و آیفون فقط با سافاری. اگه گزینه‌ی نصب رو پیدا نکردی، مرورگرت رو آپدیت کن و دوباره امتحان کن. باز هم نشد؟ از بخش <a href="#/support">پشتیبانی</a> بهمون پیام بده.</p></details>' +
+    '</div></div>';
+
+  v.querySelectorAll('[data-ins-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-ins-tab');
+      v.querySelectorAll('[data-ins-tab]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+      v.querySelectorAll('[data-ins-platform]').forEach(function (s) { s.classList.toggle('hidden', s.getAttribute('data-ins-platform') !== p); });
+    });
+  });
+}

@@ -41,7 +41,7 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes', 'teacher-chat', 'group-claim'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes', 'teacher-chat', 'group-claim', 'install'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
@@ -232,6 +232,7 @@ function show(view, arg) {
   else if (view === 'challenge') renderChallenge(v);
   else if (view === 'inbox') renderInbox(v);
   else if (view === 'support') renderSupport(v);
+  else if (view === 'install') renderInstall(v);   /* install guide: src/app/16-home-profile-support.js */
   else if (view === 'vip') renderVip(v);
   else if (view === 'chat') renderChatRoute(v, arg);
   else if (view === 'homework') renderHomework(v);

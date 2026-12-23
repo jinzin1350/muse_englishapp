@@ -6719,3 +6719,26 @@ body.tchat-open{overflow:hidden}
   .teach-banner-ctas{flex-direction:column;gap:18px}
   .teach-banner-cta{display:block;width:100%;max-width:420px;padding:17px 20px}
 }
+
+/* ---- install guide (#/install, 2026-12-23) ---- */
+.ins-wrap{max-width:640px;margin:0 auto;padding:6px 2px 30px;line-height:1.9}
+.ins-title{font-size:24px;color:#14244B;margin:8px 0 6px}
+.ins-intro{color:#5b6478;margin:0 0 14px}
+.ins-done{background:#e7f7ee;border:1.5px solid #1d9d61;color:#0d6e3f;border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 14px}
+.ins-tabs{display:flex;gap:10px;margin:6px 0 14px}
+.ins-tab{flex:1;background:#fff;border:2px solid #e8e2d6;border-radius:14px;padding:11px 6px;font:inherit;font-size:16px;font-weight:700;color:#14244B;cursor:pointer}
+.ins-tab.on{border-color:#f5821f;background:#fff4e8}
+.ins-h2{font-size:19px;color:#14244B;margin:14px 0 8px}
+.ins-note{color:#5b6478;margin:0 0 6px}
+.ins-step{display:flex;gap:12px;background:#fff;border:1px solid #e8e2d6;border-radius:16px;padding:14px;margin:12px 0;flex-wrap:wrap}
+.ins-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#f5821f;color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.ins-step-body{flex:1;min-width:180px}
+.ins-step-body h3{margin:0 0 3px;font-size:16px;color:#14244B;line-height:1.7}
+.ins-step-body p{margin:0;color:#5b6478;font-size:14.5px}
+.ins-art{flex:0 0 auto;width:92px}
+.ins-art svg{width:92px;height:auto;display:block}
+.ins-url{direction:ltr;display:inline-block;background:#eef1f8;border-radius:7px;padding:0 8px;font-family:system-ui,sans-serif;font-size:13.5px;color:#14244B}
+.ins-faq{margin-top:22px}
+.ins-faq details{background:#fff;border:1px solid #e8e2d6;border-radius:14px;padding:4px 14px;margin:10px 0}
+.ins-faq summary{font-weight:700;color:#14244B;cursor:pointer;padding:8px 0}
+.ins-faq p{margin:0 0 12px;color:#5b6478;font-size:14.5px}
