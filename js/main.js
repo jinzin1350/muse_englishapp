@@ -16802,7 +16802,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612230216';
+var APP_VERSION = '202612231355';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19426,14 +19426,28 @@ function grpTriple(teacherId) {
   return grpTripleCache[cacheKey];
 }
 function grpAmt(product, teacherId) { return grpTriple(teacherId)[product]; }
-function grpPriceHTML(product, teacherId) {
-  var p = grpAmt(product, teacherId);
-  if (!p.irr && !p.cad) return '';
-  if (tchIran()) return tchFmtNum(p.irr) + (tchFa() ? ' تومان' : ' Toman');
-  var cad = p.cad / 100;
-  var s = (cad % 1 === 0) ? String(cad) : cad.toFixed(2);
+/* Money formatting: byte-for-byte the private marketplace's own helpers
+   (tchPriceHTML / tchFmtNum in 28-teachers.js) — Persian digits via
+   faNum, thousands via tchFmtNum, "CA$" glued to the amount. Every grp
+   price/total goes through here so the two sections can never drift. */
+function grpFmtMoney(irr, cad) {
+  if (!irr && !cad) return '';
+  if (tchIran()) return tchFmtNum(irr) + (tchFa() ? ' تومان' : ' Toman');
+  var c = cad / 100;
+  var s = (c % 1 === 0) ? String(c) : c.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
 }
+function grpPriceHTML(product, teacherId) {
+  var p = grpAmt(product, teacherId);
+  return grpFmtMoney(p.irr, p.cad);
+}
+/* Direction for grp text containers: the strings are authored per
+   uiLang, so pin the container direction explicitly — Persian copy in an
+   LTR-inherited box is what mangled the seat/session lines (the leading
+   Persian digit jumped to the end of the line). Latin fragments inside
+   Persian sentences (dates, times, CA$ amounts) get <bdi> isolation at
+   the call sites. */
+function grpDir() { return tchFa() ? 'rtl' : 'ltr'; }
 function grpPerSessionNote(product, teacherId) {
   var n = GRP_SESSIONS_BY_PRODUCT[product] || 1;
   if (n < 2) return '';
@@ -19445,10 +19459,29 @@ function grpPerSessionNote(product, teacherId) {
 }
 function grpProductLabel(product) {
   switch (product) {
-    case 'group_pack4': return tchT('Group pack of 4 sessions', 'پکیج گروهی ۴ جلسه‌ای');
-    case 'group_pack8': return tchT('Group pack of 8 sessions', 'پکیج گروهی ۸ جلسه‌ای');
-    default: return tchT('Group session', 'جلسه‌ی گروهی');
+    case 'group_pack4': return tchT('Semi-private pack of 4 sessions', 'پکیج نیمه‌خصوصی ۴ جلسه‌ای');
+    case 'group_pack8': return tchT('Semi-private pack of 8 sessions', 'پکیج نیمه‌خصوصی ۸ جلسه‌ای');
+    default: return tchT('Semi-private session', 'جلسه‌ی نیمه‌خصوصی');
   }
+}
+/* What a semi-private class is — plain-language explainer shown at the
+   top of the semi-private section and (compact) in the detail view.
+   Without it learners could not tell what they were buying (Alireza,
+   2026-12-23). Copy is fixed; keep it short. */
+function grpExplainerHTML(compact) {
+  var items = [
+    tchT('Enroll — the class forms once at least 2 people are enrolled.',
+      'ثبت‌نام کن؛ کلاس وقتی حداقل ۲ نفر ثبت‌نام کنن تشکیل می‌شه.'),
+    tchT('If the class does not form, you get a full refund or credit — your choice.',
+      'اگه گروه تشکیل نشه، پولت کامل برمی‌گرده یا کردیت می‌گیری — انتخاب با توئه.'),
+    tchT('Sessions are recorded; camera is optional.',
+      'جلسه‌ها ضبط می‌شن؛ دوربین اختیاریه.')
+  ];
+  return '<div class="grp-explain' + (compact ? ' compact' : '') + '" dir="' + grpDir() + '">' +
+    '<p class="grp-explain-lead">' + esc(tchT(
+      'Semi-private: learn with 2–4 other students and one teacher — more speaking practice, lower price than private.',
+      'کلاس نیمه‌خصوصی: با ۲ تا ۴ زبان‌آموز دیگه و یه معلم — هم‌صحبتی بیشتر، قیمت کمتر از کلاس خصوصی.')) + '</p>' +
+    '<ul class="grp-explain-list">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
 }
 function grpTopicLabel(topic) {
   var t = GRP_TOPICS[topic];
@@ -19525,8 +19558,13 @@ function grpSalesOpen(g) {
 async function grpRenderGroups(v) {
   var host = v.querySelector('#tchm-groups');
   if (!host) return;
-  host.innerHTML = '<div class="empty">…</div>';
-  if (!sb) { host.innerHTML = tchSoonHTML(); return; }
+  /* The semi-private section is a headed section of its own (mirrors the
+     private section), with the explainer on top — learners must be able
+     to tell what this is before any card (Alireza, 2026-12-23). */
+  var head = '<div class="tchm3-sec"><h2>' + esc(tchT('Semi-private classes', 'کلاس‌های نیمه‌خصوصی')) + '</h2></div>' +
+    grpExplainerHTML(false);
+  host.innerHTML = head + '<div class="empty">…</div>';
+  if (!sb) { host.innerHTML = head + tchSoonHTML(); return; }
   await grpLoadPricing();
   var groups = null;
   try {
@@ -19536,11 +19574,11 @@ async function grpRenderGroups(v) {
       .order('first_session_at', { ascending: true });
     if (r.error) throw r.error;
     groups = r.data || [];
-  } catch (e) { host.innerHTML = tchSoonHTML(); return; }
+  } catch (e) { host.innerHTML = head + tchSoonHTML(); return; }
   if (!groups.length) {
-    host.innerHTML = '<div class="empty">' + esc(tchT(
-      'No group classes are open yet — teachers are adding the first groups very soon!',
-      'هنوز گروهی باز نشده — معلم‌ها به‌زودی اولین گروه‌ها رو باز می‌کنن!')) + '</div>';
+    host.innerHTML = head + '<div class="empty">' + esc(tchT(
+      'No semi-private classes are open yet — teachers are adding the first ones very soon!',
+      'هنوز کلاس نیمه‌خصوصی‌ای باز نشده — معلم‌ها به‌زودی اولین کلاس‌ها رو باز می‌کنن!')) + '</div>';
     return;
   }
   var tMap = {};
@@ -19553,11 +19591,13 @@ async function grpRenderGroups(v) {
       if (!tr.error && tr.data) tr.data.forEach(function (t) { tMap[t.id] = t; });
     }
   } catch (e) {}
-  await grpPaintGroupCards(v, host, groups, tMap);
+  host.innerHTML = head + '<div id="tchm-groups-list"></div>';
+  await grpPaintGroupCards(v, host.querySelector('#tchm-groups-list'), groups, tMap);
 }
-/* Paint group cards into a host element and wire the buy / waitlist
-   buttons. Shared by the teachers list page and the teacher detail page —
-   the buy flow (grpOpenBuy) is exactly the same in both places. */
+/* Paint compact group cards into a host element. Shared by the teachers
+   list page and the teacher profile page. A card is only a summary —
+   tapping it (or its «دیدن جزئیات و ثبت‌نام» button) opens the detail view
+   (grpOpenDetail), which holds the full specs and the buy form. */
 async function grpPaintGroupCards(v, host, groups, tMap) {
   await grpLoadCounts();
   /* Which of these groups is the learner already on the waitlist for? */
@@ -19570,14 +19610,11 @@ async function grpPaintGroupCards(v, host, groups, tMap) {
   }
   host.innerHTML = groups.map(function (g) { return grpCardHTML(g, tMap[g.teacher_id], myWait); }).join('');
   groups.forEach(function (g) { trackEvent('group_card_view', { group: g.id }); });
-  host.querySelectorAll('[data-grp-buy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var g = groups.filter(function (x) { return x.id === btn.getAttribute('data-grp-buy'); })[0];
-      if (g) grpOpenBuy(v, g, tMap[g.teacher_id]);
+  host.querySelectorAll('[data-grp-open]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var g = groups.filter(function (x) { return x.id === card.getAttribute('data-grp-open'); })[0];
+      if (g) grpOpenDetail(v, g, tMap[g.teacher_id], myWait);
     });
-  });
-  host.querySelectorAll('[data-grp-wait]').forEach(function (btn) {
-    btn.addEventListener('click', function () { grpJoinWaitlist(btn, groups); });
   });
 }
 /* Teacher detail page (#/teachers/<id>): only THIS teacher's open groups,
@@ -19599,11 +19636,38 @@ async function grpRenderTeacherGroups(v, t) {
   } catch (e) { return; }
   if (!groups.length) return;
   var tMap = {}; tMap[t.id] = t;
-  host.innerHTML = '<div class="tchm2-sec"><h2>' + esc(tchT('Group classes', 'کلاس‌های گروهی')) + '</h2></div>' +
+  host.innerHTML = '<div class="tchm2-sec"><h2>' + esc(tchT('Semi-private classes', 'کلاس‌های نیمه‌خصوصی')) + '</h2></div>' +
+    grpExplainerHTML(true) +
     '<div id="tchm-tgroups-list"></div>';
   host.hidden = false;
   await grpPaintGroupCards(v, host.querySelector('#tchm-tgroups-list'), groups, tMap);
 }
+function grpSeatsTxt(g, taken) {
+  return taken === null
+    ? tchT('Class capacity ' + g.capacity,
+        'ظرفیت کلاس ' + faNum(String(g.capacity)) + ' نفر')
+    : tchT('Class capacity ' + g.capacity + ' · ' + taken + ' enrolled',
+        'ظرفیت کلاس ' + faNum(String(g.capacity)) + ' نفر · ' + faNum(String(taken)) + ' نفر ثبت‌نام کرده');
+}
+/* Full spec list — lives in the detail view only (progressive
+   disclosure, Alireza 2026-12-23). Date/time fragments are wrapped in
+   <bdi> so a Latin date inside a Persian sentence can never reorder. */
+function grpSpecsHTML(g, taken) {
+  var first = g.first_session_at;
+  var nSess = g.sessions_count || 1;
+  return '<div class="grp-specs">' +
+    '<div class="grp-spec"><span class="grp-ico">📅</span><span>' + esc(grpDaysLabel(g)) + ' · <bdi>' + esc(tchDayLabel(first)) + '</bdi></span></div>' +
+    '<div class="grp-spec"><span class="grp-ico">🕐</span><span><bdi>' + esc(tchTimeLabel(first)) + '</bdi> · ' + esc(grpTzLabel(g.tz)) + '</span></div>' +
+    '<div class="grp-spec"><span class="grp-ico">👥</span><span>' + esc(grpSeatsTxt(g, taken)) + '</span></div>' +
+    '<div class="grp-spec"><span class="grp-ico">🗓</span><span>' + esc(tchT(
+      nSess + (nSess > 1 ? ' sessions' : ' session') + ' · 60 min each',
+      faNum(String(nSess)) + ' جلسه · هر جلسه ۶۰ دقیقه')) + '</span></div>' +
+    '<div class="grp-spec"><span class="grp-ico">🎥</span><span>' + esc(tchT('Camera optional', 'دوربین اختیاری')) + '</span></div>' +
+  '</div>';
+}
+/* Compact card: a summary only — teacher, topic, band, when, seats,
+   price, and one clear way in. Everything else (full specs, session
+   dates, explainer, the buy form, the waitlist) is in the detail view. */
 function grpCardHTML(g, t, myWait) {
   var product = GRP_PRODUCT_BY_SESSIONS[g.sessions_count] || 'group_single';
   var taken = grpSeatsTaken(g);
@@ -19611,39 +19675,76 @@ function grpCardHTML(g, t, myWait) {
   var open = grpSalesOpen(g) && !full;
   var match = grpBandMatch(g);
   var first = g.first_session_at;
-  var nSess = g.sessions_count || 1;
-  var seatsTxt = taken === null
-    ? tchT(g.capacity + ' seats', faNum(String(g.capacity)) + ' صندلی')
-    : tchT(taken + ' of ' + g.capacity + ' seats filled',
-        faNum(String(taken)) + ' از ' + faNum(String(g.capacity)) + ' صندلی پر شده');
   var perNote = grpPerSessionNote(product, g.teacher_id);
-  return '<div class="card grp-card">' +
+  return '<div class="card grp-card grp-compact" data-grp-open="' + esc(g.id) + '" dir="' + grpDir() + '" role="button" tabindex="0">' +
     '<div class="grp-titlerow"><span class="grp-topic">' + esc(grpTopicLabel(g.topic)) + '</span>' +
       '<span class="grp-band">' + esc((GRP_BANDS[g.level_band] || {}).label || '') + '</span>' +
       (match ? '<span class="grp-fit">' + esc(tchT('Fits your level', 'مناسب سطح تو')) + '</span>' : '') +
     '</div>' +
     (t ? '<div class="grp-teacher">' + tchPhotoHTML(tchNormalizeTeacher(t), 'grp-ava') +
       '<span>' + esc(tchT('with ', 'با ')) + '<b>' + esc(t.display_name || '') + '</b></span></div>' : '') +
-    '<div class="grp-specs">' +
-      '<div class="grp-spec"><span class="grp-ico">📅</span><span>' + esc(grpDaysLabel(g)) + ' · ' + esc(tchDayLabel(first)) + '</span></div>' +
-      '<div class="grp-spec"><span class="grp-ico">🕐</span><span>' + esc(tchTimeLabel(first)) + ' · ' + esc(grpTzLabel(g.tz)) + '</span></div>' +
-      '<div class="grp-spec"><span class="grp-ico">👥</span><span>' + esc(seatsTxt) + '</span></div>' +
-      '<div class="grp-spec"><span class="grp-ico">🗓</span><span>' + esc(tchT(
-        nSess + (nSess > 1 ? ' sessions' : ' session') + ' · 60 min each',
-        faNum(String(nSess)) + ' جلسه · هر جلسه ۶۰ دقیقه')) + '</span></div>' +
-      '<div class="grp-spec"><span class="grp-ico">🎥</span><span>' + esc(tchT('Camera optional', 'دوربین اختیاری')) + '</span></div>' +
+    '<div class="grp-compact-lines">' +
+      '<div class="grp-spec"><span class="grp-ico">📅</span><span>' + esc(grpDaysLabel(g)) + ' · <bdi>' + esc(tchDayLabel(first)) + '</bdi> · <bdi>' + esc(tchTimeLabel(first)) + '</bdi></span></div>' +
+      '<div class="grp-spec"><span class="grp-ico">👥</span><span>' + esc(grpSeatsTxt(g, taken)) + '</span></div>' +
     '</div>' +
-    '<div class="grp-pricebox"><div class="grp-pricemain"><span class="grp-price">' + grpPriceHTML(product, g.teacher_id) + '</span>' +
-      '<span class="muted">' + esc(tchT('per seat', 'برای هر صندلی')) + '</span></div>' +
+    '<div class="grp-pricebox"><div class="grp-pricemain"><bdi class="grp-price">' + grpPriceHTML(product, g.teacher_id) + '</bdi>' +
+      '<span class="muted">' + esc(tchT('per person', 'برای هر نفر')) + '</span></div>' +
       (perNote ? '<div class="grp-persess muted">' + esc(perNote) + '</div>' : '') +
     '</div>' +
     (open
-      ? '<button class="btn btn-orange btn-block tchm2-book grp-cta" data-grp-buy="' + esc(g.id) + '">' + esc(tchT('Book a seat', 'رزرو صندلی')) + '</button>'
+      ? '<button type="button" class="btn btn-orange btn-block tchm2-book grp-cta">' + esc(tchT('See details & enroll', 'دیدن جزئیات و ثبت‌نام')) + '</button>'
       : (myWait[g.id]
         ? '<div class="grp-waited">🔔 ' + esc(tchT('You are on the list', 'توی لیستی')) + '</div>'
-        : '<button class="grp-waitbtn btn-block" data-grp-wait="' + esc(g.id) + '">' + esc(tchT('Notify me', 'خبرم کن')) + '</button>')) +
-    '<div class="grp-buybox" id="grp-buy-' + esc(g.id) + '"></div>' +
+        : '<div class="grp-fullnote muted">' + esc(tchT('Full or closed — open details to join the waitlist', 'ظرفیت تکمیله — جزئیات رو باز کن تا توی لیست انتظار بری')) + '</div>' +
+          '<button type="button" class="grp-waitbtn btn-block">' + esc(tchT('See details', 'دیدن جزئیات')) + '</button>')) +
     '</div>';
+}
+/* Detail view (modal sheet): explainer, the full spec list, every
+   session date, the price, and — when sales are open — the same 3-step
+   buy form that used to sit inline on the card. The buy box keeps its
+   #grp-buy-<id> id; grpOpenBuy/grpPaintBuyForm find it by id. */
+function grpOpenDetail(v, g, t, myWait) {
+  trackEvent('group_detail_view', { group: g.id });
+  var product = GRP_PRODUCT_BY_SESSIONS[g.sessions_count] || 'group_single';
+  var taken = grpSeatsTaken(g);
+  var full = taken !== null && taken >= g.capacity;
+  var open = grpSalesOpen(g) && !full;
+  var match = grpBandMatch(g);
+  var perNote = grpPerSessionNote(product, g.teacher_id);
+  var dates = grpSessionDates(g);
+  var datesHTML = dates.length
+    ? '<div class="grp-dates"><div class="grp-dates-t">' + esc(tchT('Session dates', 'تاریخ جلسه‌ها')) + '</div>' +
+      dates.map(function (d, i) {
+        return '<div class="grp-date"><span>' + esc(tchT('Session ', 'جلسه‌ی ')) + grpStepN(i + 1) + '</span><bdi>' + esc(tchWhenLabel(d.toISOString())) + '</bdi></div>';
+      }).join('') + '</div>'
+    : '';
+  var actionHTML = open
+    ? '<div class="grp-buybox" id="grp-buy-' + esc(g.id) + '"></div>'
+    : (myWait && myWait[g.id]
+      ? '<div class="grp-waited">🔔 ' + esc(tchT('You are on the list', 'توی لیستی')) + '</div>'
+      : '<button class="grp-waitbtn btn-block" data-grp-wait="' + esc(g.id) + '">' + esc(tchT('Notify me', 'خبرم کن')) + '</button>');
+  var ov = showModal('<div class="grp-detail" dir="' + grpDir() + '">' +
+    '<button type="button" class="grp-x" id="grp-detail-x" aria-label="✕">✕</button>' +
+    '<div class="grp-titlerow"><span class="grp-topic">' + esc(grpTopicLabel(g.topic)) + '</span>' +
+      '<span class="grp-band">' + esc((GRP_BANDS[g.level_band] || {}).label || '') + '</span>' +
+      (match ? '<span class="grp-fit">' + esc(tchT('Fits your level', 'مناسب سطح تو')) + '</span>' : '') +
+    '</div>' +
+    (t ? '<div class="grp-teacher">' + tchPhotoHTML(tchNormalizeTeacher(t), 'grp-ava') +
+      '<span>' + esc(tchT('with ', 'با ')) + '<b>' + esc(t.display_name || '') + '</b></span></div>' : '') +
+    grpExplainerHTML(true) +
+    grpSpecsHTML(g, taken) +
+    datesHTML +
+    '<div class="grp-pricebox"><div class="grp-pricemain"><bdi class="grp-price">' + grpPriceHTML(product, g.teacher_id) + '</bdi>' +
+      '<span class="muted">' + esc(tchT('per person', 'برای هر نفر')) + '</span></div>' +
+      (perNote ? '<div class="grp-persess muted">' + esc(perNote) + '</div>' : '') +
+    '</div>' +
+    actionHTML +
+    '</div>');
+  var x = ov.querySelector('#grp-detail-x');
+  if (x) x.addEventListener('click', function () { closeModal(); });
+  var wb = ov.querySelector('[data-grp-wait]');
+  if (wb) wb.addEventListener('click', function () { grpJoinWaitlist(wb, [g]); });
+  if (open) grpOpenBuy(v, g, t);
 }
 async function grpJoinWaitlist(btn, groups) {
   if (!sb || !state.user || state.user.demo) {
@@ -19667,17 +19768,19 @@ async function grpJoinWaitlist(btn, groups) {
   }
 }
 
-/* ---------------- buy a seat ---------------- */
+/* ---------------- enroll (buy) ---------------- */
 function grpOpenBuy(v, g, t) {
-  var box = v.querySelector('#grp-buy-' + g.id);
+  /* The buy box lives in the detail modal (appended to <body>), not in
+     the page view — look it up by id. */
+  var box = document.getElementById('grp-buy-' + g.id);
   if (!box) return;
   if (!sb || !state.user || state.user.demo) {
-    box.innerHTML = '<div class="form-error">' + esc(tchT('Sign in with your account to book a seat.', 'برای رزرو صندلی با حسابت وارد شو.')) + '</div>';
+    box.innerHTML = '<div class="form-error">' + esc(tchT('Sign in with your account to enroll.', 'برای ثبت‌نام با حسابت وارد شو.')) + '</div>';
     return;
   }
   if (!grpBandMatch(g)) {
     var lv = String((state.user && state.user.level) || '').toUpperCase();
-    box.innerHTML = '<div class="grp-confirm"><p>' + esc(tchT(
+    box.innerHTML = '<div class="grp-confirm" dir="' + grpDir() + '"><p>' + esc(tchT(
       'Your level is ' + lv + ' and this group is ' + ((GRP_BANDS[g.level_band] || {}).label || '') + '. Continue?',
       'سطح ثبت‌شده‌ی تو ' + lv + ' است و این گروه ' + ((GRP_BANDS[g.level_band] || {}).label || '') + ' است. ادامه می‌دهی؟')) + '</p>' +
       '<div class="grp-row"><button class="grp-buybtn" id="grp-mismatch-yes">' + esc(tchT('Yes, continue', 'بله، ادامه بده')) + '</button>' +
@@ -19690,30 +19793,26 @@ function grpOpenBuy(v, g, t) {
 }
 function grpStepN(n) { return tchFa() ? faNum(String(n)) : String(n); }
 function grpPaintBuyForm(v, g, t) {
-  var box = v.querySelector('#grp-buy-' + g.id);
+  var box = document.getElementById('grp-buy-' + g.id);
   if (!box) return;
   var product = GRP_PRODUCT_BY_SESSIONS[g.sessions_count] || 'group_single';
   var taken = grpSeatsTaken(g);
   var free = taken === null ? g.capacity : Math.max(0, g.capacity - taken);
   var maxSeats = Math.max(1, Math.min(4, free));
   var per = grpAmt(product, g.teacher_id);
-  var iran = tchIran();
   function totalLabel(n) {
-    var tot = iran ? per.irr * n : per.cad * n;
-    if (iran) return tchFmtNum(tot) + (tchFa() ? ' تومان' : ' Toman');
-    var cad = tot / 100;
-    return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
+    return grpFmtMoney(per.irr * n, per.cad * n);
   }
   function bookLabel(n) {
-    return tchT('Book ' + n + (n > 1 ? ' seats' : ' seat') + ' — ' + totalLabel(n),
-      'رزرو ' + faNum(String(n)) + ' صندلی — ' + totalLabel(n));
+    return tchT('Enroll ' + n + (n > 1 ? ' people' : ' person') + ' — ' + totalLabel(n),
+      'ثبت‌نام ' + faNum(String(n)) + ' نفر — ' + totalLabel(n));
   }
-  box.innerHTML = '<div class="grp-buyform">' +
+  box.innerHTML = '<div class="grp-buyform" dir="' + grpDir() + '">' +
     '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(1) + '</span>' +
-      esc(tchT('How many seats?', 'چند صندلی می‌خوای؟')) + '</div>' +
+      esc(tchT('How many people are you enrolling?', 'چند نفر رو ثبت‌نام می‌کنی؟')) + '</div>' +
       '<p class="grp-stepnote muted">' + esc(tchT(
-        'Extra seats are for a friend or partner — after you book, you get an invite link to send them.',
-        'صندلی اضافه برای دوست یا همراهته — بعد از خرید، یه لینک دعوت می‌گیری که براش بفرستی.')) + '</p>' +
+        'Extra enrollments are for a friend or partner — after you pay, you get an invite link to send them.',
+        'ثبت‌نام اضافه برای دوست یا همراهته — بعد از پرداخت یه لینک دعوت می‌گیری که بفرستی براش.')) + '</p>' +
       '<div class="grp-stepper"><button type="button" class="grp-seatbtn" id="grp-minus">−</button>' +
         '<span class="grp-seatnum" id="grp-n">1</span>' +
         '<button type="button" class="grp-seatbtn" id="grp-plus">+</button></div></div>' +
@@ -19723,7 +19822,7 @@ function grpPaintBuyForm(v, g, t) {
         esc(tchT('I agree the sessions are recorded, and the recording and transcript are visible only to members of this group.',
           'قبول می‌کنم جلسه ضبط بشه و ضبط و متنش فقط برای اعضای همین گروه قابل دیدن باشه.')) + '</label></div>' +
     '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(3) + '</span>' +
-      esc(tchT('Confirm your booking', 'تأیید رزرو')) + '</div>' +
+      esc(tchT('Confirm enrollment', 'تأیید ثبت‌نام')) + '</div>' +
       '<button class="btn btn-orange btn-block tchm2-book grp-finalbtn" id="grp-do-buy" disabled></button>' +
       '<div id="grp-buy-result"></div></div></div>';
   var n = 1;
@@ -19748,7 +19847,7 @@ function grpPaintBuyForm(v, g, t) {
 }
 async function grpDoBuy(v, g, product, n, buyBtn, box) {
   var res = box.querySelector('#grp-buy-result');
-  buyBtn.disabled = true; buyBtn.textContent = tchT('Booking…', 'در حال رزرو…');
+  buyBtn.disabled = true; buyBtn.textContent = tchT('Enrolling…', 'در حال ثبت‌نام…');
   trackEvent('group_seat_start', { group: g.id, product: product, seats: n });
   try {
     var iran = tchIran();
@@ -19778,11 +19877,11 @@ async function grpDoBuy(v, g, product, n, buyBtn, box) {
     trackEvent('class_order_created', { product: product, method: iran ? 'manual' : 'stripe', group: g.id });
     if (iran) {
       res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
-        'Your seat(s) are held for 24 hours. To pay in Toman, message Support and mention this group class — once they confirm your payment, your seat is final.',
-        'صندلی‌ت ۲۴ ساعت نگه داشته شد. برای پرداخت تومان، از ساپورت پیام بده و این کلاس گروهی رو بگو — وقتی پرداختت تأیید بشه، صندلی‌ت قطعی می‌شه.')) +
+        'Your enrollment is held for 24 hours. To pay in Toman, message Support and mention this semi-private class — once they confirm your payment, your enrollment is final.',
+        'ثبت‌نامت ۲۴ ساعت نگه داشته شد. برای پرداخت تومان، از ساپورت پیام بده و این کلاس نیمه‌خصوصی رو بگو — وقتی پرداختت تأیید بشه، ثبت‌نامت قطعی می‌شه.')) +
         '<br><a class="btn btn-orange btn-block" href="#/support" style="margin-top:.8rem">' + esc(tchT('Message Support to pay', 'پیام به ساپورت برای پرداخت')) + '</a>' +
         '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:.5rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
-      buyBtn.textContent = tchT('Booked ✓', 'رزرو شد ✓');
+      buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
       return;
     }
     res.innerHTML = '<div class="empty">' + esc(tchT('Connecting to the payment page…', 'در حال اتصال به درگاه پرداخت…')) + '</div>';
@@ -19796,24 +19895,24 @@ async function grpDoBuy(v, g, product, n, buyBtn, box) {
     var d = await r.json().catch(function () { return {}; });
     if (r.ok && d.url) { location.href = d.url; return; }
     res.innerHTML = '<div class="card tchm-ok">⚠️ ' + esc(tchT(
-      'Your seat is held, but the payment page could not open. You can finish paying from My classes.',
-      'صندلی‌ت نگه داشته شد، ولی صفحه‌ی پرداخت باز نشد. از «کلاس‌های من» می‌تونی پرداخت رو کامل کنی.')) +
+      'Your enrollment is held, but the payment page could not open. You can finish paying from My classes.',
+      'ثبت‌نامت نگه داشته شد، ولی صفحه‌ی پرداخت باز نشد. از «کلاس‌های من» می‌تونی پرداخت رو کامل کنی.')) +
       '<br><a class="btn btn-orange btn-block" href="#/my-classes" style="margin-top:.8rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
     buyBtn.textContent = tchT('Held ✓', 'نگه داشته شد ✓');
   } catch (e) {
     buyBtn.disabled = false; buyBtn.textContent = tchT('Try again', 'تلاش دوباره');
-    if (res) res.innerHTML = '<div class="form-error">' + esc(tchT('Booking failed — please try again.', 'رزرو انجام نشد — دوباره تلاش کن.')) + '</div>';
+    if (res) res.innerHTML = '<div class="form-error">' + esc(tchT('Enrollment failed — please try again.', 'ثبت‌نام انجام نشد — دوباره تلاش کن.')) + '</div>';
   }
 }
 
 /* ---------------- guest seat claim (#/group-claim/<token>) ---------------- */
 async function renderGroupClaim(v, token) {
-  v.innerHTML = '<h1>' + esc(tchT('Your group class seat', 'صندلی کلاس گروهی تو')) + '</h1><div class="empty">…</div>';
+  v.innerHTML = '<h1>' + esc(tchT('Your semi-private class enrollment', 'ثبت‌نامت در کلاس نیمه‌خصوصی')) + '</h1><div class="empty">…</div>';
   if (!sb || !state.user || state.user.demo) {
-    v.innerHTML = '<h1>' + esc(tchT('Your group class seat', 'صندلی کلاس گروهی تو')) + '</h1>' +
+    v.innerHTML = '<h1>' + esc(tchT('Your semi-private class enrollment', 'ثبت‌نامت در کلاس نیمه‌خصوصی')) + '</h1>' +
       '<div class="card tchm-ok">' + esc(tchT(
-        'Sign in (or create a free account) with this link open, then come back to this page to claim your seat.',
-        'با همین لینک وارد حسابت شو (یا رایگان ثبت‌نام کن) و بعد برگرد همین صفحه تا صندلی‌ت رو برداری.')) +
+        'Sign in (or create a free account) with this link open, then come back to this page to put the enrollment in your name.',
+        'با همین لینک وارد حسابت شو (یا رایگان ثبت‌نام کن) و بعد برگرد همین صفحه تا ثبت‌نام رو به نام خودت بزنی.')) +
       '<br><a class="btn btn-orange btn-block" href="#/signin" style="margin-top:.8rem">' + esc(tchT('Sign in', 'ورود')) + '</a></div>';
     return;
   }
@@ -19823,47 +19922,47 @@ async function renderGroupClaim(v, token) {
     if (r.error) throw r.error;
     out = r.data;
   } catch (e) {
-    v.innerHTML = '<h1>' + esc(tchT('Your group class seat', 'صندلی کلاس گروهی تو')) + '</h1>' +
-      '<div class="empty">' + esc(tchT('Seat claiming is being activated — try again very soon, or ask the person who invited you.',
-        'برداشتن صندلی در حال فعال‌سازیه — به‌زودی دوباره تلاش کن، یا از کسی که دعوتت کرده بپرس.')) + '</div>';
+    v.innerHTML = '<h1>' + esc(tchT('Your semi-private class enrollment', 'ثبت‌نامت در کلاس نیمه‌خصوصی')) + '</h1>' +
+      '<div class="empty">' + esc(tchT('Enrollment claiming is being activated — try again very soon, or ask the person who invited you.',
+        'فعال‌سازی ثبت‌نام در حال انجامه — به‌زودی دوباره تلاش کن، یا از کسی که دعوتت کرده بپرس.')) + '</div>';
     return;
   }
   if (!out || !out.ok) {
     var why = (out && out.error) || '';
     var msg = why === 'claimed'
-      ? tchT('This seat was already claimed by someone else.', 'این صندلی رو قبلاً یه نفر دیگه برداشته.')
+      ? tchT('This enrollment was already claimed by someone else.', 'این ثبت‌نام رو قبلاً یه نفر دیگه به اسم خودش زده.')
       : tchT('This claim link is not valid any more.', 'این لینک دعوت دیگه معتبر نیست.');
-    v.innerHTML = '<h1>' + esc(tchT('Your group class seat', 'صندلی کلاس گروهی تو')) + '</h1>' +
+    v.innerHTML = '<h1>' + esc(tchT('Your semi-private class enrollment', 'ثبت‌نامت در کلاس نیمه‌خصوصی')) + '</h1>' +
       '<div class="empty">' + esc(msg) + '</div>';
     return;
   }
   trackEvent('group_seat_claimed', { group: out.group_id });
-  v.innerHTML = '<h1>' + esc(tchT('Your group class seat', 'صندلی کلاس گروهی تو')) + '</h1>' +
+  v.innerHTML = '<h1>' + esc(tchT('Your semi-private class enrollment', 'ثبت‌نامت در کلاس نیمه‌خصوصی')) + '</h1>' +
     '<div class="card tchm-ok">✅ ' + esc(tchT(
-      'The seat is yours! The class details and the meeting link will appear in My classes.',
-      'صندلی مال تو شد! جزئیات کلاس و لینک جلسه توی «کلاس‌های من» میاد.')) +
+      'You are enrolled! The class details and the meeting link will appear in My classes.',
+      'ثبت‌نامت انجام شد! جزئیات کلاس و لینک جلسه توی «کلاس‌های من» میاد.')) +
     '<br><a class="btn btn-orange btn-block" href="#/my-classes" style="margin-top:.8rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
 }
 
 /* ---------------- My Classes: my group seats ---------------- */
 function grpSeatStatusText(seat, g, ctx) {
   if (seat.status === 'held') {
-    return tchT('Seat held — waiting for payment approval', 'رزرو در انتظار تأیید پرداخت');
+    return tchT('Enrollment held — waiting for payment approval', 'ثبت‌نام در انتظار تأیید پرداخت');
   }
   if (seat.status === 'paid') {
     if (g.status === 'cancelled') {
       return seat.not_formed_choice
-        ? tchT('Group did not form — your choice is saved', 'گروه تشکیل نشد — انتخابت ثبت شده')
-        : tchT('Group did not form — pick what happens to your payment below', 'گروه تشکیل نشد — پایین انتخاب کن پولت چی بشه');
+        ? tchT('The class did not form — your choice is saved', 'گروه تشکیل نشد — انتخابت ثبت شده')
+        : tchT('The class did not form — pick what happens to your payment below', 'گروه تشکیل نشد — پایین انتخاب کن پولت چی بشه');
     }
     if (g.status === 'open') {
       var paid = ctx.paidByGroup[g.id];
-      if (paid === null || paid === undefined) return tchT('Waiting for the group to form', 'در انتظار تشکیل گروه');
-      if (paid >= 2) return tchT('Enough seats paid — the group will form ✓', 'حد نصاب رسیده — گروه تشکیل می‌شه ✓');
-      return tchT('Waiting for the group to form (' + (2 - paid) + ' more seat needed)',
-        'در انتظار تشکیل گروه (' + faNum(String(2 - paid)) + ' نفر دیگر لازم است)');
+      if (paid === null || paid === undefined) return tchT('Waiting for the class to form', 'در انتظار تشکیل گروه');
+      if (paid >= 2) return tchT('Minimum reached — the class will form ✓', 'حد نصاب رسیده — گروه تشکیل می‌شه ✓');
+      return tchT('Waiting for the class to form — ' + (2 - paid) + ' more person needed',
+        'در انتظار تشکیل گروه — ' + faNum(String(2 - paid)) + ' نفر دیگر لازم است');
     }
-    return tchT('Group formed ✓', 'گروه تشکیل شد ✓');
+    return tchT('Class formed ✓', 'گروه تشکیل شد ✓');
   }
   if (seat.status === 'refunded') return tchT('Refunded', 'بازپرداخت شده');
   if (seat.status === 'credited') return tchT('Credited to your account', 'به حسابت کردیت شد');
@@ -19970,7 +20069,7 @@ async function grpPaintMyGroups(v) {
   var now = Date.now();
   var byGroup = {};
   seats.forEach(function (s) { (byGroup[s.group_id] = byGroup[s.group_id] || []).push(s); });
-  var html = '<div class="section-title"><h2>' + esc(tchT('My group classes', 'کلاس‌های گروهی من')) + '</h2></div>';
+  var html = '<div class="section-title"><h2>' + esc(tchT('My semi-private classes', 'کلاس‌های نیمه‌خصوصی من')) + '</h2></div>';
   Object.keys(byGroup).forEach(function (gid) {
     var g = gMap[gid];
     if (!g) return;
@@ -19978,7 +20077,7 @@ async function grpPaintMyGroups(v) {
     var mySeats = byGroup[gid];
     var dates = grpSessionDates(g);
     var bks = bkByGroup[gid] || [];
-    html += '<div class="card grp-mine">' +
+    html += '<div class="card grp-mine" dir="' + grpDir() + '">' +
       '<div class="grp-card-head">' + (t ? tchPhotoHTML(tchNormalizeTeacher(t), 'grp-ava') : '') +
         '<div class="grp-card-t"><b>' + esc(t ? (t.display_name || '') : '') + '</b>' +
         '<span class="muted">' + esc(grpTopicLabel(g.topic)) + ' · ' + esc((GRP_BANDS[g.level_band] || {}).label || '') +
@@ -19988,14 +20087,14 @@ async function grpPaintMyGroups(v) {
       var isMine = s.holder_id === me || (!s.is_guest_seat && s.buyer_id === me);
       var label = s.is_guest_seat
         ? (s.holder_id === me
-            ? tchT('Guest seat (yours)', 'صندلی مهمان (مال تو)')
-            : tchT('Guest seat', 'صندلی مهمان'))
-        : tchT('My seat', 'صندلی من');
+            ? tchT('Guest enrollment (yours)', 'ثبت‌نام مهمان (مال تو)')
+            : tchT('Guest enrollment', 'ثبت‌نام مهمان'))
+        : tchT('My enrollment', 'ثبت‌نام من');
       html += '<div class="grp-seatrow"><div class="grp-seat-main"><b>' + esc(label) + '</b>' +
         '<span class="tchm-status">' + esc(grpSeatStatusText(s, g, ctx)) + '</span></div>';
       if (s.is_guest_seat && s.buyer_id === me) {
         if (s.holder_id && s.holder_id !== me) {
-          html += '<div class="muted">✓ ' + esc(tchT('Claimed by ', 'برداشته شد: ')) + esc(holderNames[s.holder_id] || '') + '</div>';
+          html += '<div class="muted">✓ ' + esc(tchT('Claimed by ', 'ثبت شد به نام: ')) + esc(holderNames[s.holder_id] || '') + '</div>';
         } else if (!s.holder_id && (s.status === 'held' || s.status === 'paid')) {
           var link = location.origin + '/#/group-claim/' + s.claim_token;
           html += '<div class="grp-claim"><span class="muted">' + esc(tchT('Claim link for your guest:', 'لینک دعوت مهمانت:')) + '</span>' +
@@ -20029,17 +20128,10 @@ async function grpPaintMyGroups(v) {
           '<button class="btn btn-ghost" data-grp-withdraw="refund" data-seat="' + esc(s.id) + '">' + esc(tchT('Withdraw — refund', 'انصراف — بازگشت پول')) + '</button>' +
           '<button class="btn btn-ghost" data-grp-withdraw="credit" data-seat="' + esc(s.id) + '">' + esc(tchT('Withdraw — credit', 'انصراف — کردیت')) + '</button></div>';
       }
-      /* Money-back guarantee (packs): until 24h after session 1 ends. */
-      if (s.buyer_id === me && s.status === 'paid' && (g.sessions_count || 1) > 1 &&
-          (g.status === 'formed' || g.status === 'running') &&
-          dates.length && now > dates[0].getTime() + 60 * 60000 &&
-          now < dates[0].getTime() + 60 * 60000 + 24 * 3600000) {
-        html += '<div class="grp-choices"><span class="muted">' + esc(tchT('Money-back guarantee: you can still leave this group and get everything back.', 'ضمانت بازگشت پول: هنوز می‌تونی از گروه انصراف بدی و همه‌ی پولت برگرده.')) + '</span>' +
-          '<div class="grp-row">' +
-          '<button class="btn btn-ghost" data-grp-guarantee="refund" data-seat="' + esc(s.id) + '">' + esc(tchT('Leave — refund', 'انصراف — بازگشت پول')) + '</button>' +
-          '<button class="btn btn-ghost" data-grp-guarantee="credit" data-seat="' + esc(s.id) + '">' + esc(tchT('Leave — credit', 'انصراف — کردیت')) + '</button>' +
-          '</div></div>';
-      }
+      /* NO refund path once the class has started (Alireza, 2026-12-23):
+         the session-1 money-back guarantee from plan v2 is removed.
+         The only exits are pre-start: not-formed choices and the
+         withdrawal buttons above (until 48h before session 1). */
       html += '</div>';
     });
     /* Sessions: real bookings when readable, else the derived schedule. */
@@ -20057,7 +20149,7 @@ async function grpPaintMyGroups(v) {
         }).join('');
       } else {
         sessHtml = dates.map(function (d, idx) {
-          return '<div class="grp-sess"><span>' + esc(tchT('Session ', 'جلسه‌ی ')) + (idx + 1) + ' · ' + esc(tchWhenLabel(d.toISOString())) + '</span></div>';
+          return '<div class="grp-sess"><span>' + esc(tchT('Session ', 'جلسه‌ی ')) + grpStepN(idx + 1) + ' · ' + esc(tchWhenLabel(d.toISOString())) + '</span></div>';
         }).join('');
       }
       html += '<div class="grp-sessions">' + sessHtml + '</div>';
@@ -20116,16 +20208,6 @@ async function grpPaintMyGroups(v) {
     btn.addEventListener('click', function () {
       if (!window.confirm(tchT('Withdraw from this group?', 'از این گروه انصراف می‌دی؟'))) return;
       seatAction(btn, { status: 'cancelled', not_formed_choice: btn.getAttribute('data-grp-withdraw') });
-    });
-  });
-  host.querySelectorAll('[data-grp-guarantee]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      if (!window.confirm(tchT('Leave this group under the money-back guarantee?', 'با ضمانت بازگشت پول از گروه انصراف می‌دی؟'))) return;
-      seatAction(btn, { status: 'cancelled', not_formed_choice: btn.getAttribute('data-grp-guarantee') },
-        function () {
-          var seat = seats.filter(function (s) { return s.id === btn.getAttribute('data-seat'); })[0];
-          trackEvent('group_refund_s1', { group: seat ? seat.group_id : '' });
-        });
     });
   });
   host.querySelectorAll('[data-grp-transcript]').forEach(function (btn) {
@@ -20629,8 +20711,8 @@ async function renderTeachersMarket(v, arg) {
     '</div>' +
     '<div class="tchm3-mode" role="tablist">' +
       '<button class="tchm3-modebtn on" data-tchmode="private">' + esc(tchT('Private', 'خصوصی')) + '</button>' +
-      '<button class="tchm3-modebtn" data-tchmode="group">' + esc(tchT('Group', 'گروهی')) + '</button></div>' +
-    '<div class="tchm3-sec" id="tchm-sec-teachers"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
+      '<button class="tchm3-modebtn" data-tchmode="group">' + esc(tchT('Semi-private', 'نیمه‌خصوصی')) + '</button></div>' +
+    '<div class="tchm3-sec" id="tchm-sec-teachers"><h2>' + esc(tchT('Private classes', 'کلاس‌های خصوصی')) + '</h2>' +
       '<a class="tchm3-all" href="#/teachers">' + seeAll + '</a></div>' +
     '<div id="tchm-list"><div class="empty">…</div></div>' +
     '<div id="tchm-groups" hidden></div>' +
@@ -20775,7 +20857,8 @@ async function renderTeachersMarket(v, arg) {
       }).join('');
     } else { mini.innerHTML = mineEmptyHTML; wireBookNew(); }
   }
-  /* Private | Group mode toggle (group classes: src/app/27f-group-classes.js). */
+  /* Private | Semi-private mode toggle — two headed sections, one per
+     mode (semi-private: src/app/27f-group-classes.js). */
   var modeBtns = v.querySelectorAll('[data-tchmode]');
   modeBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -20871,7 +20954,7 @@ async function renderTeacherProfile(v, key) {
     (credit ? '<div class="card tchm-credit">🎟 ' + esc(tchT(
         'You have ' + ((credit.sessions_total || 0) - (credit.sessions_used || 0)) + ' class(es) left in your pack with this teacher — pick a time below to book the next one.',
         'از پکیجت با این معلم ' + faNum(String((credit.sessions_total || 0) - (credit.sessions_used || 0))) + ' جلسه مونده — پایین یه ساعت انتخاب کن و جلسه‌ی بعد رو رزرو کن.')) + '</div>' : '') +
-    '<h2 class="tchm2-bigtitle">' + esc(tchT('Choose your class', 'کلاست رو انتخاب کن')) + '</h2>' +
+    '<h2 class="tchm2-bigtitle">' + esc(tchT('Private classes', 'کلاس‌های خصوصی')) + '</h2>' +
     '<div id="tchm-products">' +
     (credit
       ? '<button class="tchm2-prod on" data-prod="package"><span class="tchm2-radio" aria-hidden="true">✓</span><span class="tchm2-prod-main"><b>' + esc(tchT('Next pack session - 50 min', 'جلسه‌ی بعدی پکیج - ۵۰ دقیقه')) + '</b><small>' + esc(tchT('Already paid', 'پرداخت شده')) + '</small></span><span class="tchm2-prod-price">' + esc(tchT('Paid', 'پرداخت شده')) + '</span></button>'
@@ -20881,11 +20964,14 @@ async function renderTeacherProfile(v, key) {
             (tchPerSessionNote(k, t.id) ? '<small>' + esc(tchPerSessionNote(k, t.id)) + '</small>' : '') + '</span><span class="tchm2-prod-price">' + tchPriceHTML(k, t.id) + '</span></button>';
         }).join('')) +
     '</div>' +
-    '<div id="tchm-tgroups" hidden></div>' +
     '<div class="tchm2-sec"><h2>' + esc(tchT('Pick a time', 'ساعت رو انتخاب کن')) + '</h2></div>' +
     '<p class="muted" style="margin-top:0">' + esc(tchT('Times are shown in your timezone.', 'ساعت‌ها به وقت خودت نشون داده می‌شن.')) + '</p>' +
     '<div id="tchm-sched"><div class="empty">…</div></div>' +
-    '<div id="tchm-result"></div>';
+    '<div id="tchm-result"></div>' +
+    /* Semi-private classes are a separate section AFTER the whole
+       private booking flow, with their own heading (27f renders into
+       this host only when this teacher has an open group). */
+    '<div id="tchm-tgroups" hidden></div>';
   var tchChatBtn = v.querySelector('#tch-chat-btn');
   if (tchChatBtn) tchChatBtn.addEventListener('click', function () {
     location.hash = '#/teacher-chat/' + (t.ref_code || tchTeacherKey(t));
@@ -20899,8 +20985,9 @@ async function renderTeacherProfile(v, key) {
     });
   });
   tchPaintSched(v, t);
-  /* This teacher's open group classes, above the private booking section
-     (src/app/27f-group-classes.js — renders nothing when there are none). */
+  /* This teacher's open semi-private classes, in their own section below
+     the private booking flow (src/app/27f-group-classes.js — renders
+     nothing when there are none). */
   grpRenderTeacherGroups(v, t);
 }
 async function tchPaintSched(v, t) {

@@ -6614,6 +6614,23 @@ body.tchat-open{overflow:hidden}
 .grp-stepper{display:flex;align-items:center;gap:.9rem;margin-top:.55rem}
 .grp-consent.need{border-color:#F2B25C;background:#FFF4E3}
 .grp-finalbtn:disabled{background:#EAE4D8!important;box-shadow:none!important;color:#98A0B3!important;opacity:1;cursor:not-allowed}
+/* Semi-private fix round (2026-12-23): explainer, compact card, detail view. */
+.grp-explain{background:#FFF9F3;border:1px solid #F0DECB;border-radius:14px;padding:.8rem .95rem;margin:0 0 .9rem}
+.grp-explain-lead{margin:0;line-height:1.9;color:#14244B;font-size:.95rem;font-weight:600}
+.grp-explain-list{margin:.5rem 0 0;padding-inline-start:1.15rem;line-height:1.9;color:#44506B;font-size:.9rem}
+.grp-explain-list li{margin:.15rem 0}
+.grp-explain.compact{padding:.65rem .8rem;margin:.7rem 0}
+.grp-explain.compact .grp-explain-lead{font-size:.9rem}
+.grp-explain.compact .grp-explain-list{font-size:.85rem}
+.grp-compact{cursor:pointer}
+.grp-compact-lines{margin-top:.55rem;border-top:1px solid #F6ECDD;padding-top:.35rem}
+.grp-fullnote{margin-top:.8rem;font-size:.88rem;line-height:1.7}
+.modal-card .grp-detail[dir="rtl"],.modal-card .grp-detail[dir="ltr"]{text-align:start;position:relative}
+.grp-x{position:absolute;top:-.4rem;inset-inline-end:-.4rem;width:34px;height:34px;border-radius:50%;border:1px solid #F0DECB;background:#fff;color:#677187;font-size:.95rem;cursor:pointer;line-height:1}
+.grp-dates{margin-top:.7rem;border-top:1px solid #F6ECDD;padding-top:.6rem}
+.grp-dates-t{font-weight:800;color:#112551;margin-bottom:.3rem}
+.grp-date{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.28rem 0;color:#44506B;font-size:.93rem;border-bottom:1px dashed #F6ECDD}
+.grp-date:last-child{border-bottom:0}
 .twgrp-member{padding:.3rem 0;border-bottom:1px dashed #EFE6D6;font-size:.92rem}
 .twgrp-member:last-child{border-bottom:0}
 .twgrp-session{padding:.35rem 0;border-bottom:1px dashed #EFE6D6;font-size:.92rem}

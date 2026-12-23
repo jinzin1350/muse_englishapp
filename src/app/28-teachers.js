@@ -353,8 +353,8 @@ async function renderTeachersMarket(v, arg) {
     '</div>' +
     '<div class="tchm3-mode" role="tablist">' +
       '<button class="tchm3-modebtn on" data-tchmode="private">' + esc(tchT('Private', 'خصوصی')) + '</button>' +
-      '<button class="tchm3-modebtn" data-tchmode="group">' + esc(tchT('Group', 'گروهی')) + '</button></div>' +
-    '<div class="tchm3-sec" id="tchm-sec-teachers"><h2>' + esc(tchT('Recommended teachers', 'معلمان پیشنهادی')) + '</h2>' +
+      '<button class="tchm3-modebtn" data-tchmode="group">' + esc(tchT('Semi-private', 'نیمه‌خصوصی')) + '</button></div>' +
+    '<div class="tchm3-sec" id="tchm-sec-teachers"><h2>' + esc(tchT('Private classes', 'کلاس‌های خصوصی')) + '</h2>' +
       '<a class="tchm3-all" href="#/teachers">' + seeAll + '</a></div>' +
     '<div id="tchm-list"><div class="empty">…</div></div>' +
     '<div id="tchm-groups" hidden></div>' +
@@ -499,7 +499,8 @@ async function renderTeachersMarket(v, arg) {
       }).join('');
     } else { mini.innerHTML = mineEmptyHTML; wireBookNew(); }
   }
-  /* Private | Group mode toggle (group classes: src/app/27f-group-classes.js). */
+  /* Private | Semi-private mode toggle — two headed sections, one per
+     mode (semi-private: src/app/27f-group-classes.js). */
   var modeBtns = v.querySelectorAll('[data-tchmode]');
   modeBtns.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -595,7 +596,7 @@ async function renderTeacherProfile(v, key) {
     (credit ? '<div class="card tchm-credit">🎟 ' + esc(tchT(
         'You have ' + ((credit.sessions_total || 0) - (credit.sessions_used || 0)) + ' class(es) left in your pack with this teacher — pick a time below to book the next one.',
         'از پکیجت با این معلم ' + faNum(String((credit.sessions_total || 0) - (credit.sessions_used || 0))) + ' جلسه مونده — پایین یه ساعت انتخاب کن و جلسه‌ی بعد رو رزرو کن.')) + '</div>' : '') +
-    '<h2 class="tchm2-bigtitle">' + esc(tchT('Choose your class', 'کلاست رو انتخاب کن')) + '</h2>' +
+    '<h2 class="tchm2-bigtitle">' + esc(tchT('Private classes', 'کلاس‌های خصوصی')) + '</h2>' +
     '<div id="tchm-products">' +
     (credit
       ? '<button class="tchm2-prod on" data-prod="package"><span class="tchm2-radio" aria-hidden="true">✓</span><span class="tchm2-prod-main"><b>' + esc(tchT('Next pack session - 50 min', 'جلسه‌ی بعدی پکیج - ۵۰ دقیقه')) + '</b><small>' + esc(tchT('Already paid', 'پرداخت شده')) + '</small></span><span class="tchm2-prod-price">' + esc(tchT('Paid', 'پرداخت شده')) + '</span></button>'
@@ -605,11 +606,14 @@ async function renderTeacherProfile(v, key) {
             (tchPerSessionNote(k, t.id) ? '<small>' + esc(tchPerSessionNote(k, t.id)) + '</small>' : '') + '</span><span class="tchm2-prod-price">' + tchPriceHTML(k, t.id) + '</span></button>';
         }).join('')) +
     '</div>' +
-    '<div id="tchm-tgroups" hidden></div>' +
     '<div class="tchm2-sec"><h2>' + esc(tchT('Pick a time', 'ساعت رو انتخاب کن')) + '</h2></div>' +
     '<p class="muted" style="margin-top:0">' + esc(tchT('Times are shown in your timezone.', 'ساعت‌ها به وقت خودت نشون داده می‌شن.')) + '</p>' +
     '<div id="tchm-sched"><div class="empty">…</div></div>' +
-    '<div id="tchm-result"></div>';
+    '<div id="tchm-result"></div>' +
+    /* Semi-private classes are a separate section AFTER the whole
+       private booking flow, with their own heading (27f renders into
+       this host only when this teacher has an open group). */
+    '<div id="tchm-tgroups" hidden></div>';
   var tchChatBtn = v.querySelector('#tch-chat-btn');
   if (tchChatBtn) tchChatBtn.addEventListener('click', function () {
     location.hash = '#/teacher-chat/' + (t.ref_code || tchTeacherKey(t));
@@ -623,8 +627,9 @@ async function renderTeacherProfile(v, key) {
     });
   });
   tchPaintSched(v, t);
-  /* This teacher's open group classes, above the private booking section
-     (src/app/27f-group-classes.js — renders nothing when there are none). */
+  /* This teacher's open semi-private classes, in their own section below
+     the private booking flow (src/app/27f-group-classes.js — renders
+     nothing when there are none). */
   grpRenderTeacherGroups(v, t);
 }
 async function tchPaintSched(v, t) {
