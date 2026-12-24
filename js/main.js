@@ -16884,7 +16884,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612241926';
+var APP_VERSION = '202612241955';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -20641,23 +20641,35 @@ function tchNormalizeTeacher(t) {
     /* Teacher tier (teacher-onboarding.sql, 2026-12-19): 1 = highest.
        null until the migration runs — the seller gate then falls back to
        the founding-only rule below. */
-    tier: (t.tier === undefined || t.tier === null) ? null : +t.tier
+    tier: (t.tier === undefined || t.tier === null) ? null : +t.tier,
+    /* Funnel target (the fake/AI teachers of 2026-10-09): bookings made
+       from this teacher's card land on the funnel teacher — see
+       tchEffectiveTeacher(). */
+    funnel_ref_code: t.funnel_ref_code || '',
+    /* Display stars (Alireza, 2026-12-24): set by admin in
+       teachers.onboarding.stars; null = no stars rendered. */
+    stars: (t.onboarding && t.onboarding.stars) ? +t.onboarding.stars : null
   };
 }
+/* موقت — دستور علیرضا 2026-12-24: the fake/AI teachers (the 2026-10-09
+   choose-teacher cast, funnel_ref_code set) TEMPORARILY appear in the
+   public class list with prices and stars. Flip to false to hide them
+   again — their tier stays 3 and the onboarding ladder is untouched. */
+var FAKE_TEACHERS_PUBLIC = true;
 async function tchLoadTeachers() {
   if (tchM.teachers) return tchM.teachers;
   var list = null;
   if (sb) {
     try {
       var r = await sb.from('teachers')
-        .select('id,user_id,ref_code,display_name,photo_url,bio,specialty,experience_years,status,tier')
+        .select('id,user_id,ref_code,display_name,photo_url,bio,specialty,experience_years,status,tier,funnel_ref_code,onboarding')
         .eq('status', 'approved').order('display_name', { ascending: true });
       if (!r.error && r.data) list = r.data;
     } catch (e) {}
     if (!list) {
       try {
         var r2 = await sb.from('teachers')
-          .select('id,user_id,ref_code,display_name,photo_url,bio,experience_years,status,tier')
+          .select('id,user_id,ref_code,display_name,photo_url,bio,experience_years,status,tier,funnel_ref_code,onboarding')
           .eq('status', 'approved').order('display_name', { ascending: true });
         if (!r2.error && r2.data) list = r2.data;
       } catch (e) {}
@@ -20694,6 +20706,7 @@ async function tchLoadTeachers() {
   var TCH_FOUNDING = { 'mehrad': 1, 'hamid-mollazadeh': 1 };
   list = list.filter(function (t) {
     if (TCH_FOUNDING[t.ref_code]) return true;
+    if (FAKE_TEACHERS_PUBLIC && t.funnel_ref_code) return true;
     return t.tier !== null && t.tier <= 2;
   });
   /* Mehrad is pinned first (the founding teacher), then by name. */
@@ -20710,6 +20723,28 @@ function tchFindTeacher(key) {
   var list = tchM.teachers || [];
   for (var i = 0; i < list.length; i++) if (tchTeacherKey(list[i]) === key || list[i].ref_code === key) return list[i];
   return null;
+}
+/* Booking funnel (Alireza, 2026-12-24): a fake/AI teacher's card shows
+   its OWN prices, but the booking itself — availability, credit, order,
+   booking — belongs to the funnel teacher (funnel_ref_code; today always
+   Mehrad), exactly like the choose-teacher funnel. With
+   FAKE_TEACHERS_PUBLIC off, or no funnel set, this is the teacher itself. */
+function tchEffectiveTeacher(t) {
+  if (FAKE_TEACHERS_PUBLIC && t && t.funnel_ref_code) {
+    var tgt = tchFindTeacher(t.funnel_ref_code);
+    if (tgt && tgt !== t) return tgt;
+  }
+  return t;
+}
+/* Gold stars from teachers.onboarding.stars (admin-set): ★ per star,
+   ☆ for the rest up to 3. No value = nothing rendered. */
+function tchStarsHTML(t) {
+  var n = t && t.stars;
+  if (!n || n < 1) return '';
+  n = Math.min(3, Math.round(n));
+  var s = '';
+  for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆';
+  return '<span class="tchm-stars" aria-hidden="true">' + s + '</span>';
 }
 function tchPhotoHTML(t, cls) {
   var ini = (t.display_name || '?').trim().charAt(0).toUpperCase();
@@ -20917,10 +20952,11 @@ async function renderTeachersMarket(v, arg) {
   if (!host) return;
   if (!list.length) { host.innerHTML = tchSoonHTML(); }
   else {
-    /* Next-opening hint per teacher (availability + real bookings). */
+    /* Next-opening hint per teacher (availability + real bookings).
+       Funneled (fake) teachers show the funnel teacher's openings. */
     var hints = {};
     try {
-      var ids = list.map(function (t) { return t.id; }).filter(Boolean);
+      var ids = list.map(function (t) { return tchEffectiveTeacher(t).id; }).filter(Boolean);
       if (ids.length && sb) {
         var av = await sb.from('teacher_availability').select('*').in('teacher_id', ids).eq('active', true);
         if (!av.error) {
@@ -20933,8 +20969,9 @@ async function renderTeachersMarket(v, arg) {
             (takenBy[b.teacher_id] = takenBy[b.teacher_id] || []).push(b);
           });
           list.forEach(function (t) {
-            var rows = (av.data || []).filter(function (r) { return r.teacher_id === t.id; });
-            var slots = tchGenSlots(rows, takenBy[t.id] || [], 50, 14);
+            var et = tchEffectiveTeacher(t);
+            var rows = (av.data || []).filter(function (r) { return r.teacher_id === et.id; });
+            var slots = tchGenSlots(rows, takenBy[et.id] || [], 50, 14);
             if (slots.length) hints[t.id] = slots[0];
           });
         }
@@ -20948,6 +20985,7 @@ async function renderTeachersMarket(v, arg) {
         '<span class="tchm3-info"><b class="tchm3-name">' + esc(t.display_name || '') + '</b>' +
         (t.experience_years ? '<span class="tchm3-line">🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</span>' : '') +
         tchStatsCardHTML(t) +
+        tchStarsHTML(t) +
         '</span>' +
         '<span class="tchm3-price"><small>' + esc(tchT('From, per session', 'از هر جلسه')) + '</small><b>' + esc(fp.amt) + '</b>' + (fp.unit ? '<span>' + esc(fp.unit) + '</span>' : '') + '</span>' +
         '<span class="tchm3-go" aria-hidden="true">›</span></span>' +
@@ -21074,8 +21112,9 @@ async function renderTeacherProfile(v, key) {
   var t = tchFindTeacher(key);
   if (!t) { v.innerHTML = '<a class="tchm2-back" href="#/teachers">‹ ' + esc(tchT('All teachers', 'همه‌ی معلم‌ها')) + '</a>' + tchSoonHTML(); return; }
   trackEvent('class_teacher_view', { teacher: t.ref_code || t.id });
-  /* Package credit with this teacher? */
-  var orders = (sb && state.user && !state.user.demo) ? await tchMyOrdersFor(t.id) : [];
+  /* Package credit with this teacher? For a funneled (fake) teacher the
+     credit lives on the funnel teacher's orders — see tchEffectiveTeacher. */
+  var orders = (sb && state.user && !state.user.demo) ? await tchMyOrdersFor(tchEffectiveTeacher(t).id) : [];
   var credit = null;
   orders.forEach(function (o) {
     /* Only packs yield rebook credit — a cancelled single/trial is a
@@ -21091,6 +21130,7 @@ async function renderTeacherProfile(v, key) {
       (sub ? '<div class="tchm-sub">' + sub + '</div>' : '') +
       (t.experience_years ? '<div class="muted">🎓 ' + esc(tchT(String(t.experience_years) + ' years of teaching', String(t.experience_years) + ' سال سابقه تدریس')) + '</div>' : '') +
       tchStatsCardHTML(t) +
+      tchStarsHTML(t) +
       (t.bio ? '<p class="tchm-bio">' + esc(t.bio) + '</p>' : '') +
       '</div></div>' +
     '<button class="btn btn-orange btn-block" id="tch-chat-btn" style="margin:.9rem 0">💬 ' + esc(tchT('Chat with the teacher', 'چت با استاد')) + '</button>' +
@@ -21139,9 +21179,11 @@ async function tchPaintSched(v, t) {
   if (!host) return;
   host.innerHTML = '<div class="empty">…</div>';
   var prod = CLASS_PRODUCTS[tchM.sel.product] || { minutes: 50 };
-  var av = await tchLoadAvail(t.id);
+  /* Funneled (fake) teachers book against the funnel teacher's calendar. */
+  var et = tchEffectiveTeacher(t);
+  var av = await tchLoadAvail(et.id);
   if (av.err) { host.innerHTML = tchSoonHTML(); return; }
-  var taken = await tchLoadTaken(t.id);
+  var taken = await tchLoadTaken(et.id);
   var slots = tchGenSlots(av.rows, taken, prod.minutes, 14);
   tchM.sel.slots = slots;
   if (!slots.length) {
@@ -21238,6 +21280,10 @@ async function tchDoCheckout(v, t) {
   if (!sel.slot) return;
   var bk = v.querySelector('#tchm-book');
   if (bk) { bk.disabled = true; bk.textContent = tchT('Booking…', 'در حال رزرو…'); }
+  /* Funnel: the order + booking belong to the funnel teacher (Mehrad for
+     the fake/AI teachers); the CHARGED amount stays the price shown on
+     the card the learner tapped — tchAmt(..., t.id) below. */
+  var et = tchEffectiveTeacher(t);
   try {
     /* Package credit: book directly against the paid order. */
     if (sel.orderId) {
@@ -21246,7 +21292,7 @@ async function tchDoCheckout(v, t) {
         throw new Error('credit');
       }
       var ins = await sb.from('bookings').insert({
-        order_id: sel.orderId, teacher_id: t.id, learner_id: state.user.id,
+        order_id: sel.orderId, teacher_id: et.id, learner_id: state.user.id,
         starts_at: sel.slot, duration_min: 50, kind: 'package', status: 'booked'
       }).select('id').single();
       if (ins.error) throw ins.error;
@@ -21262,7 +21308,7 @@ async function tchDoCheckout(v, t) {
     var prod = CLASS_PRODUCTS[sel.product];
     var iran = tchIran();
     var orderIns = await sb.from('class_orders').insert({
-      learner_id: state.user.id, teacher_id: t.id, product: sel.product,
+      learner_id: state.user.id, teacher_id: et.id, product: sel.product,
       amount: iran ? tchAmt(sel.product, t.id).irr : tchAmt(sel.product, t.id).cad, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
@@ -21271,7 +21317,7 @@ async function tchDoCheckout(v, t) {
     var order = orderIns.data;
     var kind = sel.product === 'trial' ? 'trial' : (prod.sessions > 1 ? 'package' : 'single');
     var bIns = await sb.from('bookings').insert({
-      order_id: order.id, teacher_id: t.id, learner_id: state.user.id,
+      order_id: order.id, teacher_id: et.id, learner_id: state.user.id,
       starts_at: sel.slot, duration_min: prod.minutes, kind: kind, status: 'pending_payment'
     });
     if (bIns.error) throw bIns.error;

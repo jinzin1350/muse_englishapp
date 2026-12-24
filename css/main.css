@@ -6439,6 +6439,7 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .tchr-card{direction:rtl;text-align:right;background:#fff;border:1.5px solid #eaf0fc;border-radius:18px;
   box-shadow:0 4px 14px rgba(42,55,97,.05);padding:.8rem .9rem;width:250px;flex:none}
 .tchr-stars{color:#f68b1f;letter-spacing:2px;font-size:.95rem}
+.tchm-stars{display:block;color:#f68b1f;letter-spacing:2px;font-size:.95rem;line-height:1.2}
 .tchr-text{margin:.45rem 0 .55rem;color:#33415e;line-height:1.7;font-size:.93rem}
 .tchr-name{font-weight:800;color:#112551;font-size:.88rem}
 @media (prefers-reduced-motion:reduce){.tchr-track{animation:none}}
