@@ -395,8 +395,8 @@ async function twOnbPriceForm(host, tid) {
     '<p class="muted" style="margin:.1rem 0 .6rem">You are 100% Certified, so your classes can carry your own prices ' +
     '(the platform commission stays 25%). Students see these prices on your card and at checkout. ' +
     (own ? 'You currently have your own prices.' : 'You are on the standard prices — saving creates your own.') + '</p>' +
-    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only. Dollar (CA$) prices for students ' +
-    'outside Iran — and all group-class seat prices — are set by the Muse English team.</p>' +
+    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only — everything else is handled ' +
+    'by the Muse English team.</p>' +
     TWP_PRICE_KEYS.map(function (pk) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +

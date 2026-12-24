@@ -4415,9 +4415,12 @@ async function twClsPaintAdmin(c) {
 /* Semi-private GROUP classes — staff side (2026-12-22, plan v2).
    «My Groups» block inside the portal Classes page (twPageClasses calls
    twGrpPaint): a teacher opens a group (level BAND + topic + weekly
-   schedule in their own timezone), sees members + formation status +
-   income, joins sessions, cancels a session with a makeup, and requests
-   level moves. Tables: group_classes / group_seats / group_waitlist
+   schedule in their own timezone), sees members + formation status,
+   joins sessions, cancels a session with a makeup, and requests
+   level moves. PRICES ARE ADMIN-ONLY (Alireza, 2026-12-24): a teacher
+   never sees dollar prices, group seat prices or group income in their
+   panel — the Income line (and the class_orders fetch behind it) runs
+   only for admins (twGrpShowMoney). Tables: group_classes / group_seats / group_waitlist
    (group-classes.sql, run by Alireza) — every query degrades to a muted
    "not enabled yet" note until then. Teacher dashboard is English LTR.
    Session rows are bookings with group_id set / kind 'group' / 60 min,
@@ -4496,6 +4499,11 @@ function twGrpMoney(amount, currency) {
   var cad = (amount || 0) / 100;
   return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
 }
+/* Admin-only money visibility (Alireza, 2026-12-24): group income totals
+   expose seat prices (Toman + CA$) and the teacher's share, so they are
+   rendered — and the orders behind them fetched — only when the LOGGED-IN
+   user is an admin. A non-admin teacher's panel shows no prices at all. */
+function twGrpShowMoney() { return !!(state.user && state.user.isAdmin); }
 async function twGrpInbox(teacherId, studentId, body) {
   try { await sb.from('messages').insert({ teacher_id: teacherId, student_id: studentId, body: body }); } catch (e) {}
 }
@@ -4564,7 +4572,7 @@ async function twGrpPaint(c, t) {
     } catch (e) {}
     var oIds = [];
     seats.forEach(function (s) { if (s.order_id && oIds.indexOf(s.order_id) < 0) oIds.push(s.order_id); });
-    if (oIds.length) {
+    if (oIds.length && twGrpShowMoney()) {
       try {
         var ro2 = await sb.from('class_orders').select('*').in('id', oIds);
         if (!ro2.error && ro2.data) ro2.data.forEach(function (o) { orders[o.id] = o; });
@@ -4647,7 +4655,8 @@ async function twGrpPaint(c, t) {
       ' <span class="muted">(' + esc(g.status) + (g.sales_closed ? ', sales closed' : '') + ')</span>' +
       '<p class="muted" style="margin:.2rem 0">' + esc(daysTxt) + ' · ' + esc(sched.time || '') +
       ' (' + esc(g.tz) + ') · First session: ' + esc(twClsWhen(g.first_session_at)) +
-      ' · Seats: ' + gs.length + '/' + g.capacity + ' taken (' + paid + ' paid) · Income: ' + groupIncome(g) + '</p>' +
+      ' · Seats: ' + gs.length + '/' + g.capacity + ' taken (' + paid + ' paid)' +
+      (twGrpShowMoney() ? ' · Income: ' + groupIncome(g) : '') + '</p>' +
       '<p class="muted" style="margin:.2rem 0">Session plan: ' + esc(TWGRP_TOPICS[g.topic] || '') + ' · ' +
       esc(TWGRP_BANDS[g.level_band] || '') + ' — the fixed plan for this pack appears here when published. ' +
       'Between sessions, homework = that week\'s daily app lessons.</p>';
@@ -11192,8 +11201,8 @@ async function twOnbPriceForm(host, tid) {
     '<p class="muted" style="margin:.1rem 0 .6rem">You are 100% Certified, so your classes can carry your own prices ' +
     '(the platform commission stays 25%). Students see these prices on your card and at checkout. ' +
     (own ? 'You currently have your own prices.' : 'You are on the standard prices — saving creates your own.') + '</p>' +
-    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only. Dollar (CA$) prices for students ' +
-    'outside Iran — and all group-class seat prices — are set by the Muse English team.</p>' +
+    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only — everything else is handled ' +
+    'by the Muse English team.</p>' +
     TWP_PRICE_KEYS.map(function (pk) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
