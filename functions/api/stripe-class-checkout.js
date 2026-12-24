@@ -3,8 +3,11 @@
  * stripe-checkout.js (VIP), but for a one-time class order:
  *
  *   POST /api/stripe-class-checkout   Authorization: Bearer <Supabase token>
- *     body: { "order_id": "<uuid>" }
+ *     body: { "order_id": "<uuid>" [, "return_to": "book"] }
  *     -> { url }  a Stripe-hosted Checkout session (payment mode)
+ *     "return_to": "book" (the /book/ web booking page, 2026-12-24) sends
+ *     Stripe's success/cancel URLs back to /book/ instead of the app;
+ *     absent or anything else keeps the original app URLs exactly.
  *     -> 503 { error: "not_configured" } until STRIPE_SECRET_KEY exists
  *     -> 400 { error: "iran_region" } for Iran-phone profiles (they pay in
  *        Toman via Support — region from the profile phone, never IP)
@@ -117,8 +120,14 @@ async function handleCheckout(context) {
   form.set('payment_intent_data[metadata][kind]', 'class_order');
   form.set('payment_intent_data[metadata][order_id]', order.id);
   if (user.email) form.set('customer_email', user.email);
-  form.set('success_url', 'https://museenglishapp.com/#/my-classes');
-  form.set('cancel_url', 'https://museenglishapp.com/#/teachers');
+  if (body && body.return_to === 'book') {
+    /* Web booking (/book/): return to the page that created the order. */
+    form.set('success_url', 'https://museenglishapp.com/book/?paid=1&order_id=' + order.id);
+    form.set('cancel_url', 'https://museenglishapp.com/book/?cancelled=1&order_id=' + order.id);
+  } else {
+    form.set('success_url', 'https://museenglishapp.com/#/my-classes');
+    form.set('cancel_url', 'https://museenglishapp.com/#/teachers');
+  }
 
   const sRes = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
