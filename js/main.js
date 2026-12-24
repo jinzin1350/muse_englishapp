@@ -16884,7 +16884,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612240516';
+var APP_VERSION = '202612241354';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19111,12 +19111,56 @@ function renderSeriesHub(v) {
     trackEvent('series_hub', {});
   }).catch(function () { v.innerHTML = '<div class="empty">Not found.</div>'; });
 }
-function renderSeriesEpisodes(v, sid) {
+/* Seasons are derived from the episode slug prefix (s01e01…, s02e01…);
+   no grouping field lives in the catalogue JSON. */
+function srSeasonOf(ep) {
+  const m = /^s(\d+)e/i.exec(ep.slug || '');
+  return m ? parseInt(m[1], 10) : 1;
+}
+function srSeasonsOf(s) {
+  const byN = {};
+  s.episodes.forEach(function (ep) { const n = srSeasonOf(ep); (byN[n] = byN[n] || []).push(ep); });
+  return Object.keys(byN).map(Number).sort(function (a, b) { return a - b; })
+    .map(function (n) { return { n: n, eps: byN[n] }; });
+}
+/* Route back from an episode to the list it came from: the season list for
+   multi-season series, the plain episode list otherwise. */
+function srListHref(s, ep) {
+  return srSeasonsOf(s).length > 1 ? '#/series/' + s.id + '-s' + srSeasonOf(ep) : '#/series/' + s.id;
+}
+function srSeasonCardsHTML(s, done) {
+  return srSeasonsOf(s).map(function (sn) {
+    const watched = sn.eps.filter(function (ep) { return done[s.id + '/' + ep.slug]; }).length;
+    const prog = watched ? '<span class="sr2-season-prog">✓ ' + faNum(watched) + ' ' + scnT('watched', 'دیده شده') + '</span>' : '';
+    return '<a class="sr2-season" href="#/series/' + s.id + '-s' + sn.n + '">' +
+      '<img src="' + esc(s.hero || s.art || '') + '" alt="" loading="lazy">' +
+      '<span class="sr2-season-shade"></span>' +
+      '<span class="sr2-season-num" aria-hidden="true">' + faNum(sn.n) + '</span>' +
+      '<span class="sr2-season-txt"><b dir="rtl" lang="fa">' + scnT('Season', 'فصل') + ' ' + faNum(sn.n) + '</b>' +
+      '<i dir="ltr">Season ' + sn.n + '</i>' +
+      '<em dir="rtl" lang="fa">' + faNum(sn.eps.length) + ' ' + scnT('episodes', 'قسمت') + '</em>' + prog + '</span>' +
+      '<span class="sr2-season-chev">›</span></a>';
+  }).join('');
+}
+function renderSeriesEpisodes(v, sid, season) {
   v.innerHTML = '<div class="empty">Loading…</div>';
   seriesLoad(sid).then(function (s) {
     if (!document.body.contains(v)) return;
     const done = seriesDoneMap();
-    const eps = s.episodes.map(function (ep) {
+    const seasons = srSeasonsOf(s);
+    const multi = seasons.length > 1;
+    if (multi && !season) {
+      /* Season picker first (Alireza 2026-12-24): no more one endless list. */
+      v.innerHTML = '<a class="scn-back" href="#/series">‹ ' + scnT('Learn with series', 'انگلیسی با سریال') + '</a>' +
+        '<h1 class="sr2-h1"><span class="sr2-clap">🎬</span> <span class="sr2-u" dir="rtl" lang="fa">فصل‌ها</span></h1>' +
+        srBannerHTML(s.titleEn, s.hero) +
+        '<div class="sr2-seasons">' + srSeasonCardsHTML(s, done) + '</div>';
+      trackEvent('series_seasons', { series: sid });
+      return;
+    }
+    const cur = multi ? (seasons.filter(function (x) { return x.n === season; })[0] || seasons[0]) : seasons[0];
+    const list = cur ? cur.eps : s.episodes;
+    const eps = list.map(function (ep) {
       const key = s.id + '/' + ep.slug;
       const meta = ep.full ? '<span class="sr2-bars"><i></i><i></i><i></i></span> ' + esc(ep.level) + ' &nbsp;·&nbsp; <span class="sr2-clock">🕐</span> ' + srFmtT(ep.full.dur)
         : esc(ep.level) + ' · ' + ep.lines.length + ' ' + scnT('lines', 'خط');
@@ -19125,11 +19169,13 @@ function renderSeriesEpisodes(v, sid) {
         '<span class="sr2-ep-txt"><b dir="rtl" lang="fa">' + esc(ep.titleFa) + '</b><i dir="ltr">' + esc(ep.titleEn) + '</i><em>' + meta + '</em></span>' +
         (done[key] ? '<span class="sr-ep-done">✓</span>' : '<span class="sr2-chev">›</span>') + '</a>';
     }).join('');
-    v.innerHTML = '<a class="scn-back" href="#/series">‹ ' + scnT('Learn with series', 'انگلیسی با سریال') + '</a>' +
+    v.innerHTML = (multi
+      ? '<a class="scn-back" href="#/series/' + s.id + '">‹ ' + scnT('Seasons', 'فصل‌ها') + '</a>'
+      : '<a class="scn-back" href="#/series">‹ ' + scnT('Learn with series', 'انگلیسی با سریال') + '</a>') +
       '<h1 class="sr2-h1"><span class="sr2-clap">🎬</span> <span class="sr2-u" dir="rtl" lang="fa">قسمت‌ها</span></h1>' +
-      srBannerHTML(s.titleEn + ' • Season 1', s.hero) +
+      srBannerHTML(s.titleEn + ' • Season ' + (cur ? cur.n : 1), s.hero) +
       '<div class="sr2-eps">' + eps + '</div>';
-    trackEvent('series_eps', { series: sid });
+    trackEvent('series_eps', { series: sid, season: cur ? cur.n : 1 });
   }).catch(function () { v.innerHTML = '<div class="empty">Not found.</div>'; });
 }
 function srSectionsHTML(ep) {
@@ -19195,7 +19241,7 @@ function srFmtT(sec) {
    seek; the current line highlights and follows along while playing). */
 function renderSeriesFull(v, s, ep) {
   srStop(); srStopFull();
-  v.innerHTML = '<a class="scn-back" href="#/series/' + s.id + '">‹ ' + scnT('Episodes', 'قسمت‌ها') + '</a>' +
+  v.innerHTML = '<a class="scn-back" href="' + srListHref(s, ep) + '">‹ ' + scnT('Episodes', 'قسمت‌ها') + '</a>' +
     '<h1 class="scn-h1">🎬 <span dir="rtl" lang="fa">' + esc(ep.titleFa) + '</span></h1>' +
     '<p class="scn-sub">' + esc(s.titleEn) + ' · ' + esc(ep.titleEn) + ' · ' + esc(ep.level) + '</p>' +
     '<p class="sr-sit" dir="rtl" lang="fa">' + esc(ep.situationFa) + '</p>' +
@@ -19341,7 +19387,7 @@ function renderSeriesEpisode(v, sid, slug) {
           return '<button class="sr-opt" data-q="' + qi + '" data-o="' + oi + '" dir="rtl" lang="fa">' + esc(o) + '</button>';
         }).join('') + '</div>';
     }).join('');
-    v.innerHTML = '<a class="scn-back" href="#/series/' + s.id + '">‹ ' + scnT('Episodes', 'قسمت‌ها') + '</a>' +
+    v.innerHTML = '<a class="scn-back" href="' + srListHref(s, ep) + '">‹ ' + scnT('Episodes', 'قسمت‌ها') + '</a>' +
       '<h1 class="scn-h1">🎬 <span dir="rtl" lang="fa">' + esc(ep.titleFa) + '</span></h1>' +
       '<p class="scn-sub">' + esc(s.titleEn) + ' · Episode ' + ep.n + ' · ' + esc(ep.titleEn) + ' · ' + esc(ep.level) + '</p>' +
       '<p class="sr-sit" dir="rtl" lang="fa">' + esc(ep.situationFa) + '</p>' +
@@ -19394,6 +19440,15 @@ function renderSeriesEpisode(v, sid, slug) {
 function renderSeries(v, arg) {
   if (!arg) { renderSeriesHub(v); return; }
   if (SERIES_IDS.indexOf(arg) !== -1) { renderSeriesEpisodes(v, arg); return; }
+  /* Season deep link: #/series/<id>-s<n> (episode slugs are s01e01-full…,
+     so a bare s<n> remainder can never collide with one). */
+  for (var si = 0; si < SERIES_IDS.length; si++) {
+    var sid2 = SERIES_IDS[si];
+    if (arg.indexOf(sid2 + '-s') === 0) {
+      var sn = arg.slice(sid2.length + 2);
+      if (/^\d+$/.test(sn)) { renderSeriesEpisodes(v, sid2, parseInt(sn, 10)); return; }
+    }
+  }
   /* Series ids may themselves contain a dash ('modern-family'), so match the
      longest known id prefix instead of splitting on the first dash. */
   for (var i = 0; i < SERIES_IDS.length; i++) {
