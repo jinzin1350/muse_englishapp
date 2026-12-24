@@ -359,9 +359,18 @@ async function twOnbPaintClasses(c, t) {
 }
 
 /* Certified teacher's own price editor. Reads class_pricing_teacher /
-   class_pricing (public reads), writes go through the SECURITY DEFINER RPCs
-   in teacher-onboarding.sql — the table itself stays admin-write-only, and
-   the RPC re-checks the 60-hour certification server-side. */
+   class_pricing (public reads), writes go through SECURITY DEFINER RPCs
+   — the table itself stays admin-write-only.
+   Pricing model (Alireza, 2026-12-24): teachers set ONLY their Toman
+   prices. Dollar (CA$) prices and group seat prices are set by the admin
+   per teacher and are never editable here. Saves prefer the IRR-only
+   RPC from teacher-prices-irr-only.sql (updates just the Toman columns,
+   leaving the admin's dollar/group values untouched); until Alireza runs
+   that SQL, the form falls back to the original RPC and passes the
+   current effective CA$ values through unchanged, so nothing the admin
+   set is lost. Reset likewise uses the IRR-only RPC — the old reset
+   deleted the whole row, which would now wipe the admin's prices too,
+   so it is NOT used as a fallback. */
 async function twOnbPriceForm(host, tid) {
   host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🏆</h3>' +
     '<div class="tw-emptybox"><p class="muted">Loading…</p></div>';
@@ -386,37 +395,53 @@ async function twOnbPriceForm(host, tid) {
     '<p class="muted" style="margin:.1rem 0 .6rem">You are 100% Certified, so your classes can carry your own prices ' +
     '(the platform commission stays 25%). Students see these prices on your card and at checkout. ' +
     (own ? 'You currently have your own prices.' : 'You are on the standard prices — saving creates your own.') + '</p>' +
+    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only. Dollar (CA$) prices for students ' +
+    'outside Iran — and all group-class seat prices — are set by the Muse English team.</p>' +
     TWP_PRICE_KEYS.map(function (pk) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twonb-' + k + '-irr" style="width:130px" value="' + effVal(k, 'irr') + '"></label>' +
-        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twonb-' + k + '-cad" style="width:90px" value="' + (effVal(k, 'cad') / 100) + '"></label></div>';
+        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twonb-' + k + '-irr" style="width:130px" value="' + effVal(k, 'irr') + '"></label></div>';
     }).join('') +
     '<button class="tw-btn tw-btn-orange" id="twonb-save" style="margin-top:.6rem">Save my prices</button> ' +
     (own ? '<button class="tw-btn" id="twonb-reset" style="margin-top:.6rem">Reset to standard prices</button> ' : '') +
     '<span class="muted" id="twonb-msg"></span>' +
     '</div></div>';
   var msg = host.querySelector('#twonb-msg');
-  function notEnabled(e) {
+  function fnMissing(e, fn) {
     var s = String((e && e.message) || e || '');
-    return s.indexOf('set_my_teacher_prices') >= 0 || s.indexOf('reset_my_teacher_prices') >= 0 ||
-      s.indexOf('Could not find the function') >= 0 || s.indexOf('PGRST202') >= 0;
+    return s.indexOf(fn) >= 0 || s.indexOf('Could not find the function') >= 0 || s.indexOf('PGRST202') >= 0;
+  }
+  function notEnabled(e) {
+    return fnMissing(e, 'set_my_teacher_prices') || fnMissing(e, 'reset_my_teacher_prices');
   }
   var save = host.querySelector('#twonb-save');
   if (save) save.addEventListener('click', async function () {
-    var payload = {};
+    var irrVals = {};
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
       var irr = parseInt(host.querySelector('#twonb-' + k + '-irr').value, 10);
-      var cadD = parseFloat(host.querySelector('#twonb-' + k + '-cad').value);
-      if (!(irr >= 0) || !(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
-      payload['p_' + k + '_irr'] = irr;
-      payload['p_' + k + '_cad'] = Math.round(cadD * 100);
+      if (!(irr >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
+      irrVals[k] = irr;
     }
     save.disabled = true;
     try {
-      var r = await sb.rpc('set_my_teacher_prices', payload);
+      /* Preferred: IRR-only RPC — dollar/group columns stay as the admin set them. */
+      var r = await sb.rpc('set_my_teacher_prices_irr', {
+        p_trial_irr: irrVals.trial, p_single_irr: irrVals.single,
+        p_pack4_irr: irrVals.pack4, p_pack8_irr: irrVals.pack8
+      });
+      if (r.error && fnMissing(r.error, 'set_my_teacher_prices_irr')) {
+        /* Fallback until teacher-prices-irr-only.sql runs: the original
+           RPC, with the current effective CA$ passed through unchanged. */
+        var payload = {};
+        TWP_PRICE_KEYS.forEach(function (pk) {
+          var kk = pk[0];
+          payload['p_' + kk + '_irr'] = irrVals[kk];
+          payload['p_' + kk + '_cad'] = effVal(kk, 'cad');
+        });
+        r = await sb.rpc('set_my_teacher_prices', payload);
+      }
       if (r.error) throw r.error;
       if (msg) msg.textContent = '✅ Saved — your prices are live.';
       save.disabled = false;
@@ -431,13 +456,18 @@ async function twOnbPriceForm(host, tid) {
   if (reset) reset.addEventListener('click', async function () {
     reset.disabled = true;
     try {
-      var r = await sb.rpc('reset_my_teacher_prices');
+      /* IRR-only reset: clears just this teacher's Toman prices. The old
+         reset_my_teacher_prices deletes the whole row — including the
+         admin's dollar and group prices — so it is never used here. */
+      var r = await sb.rpc('reset_my_teacher_prices_irr');
       if (r.error) throw r.error;
       twOnbPriceForm(host, tid);
     } catch (e) {
-      if (msg) msg.textContent = notEnabled(e)
-        ? 'Premium pricing is not enabled yet — the admin needs to run teacher-onboarding.sql first.'
-        : 'Could not reset — try again.';
+      if (msg) msg.textContent = fnMissing(e, 'reset_my_teacher_prices_irr')
+        ? 'Reset is not enabled yet — the admin needs to run teacher-prices-irr-only.sql first.'
+        : (notEnabled(e)
+          ? 'Premium pricing is not enabled yet — the admin needs to run teacher-onboarding.sql first.'
+          : 'Could not reset — try again.');
       reset.disabled = false;
     }
   });

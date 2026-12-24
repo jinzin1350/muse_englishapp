@@ -26,7 +26,6 @@ var GRP_TOPICS = {
 };
 var GRP_PRODUCT_BY_SESSIONS = { 1: 'group_single', 4: 'group_pack4', 8: 'group_pack8' };
 var GRP_SESSIONS_BY_PRODUCT = { group_single: 1, group_pack4: 4, group_pack8: 8 };
-var GRP_PRIV_OF = { group_single: 'single', group_pack4: 'pack4', group_pack8: 'pack8' };
 /* Fallbacks = the seeded class_pricing values (plan v2 §3). CAD = cents. */
 var GRP_DEFAULTS = {
   group_single: { irr: 570000, cad: 1100 },
@@ -37,11 +36,13 @@ var GRP_WEEKDAYS_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چه�
 var GRP_WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /* ---------------- group pricing ----------------
-   Resolution per product (plan v2 §3): the teacher's own group price ->
-   60% of the teacher's own private price (Certified fallback) -> the
-   global group price -> GRP_DEFAULTS. The staircase rule (a bigger pack
-   never costs more per session than a smaller one) is clamped here too,
-   so the 60% fallback can never inherit the private pack8 anomaly. */
+   Resolution per product (Alireza, 2026-12-24): the teacher's own group
+   price (set by ADMIN per teacher) -> the global group price ->
+   GRP_DEFAULTS. There is NO percentage-of-private fallback any more:
+   group seat prices are admin-set, and a teacher's pay for a group hour
+   is their fixed stated price regardless of headcount. The staircase
+   rule (a bigger pack never costs more per session than a smaller one)
+   is still clamped here as a safety net. */
 var grpCfgRow = null, grpTeacherRows = {}, grpPricePromise = null;
 function grpLoadPricing() {
   if (grpPricePromise) return grpPricePromise;
@@ -80,11 +81,6 @@ function grpTriple(teacherId) {
     var v = null;
     if (trow && trow[prod + '_irr'] != null) {
       v = { irr: +trow[prod + '_irr'] || 0, cad: +trow[prod + '_cad'] || 0 };
-    } else if (trow && trow[GRP_PRIV_OF[prod] + '_irr'] != null) {
-      v = {
-        irr: Math.round((+trow[GRP_PRIV_OF[prod] + '_irr'] || 0) * 0.6),
-        cad: Math.round((+trow[GRP_PRIV_OF[prod] + '_cad'] || 0) * 0.6)
-      };
     } else if (grpCfgRow && grpCfgRow[prod + '_irr'] != null) {
       v = { irr: +grpCfgRow[prod + '_irr'] || 0, cad: +grpCfgRow[prod + '_cad'] || 0 };
     }

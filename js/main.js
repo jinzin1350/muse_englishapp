@@ -3626,7 +3626,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=c62c8ebe';
+var STAFF_JS_URL = '/js/staff.js?v=a6df1a37';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -16884,7 +16884,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612241354';
+var APP_VERSION = '202612241910';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19495,7 +19495,6 @@ var GRP_TOPICS = {
 };
 var GRP_PRODUCT_BY_SESSIONS = { 1: 'group_single', 4: 'group_pack4', 8: 'group_pack8' };
 var GRP_SESSIONS_BY_PRODUCT = { group_single: 1, group_pack4: 4, group_pack8: 8 };
-var GRP_PRIV_OF = { group_single: 'single', group_pack4: 'pack4', group_pack8: 'pack8' };
 /* Fallbacks = the seeded class_pricing values (plan v2 §3). CAD = cents. */
 var GRP_DEFAULTS = {
   group_single: { irr: 570000, cad: 1100 },
@@ -19506,11 +19505,13 @@ var GRP_WEEKDAYS_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چه�
 var GRP_WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /* ---------------- group pricing ----------------
-   Resolution per product (plan v2 §3): the teacher's own group price ->
-   60% of the teacher's own private price (Certified fallback) -> the
-   global group price -> GRP_DEFAULTS. The staircase rule (a bigger pack
-   never costs more per session than a smaller one) is clamped here too,
-   so the 60% fallback can never inherit the private pack8 anomaly. */
+   Resolution per product (Alireza, 2026-12-24): the teacher's own group
+   price (set by ADMIN per teacher) -> the global group price ->
+   GRP_DEFAULTS. There is NO percentage-of-private fallback any more:
+   group seat prices are admin-set, and a teacher's pay for a group hour
+   is their fixed stated price regardless of headcount. The staircase
+   rule (a bigger pack never costs more per session than a smaller one)
+   is still clamped here as a safety net. */
 var grpCfgRow = null, grpTeacherRows = {}, grpPricePromise = null;
 function grpLoadPricing() {
   if (grpPricePromise) return grpPricePromise;
@@ -19549,11 +19550,6 @@ function grpTriple(teacherId) {
     var v = null;
     if (trow && trow[prod + '_irr'] != null) {
       v = { irr: +trow[prod + '_irr'] || 0, cad: +trow[prod + '_cad'] || 0 };
-    } else if (trow && trow[GRP_PRIV_OF[prod] + '_irr'] != null) {
-      v = {
-        irr: Math.round((+trow[GRP_PRIV_OF[prod] + '_irr'] || 0) * 0.6),
-        cad: Math.round((+trow[GRP_PRIV_OF[prod] + '_cad'] || 0) * 0.6)
-      };
     } else if (grpCfgRow && grpCfgRow[prod + '_irr'] != null) {
       v = { irr: +grpCfgRow[prod + '_irr'] || 0, cad: +grpCfgRow[prod + '_cad'] || 0 };
     }
@@ -20530,15 +20526,26 @@ var tchPricePromise = null;
 function tchAmt(key, teacherId) {
   var d = CLASS_PRODUCTS[key] || {};
   var tc = teacherId && tchPriceByTeacher[teacherId];
-  var c = (tc && tc[key]) || (tchPriceCfg && tchPriceCfg[key]);
-  return { irr: (c && c.irr) || d.irr || 0, cad: (c && c.cad) || d.cad || 0 };
+  var t = (tc && tc[key]) || null;
+  var g = (tchPriceCfg && tchPriceCfg[key]) || null;
+  /* Per-field resolution (2026-12-24): each currency falls back on its
+     own — teacher's value (admin-set for CA$) -> global -> built-in
+     default — so a teacher row that sets only Toman still shows the
+     admin/global dollar price instead of the stale built-in one. */
+  function pick(field, def) {
+    if (t && t[field] != null) return t[field];
+    if (g && g[field] != null) return g[field];
+    return def || 0;
+  }
+  return { irr: pick('irr', d.irr), cad: pick('cad', d.cad) };
 }
 function tchPriceRowMap(r) {
+  function num(x) { return x == null ? null : +x; }
   return {
-    trial:  { irr: +r.trial_irr,  cad: +r.trial_cad },
-    single: { irr: +r.single_irr, cad: +r.single_cad },
-    pack4:  { irr: +r.pack4_irr,  cad: +r.pack4_cad },
-    pack8:  { irr: +r.pack8_irr,  cad: +r.pack8_cad }
+    trial:  { irr: num(r.trial_irr),  cad: num(r.trial_cad) },
+    single: { irr: num(r.single_irr), cad: num(r.single_cad) },
+    pack4:  { irr: num(r.pack4_irr),  cad: num(r.pack4_cad) },
+    pack8:  { irr: num(r.pack8_irr),  cad: num(r.pack8_cad) }
   };
 }
 function tchLoadPricing() {

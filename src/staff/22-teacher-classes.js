@@ -298,7 +298,7 @@ async function twClsPaintPrices(c) {
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') +
     '<div id="twp-group-block"><h4 style="margin:1rem 0 .3rem">Group seat prices (per seat)</h4>' +
-    '<p class="muted" style="margin:.2rem 0 .5rem">Staircase rule: a bigger pack may never cost more per session than a smaller one — saving is refused when it would. A teacher with no group prices of their own sells seats at 60% of their own private prices (or the global group prices when they have no private prices either).</p>' +
+    '<p class="muted" style="margin:.2rem 0 .5rem">Staircase rule: a bigger pack may never cost more per session than a smaller one — saving is refused when it would. Group seat prices are set here by the admin (per teacher or global); a teacher with no group prices of their own uses the global group prices. Teachers never set group prices themselves.</p>' +
     TWP_GROUP_KEYS.map(function (pk) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +

@@ -35,15 +35,26 @@ var tchPricePromise = null;
 function tchAmt(key, teacherId) {
   var d = CLASS_PRODUCTS[key] || {};
   var tc = teacherId && tchPriceByTeacher[teacherId];
-  var c = (tc && tc[key]) || (tchPriceCfg && tchPriceCfg[key]);
-  return { irr: (c && c.irr) || d.irr || 0, cad: (c && c.cad) || d.cad || 0 };
+  var t = (tc && tc[key]) || null;
+  var g = (tchPriceCfg && tchPriceCfg[key]) || null;
+  /* Per-field resolution (2026-12-24): each currency falls back on its
+     own — teacher's value (admin-set for CA$) -> global -> built-in
+     default — so a teacher row that sets only Toman still shows the
+     admin/global dollar price instead of the stale built-in one. */
+  function pick(field, def) {
+    if (t && t[field] != null) return t[field];
+    if (g && g[field] != null) return g[field];
+    return def || 0;
+  }
+  return { irr: pick('irr', d.irr), cad: pick('cad', d.cad) };
 }
 function tchPriceRowMap(r) {
+  function num(x) { return x == null ? null : +x; }
   return {
-    trial:  { irr: +r.trial_irr,  cad: +r.trial_cad },
-    single: { irr: +r.single_irr, cad: +r.single_cad },
-    pack4:  { irr: +r.pack4_irr,  cad: +r.pack4_cad },
-    pack8:  { irr: +r.pack8_irr,  cad: +r.pack8_cad }
+    trial:  { irr: num(r.trial_irr),  cad: num(r.trial_cad) },
+    single: { irr: num(r.single_irr), cad: num(r.single_cad) },
+    pack4:  { irr: num(r.pack4_irr),  cad: num(r.pack4_cad) },
+    pack8:  { irr: num(r.pack8_irr),  cad: num(r.pack8_cad) }
   };
 }
 function tchLoadPricing() {
