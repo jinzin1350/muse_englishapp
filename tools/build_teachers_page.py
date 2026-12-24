@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate teachers/index.html — the diaspora campaign landing page
+"""Generate book-teachers/index.html — the diaspora campaign landing page
 (2026-12-24, Alireza's order).
 
 Audience: Persian speakers OUTSIDE Iran. Pitch: vetted Iran-based
@@ -15,7 +15,7 @@ Mehrad pinned first. Prices on this page are CAD-first (diaspora);
 Toman is secondary. "From" prices = the minimum across the public
 teachers, computed at generation time — never hardcoded.
 
-Usage: python3 tools/build_teachers_page.py   (writes teachers/index.html)
+Usage: python3 tools/build_teachers_page.py   (writes book-teachers/index.html)
 Reads the service key from ~/.config/supabase/service_role_key.
 """
 import json, os, sys, html
@@ -156,7 +156,7 @@ def main():
         .replace("%%MIN_SINGLE_CAD%%", bk.fa_cad(mins["single"]["cad"])) \
         .replace("%%TRIAL_CAD%%", bk.fa_cad(mins["trial"]["cad"])) \
         .replace("%%TRIAL_IRR%%", bk.fa_num(mins["trial"]["irr"]))
-    dest = os.path.join(REPO, "teachers", "index.html")
+    dest = os.path.join(REPO, "book-teachers", "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as fh:
         fh.write(page)
@@ -172,17 +172,17 @@ TEMPLATE = r"""<!doctype html>
 <title>کلاس خصوصی زبان انگلیسی با معلم‌های ایران — رزرو آنلاین از خارج از کشور | Muse English</title>
 <meta name="description" content="بهترین معلم‌های زبان ایران را از هر جای دنیا رزرو کنید: کلاس خصوصی آنلاین از %%MIN_SINGLE_CAD%% دلار کانادا، جلسه‌ی آشنایی فقط %%TRIAL_CAD%% دلار کانادا. معلم‌های منتخب و تأییدشده، لغو رایگان تا ۴۸ ساعت قبل، پرداخت با کارت بانکی.">
 <meta name="theme-color" content="#14244B">
-<link rel="canonical" href="https://museenglishapp.com/teachers/">
+<link rel="canonical" href="https://museenglishapp.com/book-teachers/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muse English">
 <meta property="og:title" content="کلاس خصوصی زبان با معلم‌های ایران — کیفیت استثنایی، قیمت باورنکردنی">
 <meta property="og:description" content="از کانادا، آمریکا یا اروپا با معلم‌های منتخب ایران کلاس خصوصی آنلاین بگیر: از %%MIN_SINGLE_CAD%% دلار کانادا، جلسه‌ی آشنایی %%TRIAL_CAD%% دلار. لغو رایگان تا ۴۸ ساعت قبل.">
-<meta property="og:url" content="https://museenglishapp.com/teachers/">
-<meta property="og:image" content="https://museenglishapp.com/teachers/assets/hero.webp">
+<meta property="og:url" content="https://museenglishapp.com/book-teachers/">
+<meta property="og:image" content="https://museenglishapp.com/book-teachers/assets/hero.webp">
 <meta property="og:locale" content="fa_IR">
-<link rel="stylesheet" href="teachers.css?v=1">
+<link rel="stylesheet" href="book-teachers.css?v=1">
 <script type="application/ld+json">%%FAQ_LD%%</script>
 </head>
 <body>
