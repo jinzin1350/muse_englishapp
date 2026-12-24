@@ -402,6 +402,3250 @@
      "answer": 1
     }
    ]
+  },
+  {
+   "slug": "s01e02-full",
+   "n": 2,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۲ — فصل ۲",
+   "titleEn": "S1E2 · Chapter 2 (Full Episode)",
+   "situationFa": "قسمت کامل 2 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e02.mp3",
+    "transcript": "data/series/house-of-cards-s01e02.json",
+    "dur": 2834
+   },
+   "vocab": [
+    {
+     "en": "diligence",
+     "ex": "Thank you for your diligence.",
+     "fa": "پشتکار و دقت"
+    },
+    {
+     "en": "severance",
+     "ex": "They're severance.",
+     "fa": "حقوق و مزایای پایان خدمت"
+    },
+    {
+     "en": "overhaul",
+     "ex": "A complete overhaul.",
+     "fa": "بازنگری و اصلاح کامل"
+    },
+    {
+     "en": "formidable",
+     "ex": "You're formidable.",
+     "fa": "مقتدر و ترسناک"
+    },
+    {
+     "en": "incendiary",
+     "ex": "That's quite an incendiary quote, don't you think?",
+     "fa": "تحریک‌آمیز و جنجالی"
+    },
+    {
+     "en": "nominee",
+     "ex": "This is a nominee for secretary of state.",
+     "fa": "نامزد (یک سمت)"
+    },
+    {
+     "en": "agenda",
+     "ex": "He's been pushing this particular agenda.",
+     "fa": "دستور کار / برنامه‌ی سیاسی"
+    },
+    {
+     "en": "conscience",
+     "ex": "But I just have to say it for the sake of my conscience.",
+     "fa": "وجدان"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "on top of something",
+     "fa": "پیگیر و مسلط بر کاری بودن",
+     "note": "وقتی می‌خواهی بگویی اوضاع تحت کنترل است و کار در حال انجام است.",
+     "ex": "Tell them I'm on top of it."
+    },
+    {
+     "en": "drop the ball",
+     "fa": "خراب کردن / از دست دادن فرصت",
+     "note": "در کار و ورزش یعنی با بی‌دقتی یک مسئولیت مهم را از دست دادن.",
+     "ex": "You are well aware that I did not drop the ball on things like this, Remy."
+    },
+    {
+     "en": "on the line",
+     "fa": "در خطر بودن / در میان بودن",
+     "note": "وقتی پول یا اعتبار زیادی در معرض خطر است.",
+     "ex": "When there's billions on the line, you can't not call me back and I can't not show up."
+    },
+    {
+     "en": "make one's point",
+     "fa": "منظور خود را رساندن",
+     "note": "یعنی حرفت را زده‌ای و طرف مقابل متوجه شده است.",
+     "ex": "You've made your point."
+    },
+    {
+     "en": "keep someone in line",
+     "fa": "کسی را در چارچوب نگه داشتن",
+     "note": "یعنی کسی را کنترل کردن تا از مسیر خارج نشود.",
+     "ex": "You were supposed to keep Donald in line."
+    },
+    {
+     "en": "a dime a dozen",
+     "fa": "فراوان و کم‌ارزش بودن",
+     "note": "برای چیزی که همه‌جا پیدا می‌شود و ارزش خاصی ندارد.",
+     "ex": "Setbacks are a dime a dozen with Bill of this size."
+    },
+    {
+     "en": "stand in someone's way",
+     "fa": "سر راه کسی ایستادن",
+     "note": "یعنی مانع پیشرفت یا تصمیم کسی شدن.",
+     "ex": "I won't stand in your way."
+    },
+    {
+     "en": "for the sake of one's conscience",
+     "fa": "برای آرامش وجدان",
+     "note": "وقتی کاری را فقط برای راحت شدن وجدان انجام می‌دهی.",
+     "ex": "But I just have to say it for the sake of my conscience."
+    },
+    {
+     "en": "change one's mind",
+     "fa": "نظر خود را عوض کردن",
+     "note": "تصمیم قبلی را تغییر دادن.",
+     "ex": "But I'm not going to change my mind."
+    },
+    {
+     "en": "count on someone",
+     "fa": "روی کسی حساب کردن",
+     "note": "یعنی به کسی برای انجام کاری اعتماد و تکیه داشتن.",
+     "ex": "We're counting on you."
+    },
+    {
+     "en": "point fingers",
+     "fa": "انگشت اتهام گرفتن",
+     "note": "به‌جای حل مسئله، دنبال مقصر گشتن و سرزنش کردن.",
+     "ex": "They want to point fingers."
+    },
+    {
+     "en": "fall on a grenade",
+     "fa": "خود را فدا کردن",
+     "note": "کنایه از قبول کردن ضربه و هزینه برای محافظت از دیگران یا هدف.",
+     "ex": "I'll fall on this grenade myself just to piss them off."
+    },
+    {
+     "en": "on someone's side",
+     "fa": "طرف کسی بودن",
+     "note": "یعنی از کسی حمایت کردن و در جبهه‌ی او بودن.",
+     "ex": "Now, look, I'm on your side, but Linda is furious."
+    },
+    {
+     "en": "a second chance at a first impression",
+     "fa": "فرصت دوم برای برداشت اول",
+     "note": "برداشت اول فقط یک بار شکل می‌گیرد و قابل تکرار نیست.",
+     "ex": "We don't get a second chance at a first impression, Donald."
+    },
+    {
+     "en": "one's heart is not in something",
+     "fa": "دل کسی به کاری نبودن",
+     "note": "وقتی انگیزه و اشتیاق واقعی برای ادامه‌ی کاری نداری.",
+     "ex": "The truth is my heart is not in this fight."
+    },
+    {
+     "en": "wheeler-dealer",
+     "fa": "اهل معامله و چانه‌زنی سیاسی",
+     "note": "کسی که مدام در حال بستن معامله و زدوبند است.",
+     "ex": "I'm not a wheeler dealer."
+    },
+    {
+     "en": "on the sidelines",
+     "fa": "در حاشیه بودن",
+     "note": "یعنی مستقیم درگیر کار نبودن و از کنار تماشا یا کمک کردن.",
+     "ex": "Let me be on the sidelines for this."
+    },
+    {
+     "en": "step aside",
+     "fa": "کنار کشیدن",
+     "note": "از یک سمت یا مسئولیت داوطلبانه کنار رفتن.",
+     "ex": "Write up a statement for Blythe, stepping aside, fresh ideas, et cetera, et cetera."
+    },
+    {
+     "en": "worth asking",
+     "fa": "ارزش پرسیدن داشتن",
+     "note": "سؤالی که پرسیدنش منطقی و مهم است.",
+     "ex": "I'm saying it's a question worth asking."
+    },
+    {
+     "en": "out of shape",
+     "fa": "از فرم افتادن",
+     "note": "از نظر بدنی آماده و متناسب نبودن.",
+     "ex": "that I'm out of shape?"
+    },
+    {
+     "en": "don't wait up",
+     "fa": "منتظر نماندن (تا دیروقت بیدار نماندن)",
+     "note": "به کسی می‌گویی لازم نیست تا برگشتنت بیدار بماند.",
+     "ex": "Don't wait up for me."
+    },
+    {
+     "en": "without a shadow of a doubt",
+     "fa": "بدون ذره‌ای تردید",
+     "note": "با اطمینان کامل و قطعی.",
+     "ex": "Look, I can tell you, without a shadow of a doubt, I did not write these words."
+    },
+    {
+     "en": "lay off",
+     "fa": "کوتاه آمدن / دست از سر کسی برداشتن",
+     "note": "یعنی کسی را به حال خود گذاشتن و ادامه ندادن فشار یا سرزنش.",
+     "ex": "Oh, please, just lay off."
+    },
+    {
+     "en": "knock someone dead",
+     "fa": "حسابی درخشیدن / همه را تحت تأثیر قرار دادن",
+     "note": "برای تشویق کسی پیش از یک اجرای مهم به کار می‌رود.",
+     "ex": "Knock him dead, Tiger."
+    },
+    {
+     "en": "a no-brainer",
+     "fa": "تصمیم بدیهی و بی‌نیاز از فکر",
+     "note": "انتخابی آن‌قدر روشن که نیاز به تأمل ندارد.",
+     "ex": "It's a no-brainer."
+    },
+    {
+     "en": "middle of the road",
+     "fa": "میانه‌رو",
+     "note": "نه افراطی و نه تندرو؛ موضع معتدل داشتن.",
+     "ex": "Middle of the road, team play, strong in defense."
+    },
+    {
+     "en": "across the aisle",
+     "fa": "در هر دو جناح سیاسی",
+     "note": "احترام یا حمایت از هر دو حزب مخالف هم.",
+     "ex": "Decent experience, respect across the aisle."
+    },
+    {
+     "en": "once and for all",
+     "fa": "یک بار برای همیشه",
+     "note": "برای تمام کردن قطعی یک موضوع.",
+     "ex": "let me once and for all say this definitively."
+    },
+    {
+     "en": "if memory serves",
+     "fa": "اگر حافظه‌ام درست یاری کند",
+     "note": "وقتی با کمی احتیاط خاطره‌ای را بیان می‌کنی.",
+     "ex": "If memory serves me, it was Mr."
+    },
+    {
+     "en": "play out",
+     "fa": "به مرور آشکار شدن",
+     "note": "گذاشتن روند یک ماجرا تا خودش در زمان مناسب روشن شود.",
+     "ex": "No, you let this story play out in its own time."
+    },
+    {
+     "en": "from the ground up",
+     "fa": "از پایه و از صفر",
+     "note": "ساختن چیزی از ابتدا و با زحمت.",
+     "ex": "Many of those who left us today helped build the CWI from the ground up."
+    },
+    {
+     "en": "give an inch",
+     "fa": "ذره‌ای کوتاه آمدن",
+     "note": "حتی کمترین امتیاز را هم به طرف مقابل ندادن.",
+     "ex": "No one is giving an inch, even on background."
+    },
+    {
+     "en": "on record",
+     "fa": "به‌صورت رسمی و قابل نقل",
+     "note": "گفتن چیزی به‌صورت علنی که قابل استناد و انتشار باشد.",
+     "ex": "You can't get anyone on record."
+    },
+    {
+     "en": "trickle-down",
+     "fa": "سرایت تدریجی از بالا به پایین",
+     "note": "اثری که از سطح بالا شروع می‌شود و کم‌کم به سطوح پایین‌تر می‌رسد.",
+     "ex": "I didn't agree with President Reagan on many things, but there was some merit to the notion of trickle-down economics."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "فرانک چطور دونالد بلایث را از مدیریت لایحه‌ی آموزش کنار کشید؟",
+     "options": [
+      "با تهدید به اخراج او از حزب",
+      "با وانمود کردن حمایت و فریب او تا خودش داوطلبانه کنار بکشد و فرانک جای او را بگیرد",
+      "با رأی‌گیری در کنگره"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "سرمقاله‌ی قدیمی کالج ویلیامز چه اتهامی علیه مایکل کرن ایجاد کرد؟",
+     "options": [
+      "اینکه حضور اسرائیل در غزه و کرانه‌ی باختری را «اشغال غیرقانونی» خوانده بود",
+      "اینکه از حمایت مالی سن‌کورپ خبر داشت",
+      "اینکه با زوئی بارنز رابطه داشت"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "کلیر در سازمان CWI چه تصمیمی اجرا کرد و سرانجام اولین چه شد؟",
+     "options": [
+      "۱۸ نفر و سپس خود اولین را اخراج کرد؛ در مجموع ۱۹ نفر رفتند",
+      "بودجه را دو برابر کرد و اولین ترفیع گرفت",
+      "سازمان را با سن‌کورپ ادغام کرد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "پیتر روسو برای ساکت نگه داشتن روی کوپنیاک و آن زن چه مأموریتی انجام داد؟",
+     "options": [
+      "هر دو را به کنگره دعوت کرد",
+      "به روی پول داد تا ادعا کند سرمقاله را خودش نوشته و به زن پول سکوت داد تا دستگیری پیتر را انکار کند",
+      "هر دو را تهدید به شکایت کرد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک در پایان قسمت چطور نام کاترین دورانت را به‌عنوان جایگزین کرن مطرح کرد؟",
+     "options": [
+      "در یک سخنرانی علنی در کنگره نام او را اعلام کرد",
+      "مستقیماً از رئیس‌جمهور خواست او را نامزد کند",
+      "از طریق زوئی آن را به‌عنوان خبرِ منبع نزدیک به کاخ سفید منتشر کرد تا خودش به واقعیت تبدیل شود"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "slug": "s01e03-full",
+   "n": 3,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۳ — فصل ۳",
+   "titleEn": "S1E3 · Chapter 3 (Full Episode)",
+   "situationFa": "قسمت کامل 3 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e03.mp3",
+    "transcript": "data/series/house-of-cards-s01e03.json",
+    "dur": 2933
+   },
+   "vocab": [
+    {
+     "en": "settlement",
+     "ex": "How about a settlement?",
+     "fa": "توافق و مصالحه‌ی مالی برای بستن پرونده"
+    },
+    {
+     "en": "jurisdiction",
+     "ex": "It's in his own jurisdiction.",
+     "fa": "حوزه‌ی قضایی / محدوده‌ی اختیار"
+    },
+    {
+     "en": "oversight",
+     "ex": "What sort of oversight?",
+     "fa": "نظارت"
+    },
+    {
+     "en": "negligible",
+     "ex": "The amount going to charter schools is negligible.",
+     "fa": "ناچیز و قابل چشم‌پوشی"
+    },
+    {
+     "en": "precedent",
+     "ex": "We're setting a lot of precedents, Marty.",
+     "fa": "سابقه و رویه‌ای که برای آینده معیار می‌شود"
+    },
+    {
+     "en": "scholarship",
+     "ex": "Let's use that money to start a scholarship fund in her name.",
+     "fa": "بورسیه / کمک‌هزینه‌ی تحصیلی"
+    },
+    {
+     "en": "congregation",
+     "ex": "Tell me, are the Masters in your congregation?",
+     "fa": "جماعت و اعضای یک کلیسا"
+    },
+    {
+     "en": "vindictive",
+     "ex": "I'm not a vindictive person.",
+     "fa": "کینه‌جو و انتقام‌گیر"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "hear someone out",
+     "fa": "به حرف کسی کامل گوش دادن",
+     "note": "وقتی می‌خواهی بگویی شنیدن حرف طرف بدون قطع کردن ضرری ندارد.",
+     "ex": "There's no harm in hearing him out, right?"
+    },
+    {
+     "en": "throw someone under the bus",
+     "fa": "کسی را قربانی کردن / زیر اتوبوس انداختن",
+     "note": "برای نجات خود یا ضربه زدن به رقیب، دیگری را قربانی و بدنام کردن.",
+     "ex": "It's worth throwing Gaffney under the bus to drag you into the mess."
+    },
+    {
+     "en": "a smear campaign",
+     "fa": "کارزار تخریب و بدنام‌سازی",
+     "note": "کمپین پخش اتهام و شایعه برای خراب کردن اعتبار یک نفر.",
+     "ex": "It's a full-on smear"
+    },
+    {
+     "en": "make a fool out of someone",
+     "fa": "کسی را احمق جلوه دادن",
+     "note": "طوری رفتار کردن که طرف مقابل مضحک و بی‌اعتبار به نظر برسد.",
+     "ex": "Let him make a fool out of himself."
+    },
+    {
+     "en": "the butt of a joke",
+     "fa": "سوژه‌ی خنده و تمسخر",
+     "note": "کسی که همه به او می‌خندند و دستش می‌اندازند.",
+     "ex": "And you will be the butt of it."
+    },
+    {
+     "en": "not going to cut it",
+     "fa": "کافی نبودن / کارساز نبودن",
+     "note": "وقتی یک اقدام ضعیف برای حل یک مشکل بزرگ بس نیست.",
+     "ex": "Phone call's not going to cut it."
+    },
+    {
+     "en": "spin one's wheels",
+     "fa": "درجا زدن",
+     "note": "تلاش کردن ولی هیچ پیشرفتی نداشتن.",
+     "ex": "It'll look like we're spinning our wheels."
+    },
+    {
+     "en": "lead the charge",
+     "fa": "پیشتاز و جلودار بودن",
+     "note": "رهبری یک حمله یا اقدام را به عهده گرفتن.",
+     "ex": "Doug will lead the charge."
+    },
+    {
+     "en": "cut someone some slack",
+     "fa": "به کسی ارفاق کردن / سخت نگرفتن",
+     "note": "در یک شرایط سخت کمی فرصت و آسان‌گیری دادن.",
+     "ex": "Now, Marty, cut me a little slack here."
+    },
+    {
+     "en": "go way back",
+     "fa": "سابقه‌ی آشنایی طولانی داشتن",
+     "note": "یعنی دو نفر از خیلی قدیم همدیگر را می‌شناسند.",
+     "ex": "We go way back."
+    },
+    {
+     "en": "let someone down",
+     "fa": "کسی را ناامید کردن",
+     "note": "به قول و اعتمادی که به تو شده عمل نکردن.",
+     "ex": "Have I ever let you down?"
+    },
+    {
+     "en": "under the weather",
+     "fa": "کمی ناخوش و بیمار بودن",
+     "note": "برای سرماخوردگی و کسالت خفیف به کار می‌رود.",
+     "ex": "I'm a little under the weather."
+    },
+    {
+     "en": "gain a foothold",
+     "fa": "جای پا محکم کردن",
+     "note": "در یک محیط یا سازمان تازه کم‌کم موقعیت پیدا کردن.",
+     "ex": "I've worked really hard to gain a foothold with Worldwell."
+    },
+    {
+     "en": "let something go",
+     "fa": "رها کردن / بی‌خیال شدن",
+     "note": "دل کندن از چیزی که مدت‌ها نگه داشته‌ای.",
+     "ex": "You don't want to let it go."
+    },
+    {
+     "en": "cut and dry",
+     "fa": "روشن و قطعی بودن",
+     "note": "موضوعی که جای بحث و تردید ندارد؛ در اصل cut and dried.",
+     "ex": "This is cut and dry, Frank."
+    },
+    {
+     "en": "blood on one's hands",
+     "fa": "خون کسی به گردن بودن",
+     "note": "مسئول مرگ یا فاجعه‌ای بودن.",
+     "ex": "That girl's blood is on your hands."
+    },
+    {
+     "en": "take someone to task",
+     "fa": "کسی را به باد سرزنش گرفتن",
+     "note": "کسی را بابت کارش مؤاخذه و بازخواست کردن.",
+     "ex": "And I'm taking you to task for it."
+    },
+    {
+     "en": "lock up a seat",
+     "fa": "یک کرسی را قطعی کردن",
+     "note": "در انتخابات، پیروزی در یک حوزه را تضمین کردن.",
+     "ex": "How bout I help you lock up that seat?"
+    },
+    {
+     "en": "suck it up",
+     "fa": "تحمل کردن و دم نزدن",
+     "note": "شرایط سخت را بدون شکایت پذیرفتن.",
+     "ex": "They got to suck it up."
+    },
+    {
+     "en": "swoop down and save the day",
+     "fa": "مثل قهرمان از راه رسیدن و نجات دادن",
+     "note": "در لحظه‌ی آخر وارد شدن و اوضاع را نجات دادن.",
+     "ex": "Frank, I know you want to swoop down and save the day."
+    },
+    {
+     "en": "at stake",
+     "fa": "در میان بودن / در خطر بودن",
+     "note": "چیزی مهم که نتیجه‌ی یک ماجرا به آن بستگی دارد.",
+     "ex": "But there's a principle at stake here."
+    },
+    {
+     "en": "roll the dice",
+     "fa": "شانس خود را امتحان کردن / ریسک کردن",
+     "note": "با وجود خطر، قمار کردن روی یک تصمیم.",
+     "ex": "Let's roll the dice, shall we?"
+    },
+    {
+     "en": "get one thing straight",
+     "fa": "یک چیز را روشن کردن",
+     "note": "با قاطعیت سوءتفاهم را برطرف کردن.",
+     "ex": "Let's get one thing straight, Mission."
+    },
+    {
+     "en": "hang back",
+     "fa": "عقب ماندن و جلو نیامدن",
+     "note": "از فاصله تماشا کردن و وارد جمعیت یا ماجرا نشدن.",
+     "ex": "You hang back by the car."
+    },
+    {
+     "en": "apples and oranges",
+     "fa": "مقایسه‌ی دو چیز نامربوط",
+     "note": "دو چیزی که اساساً قابل مقایسه نیستند.",
+     "ex": "Apples and oranges."
+    },
+    {
+     "en": "get bogged down",
+     "fa": "در چیزی گیر کردن و متوقف شدن",
+     "note": "درگیر جزئیات یا بحث انتزاعی شدن و جلو نرفتن.",
+     "ex": "All right, let's not get bogged down in abstractions."
+    },
+    {
+     "en": "walk someone through something",
+     "fa": "قدم‌به‌قدم توضیح دادن",
+     "note": "یک موضوع را مرحله‌به‌مرحله برای کسی شرح دادن.",
+     "ex": "Corey, can you walk us through it?"
+    },
+    {
+     "en": "an old boys' club",
+     "fa": "باشگاه مردان قدیمی / حلقه‌ی بسته‌ی مردان",
+     "note": "محیطی که فقط مردان قدیمی و بانفوذ در آن قدرت دارند.",
+     "ex": "When she was first elected, it was still an old boys' club in the Senate."
+    },
+    {
+     "en": "pave the way",
+     "fa": "راه را هموار کردن",
+     "note": "با کار پیشگامانه، مسیر را برای بعدی‌ها باز کردن.",
+     "ex": "if Janine hadn't already paved the way."
+    },
+    {
+     "en": "lay something at someone's feet",
+     "fa": "چیزی را به پای کسی نوشتن",
+     "note": "مسئولیت یا تقصیر یک اتفاق را به کسی نسبت دادن.",
+     "ex": "But I don't lay that at Tom's feet."
+    },
+    {
+     "en": "run its course",
+     "fa": "دوره‌اش را طی کردن",
+     "note": "بیماری یا روندی که باید خودش تمام شود.",
+     "ex": "You have to let it run its course."
+    },
+    {
+     "en": "won't take no for an answer",
+     "fa": "جواب نه قبول نکردن",
+     "note": "با اصرار کامل تصمیم خود را تحمیل کردن.",
+     "ex": "I won't take no for an answer on this."
+    },
+    {
+     "en": "can't be in two places at once",
+     "fa": "نمی‌توان هم‌زمان دو جا بود",
+     "note": "برای وقتی که یک نفر نمی‌تواند دو کار هم‌زمان را انجام دهد.",
+     "ex": "I can't be in two places at once."
+    },
+    {
+     "en": "roll over on something",
+     "fa": "در یک موضوع کوتاه آمدن / تسلیم شدن",
+     "note": "در مذاکره از موضع خود عقب‌نشینی کردن و امتیاز دادن.",
+     "ex": "I'll roll over on performance standards."
+    },
+    {
+     "en": "back on one's feet",
+     "fa": "دوباره سر پا شدن",
+     "note": "بعد از بیماری یا سختی به وضعیت عادی برگشتن.",
+     "ex": "When you're back on your feet, do you think maybe we can work something out?"
+    },
+    {
+     "en": "talk about a shit storm",
+     "fa": "چه طوفانی / چه افتضاحی",
+     "note": "واکنش به یک دردسر و جنجال بزرگ که در راه است.",
+     "ex": "Oh man, talk about a shit storm."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا فرانک مجبور شد مذاکرات لایحه‌ی آموزش را رها کند و فوراً به گفنی برود؟",
+     "options": [
+      "برای شرکت در یک مراسم خیریه‌ی انتخاباتی",
+      "چون اورین چیس داشت مرگ جسیکا مسترز و برج هلویی (پیچ‌اوید) را به یک کارزار تخریب و شکایت علیه او تبدیل می‌کرد",
+      "چون رئیس‌جمهور او را به گفنی تبعید کرد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک در جلسه‌ی شورای گفنی چه بسته‌ای را برای بستن ماجرا پیشنهاد کرد؟",
+     "options": [
+      "تخریب فوری برج و استعفای شهردار",
+      "توافق مالی با خانواده، بیلبوردهای «هنگام رانندگی پیامک نزنید»، خاموش کردن نور برج در شب و ساخت صندوق بورسیه به نام جسیکا",
+      "شکایت متقابل از خانواده‌ی مسترز"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "محور سخنرانی فرانک در کلیسا چه بود؟",
+     "options": [
+      "حمایت از لایحه‌ی آموزش و حمله به اتحادیه‌ها",
+      "نفرت از خدا پس از از دست دادن عزیزان و اینکه ایمان یعنی با همه‌ی قلب به خدا اعتماد کردن و به درک خود تکیه نکردن",
+      "دفاع از برج هلویی به‌عنوان نماد شهر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک چطور اورین چیس را خنثی کرد؟",
+     "options": [
+      "به او رشوه‌ی نقدی داد",
+      "به مطبوعات گفت چیس بیمار است",
+      "یادآوری کرد گاردریل‌ها زیر نظر شهرستان و مسئولیت خود چیس بوده و با تهدید خط برق و سلب مالکیت از زمینش، در عوض پیشنهاد کرد کمکش کند در حوزه‌ی چهارم انتخاب شود"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "فرانک برای نگه داشتن اتحادیه‌های معلمان در اتاق مذاکره چه امتیازی داد؟",
+     "options": [
+      "لایحه‌ی آموزش را کاملاً لغو کرد",
+      "در یارانه‌ی مدارس چارتر کوتاه آمد و روی استانداردهای عملکرد هم عقب نشست و فاصله‌ی ارزیابی پنج‌ساله را پذیرفت",
+      "مارتی اسپینلا را اخراج کرد"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "slug": "s01e04-full",
+   "n": 4,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۴ — فصل ۴",
+   "titleEn": "S1E4 · Chapter 4 (Full Episode)",
+   "situationFa": "قسمت کامل 4 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e04.mp3",
+    "transcript": "data/series/house-of-cards-s01e04.json",
+    "dur": 2667
+   },
+   "vocab": [
+    {
+     "en": "collective bargaining",
+     "ex": "We won't touch collective bargaining.",
+     "fa": "چانه‌زنی جمعی (مذاکره‌ی اتحادیه با کارفرما)"
+    },
+    {
+     "en": "donation",
+     "ex": "The donation is back on the table.",
+     "fa": "کمک مالی / اهدای پول"
+    },
+    {
+     "en": "majority leader",
+     "ex": "David Rasmussen is the majority leader, which means he's one step above me and one below Bert, which is",
+     "fa": "رهبر اکثریت (در مجلس)"
+    },
+    {
+     "en": "White House correspondent",
+     "ex": "I wanted to tell you that I've been promoted to White House Correspondent.",
+     "fa": "خبرنگار کاخ سفید"
+    },
+    {
+     "en": "budget",
+     "ex": "Can we talk about the budget?",
+     "fa": "بودجه"
+    },
+    {
+     "en": "testify",
+     "ex": "Thank you for the opportunity to testify before you today.",
+     "fa": "شهادت دادن (در جلسه‌ی رسمی)"
+    },
+    {
+     "en": "district",
+     "ex": "You just want the headline when you keep 3000 jobs in your district.",
+     "fa": "حوزه‌ی انتخابیه"
+    },
+    {
+     "en": "speakership",
+     "ex": "I've had three members of the Black Caucus tell me  they're backing my play for the speakership.",
+     "fa": "ریاست مجلس"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "burn bridges",
+     "fa": "پل‌های پشت سر را خراب کردن",
+     "note": "وقتی رابطه یا راه برگشت با کسی را برای همیشه خراب می‌کنی.",
+     "ex": "You're gonna burn a lot of bridges."
+    },
+    {
+     "en": "hold something hostage",
+     "fa": "چیزی را گروگان گرفتن",
+     "note": "وقتی کمک یا همکاری‌ات را شرطی می‌کنی تا طرف مقابل مجبور به قبول خواسته‌ات شود.",
+     "ex": "Not hold the donation hostage."
+    },
+    {
+     "en": "step up",
+     "fa": "قدم جلو گذاشتن و مسئولیت پذیرفتن",
+     "note": "در لحظه‌های سخت به جای کنار کشیدن، وارد عمل شدن.",
+     "ex": "I would have thought you'd step up when things were difficult."
+    },
+    {
+     "en": "back on the table",
+     "fa": "دوباره روی میز بودن / دوباره مطرح شدن",
+     "note": "پیشنهادی که کنار گذاشته شده بود دوباره قابل مذاکره می‌شود.",
+     "ex": "The donation is back on the table."
+    },
+    {
+     "en": "a slippery slope",
+     "fa": "سراشیبی لغزنده",
+     "note": "شروعی کوچک که کم‌کم به نتایج بد و غیرقابل کنترل می‌رسد.",
+     "ex": "It's a slippery slope."
+    },
+    {
+     "en": "the bigger picture",
+     "fa": "تصویر بزرگ‌تر / نگاه کلی",
+     "note": "به جای جزئیات لحظه‌ای، نتیجه و چشم‌انداز کلی ماجرا را دیدن.",
+     "ex": "Look at the bigger picture here."
+    },
+    {
+     "en": "put something behind us",
+     "fa": "چیزی را پشت سر گذاشتن",
+     "note": "اختلاف یا دلخوری گذشته را کنار گذاشتن و ادامه دادن.",
+     "ex": "But I'd like to put that behind us."
+    },
+    {
+     "en": "water under the bridge",
+     "fa": "گذشته‌ها گذشته",
+     "note": "اتفاق ناخوشایند گذشته دیگر مهم نیست و نباید به آن برگشت.",
+     "ex": "Water under the bridge."
+    },
+    {
+     "en": "start over",
+     "fa": "از نو شروع کردن",
+     "note": "رابطه یا کاری را از ابتدا و بدون بار گذشته آغاز کردن.",
+     "ex": "We're starting over."
+    },
+    {
+     "en": "knock someone down a peg or two",
+     "fa": "کسی را یکی دو پله پایین کشیدن",
+     "note": "غرور یا جایگاه کسی را با تحقیر یا شکست پایین آوردن.",
+     "ex": "The Republicans would love a chance to knock Bob down a peg or two."
+    },
+    {
+     "en": "play ball",
+     "fa": "همکاری کردن / بازی کردن طبق قواعد طرف مقابل",
+     "note": "وقتی کسی حاضر به همکاری در یک بازی سیاسی یا مذاکره می‌شود.",
+     "ex": "Bob will not play ball with the White House."
+    },
+    {
+     "en": "on the chopping block",
+     "fa": "در صف حذف / در خطر تعطیلی بودن",
+     "note": "برنامه، شغل یا سازمانی که قرار است به‌زودی حذف شود.",
+     "ex": "It's on the DoD's chopping block this year."
+    },
+    {
+     "en": "call in a favor",
+     "fa": "طلبِ لطف گذشته را کردن",
+     "note": "از کسی خواستن لطفی را که قبلاً در حقش کرده‌ای جبران کند.",
+     "ex": "You need to call in favor."
+    },
+    {
+     "en": "make it up to someone",
+     "fa": "برای کسی جبران کردن",
+     "note": "بعد از آسیب یا ناامیدی، با یک لطف بزرگ جبران کردن.",
+     "ex": "And I don't know how yet, but I will make it up to you, Peter."
+    },
+    {
+     "en": "throw a cherry on top",
+     "fa": "امتیاز اضافه‌ای روی معامله گذاشتن",
+     "note": "یک شیرینی یا امتیاز اضافی برای جذاب‌تر کردن یک پیشنهاد.",
+     "ex": "I can throw a cherry on top. 我可以放一塊 on top."
+    },
+    {
+     "en": "look a gift horse in the mouth",
+     "fa": "به اسب پیشکش دندان شمردن",
+     "note": "به جای قدردانی از هدیه یا فرصت، ایراد گرفتن و سخت‌گیری کردن.",
+     "ex": "It's so refreshing to work with someone who'll throw a saddle on a gift horse rather than look it in the mouth."
+    },
+    {
+     "en": "keep your cards close",
+     "fa": "کارت‌هایت را نزدیک سینه نگه داشتن",
+     "note": "برنامه و اطلاعاتت را از دیگران پنهان نگه داشتن.",
+     "ex": "Keep your cards close."
+    },
+    {
+     "en": "cut through the noise",
+     "fa": "از میان سروصدا دیده شدن",
+     "note": "در شلوغی پیام‌ها و رقیب‌ها، توجه گرفتن.",
+     "ex": "It helps us cut through the noise."
+    },
+    {
+     "en": "steamroll",
+     "fa": "با زور از روی چیزی رد شدن",
+     "note": "بدون توجه به مخالفت دیگران، تصمیم را تحمیل کردن.",
+     "ex": "He can't steamroll the house."
+    },
+    {
+     "en": "walk all over someone",
+     "fa": "سوار کسی شدن / کسی را زیر پا گذاشتن",
+     "note": "از ضعف یا کوتاه آمدن کسی سوءاستفاده و مدام به او تحمیل کردن.",
+     "ex": "Sir, if you give in now, Birch will walk all over you for the next four years."
+    },
+    {
+     "en": "an uphill battle",
+     "fa": "نبرد سربالایی / کار بسیار دشوار",
+     "note": "مبارزه‌ای که از ابتدا شانس و شرایط علیه توست.",
+     "ex": "But without Birch's queoperation, we're fighting an uphill battle before we even get the bill to the floor."
+    },
+    {
+     "en": "breathe down someone's neck",
+     "fa": "نفس کسی را پشت گردنش حس کردن",
+     "note": "نظارت و فشار مداوم و آزاردهنده‌ی یک نفر یا سازمان.",
+     "ex": "I can't have sandcore breathing down my neck again."
+    },
+    {
+     "en": "have too much on your plate",
+     "fa": "سرت خیلی شلوغ بودن",
+     "note": "مسئولیت و کار بیش از ظرفیت داشتن.",
+     "ex": "Claire, I have too much on my plate right now."
+    },
+    {
+     "en": "open doors for someone",
+     "fa": "درها را به روی کسی باز کردن",
+     "note": "فرصت و ارتباطاتی ایجاد کردن که مسیر پیشرفت کسی را باز کند.",
+     "ex": "Claire's opened a lot of doors for us."
+    },
+    {
+     "en": "gunning for someone's job",
+     "fa": "دنبال شغل کسی بودن",
+     "note": "مخفیانه تلاش کردن تا جای کسی را در کار بگیری.",
+     "ex": "You've been gunning for my job since the day you bounced in here with a lollipop in your mouth."
+    },
+    {
+     "en": "rub something in",
+     "fa": "به رخ کشیدن / نمک روی زخم پاشیدن",
+     "note": "موضوع دردناکی را مدام یادآوری کردن تا طرف بیشتر اذیت شود.",
+     "ex": "Are you trying to rub this in or something?"
+    },
+    {
+     "en": "get cold feet",
+     "fa": "جا زدن / پاپس کشیدن از ترس",
+     "note": "در لحظه‌ی آخر از انجام یک کار بزرگ ترسیدن و عقب کشیدن.",
+     "ex": "He'll think you organized a coup, got cold feet, and are making me the scapegoat."
+    },
+    {
+     "en": "make someone the scapegoat",
+     "fa": "کسی را قربانی و سپر بلا کردن",
+     "note": "گناه یک ماجرا را به گردن یک نفر انداختن تا بقیه تبرئه شوند.",
+     "ex": "He'll think you organized a coup, got cold feet, and are making me the scapegoat."
+    },
+    {
+     "en": "on the same page",
+     "fa": "هم‌نظر و هماهنگ بودن",
+     "note": "وقتی دو نفر بالاخره یک برداشت و تصمیم مشترک دارند.",
+     "ex": "Now we're on the same page."
+    },
+    {
+     "en": "suck it up",
+     "fa": "تحمل کردن و دم نزدن",
+     "note": "شرایط سخت را بدون شکایت پذیرفتن.",
+     "ex": "You'll  suck it up and be a team player."
+    },
+    {
+     "en": "make waves",
+     "fa": "موج درست کردن / دردسر ایجاد کردن",
+     "note": "با حرف یا عمل، آرامش موجود را به هم زدن.",
+     "ex": "You won't make waves."
+    },
+    {
+     "en": "out of your mind",
+     "fa": "عقلت را از دست داده بودن",
+     "note": "برای ایده‌ای که دیوانه‌وار یا غیرقابل باور به نظر می‌رسد.",
+     "ex": "Are you out of your mind?"
+    },
+    {
+     "en": "spur-of-the-moment",
+     "fa": "یهویی و بدون برنامه‌ی قبلی",
+     "note": "تصمیمی ناگهانی که در لحظه گرفته می‌شود.",
+     "ex": "Madeleine's decided to have a spur-of-a-moment trip to Orlando with her"
+    },
+    {
+     "en": "no heads up",
+     "fa": "بدون اطلاع قبلی",
+     "note": "بدون اینکه از قبل هشداری یا خبری داده شود.",
+     "ex": "No heads up."
+    },
+    {
+     "en": "take a chance on someone",
+     "fa": "به کسی فرصت دادن و ریسک کردن",
+     "note": "به فردی بی‌تجربه یا نامطمئن اعتماد کردن و به او شانس دادن.",
+     "ex": "Look, Tom, I appreciate the fact that you took a chance on me, but..."
+    },
+    {
+     "en": "turn something down",
+     "fa": "پیشنهادی را رد کردن",
+     "note": "پیشنهاد شغل، پول یا فرصتی را قبول نکردن.",
+     "ex": "So you think I should turn it down?"
+    },
+    {
+     "en": "go out of your way",
+     "fa": "از راه خود خارج شدن برای لطف کردن",
+     "note": "بیش از حد معمول برای کمک یا مهربانی با کسی تلاش کردن.",
+     "ex": "People in this town don't go out of their way to be nice to each other."
+    },
+    {
+     "en": "fill someone's shoes",
+     "fa": "جای کسی را پر کردن",
+     "note": "جانشین شدن و به اندازه‌ی نفر قبلی خوب عمل کردن.",
+     "ex": "You will say, Womack, is the right man to fill your shoes."
+    },
+    {
+     "en": "There's a first time for everything",
+     "fa": "برای هر چیزی یک اولین بار هست",
+     "note": "وقتی کاری بی‌سابقه انجام می‌شود و طرف مردد است.",
+     "ex": "There's a first time for everything."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا فرانک با جلسه‌ی رئیس‌جمهور و باب برچ مخالفت کرد و قول داد خودش لایحه را به صحن ببرد؟",
+     "options": [
+      "چون می‌ترسید جلسه نشانه‌ی ضعف باشد و برچ چهار سال آینده بر رئیس‌جمهور مسلط شود",
+      "چون رئیس‌جمهور وقت ملاقات نداشت",
+      "چون باب برچ استعفا داده بود"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "رمی دانتون چه پیشنهادی به کلیر داد؟",
+     "options": [
+      "یک شغل در گلندون هیل",
+      "سن‌کورپ کمک مالی‌اش را دو برابر می‌کند: ۱.۵ میلیون دلار برای CWI، بدون شرط آشکار",
+      "خرید سازمان CWI توسط سن‌کورپ"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "تام همر چه شغلی به زوئی پیشنهاد کرد و جنین اسکادرز چه شد؟",
+     "options": [
+      "زوئی سردبیر شد و جنین اخراج شد",
+      "زوئی خبرنگار کاخ سفید شد و جنین به ریاست دفتر غرب میانه در شیکاگو منتقل شد",
+      "زوئی به بخش ورزشی رفت و جنین خبرنگار کاخ سفید ماند"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک برای جلب وومک و فراکسیون سیاه‌پوستان چه معامله‌ای چید و هزینه‌اش را چه کسی پرداخت؟",
+     "options": [
+      "با بستن یک پایگاه دیگر، پایگاه مک‌کادنِ وومک نجات پیدا می‌کرد؛ در عوض کشتی‌سازی حوزه‌ی پیتر روسو بسته می‌شد و پیتر نباید در جلسه شهادت می‌داد",
+      "وومک وزیر دفاع می‌شد و پیتر ارتقا می‌گرفت",
+      "به هر نماینده پول نقد داده شد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "پایان قسمت برای زوئی چطور رقم خورد؟",
+     "options": [
+      "پیشنهاد کاخ سفید را قبول کرد و جشن گرفت",
+      "جنین را مدیر خود کرد",
+      "بعد از دو روز فکر، پیشنهاد را رد کرد؛ تام او را ناسپاس خواند و اخراجش کرد و زوئی هنگام خروج در آستانه‌ی فرستادن یک پیام افشاگرانه بود"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "slug": "s01e05-full",
+   "n": 5,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۵ — فصل ۵",
+   "titleEn": "S1E5 · Chapter 5 (Full Episode)",
+   "situationFa": "قسمت کامل 5 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e05.mp3",
+    "transcript": "data/series/house-of-cards-s01e05.json",
+    "dur": 2938
+   },
+   "vocab": [
+    {
+     "en": "collective bargaining",
+     "ex": "And nowhere did it say anything about collective bargaining.",
+     "fa": "چانه‌زنی جمعی (مذاکره‌ی اتحادیه با کارفرما)"
+    },
+    {
+     "en": "amendment",
+     "ex": "Is that amendment in or out?",
+     "fa": "اصلاحیه (تغییر پیشنهادی در یک لایحه)"
+    },
+    {
+     "en": "lobbyist",
+     "ex": "Marty Spinella, head lobbyist for the teacher's union.",
+     "fa": "لابی‌گر (کسی که برای اثرگذاری بر قانون‌گذاران کار می‌کند)"
+    },
+    {
+     "en": "running mate",
+     "ex": "Pennsylvania is why he picked Matthews as a running mate, but now we have to find a replacement.",
+     "fa": "شریک انتخاباتی / نامزد معاونت"
+    },
+    {
+     "en": "special election",
+     "ex": "The special election is this November.",
+     "fa": "انتخابات ویژه (خارج از تقویم معمول برای پر کردن یک کرسی خالی)"
+    },
+    {
+     "en": "redistricting",
+     "ex": "The new governor will oversee redistricting.",
+     "fa": "حوزه‌بندی مجدد انتخاباتی"
+    },
+    {
+     "en": "strike",
+     "ex": "We strike at midnight tomorrow.",
+     "fa": "اعتصاب"
+    },
+    {
+     "en": "resignation letter",
+     "ex": "That's your resignation letter.",
+     "fa": "نامه‌ی استعفا"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "rip someone's head off",
+     "fa": "سر کسی را کندن",
+     "note": "وقتی از دست کسی آن‌قدر عصبانی هستی که می‌خواهی شدیداً سرش داد بزنی یا تنبیهش کنی.",
+     "ex": "He wants to rip my head off and peel it like an orange."
+    },
+    {
+     "en": "a mouthpiece",
+     "fa": "سخنگوی کسی بودن",
+     "note": "کسی که حرف‌ها و مواضع یک نفر یا گروه دیگر را به زبان می‌آورد.",
+     "ex": "A mouthpiece when we need one, she's been very useful so far."
+    },
+    {
+     "en": "a seat at the table",
+     "fa": "جایگاهی در تصمیم‌گیری داشتن",
+     "note": "حضور و نفوذ در جایی که تصمیم‌های مهم گرفته می‌شود.",
+     "ex": "Access, seat at the table."
+    },
+    {
+     "en": "the better side of the bargain",
+     "fa": "طرف بهتر معامله نصیب کسی شدن",
+     "note": "در یک توافق، سود و امتیاز بیشتر گیر یک طرف بیاید.",
+     "ex": "Sounds like she's getting the better side of the bargain."
+    },
+    {
+     "en": "a poker chip",
+     "fa": "ژتون پوکر / ابزار چانه‌زنی",
+     "note": "چیزی که مثل مهره‌ی بازی برای فشار و معامله استفاده می‌شود، نه یک چیز واقعی و جدی.",
+     "ex": "That's not a poker chip, Frank."
+    },
+    {
+     "en": "a dirty bomb",
+     "fa": "بمب کثیف",
+     "note": "ابزار یا موضوعی که آسیب گسترده و غیرقابل کنترل می‌زند.",
+     "ex": "That's a goddamn dirty bomb."
+    },
+    {
+     "en": "a middle ground",
+     "fa": "راه میانه",
+     "note": "راه‌حلی بین دو موضع مخالف که هر دو طرف بتوانند بپذیرند.",
+     "ex": "There is a middle ground here, Marty."
+    },
+    {
+     "en": "start a war you're gonna lose",
+     "fa": "جنگی را شروع کردن که می‌بازی",
+     "note": "درگیری‌ای را آغاز کردن که از اول معلوم است در آن شکست می‌خوری.",
+     "ex": "Marty, do not start a war you know you're gonna lose."
+    },
+    {
+     "en": "cut through",
+     "fa": "از میان چیزی عبور کردن و به اصل مطلب رسیدن",
+     "note": "از لایه‌های ظاهری رد شدن و مستقیم به واقعیت رسیدن.",
+     "ex": "You can see he has a temper, but I can usually cut through that reason with him, but"
+    },
+    {
+     "en": "head in the game",
+     "fa": "حواس به بازی بودن",
+     "note": "کاملاً متمرکز و درگیر کار بودن، به جای حواس‌پرتی.",
+     "ex": "A rare example of someone whose head is in the game instead of up their backside."
+    },
+    {
+     "en": "a one-term president",
+     "fa": "رئیس‌جمهور یک‌دوره‌ای",
+     "note": "رئیس‌جمهوری که فقط یک دوره در قدرت می‌ماند و دوباره انتخاب نمی‌شود.",
+     "ex": "We need all of them or Walker's one-term president."
+    },
+    {
+     "en": "name recognition",
+     "fa": "شناخته‌شده بودن نام",
+     "note": "اینکه مردم یک نامزد را از قبل بشناسند و اسمش برایشان آشنا باشد.",
+     "ex": "He's got statewide name recognition and campaign machinery in place."
+    },
+    {
+     "en": "fill someone's shoes",
+     "fa": "جای کسی را پر کردن",
+     "note": "جانشین شدن و به اندازه‌ی نفر قبلی خوب عمل کردن.",
+     "ex": "You can't fill Jim Matthews shoes, so we shouldn't even try."
+    },
+    {
+     "en": "a fresh face",
+     "fa": "چهره‌ی تازه",
+     "note": "آدم جدیدی که سابقه و تصویر کهنه ندارد.",
+     "ex": "We need a fresh face."
+    },
+    {
+     "en": "stick out from the crowd",
+     "fa": "از جمع متمایز بودن",
+     "note": "طوری برجسته بودن که از بقیه جدا دیده شوی.",
+     "ex": "if anybody sticks out from the crowd."
+    },
+    {
+     "en": "high up the food chain",
+     "fa": "بالای زنجیره‌ی قدرت",
+     "note": "در رده‌های بالای یک سازمان یا ساختار قدرت بودن.",
+     "ex": "People high up the food chain."
+    },
+    {
+     "en": "hands are tied",
+     "fa": "دست و بال بسته بودن",
+     "note": "به خاطر شرایط و فشار دیگران نتوانی کاری انجام بدهی.",
+     "ex": "My hands were tied, Paul."
+    },
+    {
+     "en": "turn your back on someone",
+     "fa": "به کسی پشت کردن",
+     "note": "در لحظه‌ی نیاز کسی را تنها گذاشتن و حمایتش را قطع کردن.",
+     "ex": "Now you're gonna turn your back on us?"
+    },
+    {
+     "en": "back against the wall",
+     "fa": "پشت به دیوار بودن",
+     "note": "در موقعیت سخت و تحت فشاری که راه فرار نداری.",
+     "ex": "Where's the Pete Rousseau and knew how to throw a punch when his back was against the wall?"
+    },
+    {
+     "en": "pull out",
+     "fa": "کنار کشیدن",
+     "note": "از یک برنامه، توافق یا اقدام مشترک خارج شدن.",
+     "ex": "They pulled out."
+    },
+    {
+     "en": "get to someone",
+     "fa": "به کسی رسیدن و او را تحت تأثیر قرار دادن",
+     "note": "مخفیانه سراغ کسی رفتن و نظر یا رفتارش را عوض کردن.",
+     "ex": "Did underwood get to you?"
+    },
+    {
+     "en": "having a moment",
+     "fa": "لحظه‌ی خود را داشتن",
+     "note": "دوره‌ای کوتاه که کسی در اوج توجه و محبوبیت است.",
+     "ex": "You're having a moment."
+    },
+    {
+     "en": "court someone",
+     "fa": "دنبال کسی بودن و او را جذب کردن",
+     "note": "برای به دست آوردن حمایت یا همکاری کسی، مدام سراغش رفتن.",
+     "ex": "So, who else is courting you?"
+    },
+    {
+     "en": "It's your call",
+     "fa": "تصمیم با توست",
+     "note": "انتخاب نهایی به عهده‌ی خودت است.",
+     "ex": "It's your call."
+    },
+    {
+     "en": "won't chase you",
+     "fa": "دنبالت نمی‌دوم",
+     "note": "برای به دست آوردن کسی یا چیزی اصرار و التماس نکردن.",
+     "ex": "I won't chase you."
+    },
+    {
+     "en": "bring to the table",
+     "fa": "روی میز آوردن",
+     "note": "امتیاز، پول یا پیشنهادی را وارد مذاکره کردن.",
+     "ex": "It's still not anywhere  near what Remi brought to the table."
+    },
+    {
+     "en": "keep someone awake at night",
+     "fa": "شب‌ها کسی را بیدار نگه داشتن",
+     "note": "فکر و نگرانی چیزی آن‌قدر سنگین بودن که خواب را بگیرد.",
+     "ex": "Each one of those faces and every subscriber we lose, they keep me awake at night."
+    },
+    {
+     "en": "jump through hoops",
+     "fa": "از حلقه‌ها پریدن / سختی‌های بیهوده کشیدن",
+     "note": "برای رسیدن به یک هدف، مراحل سخت و تحقیرآمیز زیادی را طی کردن.",
+     "ex": "The herald made you jump through."
+    },
+    {
+     "en": "get your hands dirty",
+     "fa": "دست‌ها را کثیف کردن",
+     "note": "شخصاً وارد کار سخت و ناخوشایند شدن، نه فقط دستور دادن.",
+     "ex": "And it's okay to go outside and get your hands dirty."
+    },
+    {
+     "en": "tied to a desk",
+     "fa": "به میز بسته بودن",
+     "note": "محدود به کار دفتری و یک جا نشستن بودن.",
+     "ex": "You're no longer tied to a desk."
+    },
+    {
+     "en": "blow someone's mind",
+     "fa": "کسی را شگفت‌زده کردن",
+     "note": "کاری کردن که طرف از تعجب و تحسین مبهوت شود.",
+     "ex": "Feel free to blow my mind."
+    },
+    {
+     "en": "walk out",
+     "fa": "اعتصاب کردن و بیرون رفتن",
+     "note": "کارکنان به نشانه‌ی اعتراض کار را رها کردن و خارج شدن.",
+     "ex": "If we do this event, the whole staff walks out."
+    },
+    {
+     "en": "word travels fast",
+     "fa": "حرف سریع می‌پیچد",
+     "note": "خبر و شایعه در یک شهر یا محیط خیلی زود پخش می‌شود.",
+     "ex": "You know, word travels fast in this town."
+    },
+    {
+     "en": "on the line",
+     "fa": "در میان بودن / در خطر بودن",
+     "note": "پول یا چیزی مهم در معرض از دست رفتن بودن.",
+     "ex": "There's a half a million on the line here."
+    },
+    {
+     "en": "shut the door on someone",
+     "fa": "در را به روی کسی بستن",
+     "note": "فرصت یا راه همکاری را برای همیشه به روی کسی بستن.",
+     "ex": "And do they realize that they are shutting the door on 41 members of the United States Congress?"
+    },
+    {
+     "en": "a hard judgment call",
+     "fa": "تصمیم قضاوتی سخت",
+     "note": "تصمیمی دشوار که باید با قضاوت شخصی و بدون قاعده‌ی روشن گرفته شود.",
+     "ex": "a very hard judgment call."
+    },
+    {
+     "en": "dig into someone's past",
+     "fa": "گذشته‌ی کسی را کاویدن",
+     "note": "درباره‌ی سابقه و رازهای قدیمی کسی تحقیق و افشاگری کردن.",
+     "ex": "People are going to dig into his past."
+    },
+    {
+     "en": "an asset, not a liability",
+     "fa": "دارایی، نه نقطه ضعف",
+     "note": "چیزی که در نگاه اول ضعف به نظر می‌رسد اما می‌شود آن را به امتیاز تبدیل کرد.",
+     "ex": "Well, we turn that into an asset, not a liability."
+    },
+    {
+     "en": "hold the reins",
+     "fa": "افسار را در دست داشتن",
+     "note": "کنترل و هدایت یک ماجرا دست خود آدم بودن.",
+     "ex": "Isn't it better to be holding the reins in this race than watching from the stands?"
+    },
+    {
+     "en": "stick up for someone",
+     "fa": "از کسی دفاع کردن",
+     "note": "در برابر انتقاد دیگران طرف کسی را گرفتن.",
+     "ex": "I stuck up for you."
+    },
+    {
+     "en": "in contention",
+     "fa": "در رقابت بودن",
+     "note": "هنوز در فهرست گزینه‌ها و شانس انتخاب داشتن.",
+     "ex": "I made them keep you in contention."
+    },
+    {
+     "en": "step up to the plate",
+     "fa": "قدم جلو گذاشتن و مسئولیت پذیرفتن",
+     "note": "در لحظه‌ی لازم وارد عمل شدن و بار مسئولیت را برداشتن.",
+     "ex": "They need to step up to the plate and take care of our teachers and our children."
+    },
+    {
+     "en": "pull the trigger",
+     "fa": "ماشه را کشیدن",
+     "note": "تصمیم نهایی و برگشت‌ناپذیر برای شروع یک اقدام بزرگ را گرفتن.",
+     "ex": "See if they're ready to pull the trigger if they are."
+    },
+    {
+     "en": "worth every penny",
+     "fa": "ارزش هر پنی را داشتن",
+     "note": "چیزی آن‌قدر خوب یا لذت‌بخش بودن که هزینه‌اش کاملاً بیرزد.",
+     "ex": "Frank, it's worth every penny nd to see you own keg duty."
+    },
+    {
+     "en": "the coward's way out",
+     "fa": "راه فرار بزدل‌ها",
+     "note": "فرار از مشکل با بدترین و ترسوترین راه، به جای روبه‌رو شدن با آن.",
+     "ex": "哦, and if you do decide to take the coward's way out, cut along the tracks, not across them, that's a rookie mistake."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "چرا مارتی اسپینلا در ابتدای قسمت از فرانک خشمگین بود؟",
+     "options": [
+      "چون فرانک درباره‌ی اصلاحیه‌ی چانه‌زنی جمعی در لایحه‌ی آموزش به او دروغ گفته بود",
+      "چون فرانک او را از کارش اخراج کرده بود",
+      "چون فرانک حقوق معلمان را کم کرده بود"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "جلسه‌ی رهبری DNC درباره‌ی چه موضوعی بود؟",
+     "options": [
+      "انتخاب رئیس جدید حزب",
+      "پیدا کردن نامزد فرمانداری پنسیلوانیا برای انتخابات ویژه، چون فرماندار جدید بر حوزه‌بندی و اکثریت مجلس اثر می‌گذارد",
+      "برکناری رئیس‌جمهور واکر"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "چرا NEA در میانه‌ی برنامه‌ریزی اعتصاب کنار کشید؟",
+     "options": [
+      "چون دولت حقوق معلمان را افزایش داد",
+      "چون مارتی اسپینلا استعفا داد",
+      "چون فرانک از طریق چاک اسلون به آن‌ها رسید و اتحاد اتحادیه‌ها از هم پاشید"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "تام همر، سردبیر هرالد، در دیدار با مارگارت چه سرنوشتی پیدا کرد؟",
+     "options": [
+      "به او نامه‌ی استعفا داده شد چون گذاشته بود زوئی از روزنامه برود",
+      "او زوئی را دوباره استخدام کرد",
+      "او سردبیر اسلاگ‌لاین شد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مراسم خیریه‌ی کلیر در هتل کولزورث چطور نجات پیدا کرد؟",
+     "options": [
+      "مراسم به هتل دیگری منتقل شد",
+      "مراسم روی پله‌های جلوی هتل به سبک پیک‌نیک برگزار شد و معترضان اتحادیه با غذا و نوشیدنی مهمان شدند و اعتراض فروکش کرد",
+      "اسپینلا اعتصاب را رسماً لغو کرد"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "slug": "s01e06-full",
+   "n": 6,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۶ — فصل ۶",
+   "titleEn": "S1E6 · Chapter 6 (Full Episode)",
+   "situationFa": "قسمت کامل 6 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e06.mp3",
+    "transcript": "data/series/house-of-cards-s01e06.json",
+    "dur": 2934
+   },
+   "vocab": [
+    {
+     "en": "agenda",
+     "ex": "It's his agenda, and the problem is that he stole sound, conservative...",
+     "fa": "دستور کار و برنامه‌ی سیاسی"
+    },
+    {
+     "en": "reform",
+     "ex": "There'll be no reform, just",
+     "fa": "اصلاحات"
+    },
+    {
+     "en": "livelihood",
+     "ex": "When you threaten teachers' ability to negotiate as a union, when you threaten their job security, you threaten their livelihood, of course you force them to strike.",
+     "fa": "معاش و وسیله‌ی امرار معاش"
+    },
+    {
+     "en": "condemn",
+     "ex": "And I want to take the opportunity to say publicly that we categorically condemn",
+     "fa": "محکوم کردن"
+    },
+    {
+     "en": "intimidation",
+     "ex": "any use of violence whatsoever or intimidation.",
+     "fa": "ارعاب و تهدید"
+    },
+    {
+     "en": "sobriety",
+     "ex": "The first thing we need to address is your sobriety.",
+     "fa": "هوشیاری و ترک الکل"
+    },
+    {
+     "en": "watershed",
+     "ex": "Our goal is to pass a watershed act for the Delaware River.",
+     "fa": "حوضه‌ی آبریز (ناحیه‌ی رودخانه)"
+    },
+    {
+     "en": "felony",
+     "ex": "You just assaulted a United States congressman, which is a felony.",
+     "fa": "جرم سنگین (جنایت)"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "take a stand",
+     "fa": "موضع گرفتن و ایستادگی کردن",
+     "note": "وقتی درباره‌ی موضوعی علناً موضع محکم می‌گیری و عقب نمی‌نشینی.",
+     "ex": "There's a big difference between taking a stand and sitting on your hands."
+    },
+    {
+     "en": "sit on your hands",
+     "fa": "دست روی دست گذاشتن",
+     "note": "هیچ کاری نکردن و منفعل ماندن، در حالی که باید اقدام کرد.",
+     "ex": "There's a big difference between taking a stand and sitting on your hands."
+    },
+    {
+     "en": "get away from someone",
+     "fa": "از کنترل کسی خارج شدن",
+     "note": "ماجرایی آن‌قدر بزرگ یا پیچیده شدن که دیگر نتوانی مهارش کنی.",
+     "ex": "I admitted, Linda, this got away from me, but we can't turn back time."
+    },
+    {
+     "en": "turn back time",
+     "fa": "زمان را به عقب برگرداندن",
+     "note": "گذشته را عوض کردن؛ کاری که ناممکن است و فقط در حسرت گفته می‌شود.",
+     "ex": "I admitted, Linda, this got away from me, but we can't turn back time."
+    },
+    {
+     "en": "hold your ground",
+     "fa": "سر موضع خود ایستادن",
+     "note": "عقب‌نشینی نکردن و از موضع یا تصمیم خود دفاع کردن.",
+     "ex": "We have to hold our ground."
+    },
+    {
+     "en": "nosedive",
+     "fa": "سقوط آزاد کردن",
+     "note": "ناگهان و به‌شدت افت کردن؛ برای محبوبیت، قیمت یا آمار به کار می‌رود.",
+     "ex": "While our approval ratings continue to nosedive?"
+    },
+    {
+     "en": "hold out",
+     "fa": "مقاومت کردن و تسلیم نشدن",
+     "note": "در یک کشمکش یا مذاکره، همچنان نپذیرفتن و منتظر نتیجه‌ی بهتر ماندن.",
+     "ex": "Why should I believe you're right about holding out?"
+    },
+    {
+     "en": "close one wound by opening another",
+     "fa": "با باز کردن زخمی دیگر، زخمی را بستن",
+     "note": "یک مشکل را با ایجاد مشکلی تازه حل کردن؛ راه‌حلی که خودش دردسر تازه می‌سازد.",
+     "ex": "We can't close one wound by opening another."
+    },
+    {
+     "en": "have it both ways",
+     "fa": "هم خدا را خواستن و هم خرما را",
+     "note": "هم‌زمان دو منفعت ناسازگار را خواستن؛ شدنی نیست.",
+     "ex": "You can't have it both ways, Linda."
+    },
+    {
+     "en": "cross the Rubicon",
+     "fa": "از نقطه‌ی بی‌بازگشت گذشتن",
+     "note": "قدمی برگشت‌ناپذیر برداشتن که دیگر راه برگشتی نمی‌ماند.",
+     "ex": "We've already crossed the Rubicon."
+    },
+    {
+     "en": "count on someone",
+     "fa": "روی کسی حساب کردن",
+     "note": "به قول و توانایی کسی اعتماد کردن و او را مسئول نتیجه دانستن.",
+     "ex": "Then count on me for just one more week."
+    },
+    {
+     "en": "water down",
+     "fa": "رقیق و ضعیف کردن",
+     "note": "از شدت یا محتوای یک طرح و قانون کم کردن تا ملایم‌تر و قابل‌قبول‌تر شود.",
+     "ex": "If I water down the bill, the president will still see me as a failure."
+    },
+    {
+     "en": "force yourself into a corner",
+     "fa": "خود را به گوشه‌ی رینگ انداختن",
+     "note": "خود را در موقعیتی بی‌راه‌فرار قرار دادن.",
+     "ex": "If the strike doesn't end in a week, I'll force myself into a corner."
+    },
+    {
+     "en": "fall back to square one",
+     "fa": "به خانه‌ی اول برگشتن",
+     "note": "همه‌ی پیشرفت را از دست دادن و دوباره از صفر شروع کردن.",
+     "ex": "I cannot abide falling back to square one."
+    },
+    {
+     "en": "stretch your legs",
+     "fa": "پا دراز کردن و کمی راه رفتن",
+     "note": "بعد از مدت‌ها نشستن، برای رفع خستگی بلند شدن و قدم زدن.",
+     "ex": "Stretch your legs."
+    },
+    {
+     "en": "won't take no for an answer",
+     "fa": "جواب نه قبول نکردن",
+     "note": "آن‌قدر اصرار کردن تا طرف مقابل سرانجام بپذیرد.",
+     "ex": "I won't take no for an answer."
+    },
+    {
+     "en": "around the clock",
+     "fa": "شبانه‌روزی",
+     "note": "بی‌وقفه و در تمام ساعات شبانه‌روز.",
+     "ex": "You'll have six of my best men  covering you around the clock."
+    },
+    {
+     "en": "abandon your post",
+     "fa": "پست خود را ترک کردن",
+     "note": "محل مأموریت و مسئولیت خود را بدون اجازه رها کردن.",
+     "ex": "Not only do you abandon your post for coffee,"
+    },
+    {
+     "en": "do it my way",
+     "fa": "به روش خودم انجام دادن",
+     "note": "بدون پیروی از روش دیگران، کار را با سلیقه و تصمیم خود پیش بردن.",
+     "ex": "So I said, fuck it, I'll do it my way."
+    },
+    {
+     "en": "a stepping stone",
+     "fa": "سکوی پرتاب",
+     "note": "کاری یا جایگاهی موقت که وسیله‌ی رسیدن به هدفی بزرگ‌تر است.",
+     "ex": "come on, Slugline is just a stepping stone."
+    },
+    {
+     "en": "lead the charge",
+     "fa": "پیشتاز و رهبر حمله بودن",
+     "note": "در یک کارزار یا تلاش جمعی، نفر اول و هدایت‌کننده بودن.",
+     "ex": "At the home of Francis Underwood who has led the charge on..."
+    },
+    {
+     "en": "with bells on",
+     "fa": "با اشتیاق و سر وقت",
+     "note": "حاضر شدن با رغبت کامل و حتی زودتر از موعد.",
+     "ex": "Soon with bells on."
+    },
+    {
+     "en": "point the finger at someone",
+     "fa": "انگشت اتهام به سوی کسی گرفتن",
+     "note": "کسی را مقصر معرفی کردن و سرزنش را متوجه او کردن.",
+     "ex": "Something that points the finger directly at Spinella."
+    },
+    {
+     "en": "get around something",
+     "fa": "دور زدن یک مانع",
+     "note": "برای یک مشکل یا مخالفت، راه غیرمستقیم و زیرکانه پیدا کردن.",
+     "ex": "So how do we get around that?"
+    },
+    {
+     "en": "shift the blame",
+     "fa": "تقصیر را به گردن دیگری انداختن",
+     "note": "مسئولیت یک اشتباه را از خود دور کردن و متوجه کس دیگری کردن.",
+     "ex": "Look, he's going to shift blame for the strike back on Congress."
+    },
+    {
+     "en": "stick in your head",
+     "fa": "در ذهن ماندن",
+     "note": "جمله یا تصویری آن‌قدر اثرگذار بودن که فراموش نشود.",
+     "ex": "Something that sticks in your head."
+    },
+    {
+     "en": "keep someone in line",
+     "fa": "کسی را سر خط نگه داشتن",
+     "note": "افراد زیر دست را کنترل کردن تا از چارچوب بیرون نزنند.",
+     "ex": "And I strongly encourage Marty Spinella to keep his people in line."
+    },
+    {
+     "en": "tone down the rhetoric",
+     "fa": "لحن و شعارها را ملایم‌تر کردن",
+     "note": "از شدت حرف‌های تند و تحریک‌آمیز کم کردن.",
+     "ex": "Spinella is behind this or not, he might want to tone down the rhetoric before disorganized labor turns into organized"
+    },
+    {
+     "en": "beef up security",
+     "fa": "تدابیر امنیتی را تقویت کردن",
+     "note": "تعداد نیرو یا سطح حفاظت را بیشتر کردن.",
+     "ex": "We'll be beefing up the security for the entire leadership."
+    },
+    {
+     "en": "eat up a news cycle",
+     "fa": "یک چرخه‌ی خبری را بلعیدن",
+     "note": "موضوعی برای مدتی همه‌ی توجه رسانه‌ها را به خود مشغول کردن.",
+     "ex": "It'll eat up one cycle and it'll disappear."
+    },
+    {
+     "en": "get traction",
+     "fa": "گیرایی و توجه پیدا کردن",
+     "note": "خبر یا ایده‌ای کم‌کم مورد توجه و بحث گسترده قرار گرفتن.",
+     "ex": "No, this story is getting traction."
+    },
+    {
+     "en": "the long haul",
+     "fa": "مسیر طولانی و فرسایشی",
+     "note": "دوره‌ای بلند و سخت که باید تا پایانش دوام آورد.",
+     "ex": "I told them to prepare for the long haul, right?"
+    },
+    {
+     "en": "dry up",
+     "fa": "خشک و تمام شدن",
+     "note": "منبع پول یا امکانات به‌تدریج به پایان رسیدن.",
+     "ex": "Their accounts dry up."
+    },
+    {
+     "en": "not blink",
+     "fa": "پلک نزدن و کوتاه نیامدن",
+     "note": "در برابر فشار یا تهدید، لحظه‌ای هم تردید و عقب‌نشینی نشان ندادن.",
+     "ex": "I am not going to blink over something like this."
+    },
+    {
+     "en": "blow over",
+     "fa": "فروکش کردن و فراموش شدن",
+     "note": "جنجال یا بحرانی بدون پیامد ماندگار از سر گذشتن.",
+     "ex": "I think this story is going to blow over."
+    },
+    {
+     "en": "check in",
+     "fa": "سر زدن و احوال پرسیدن",
+     "note": "تماس کوتاه گرفتن تا از حال کسی باخبر شوی.",
+     "ex": "made me think of you, so I figured I'd just check in."
+    },
+    {
+     "en": "fool yourself",
+     "fa": "خود را گول زدن",
+     "note": "واقعیتی روشن را از روی راحتی انکار کردن.",
+     "ex": "Let's not fool ourselves, Adam."
+    },
+    {
+     "en": "the short list",
+     "fa": "فهرست نهایی نامزدها",
+     "note": "فهرست کوتاه گزینه‌هایی که هنوز برای انتخاب شدن شانس دارند.",
+     "ex": "Am I still in the short list?"
+    },
+    {
+     "en": "a whole new ballgame",
+     "fa": "داستانی کاملاً متفاوت",
+     "note": "موقعیتی تازه با قواعد و سختی‌هایی کاملاً جدا از قبل.",
+     "ex": "But running for governor of a major state is a whole new ballgame."
+    },
+    {
+     "en": "seize the moment",
+     "fa": "فرصت را قاپیدن",
+     "note": "دقیقاً در لحظه‌ی مناسب وارد عمل شدن و فرصت را از دست ندادن.",
+     "ex": "I got elected to Congress because I seized the moment that opportunity struck."
+    },
+    {
+     "en": "get back to someone",
+     "fa": "بعداً به کسی خبر دادن",
+     "note": "پس از بررسی یا فکر کردن، دوباره سراغ کسی آمدن و پاسخ دادن.",
+     "ex": "I'll get back to you."
+    },
+    {
+     "en": "face something head on",
+     "fa": "مستقیم با چیزی روبه‌رو شدن",
+     "note": "از مشکلی فرار نکردن و بی‌واسطه با آن درگیر شدن.",
+     "ex": "Marty, you've got to face it head on."
+    },
+    {
+     "en": "come off as the bad guys",
+     "fa": "آدم‌بدهای ماجرا به نظر رسیدن",
+     "note": "در نگاه مردم، مقصر و شرور جلوه کردن.",
+     "ex": "We're going to come off the bad guys here."
+    },
+    {
+     "en": "put something to bed",
+     "fa": "پرونده‌ی چیزی را بستن",
+     "note": "موضوعی را به‌طور قطعی تمام کردن تا دیگر ادامه پیدا نکند.",
+     "ex": "I want to do something definitive that'll put this to bed and get us back on message."
+    },
+    {
+     "en": "back on message",
+     "fa": "به پیام اصلی برگشتن",
+     "note": "پس از حواس‌پرتی یا حاشیه، دوباره روی موضوع و خط رسمی تمرکز کردن.",
+     "ex": "I want to do something definitive that'll put this to bed and get us back on message."
+    },
+    {
+     "en": "the final nail in the coffin",
+     "fa": "آخرین میخ بر تابوت",
+     "note": "حادثه یا اقدامی که شکست و نابودی نهایی کسی را قطعی می‌کند.",
+     "ex": "final nail in Spinella's coffin."
+    },
+    {
+     "en": "look someone in the eye",
+     "fa": "در چشم کسی نگاه کردن",
+     "note": "هنگام گفتن حرفی سخت، مستقیم و بدون فرار از نگاه طرف مقابل حرف زدن.",
+     "ex": "Now why don't you look her in the eye and tell her that your people had nothing to do with that brick?"
+    },
+    {
+     "en": "use someone as a prop",
+     "fa": "کسی را ابزار نمایش کردن",
+     "note": "از حضور کسی برای اثرگذاری صحنه‌ای و تبلیغاتی سوءاستفاده کردن.",
+     "ex": "That right now your husband is using you as a prop on national television to try and win a debate."
+    },
+    {
+     "en": "get schooled",
+     "fa": "درس عبرت گرفتن و مغلوب شدن",
+     "note": "در یک بحث یا رقابت، به‌وضوح و تحقیرآمیز شکست خوردن.",
+     "ex": "I guess you schooled me there, Marty."
+    },
+    {
+     "en": "hold up",
+     "fa": "دوام آوردن و سر پا ماندن",
+     "note": "در شرایط سخت، از نظر روحی یا جسمی همچنان مقاومت کردن.",
+     "ex": "You holding up all right with the strike?"
+    },
+    {
+     "en": "a blank slate",
+     "fa": "لوح سفید",
+     "note": "آدمی بدون سابقه و پیشینه‌ی مشخص که می‌شود او را از نو شکل داد.",
+     "ex": "What's better than a blank slate in the right hands?"
+    },
+    {
+     "en": "put in a good word for someone",
+     "fa": "سفارش کسی را کردن",
+     "note": "نزد فرد بانفوذی از کسی تعریف کردن تا به او کمک شود.",
+     "ex": "It's not easy for me to ask this, but I was wondering if you could put in a good word with my boss."
+    },
+    {
+     "en": "white-knuckle something",
+     "fa": "با چنگ و دندان و بدون کمک چیزی را تحمل کردن",
+     "note": "دوره‌ای سخت مثل ترک اعتیاد را فقط با اراده و بدون حمایت پشت سر گذاشتن.",
+     "ex": "You cannot white knuckle your recovery, Peter."
+    },
+    {
+     "en": "take chances",
+     "fa": "ریسک کردن",
+     "note": "با وجود خطر، روی شانس حساب کردن؛ اینجا فرانک می‌گوید نباید چنین کرد.",
+     "ex": "You think you are, but we can't take any chances."
+    },
+    {
+     "en": "clear your schedule",
+     "fa": "برنامه‌ات را خالی کردن",
+     "note": "همه‌ی کارهای دیگر را کنار گذاشتن تا برای یک کار مهم وقت داشته باشی.",
+     "ex": "So clear your schedule and head over there now."
+    },
+    {
+     "en": "the point person",
+     "fa": "مسئول و رابط اصلی",
+     "note": "کسی که در یک پروژه، طرف تماس و هماهنگ‌کننده‌ی اصلی است.",
+     "ex": "Gillian will be the point person on our end."
+    },
+    {
+     "en": "give in",
+     "fa": "تسلیم شدن و کوتاه آمدن",
+     "note": "در برابر فشار، مقاومت را رها کردن و خواست طرف مقابل را پذیرفتن.",
+     "ex": "President, if we give in now, the public won't credit you with a victory, not even a hollow one."
+    },
+    {
+     "en": "cloud your judgment",
+     "fa": "قضاوتت را تیره کردن",
+     "note": "احساسی مثل غرور یا ترس، قدرت تصمیم‌گیری درست را گرفتن.",
+     "ex": "Are you letting pride cloud your judgment, Frank?"
+    },
+    {
+     "en": "man the fort",
+     "fa": "سنگر را نگه داشتن",
+     "note": "در غیاب دیگران، موقتاً مسئولیت یک جا را به عهده گرفتن.",
+     "ex": "Can't Doug man the fort?"
+    },
+    {
+     "en": "toss and turn",
+     "fa": "از این پهلو به آن پهلو شدن",
+     "note": "از نگرانی یا بی‌قراری نتوانستن خوابید و مدام در رختخواب غلت زدن.",
+     "ex": "Well, he could, but I'd just  toss and turn if I'm not going to sleep."
+    },
+    {
+     "en": "take it from here",
+     "fa": "از اینجا به بعدش با من",
+     "note": "ادامه‌ی کار را از کسی تحویل گرفتن و خود بر عهده داشتن.",
+     "ex": "I can take it from here."
+    },
+    {
+     "en": "get someone their job back",
+     "fa": "شغل کسی را به او برگرداندن",
+     "note": "کاری کردن که فرد اخراج‌شده دوباره سر کارش برگردد.",
+     "ex": "Get him his job back."
+    },
+    {
+     "en": "mean the world to someone",
+     "fa": "برای کسی دنیا ارزش داشتن",
+     "note": "چیزی یا کاری برای یک نفر فوق‌العاده مهم و ارزشمند بودن.",
+     "ex": "It requires very little of me and will mean the world to him."
+    },
+    {
+     "en": "an inexpensive investment",
+     "fa": "سرمایه‌گذاری ارزان",
+     "note": "لطف یا هزینه‌ی کوچکی که در آینده سود و وفاداری بزرگی برمی‌گرداند.",
+     "ex": "It's a very inexpensive investment."
+    },
+    {
+     "en": "be a rock",
+     "fa": "مثل سنگ بودن",
+     "note": "هیچ نگفتن، هیچ واکنشی نشان ندادن و تحت هیچ فشاری نشکستن.",
+     "ex": "From this moment on, you are a rock."
+    },
+    {
+     "en": "put someone on a pedestal",
+     "fa": "کسی را روی سکوی تقدیس گذاشتن",
+     "note": "کسی را بیش از حد ستایش کردن و او را موجودی بی‌نقص دیدن.",
+     "ex": "He didn't put me on some pedestal."
+    },
+    {
+     "en": "make amends",
+     "fa": "جبران و دلجویی کردن",
+     "note": "برای آسیب‌هایی که زده‌ای، عذرخواهی و تلاش برای اصلاح کردن.",
+     "ex": "Reach out and make amends to those I've hurt."
+    },
+    {
+     "en": "in session",
+     "fa": "در حال برگزاری بودن",
+     "note": "مدرسه یا نهادی باز و فعال بودن و کلاس‌ها در جریان بودن.",
+     "ex": "If Tyler's school had been in session, this senseless killing would have never taken place."
+    },
+    {
+     "en": "get under someone's skin",
+     "fa": "زیر پوست کسی رفتن و او را کلافه کردن",
+     "note": "آن‌قدر کسی را آزار دادن که کنترل اعصابش را از دست بدهد.",
+     "ex": "You think you can get under my skin?"
+    },
+    {
+     "en": "kiss my ass",
+     "fa": "برو پی کارت (بی‌ادبانه)",
+     "note": "رد کردن تحقیرآمیز حرف یا خواست کسی؛ عبارتی رکیک و توهین‌آمیز.",
+     "ex": "Kiss my ass, Frank."
+    },
+    {
+     "en": "walk out",
+     "fa": "ترک کردن و بیرون رفتن",
+     "note": "جلسه یا مذاکره‌ای را به نشانه‌ی اعتراض یا رد کردن ترک کردن.",
+     "ex": "You can't afford to walk out."
+    },
+    {
+     "en": "in your pocket",
+     "fa": "در جیب و در مشت کسی بودن",
+     "note": "امتیاز یا اهرم فشاری آماده در اختیار داشتن.",
+     "ex": "I've got a dead, underprivileged kid in my pocket."
+    },
+    {
+     "en": "play someone's game",
+     "fa": "به بازی کسی تن دادن",
+     "note": "طبق قواعد و زمینی که طرف مقابل چیده است وارد ماجرا شدن.",
+     "ex": "I'll play your game."
+    },
+    {
+     "en": "full of shit",
+     "fa": "پر از چرند بودن",
+     "note": "حرف کسی کاملاً دروغ و بی‌اساس بودن؛ عبارتی رکیک.",
+     "ex": "You're full of shit."
+    },
+    {
+     "en": "get down on your knees",
+     "fa": "به زانو افتادن",
+     "note": "در برابر کسی کاملاً تسلیم و خوار شدن.",
+     "ex": "Why don't you just get down on your knees where you really belong?"
+    },
+    {
+     "en": "back off",
+     "fa": "عقب بکش و نزدیک نشو",
+     "note": "هشدار برای دور شدن و دست از سر کسی برداشتن.",
+     "ex": "Back off, Frank."
+    },
+    {
+     "en": "press charges",
+     "fa": "شکایت رسمی کردن",
+     "note": "علیه کسی به‌طور قانونی اقامه‌ی دعوا و تعقیب کیفری خواستن.",
+     "ex": "I'm not gonna press charges, Marty."
+    },
+    {
+     "en": "trot out a phrase",
+     "fa": "عبارتی را مدام تکرار کردن",
+     "note": "یک جمله یا شعار را بارها و بارها به زبان آوردن.",
+     "ex": "You know, you can keep trotting out that phrase all you like."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "لیندا و رئیس‌جمهور در ابتدای قسمت چه مهلتی به فرانک می‌دهند؟",
+     "options": [
+      "سه روز تا پایان اعتصاب",
+      "یک هفته؛ اگر اعتصاب تمام نشود، فرانک باید لایحه را تغییر دهد",
+      "یک ماه تا تصویب لایحه"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "حقیقت ماجرای آجری که به خانه‌ی فرانک پرتاب شد چه بود؟",
+     "options": [
+      "استمپر به دستور فرانک آجر را پرتاب کرد و کلیر با دعوت نگهبان به قهوه حواسش را پرت کرد",
+      "یکی از معلمان اعتصابی واقعاً آجر را پرتاب کرد",
+      "خود مارتی اسپینلا آجر را پرتاب کرد"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "مناظره‌ی تلویزیونی فرانک و اسپینلا در سی‌ان‌ان چطور به ضرر فرانک تمام شد؟",
+     "options": [
+      "فرانک وسط مناظره استعفا داد",
+      "فرانک از پاسخ دادن به پرسش‌ها طفره رفت و مناظره لغو شد",
+      "فرانک در بازی حروف صدادار با جمله‌ی «تو به من بدهکاری» خودش را مضحکه کرد و کلیپش همه‌جا پخش شد"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "فرانک از مرگ تایلر دیویس، دانش‌آموز هشت‌ساله‌ای که با گلوله‌ی سرگردان کشته شد، چطور استفاده کرد؟",
+     "options": [
+      "اعتصاب را شخصاً لغو کرد",
+      "آن را به اسپینلا نسبت داد و گفت اگر مدرسه باز بود این اتفاق نمی‌افتاد و در کنگره تحصن کرد تا اسپینلا مذاکره کند",
+      "برای خانواده‌ی او مراسم خیریه برگزار کرد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک در دیدار پایانی چطور اسپینلا را مجبور به پایان دادن به اعتصاب کرد؟",
+     "options": [
+      "به او پیشنهاد پول و مقام داد",
+      "تهدید کرد رسوایی مالی اتحادیه را فاش می‌کند",
+      "او را آن‌قدر تحریک کرد که به صورتش مشت بزند، بعد گفت حمله به نماینده‌ی کنگره جرم سنگین است اما اگر اعتصاب تمام شود شکایت نمی‌کند"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "slug": "s01e07-full",
+   "n": 7,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۷ — فصل ۷",
+   "titleEn": "S1E7 · Chapter 7 (Full Episode)",
+   "situationFa": "قسمت کامل 7 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e07.mp3",
+    "transcript": "data/series/house-of-cards-s01e07.json",
+    "dur": 2926
+   },
+   "vocab": [
+    {
+     "en": "preeminence",
+     "ex": "The Education Reform and Achievement Act that I sign into law today will affect every child and parent in the United States, will ensure a better educated workforce for decades to come, and will reinforce America's preeminence as an intellectual superpower.",
+     "fa": "برتری و سرآمدی"
+    },
+    {
+     "en": "endorsement",
+     "ex": "And let me know if you want me to set up a meeting between the two of you, because, sir, an endorsement from you ould be a big coup for him.",
+     "fa": "حمایت و تأیید رسمی (از یک نامزد)"
+    },
+    {
+     "en": "condescension",
+     "ex": "I feel the same way about condescension.",
+     "fa": "رفتار از بالا و تحقیرآمیز"
+    },
+    {
+     "en": "redemption",
+     "ex": "The narrative has to be redemption.",
+     "fa": "رستگاری و نجات از گذشته"
+    },
+    {
+     "en": "vulnerable",
+     "ex": "Walter, how vulnerable are we?",
+     "fa": "آسیب‌پذیر"
+    },
+    {
+     "en": "inexperienced",
+     "ex": "inexperienced.",
+     "fa": "بی‌تجربه"
+    },
+    {
+     "en": "ruthless",
+     "ex": "I have to be ruthless with myself.",
+     "fa": "بی‌رحم و سخت‌گیر"
+    },
+    {
+     "en": "preoccupied",
+     "ex": "He looked preoccupied.",
+     "fa": "مشغول و درگیر فکر، حواس‌پرت"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "wake-up call",
+     "ex": "But seriously, you talk about a wake-up call from God.",
+     "fa": "زنگ بیدارباش و هشداری برای بیدار شدن",
+     "note": "حادثه‌ای تکان‌دهنده که آدم را متوجه واقعیت و نیاز به تغییر می‌کند."
+    },
+    {
+     "en": "come back from the dead",
+     "ex": "You don't get to come back from the dead twice.",
+     "fa": "از مرگ برگشتن",
+     "note": "از یک مرگ یا شکست قطعی به‌طرز معجزه‌آسا نجات پیدا کردن."
+    },
+    {
+     "en": "sign into law",
+     "ex": "The Education Reform and Achievement Act that I sign into law today will affect every child and parent in the United States, will ensure a better educated workforce for decades to come, and will reinforce America's preeminence as an intellectual superpower.",
+     "fa": "با امضا به قانون تبدیل کردن",
+     "note": "رئیس‌جمهور با امضای نهایی، یک لایحه‌ی تصویب‌شده را قانون می‌کند."
+    },
+    {
+     "en": "never lost sight of",
+     "ex": "And I'd like to thank one man in particular, who never lost sight of the larger mission, who spearheaded this bill from the beginning.",
+     "fa": "هیچ‌وقت از نظر دور نکردن",
+     "note": "هدف اصلی را در تمام مسیر فراموش نکردن و از آن غافل نشدن."
+    },
+    {
+     "en": "spearheaded this bill",
+     "ex": "And I'd like to thank one man in particular, who never lost sight of the larger mission, who spearheaded this bill from the beginning.",
+     "fa": "پیشتاز و هدایت‌کننده‌ی این لایحه بودن",
+     "note": "رهبری یک طرح یا کارزار را از ابتدا به دست گرفتن."
+    },
+    {
+     "en": "your baby",
+     "ex": "This was your baby from the beginning.",
+     "fa": "بچه و طرحِ خودت بودن",
+     "note": "طرحی که از اول مال تو بوده و مثل فرزندت رویش کار کرده‌ای."
+    },
+    {
+     "en": "standing your ground",
+     "ex": "I appreciate you standing your ground on this one, Frank.",
+     "fa": "سر موضعت ایستادن",
+     "note": "در برابر فشار عقب ننشستن و از تصمیم خود دفاع کردن."
+    },
+    {
+     "en": "keep us up to date",
+     "ex": "I was just telling Frank we ould set up a weekly, so he can keep us up to date on what's going on in the house.",
+     "fa": "ما را در جریان نگه داشتن",
+     "note": "تازه‌ترین خبرها و پیشرفت‌ها را مرتب به کسی رساندن."
+    },
+    {
+     "en": "heading up",
+     "ex": "Frank, I hear that you are heading up the special election in my home state, Peter Russo.",
+     "fa": "مسئول و سرپرست چیزی بودن",
+     "note": "هدایت و مدیریت یک کار یا کارزار را به عهده داشتن."
+    },
+    {
+     "en": "under the radar",
+     "ex": "We're trying to keep that under the radar until he officially announces.",
+     "fa": "زیر رادار و دور از چشم",
+     "note": "کاری را بی‌سروصدا و بدون جلب توجه عمومی پیش بردن."
+    },
+    {
+     "en": "go a long way",
+     "ex": "But if you were to come out and stump with him, that ould go a long way to convince...",
+     "fa": "خیلی راه را باز کردن و اثر بزرگ داشتن",
+     "note": "یک اقدام، تأثیر زیادی در رسیدن به نتیجه داشتن."
+    },
+    {
+     "en": "stump with him",
+     "ex": "But if you were to come out and stump with him, that ould go a long way to convince...",
+     "fa": "در سفر تبلیغاتی همراهش بودن",
+     "note": "همراه یک نامزد در شهرها گشتن و برایش سخنرانی تبلیغاتی کردن."
+    },
+    {
+     "en": "early days yet",
+     "ex": "It's early days yet.",
+     "fa": "هنوز اول کار است",
+     "note": "برای نتیجه‌گیری زود است و هنوز فرصت تغییر هست."
+    },
+    {
+     "en": "keep an open mind",
+     "ex": "I'd ask you to keep an open mind.",
+     "fa": "ذهن باز نگه داشتن",
+     "note": "از پیش قضاوت نکردن و آماده‌ی شنیدن و پذیرفتن نظر تازه بودن."
+    },
+    {
+     "en": "set up a meeting",
+     "ex": "And let me know if you want me to set up a meeting between the two of you, because, sir, an endorsement from you ould be a big coup for him.",
+     "fa": "جلسه‌ای ترتیب دادن",
+     "note": "دیداری را برنامه‌ریزی و هماهنگ کردن."
+    },
+    {
+     "en": "a big coup",
+     "ex": "And let me know if you want me to set up a meeting between the two of you, because, sir, an endorsement from you ould be a big coup for him.",
+     "fa": "یک برد و موفقیت بزرگ",
+     "note": "دستاوردی چشمگیر و غیرمنتظره که موقعیت آدم را خیلی بالا می‌برد."
+    },
+    {
+     "en": "a ball and chain",
+     "ex": "Access isn't the same as a ball and chain.",
+     "fa": "زنجیر و بار سنگین اسارت",
+     "note": "چیزی یا کسی که آزادی آدم را می‌گیرد و دست‌وپاگیر است."
+    },
+    {
+     "en": "stand you up",
+     "ex": "You're just afraid I'm going to stand you up again.",
+     "fa": "سر قرار قال گذاشتن",
+     "note": "سر قرار نیامدن و طرف را منتظر گذاشتن."
+    },
+    {
+     "en": "worth your while",
+     "ex": "It'll be worth your while.",
+     "fa": "به زحمتش ارزیدن",
+     "note": "کاری آن‌قدر سود یا نتیجه داشتن که وقت گذاشتن برایش بیارزد."
+    },
+    {
+     "en": "make up for last time",
+     "ex": "This will make up for last time.",
+     "fa": "دفعه‌ی قبل را جبران کردن",
+     "note": "با یک کار خوب، کوتاهی یا بدقولی گذشته را تلافی کردن."
+    },
+    {
+     "en": "beyond our control",
+     "ex": "I believe there are things beyond our control.",
+     "fa": "خارج از کنترل ما",
+     "note": "اموری که در اختیار و توان انسان نیست."
+    },
+    {
+     "en": "rule anything out",
+     "ex": "But you shouldn't rule anything out.",
+     "fa": "هیچ احتمالی را رد کردن",
+     "note": "وقتی می‌گویند چیزی را رد نکن، یعنی همه‌ی گزینه‌ها را باز بگذار."
+    },
+    {
+     "en": "make waves",
+     "ex": "It's a risk, but it'll make waves.",
+     "fa": "موج و جنجال به پا کردن",
+     "note": "با یک اقدام، توجه و واکنش زیادی ایجاد کردن."
+    },
+    {
+     "en": "across the board",
+     "ex": "Recovered across the board.",
+     "fa": "در همه‌ی زمینه‌ها و برای همه",
+     "note": "چیزی که به‌طور یکسان همه‌ی بخش‌ها یا گروه‌ها را دربرمی‌گیرد."
+    },
+    {
+     "en": "a phoenix from the ashes",
+     "ex": "A phoenix from the ashes.",
+     "fa": "ققنوس از خاکستر برخاسته",
+     "note": "پس از نابودی کامل، دوباره و باشکوه از نو شروع کردن."
+    },
+    {
+     "en": "a fresh start",
+     "ex": "A fresh start and a clean start.",
+     "fa": "شروعی تازه",
+     "note": "گذشته را پشت سر گذاشتن و زندگی یا کار را از نو آغاز کردن."
+    },
+    {
+     "en": "clean slate",
+     "ex": "A clean start sounds too much like clean slate.",
+     "fa": "لوح پاک و سابقه‌ی سفید",
+     "note": "شروع دوباره بدون بار اشتباه‌ها و سابقه‌ی گذشته."
+    },
+    {
+     "en": "turn off",
+     "ex": "The alcoholic thing will turn off some of the in-state donors, but it's an off-year election.",
+     "fa": "دل‌زده و منصرف کردن",
+     "note": "چیزی باعث شود کسی علاقه یا حمایتش را از دست بدهد."
+    },
+    {
+     "en": "hit up",
+     "ex": "We can hit up the usual",
+     "fa": "سراغ کسی رفتن و پول خواستن",
+     "note": "برای جمع‌آوری پول یا کمک، به سراغ آدم‌های همیشگی رفتن."
+    },
+    {
+     "en": "back me",
+     "ex": "I don't think they're going to back me.",
+     "fa": "پشتم بایستن و حمایتم کردن",
+     "note": "در یک رقابت یا انتخابات، از کسی حمایت و پشتیبانی کردن."
+    },
+    {
+     "en": "put a pin in this",
+     "ex": "Let's put a pin in this until we get more sponsors.",
+     "fa": "فعلاً این بحث را نگه داشتن",
+     "note": "موضوعی را موقتاً کنار گذاشتن تا بعداً به آن برگردند."
+    },
+    {
+     "en": "catch you all later",
+     "ex": "I'll catch you all later.",
+     "fa": "بعداً می‌بینمتان",
+     "note": "خداحافظی خودمانی به معنای بعداً همدیگر را دیدن."
+    },
+    {
+     "en": "move on to",
+     "ex": "Let's move on to our field plan.",
+     "fa": "سراغ موضوع بعدی رفتن",
+     "note": "بحث قبلی را تمام کردن و وارد بخش بعدی شدن."
+    },
+    {
+     "en": "come around",
+     "ex": "He'll come around.",
+     "fa": "سرانجام نظرش عوض شدن",
+     "note": "کسی که اول مخالف بود، کم‌کم قانع و موافق شدن."
+    },
+    {
+     "en": "small talk",
+     "ex": "I know small talk when I hear it, Linda.",
+     "fa": "گپ‌وگفت سطحی و تعارفی",
+     "note": "حرف‌های سبک و بی‌اهمیت برای باز کردن سر صحبت."
+    },
+    {
+     "en": "take a step back",
+     "ex": "The president has asked that you take a step back from Pennsylvania.",
+     "fa": "یک قدم عقب کشیدن",
+     "note": "از یک ماجرا فاصله گرفتن و کمتر درگیر آن شدن."
+    },
+    {
+     "en": "play favorites",
+     "ex": "We can't afford to play favorites.",
+     "fa": "پارتی‌بازی کردن",
+     "note": "یک نفر یا یک جا را بی‌دلیل بر دیگران ترجیح دادن."
+    },
+    {
+     "en": "cut out of everything",
+     "ex": "I never expected to be involved in every policy or decision, but I have been completely cut out",
+     "fa": "از همه‌چیز کنار گذاشته شدن",
+     "note": "کاملاً از تصمیم‌ها و اطلاعات بیرون ماندن."
+    },
+    {
+     "en": "leading the charge",
+     "ex": "Why is Frank Underwood leading the charge on that?",
+     "fa": "پیشتاز و رهبر ماجرا بودن",
+     "note": "در یک تلاش یا حمله، نفر اول و هدایت‌کننده بودن."
+    },
+    {
+     "en": "staying out of it",
+     "ex": "We are staying out of it, and so should you.",
+     "fa": "خود را کنار کشیدن و دخالت نکردن",
+     "note": "عمداً وارد یک ماجرا یا دعوا نشدن."
+    },
+    {
+     "en": "signed up for",
+     "ex": "You know what you signed up for.",
+     "fa": "از اول پذیرفته و واردش شده بودن",
+     "note": "وقتی وارد کاری شدی، پیامدهایش را هم از قبل قبول کرده‌ای."
+    },
+    {
+     "en": "cut ribbons and go to funerals",
+     "ex": "just cut ribbons and go to funerals.",
+     "fa": "فقط روبان بریدن و به مراسم رفتن",
+     "note": "نقش تشریفاتی و بی‌قدرت داشتن؛ کنایه از معاون رئیس‌جمهورِ کنارگذاشته‌شده."
+    },
+    {
+     "en": "go for you",
+     "ex": "He'd never go for you.",
+     "fa": "به تو علاقه‌مند شدن",
+     "note": "کسی به آدم توجه عاطفی نشان دادن و انتخابش کردن."
+    },
+    {
+     "en": "puff pieces",
+     "ex": "I don't write puff pieces.",
+     "fa": "مطالب تبلیغاتی و بادکرده",
+     "note": "نوشته‌ای که فقط برای تعریف و بزرگ کردن یک نفر است، نه گزارش واقعی."
+    },
+    {
+     "en": "handing out headlines",
+     "ex": "I don't benefit from handing out headlines to other people.",
+     "fa": "تیتر و خبر آماده به دیگران دادن",
+     "note": "سوژه‌ی خبری ارزشمند را رایگان در اختیار رسانه‌های دیگر گذاشتن."
+    },
+    {
+     "en": "walking down a road",
+     "ex": "You are walking down a road.",
+     "fa": "در مسیری خطرناک قدم گذاشتن",
+     "note": "وارد راهی شدن که پایانش به ضرر آدم تمام می‌شود."
+    },
+    {
+     "en": "figure something out",
+     "ex": "I'll figure something out.",
+     "fa": "راه‌حلی پیدا کردن",
+     "note": "برای یک مشکل، با فکر کردن چاره‌ای جور کردن."
+    },
+    {
+     "en": "a bit of a blur",
+     "ex": "I don't know, it was a bit of a blur.",
+     "fa": "کمی مبهم و تار در خاطره",
+     "note": "دوره‌ای که به‌علت مستی یا شلوغی، جزئیاتش یاد آدم نمی‌ماند."
+    },
+    {
+     "en": "hold up under the press",
+     "ex": "If I can get under a skin in less than a now, how do you think you'll hold up under the press?",
+     "fa": "زیر فشار رسانه‌ها دوام آوردن",
+     "note": "در برابر پرسش‌های سخت خبرنگاران، از پا نیفتادن و کنترل را حفظ کردن."
+    },
+    {
+     "en": "a turkey shoot",
+     "ex": "It'll be a turkey shoot.",
+     "fa": "شکار آسان و شکست حتمی",
+     "note": "رقابتی یک‌طرفه که در آن یک طرف هیچ شانسی ندارد."
+    },
+    {
+     "en": "get crucified",
+     "ex": "I'm going to get crucified.",
+     "fa": "به صلیب کشیده و نابود شدن",
+     "note": "در افکار عمومی یا رسانه‌ها به‌شدت کوبیده و بی‌آبرو شدن."
+    },
+    {
+     "en": "a crack team",
+     "ex": "We've got a crack team behind you.",
+     "fa": "یک تیم نخبه و درجه‌یک",
+     "note": "گروهی از بهترین و ماهرترین افراد برای یک کار."
+    },
+    {
+     "en": "tackle this head on",
+     "ex": "We have to tackle this head on or the GOP will crucify you.",
+     "fa": "مستقیم با این موضوع درگیر شدن",
+     "note": "از مشکلی فرار نکردن و بی‌واسطه با آن روبه‌رو شدن."
+    },
+    {
+     "en": "steal their ammunition",
+     "ex": "We have to steal their ammunition from them.",
+     "fa": "مهمات و سلاح طرف مقابل را از دستش گرفتن",
+     "note": "با پیش‌دستی، بهترین ابزار حمله‌ی رقیب را بی‌اثر کردن."
+    },
+    {
+     "en": "throw the wrench in the works",
+     "ex": "I'm not trying to throw the wrench in the works.",
+     "fa": "چوب لای چرخ گذاشتن",
+     "note": "با یک حرکت، برنامه‌ای را خراب و متوقف کردن."
+    },
+    {
+     "en": "catch up with",
+     "ex": "You go back to your office, you catch up with whatever you have to catch up on.",
+     "fa": "به کارهای عقب‌افتاده رسیدن",
+     "note": "کارهایی را که مانده، جبران و به روز کردن."
+    },
+    {
+     "en": "talk the whole thing through",
+     "ex": "You get a good night's sleep, you go to a meeting tomorrow, and then you come here and we'll talk the whole thing through.",
+     "fa": "همه‌ی موضوع را کامل با هم حرف زدن",
+     "note": "یک مسئله را از همه‌ی جنبه‌ها با حوصله بررسی کردن."
+    },
+    {
+     "en": "chickened out",
+     "ex": "I was a real grade A bitch to you at the Herald, and I almost apologized when I saw you at the White House when I chickened out.",
+     "fa": "ترسیدن و جا زدن",
+     "note": "از ترس، از انجام کاری که قصدش را داشتی منصرف شدن."
+    },
+    {
+     "en": "old stomping ground",
+     "ex": "I was just wondering how things were going at the old stomping ground.",
+     "fa": "پاتوق و محل قدیمی",
+     "note": "جایی که آدم قبلاً زیاد در آن رفت‌وآمد و خاطره داشته است."
+    },
+    {
+     "en": "put you up to this",
+     "ex": "Did Carly Heath put you up to this?",
+     "fa": "کسی تو را به این کار واداشته بودن",
+     "note": "پشت یک پیشنهاد، شخص دیگری بودن که آدم را جلو فرستاده است."
+    },
+    {
+     "en": "go for it",
+     "ex": "You think she would go for it?",
+     "fa": "قبول کردن و استقبال کردن",
+     "note": "یک پیشنهاد یا فرصت را پذیرفتن."
+    },
+    {
+     "en": "failure's not an option",
+     "ex": "Because failure's not an option.",
+     "fa": "شکست گزینه نیست",
+     "note": "تحت هیچ شرایطی نباید شکست خورد؛ شعار کارهای بی‌جایگزین."
+    },
+    {
+     "en": "keep his nose out of it",
+     "ex": "He'll keep his nose out of it.",
+     "fa": "دماغش را از این ماجرا بیرون نگه داشتن",
+     "note": "در کاری که به آدم مربوط نیست دخالت نکردن."
+    },
+    {
+     "en": "a pain in the ass",
+     "ex": "Now he's a pain in the ass.",
+     "fa": "دردسر و مایه‌ی عذاب",
+     "note": "شخص یا چیزی که مدام اذیت و دردسر درست می‌کند؛ عبارتی عامیانه."
+    },
+    {
+     "en": "mince words",
+     "ex": "You don't have to mince words, Frank.",
+     "fa": "حرف را پیچاندن و ملاحظه‌کاری کردن",
+     "note": "وقتی می‌گویند لازم نیست کلمات را بپیچانی، یعنی رک و مستقیم حرف بزن."
+    },
+    {
+     "en": "not 100 percent sold on Russo",
+     "ex": "I'm not 100 percent sold on Russo.",
+     "fa": "صددرصد روسو را قبول نداشتن",
+     "note": "درباره‌ی یک انتخاب هنوز کاملاً قانع و مطمئن نبودن."
+    },
+    {
+     "en": "put his life back on track",
+     "ex": "This is a bright young man who's put his life back on track.",
+     "fa": "زندگی‌اش را دوباره سر خط آوردن",
+     "note": "پس از سقوط و اعتیاد، زندگی را دوباره مرتب و درست کردن."
+    },
+    {
+     "en": "an underdog",
+     "ex": "People love an underdog, Linda.",
+     "fa": "بازنده‌ی از پیش‌معلوم و طرف ضعیف",
+     "note": "کسی که شانس کمی برای برد دارد و مردم معمولاً دوستش دارند."
+    },
+    {
+     "en": "think out of the box",
+     "ex": "I realize that I sometimes think out of the box.",
+     "fa": "خارج از چارچوب فکر کردن",
+     "note": "راه‌حل‌های خلاقانه و غیرمعمول پیدا کردن."
+    },
+    {
+     "en": "won't stand in your way",
+     "ex": "We won't stand in your way.",
+     "fa": "جلوی راهت نمی‌ایستیم",
+     "note": "مانع کسی نشدن و اجازه دادن کارش را بکند."
+    },
+    {
+     "en": "if it backfires",
+     "ex": "But if it backfires, Frank?",
+     "fa": "اگر نتیجه‌ی عکس بدهد",
+     "note": "نقشه‌ای به‌جای موفقیت، به ضرر خود آدم تمام شدن."
+    },
+    {
+     "en": "every step along the way",
+     "ex": "I'll guide Peter every step along the way.",
+     "fa": "در تمام قدم‌های مسیر",
+     "note": "از اول تا آخر یک راه، لحظه‌به‌لحظه همراه و راهنما بودن."
+    },
+    {
+     "en": "a handful of times",
+     "ex": "Yeah, I won't go into too many specifics other than to say I've had a few minor brushes with marijuana and cocaine in the past, but not recently and only a handful of times.",
+     "fa": "فقط چند بار انگشت‌شمار",
+     "note": "تعداد بسیار کم و قابل‌شمارش از یک اتفاق."
+    },
+    {
+     "en": "just in the neighborhood",
+     "ex": "I was just in the neighborhood and I thought,",
+     "fa": "همین دوروبرها بودن",
+     "note": "بهانه‌ی رایج برای سرزده آمدن؛ اتفاقی نزدیک خانه‌ی کسی بودن."
+    },
+    {
+     "en": "give them credit for",
+     "ex": "They're a lot stronger than you give them credit for.",
+     "fa": "به کسی اعتبار و توانایی لازم را نسبت دادن",
+     "note": "کسی را دست‌کم نگرفتن و توانش را به رسمیت شناختن."
+    },
+    {
+     "en": "made up your mind",
+     "ex": "If you've made up your mind, then I should probably get going.",
+     "fa": "تصمیمت را گرفته بودن",
+     "note": "پس از فکر کردن، انتخاب نهایی را کرده بودن."
+    },
+    {
+     "en": "coming clean",
+     "ex": "About coming clean?",
+     "fa": "همه‌چیز را راست و پاک اعتراف کردن",
+     "note": "گذشته‌ی پنهان را داوطلبانه و کامل به همه گفتن."
+    },
+    {
+     "en": "by the book",
+     "ex": "Everything's by the book.",
+     "fa": "دقیقاً طبق قانون و مقررات",
+     "note": "همه‌چیز را موبه‌مو طبق قواعد رسمی انجام دادن."
+    },
+    {
+     "en": "stay out of the limelight",
+     "ex": "My children stay out of the limelight.",
+     "fa": "از کانون توجه دور ماندن",
+     "note": "جلوی چشم رسانه‌ها و عموم نیامدن و حریم خصوصی را حفظ کردن."
+    },
+    {
+     "en": "count on you",
+     "ex": "If I find a place for you to stay for a while, can I count on you to be smart?",
+     "fa": "رویت حساب کردن",
+     "note": "به قول و رفتار درست کسی اعتماد کامل داشتن."
+    },
+    {
+     "en": "figure out something permanent",
+     "ex": "Safe place until we can figure out something permanent.",
+     "fa": "یک راه‌حل دائمی پیدا کردن",
+     "note": "برای یک وضعیت موقت، سرانجام چاره‌ای ماندگار جور کردن."
+    },
+    {
+     "en": "pull anything like this again",
+     "ex": "But I need to know that you won't pull anything like this again.",
+     "fa": "دوباره چنین کاری کردن",
+     "note": "یک دردسر یا کار خطرناک را تکرار کردن."
+    },
+    {
+     "en": "put someone up",
+     "ex": "I need you to put someone up for a while.",
+     "fa": "به کسی جا و سرپناه دادن",
+     "note": "کسی را موقتاً در خانه‌ی خود اسکان دادن."
+    },
+    {
+     "en": "do him a world of good",
+     "ex": "Well, look, I think just showing up would do him a world of good.",
+     "fa": "دنیایی به نفعش بودن",
+     "note": "یک کار ساده، فایده و اثر روحی بسیار زیادی برای کسی داشتن."
+    },
+    {
+     "en": "took the rest of the day off",
+     "ex": "spoke to Bob and he said he'd be fine if you took the rest of the day off.",
+     "fa": "بقیه‌ی روز را مرخصی گرفتن",
+     "note": "کار آن روز را زودتر تمام کردن و رفتن."
+    },
+    {
+     "en": "Peter's crutch",
+     "ex": "No, I spent years being Peter's crutch.",
+     "fa": "عصای زیر بغل پیتر بودن",
+     "note": "کسی که دیگری همیشه به او تکیه می‌کند و بدون او نمی‌تواند راه برود."
+    },
+    {
+     "en": "a meet and greet",
+     "ex": "After that, you've got a meet and greet with the funders.",
+     "fa": "دیدار و خوش‌وبش رسمی",
+     "note": "مراسم کوتاهی برای آشنا شدن و دست دادن با مهمان‌ها یا حامیان."
+    }
+   ],
+   "quiz": [
+    {
+     "answer": 1,
+     "options": [
+      "لایحه‌ی اعتبار مالیاتی مشاغل؛ از جیم متیوز",
+      "لایحه‌ی اصلاح و پیشرفت آموزش؛ از فرانک آندروود که از ابتدا پیشتاز آن بود",
+      "لایحه‌ی حوزه‌ی رودخانه‌ی دلاور؛ از کلیر آندروود"
+     ],
+     "q": "در آغاز قسمت، رئیس‌جمهور واکر چه لایحه‌ای را امضا می‌کند و از چه کسی به‌طور ویژه تشکر می‌کند؟"
+    },
+    {
+     "answer": 0,
+     "options": [
+      "از همه‌ی تصمیم‌ها کنار گذاشته شده و حتی برای انتخاب نامزد ایالت خودش، پنسیلوانیا، با او مشورت نشده و فرانک به‌جای او کارزار روسو را رهبری می‌کند",
+      "از او خواسته‌اند در انتخابات میان‌دوره‌ای سخنرانی نکند",
+      "پیشنهاد اعتبار مالیاتی مشاغل او رد شده است"
+     ],
+     "q": "شکایت اصلی معاون رئیس‌جمهور، جیم متیوز، از فرانک و کاخ سفید چیست؟"
+    },
+    {
+     "answer": 2,
+     "options": [
+      "پنهان کردن کامل گذشته تا بعد از انتخابات",
+      "فقط روی لایحه‌ی اشتغال‌زایی تمرکز کردن و از گذشته حرف نزدن",
+      "روایت رستگاری: خودش داوطلبانه درباره‌ی اعتیاد به الکل و مواد پاک شود تا مهمات حمله را از دست جمهوری‌خواهان بگیرد"
+     ],
+     "q": "روایت و استراتژی کارزار پیتر روسو برای فرمانداری چیست؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "تازه سه ماه است که پاک است و از ترسش خجالت می‌کشد",
+      "از ۴ آوریل ۱۹۹۹ پاک است — ۵۱۸۵ روز — و ترس از برگشت به صفر او را بی‌رحم و قوی نگه می‌دارد",
+      "فقط برای همراهی پیتر به جلسه آمده و خودش معتاد نیست"
+     ],
+     "q": "داگ استمپر در جلسه‌ی معتادان گمنام درباره‌ی خودش چه می‌گوید؟"
+    },
+    {
+     "answer": 1,
+     "options": [
+      "او را به پلیس معرفی می‌کند",
+      "از نانسی می‌خواهد بی‌هیچ سؤالی او را مدتی در اتاق مهمان خانه‌اش جا بدهد",
+      "برایش بلیت برگشت به ویرجینیا می‌خرد"
+     ],
+     "q": "داگ برای ریچل، زن جوانی که به کمک نیاز دارد، چه کار می‌کند؟"
+    }
+   ]
+  },
+  {
+   "slug": "s01e08-full",
+   "n": 8,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۸ — فصل ۸",
+   "titleEn": "S1E8 · Chapter 8 (Full Episode)",
+   "situationFa": "قسمت کامل 8 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e08.mp3",
+    "transcript": "data/series/house-of-cards-s01e08.json",
+    "dur": 2647
+   },
+   "vocab": [
+    {
+     "en": "blueprints",
+     "ex": "I approve the blueprints.",
+     "fa": "نقشه‌های ساختمانی و طرح اولیه"
+    },
+    {
+     "en": "soliciting",
+     "ex": "They also hazed me, tried to break me, and senior year nearly expelled me when I volunteered for a senate race and my studies suffered.",
+     "fa": "طلب کردن و درخواست کردن (پول)"
+    },
+    {
+     "en": "watershed",
+     "ex": "This watershed bill Russo sponsors places a lot of restrictions on drilling.",
+     "fa": "حوزه‌ی آبریز"
+    },
+    {
+     "en": "recess",
+     "ex": "Remy, Congress is in recess, and this weekend is not about work.",
+     "fa": "تعطیلی و تنفس (کنگره)"
+    },
+    {
+     "en": "alumnus",
+     "ex": "We're so proud to call you an alumnus, Frank.",
+     "fa": "فارغ‌التحصیل (مذکر)"
+    },
+    {
+     "en": "shipyard",
+     "ex": "And I want to talk about the shipyard.",
+     "fa": "کشتی‌سازی و کارخانه‌ی ساخت کشتی"
+    },
+    {
+     "en": "inevitable",
+     "ex": "You elected me to represent you, but I couldn't forstall the inevitable.",
+     "fa": "اجتناب‌ناپذیر"
+    },
+    {
+     "en": "mortgage",
+     "ex": "I am 100% unable to pay my mortgage right now.",
+     "fa": "وام مسکن و رهن خانه"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "fending off admirers",
+     "fa": "ستایشگران را از سر باز کردن",
+     "note": "وقتی کسی مزاحمان یا خواستگاران را مؤدبانه دور می‌کند.",
+     "ex": "Oh, she's here somewhere fending off admirers."
+    },
+    {
+     "en": "turn down",
+     "fa": "رد کردن",
+     "note": "پیشنهاد، کمک مالی یا درخواست را نپذیرفتن.",
+     "ex": "Sandcorp was very disappointed she turned down their donation."
+    },
+    {
+     "en": "running for governor",
+     "fa": "برای فرمانداری نامزد شدن",
+     "note": "در انتخابات برای مقام فرماندار رقابت کردن.",
+     "ex": "And they're also concerned about Peter Russo running for governor?"
+    },
+    {
+     "en": "bore to tears",
+     "fa": "تا حد اشک حوصله را سر بردن",
+     "note": "سخنرانی یا کاری بسیار خسته‌کننده بودن.",
+     "ex": "And that way, I'm not going to bore y'all to tears twice."
+    },
+    {
+     "en": "needs no introduction",
+     "fa": "نیازی به معرفی نداشتن",
+     "note": "آن‌قدر شناخته‌شده بودن که معرفی رسمی لازم نباشد.",
+     "ex": "Tonight, we're going to turn it over to a man who needs no introduction."
+    },
+    {
+     "en": "son of a bitch",
+     "fa": "حرام‌زاده",
+     "note": "فحش عامیانه؛ در این‌جا به شوخی و صمیمیت میان دوستان قدیمی گفته می‌شود.",
+     "ex": "all know what a son of a bitch he is."
+    },
+    {
+     "en": "give you a heads up",
+     "fa": "از قبل خبر دادن",
+     "note": "برای آماده بودن، کسی را پیشاپیش از چیزی باخبر کردن.",
+     "ex": "I just want to give you a heads up so it doesn't catch you off guard."
+    },
+    {
+     "en": "catch you off guard",
+     "fa": "غافلگیر کردن",
+     "note": "اتفاقی کسی را در وضعیتی بی‌خبر و ناآماده گیر انداختن",
+     "ex": "I just want to give you a heads up so it doesn't catch you off guard."
+    },
+    {
+     "en": "make it up to me",
+     "fa": "برایم جبران کردن",
+     "note": "با لطفی، کوتاهی قبلی را تلافی کردن.",
+     "ex": "In fact, here's how you can make it up to me."
+    },
+    {
+     "en": "don't sweat it",
+     "fa": "نگرانش نباش",
+     "note": "عامیانه؛ یعنی برای یک اشتباه کوچک خودت را ناراحت نکن.",
+     "ex": "Don't you sweat it for a second."
+    },
+    {
+     "en": "under control",
+     "fa": "تحت کنترل",
+     "note": "اوضاع مرتب و در اختیار بودن.",
+     "ex": "I think Claire and I have things pretty well under control."
+    },
+    {
+     "en": "tear it down",
+     "fa": "خراب کردن و ویران کردن",
+     "note": "ساختمانی را کاملاً تخریب کردن.",
+     "ex": "Are they going to tear it down?"
+    },
+    {
+     "en": "sneak in",
+     "fa": "یواشکی وارد شدن",
+     "note": "بی‌سر و صدا و بدون اجازه وارد جایی شدن.",
+     "ex": "We should sneak in there."
+    },
+    {
+     "en": "let you down",
+     "fa": "ناامید کردن",
+     "note": "به قول یا انتظاری عمل نکردن و کسی را سرخورده کردن.",
+     "ex": "Now, I know I let you down with the shipyard."
+    },
+    {
+     "en": "back on track",
+     "fa": "دوباره سر مسیر برگشتن",
+     "note": "پس از بحران، اوضاع دوباره درست و منظم شدن.",
+     "ex": "But if I win the governor's race, I can get everything back on track."
+    },
+    {
+     "en": "lap dog",
+     "fa": "سگ دست‌آموز و مطیع",
+     "note": "کسی که بی‌چون‌وچرا از دیگری فرمان می‌برد؛ تحقیرآمیز است.",
+     "ex": "Now you want me to be a lap dog after I lost my fucking job?"
+    },
+    {
+     "en": "champagne on ice",
+     "fa": "شامپاین روی یخ",
+     "note": "نوشیدنی آماده و خنک برای پذیرایی؛ کنایه از آمادگی برای جشن.",
+     "ex": "They have champagne on ice."
+    },
+    {
+     "en": "change your mind",
+     "fa": "نظرت را عوض کردن",
+     "note": "تصمیم قبلی را برگرداندن.",
+     "ex": "You change your mind."
+    },
+    {
+     "en": "up my stock",
+     "fa": "سهام و اعتبارم را بالا بردن",
+     "note": "جایگاه و ارزش کسی در یک شرکت یا جمع بیشتر شدن.",
+     "ex": "That would really up my stock in the company."
+    },
+    {
+     "en": "vouch for you",
+     "fa": "برایت ضمانت و تأیید کردن",
+     "note": "با اعتبار خودت، قابل اعتماد بودن کسی را تأیید کردن.",
+     "ex": "Want me to vouch for you?"
+    },
+    {
+     "en": "lose touch",
+     "fa": "ارتباط را از دست دادن",
+     "note": "پس از مدتی دیگر از هم خبر نداشتن.",
+     "ex": "How did we lose touch?"
+    },
+    {
+     "en": "get some shut-eye",
+     "fa": "کمی چرت زدن",
+     "note": "خواب کوتاهی کردن، به‌ویژه پیش از کاری مهم.",
+     "ex": "I'm gonna try to get some shut-eye before the ceremony."
+    },
+    {
+     "en": "all nighter",
+     "fa": "شب‌زنده‌داری کامل",
+     "note": "تمام شب بیدار ماندن.",
+     "ex": "all nighter."
+    },
+    {
+     "en": "point by point",
+     "fa": "نکته‌به‌نکته",
+     "note": "موضوعی را با جزئیات و به ترتیب توضیح دادن.",
+     "ex": "Please, everybody, just sit down for ten minutes so I can go over this proposal point by point, and you can get the information that you need to get the resources that you want."
+    },
+    {
+     "en": "hand to mouth",
+     "fa": "دست‌به‌دهان",
+     "note": "با درآمدی ناچیز و روزبه‌روز زندگی کردن.",
+     "ex": "I don't need to grow up hand to mouth to empathize with the firemen."
+    },
+    {
+     "en": "hard to swallow",
+     "fa": "قورت دادنش سخت بودن",
+     "note": "حقیقتی تلخ که پذیرفتنش دشوار است.",
+     "ex": "Here's another truth that's going to be hard to swallow."
+    },
+    {
+     "en": "snap of a finger",
+     "fa": "با یک بشکن",
+     "note": "خیلی سریع و فوری اتفاق افتادن.",
+     "ex": "Not in the snap of a finger, but faster than doing nothing will."
+    },
+    {
+     "en": "count on",
+     "fa": "روی کسی حساب کردن",
+     "note": "به حمایت یا حضور کسی اعتماد داشتن.",
+     "ex": "Can I count on all of you?"
+    },
+    {
+     "en": "get behind me",
+     "fa": "پشتم ایستادن و حمایت کردن",
+     "note": "از یک نامزد یا طرح پشتیبانی کردن.",
+     "ex": "I think the folks in the yard are going to get behind me."
+    },
+    {
+     "en": "got in a fight",
+     "fa": "وارد دعوا شدن",
+     "note": "درگیری فیزیکی پیدا کردن.",
+     "ex": "I got in a fight."
+    },
+    {
+     "en": "messing with you",
+     "fa": "اذیتت می‌کنم و سر به سرت می‌گذارم",
+     "note": "شوخی کردن و کسی را دست انداختن.",
+     "ex": "I'm just messing with you."
+    },
+    {
+     "en": "take care of it",
+     "fa": "رسیدگی کردن به آن",
+     "note": "مسئولیت انجام کاری را پذیرفتن.",
+     "ex": "All right, I'll take care of it."
+    },
+    {
+     "en": "stay in touch",
+     "fa": "در تماس ماندن",
+     "note": "ارتباط را بعد از جدا شدن حفظ کردن.",
+     "ex": "Now, you stay in touch."
+    },
+    {
+     "en": "take your time",
+     "fa": "عجله نکن",
+     "note": "با آرامش و بدون شتاب کار را انجام دادن.",
+     "ex": "Take your time."
+    },
+    {
+     "en": "look good on paper",
+     "fa": "روی کاغذ خوب به نظر رسیدن",
+     "note": "طرحی که در تئوری خوب است اما در عمل شاید جواب ندهد.",
+     "ex": "Washington coming up with all sorts of fancy numbers and solutions that look good on paper."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "فرانک و کلیر چرا به سنتینل، دانشکده‌ی نظامی کارولینای جنوبی، رفته‌اند؟",
+     "options": [
+      "برای نام‌گذاری کتابخانه‌ی جدید به نام فرانسیس آندروود",
+      "برای سخنرانی انتخاباتی پیتر روسو",
+      "برای افتتاح یک کشتی‌سازی جدید"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "نگرانی اصلی رمی و سندکورپ درباره‌ی پیتر روسو چیست؟",
+     "options": [
+      "این‌که روسو می‌خواهد مالیات شرکت‌ها را کم کند",
+      "این‌که لایحه‌ی حوزه‌ی آبریز روسو محدودیت‌های زیادی روی حفاری می‌گذارد",
+      "این‌که روسو از سندکورپ کمک مالی گرفته است"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "پیتر در دیدار با مادرش چه خبری را به او می‌دهد و چرا هشدار می‌دهد؟",
+     "options": [
+      "می‌گوید از کنگره استعفا می‌دهد و به کلرادو می‌رود",
+      "می‌گوید برای فرمانداری نامزد می‌شود و ممکن است خبرهایی درباره‌ی گذشته‌اش منتشر شود",
+      "می‌گوید قرار است معاون رئیس‌جمهور شود"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "پل کاپرا در دیدار اول چرا از حمایت از پیتر خودداری می‌کند؟",
+     "options": [
+      "چون خودش می‌خواهد فرماندار شود",
+      "چون شغلش در کشتی‌سازی را از دست داده و پیتر را مقصر می‌داند و احساس می‌کند پیتر فقط می‌خواهد از او استفاده کند",
+      "چون رمی به او پول داده است"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "فرانک در سخنرانی افتتاح کتابخانه، به‌جای خواندن متن آماده، بیشتر روی چه مفهومی تأکید می‌کند؟",
+     "options": [
+      "این‌که هیچ‌چیز دائمی نیست و «هماهنگی» صداهای فردی در یک لحظه است",
+      "این‌که کتابخانه برای همیشه نماد قدرت او می‌ماند",
+      "این‌که دانشجویان باید وارد سیاست شوند"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "slug": "s01e09-full",
+   "n": 9,
+   "level": "B2",
+   "titleFa": "قسمت کامل ۹ — فصل ۹",
+   "titleEn": "S1E9 · Chapter 9 (Full Episode)",
+   "situationFa": "قسمت کامل 9 سریال خانه‌ی پوشالی با صدای اصلی بازیگرها و ترنسکریپت کامل خط‌به‌خط. روی هر خط بزنی، صدا از همون‌جا پخش می‌شه و موقع پخش، خط جاری دنبالت میاد.",
+   "full": {
+    "audio": "media/series/house-of-cards/s01e09.mp3",
+    "transcript": "data/series/house-of-cards-s01e09.json",
+    "dur": 2866
+   },
+   "vocab": [
+    {
+     "en": "treason",
+     "ex": "That's treason now.",
+     "fa": "خیانت به کشور"
+    },
+    {
+     "en": "coward",
+     "ex": "That's what happens to coward",
+     "fa": "ترسو و بزدل"
+    },
+    {
+     "en": "watershed",
+     "ex": "This watershed act proves that once again the anti-capitalist agenda is alive and well in the Democratic Party.",
+     "fa": "حوزه‌ی آبخیز؛ منطقه‌ای که آب آن به یک رودخانه می‌ریزد"
+    },
+    {
+     "en": "legislation",
+     "ex": "Then why propose the legislation in the first place?",
+     "fa": "قانون‌گذاری و قوانین"
+    },
+    {
+     "en": "endorse",
+     "ex": "Why is it taking him this long to endorse you?",
+     "fa": "به‌طور رسمی حمایت و تأیید کردن"
+    },
+    {
+     "en": "shipment",
+     "ex": "Well, the reason I'm here is the CWI has a large shipment of water filters.",
+     "fa": "محموله و بار ارسالی"
+    },
+    {
+     "en": "customs",
+     "ex": "They won't release the shipment through customs.",
+     "fa": "گمرک"
+    },
+    {
+     "en": "defeated",
+     "ex": "HR 4913 is defeated.",
+     "fa": "شکست‌خورده و ردشده (درباره‌ی لایحه)"
+    }
+   ],
+   "idioms": [
+    {
+     "en": "turn down money",
+     "fa": "پول را رد کردن",
+     "note": "وقتی پیشنهاد مالی سختی برای رد کردن است، به‌ویژه کمک انتخاباتی.",
+     "ex": "Look, I know it's not easy to turn down money."
+    },
+    {
+     "en": "a feather in someone's hat",
+     "fa": "مایه‌ی افتخار و امتیازی برای کسی",
+     "note": "موفقیتی که به اعتبار و کارنامه‌ی یک نفر اضافه می‌شود.",
+     "ex": "This is a feather that we need in Peter's hat."
+    },
+    {
+     "en": "stonewall someone",
+     "fa": "کسی را سنگ‌قلّاب کردن و جواب ندادن",
+     "note": "وقتی دفتر یا ستادی عمداً از پاسخ دادن به خبرنگار طفره می‌رود.",
+     "ex": "But when I called the campaign, they stonewalled me."
+    },
+    {
+     "en": "inside baseball",
+     "fa": "حرف‌های تخصصی و داخلی یک حوزه",
+     "note": "جزئیاتی که فقط اهل یک حرفه یا بازی سیاسی می‌فهمند.",
+     "ex": "It sounds like inside baseball."
+    },
+    {
+     "en": "throw someone a bone",
+     "fa": "استخوانی جلوی کسی انداختن",
+     "note": "اطلاعات یا امتیاز کوچکی دادن تا طرف مقابل راضی یا همکار شود.",
+     "ex": "Can I throw her a bone?"
+    },
+    {
+     "en": "give someone a heads up",
+     "fa": "از قبل به کسی هشدار و خبر دادن",
+     "note": "اطلاع‌رسانی پیشاپیش برای اینکه کسی غافلگیر نشود.",
+     "ex": "I wanted to give you a heads up."
+    },
+    {
+     "en": "down in the dumps",
+     "fa": "افسرده و دمغ بودن",
+     "note": "حالت روحی پایین و بی‌حوصلگی.",
+     "ex": "I think she's a little down in the dumps."
+    },
+    {
+     "en": "one's hands are tied",
+     "fa": "دست‌های کسی بسته بودن",
+     "note": "وقتی به دلیل شرایط یا دستور، کاری از دست کسی برنمی‌آید.",
+     "ex": "My hands are tied."
+    },
+    {
+     "en": "move mountains for someone",
+     "fa": "برای کسی کوه‌ها را جابه‌جا کردن",
+     "note": "هر کار غیرممکنی را برای کمک به کسی انجام دادن.",
+     "ex": "I would move mountains for you and Frank, but I've done all I can."
+    },
+    {
+     "en": "window dressing",
+     "fa": "ظاهرسازی و ویترین‌آرایی",
+     "note": "کاری که فقط برای خوب به نظر رسیدن انجام می‌شود و اثر واقعی ندارد.",
+     "ex": "Everything else is window dressing."
+    },
+    {
+     "en": "do more harm than good",
+     "fa": "بیشتر ضرر رساندن تا فایده",
+     "note": "وقتی حضور یا کار کسی نتیجه‌ی معکوس دارد.",
+     "ex": "No, he's doing more harm than good."
+    },
+    {
+     "en": "torpedo something",
+     "fa": "چیزی را نابود و غرق کردن",
+     "note": "عمداً خراب کردن یک برنامه یا پروژه.",
+     "ex": "It's better than him torpedoing the whole bus tour."
+    },
+    {
+     "en": "tap into someone's pride",
+     "fa": "از غرور کسی استفاده کردن",
+     "note": "تحریک حس افتخار یک نفر برای همراه کردن او.",
+     "ex": "Tap into that pride."
+    },
+    {
+     "en": "stand up for yourself",
+     "fa": "از خودت دفاع کن و محکم بایست",
+     "note": "در برابر فشار دیگران کوتاه نیامدن.",
+     "ex": "Be firm and stand up for yourself."
+    },
+    {
+     "en": "war chest",
+     "fa": "خزانه‌ی جنگی",
+     "note": "بودجه‌ی بزرگی که برای رقابت انتخاباتی یا نبرد سیاسی کنار گذاشته شده است.",
+     "ex": "I can't compete with Sancorp's war chest."
+    },
+    {
+     "en": "put someone in one's crosshairs",
+     "fa": "کسی را در نشانه و هدف گرفتن",
+     "note": "وقتی تصمیم می‌گیری در زمان مناسب به کسی ضربه بزنی.",
+     "ex": "There will come a time to put Remy in my crosshairs, but not right now."
+    },
+    {
+     "en": "make it personal",
+     "fa": "موضوع را شخصی کردن",
+     "note": "بحث کاری را به دشمنی شخصی تبدیل کردن.",
+     "ex": "Let's not make this personal."
+    },
+    {
+     "en": "the black sheep",
+     "fa": "گوسفند سیاه",
+     "note": "عضو متفاوت و ناسازگار یک گروه که راه خودش را می‌رود.",
+     "ex": "by your lawns."
+    },
+    {
+     "en": "vote your conscience",
+     "fa": "به وجدانت رأی بده",
+     "note": "رأی دادن بر اساس باور شخصی، نه فشار دیگران.",
+     "ex": "Vote your district."
+    },
+    {
+     "en": "don't surprise me",
+     "fa": "مرا غافلگیر نکن",
+     "note": "هشدار فرانک: بدون اطلاع قبلی کاری برخلاف انتظار نکن.",
+     "ex": "Vote your conscience."
+    },
+    {
+     "en": "bleeding hearts",
+     "fa": "دل‌رحم‌ها و احساساتی‌ها",
+     "note": "افرادی که بیش از حد با احساسات و دلسوزی تصمیم می‌گیرند.",
+     "ex": "This is the part where you leave."
+    },
+    {
+     "en": "toss and turn",
+     "fa": "غلت زدن و خواب نبردن",
+     "note": "از نگرانی یا فکر زیاد شب را ناآرام گذراندن.",
+     "ex": "I've just spoken to Abrams and Vandiver."
+    },
+    {
+     "en": "eat one's hat",
+     "fa": "کلاه خود را خوردن",
+     "note": "مجبور شدن به پذیرفتن اینکه پیش‌بینی‌ات کاملاً اشتباه بوده است.",
+     "ex": "Well, Buddy had to eat his hat and both his shoes when I won the county in a"
+    },
+    {
+     "en": "count your chickens before they hatch",
+     "fa": "جوجه‌ها را قبل از بیرون آمدن از تخم شمردن",
+     "note": "قبل از قطعی شدن نتیجه، روی موفقیت حساب کردن.",
+     "ex": "You know, my daddy used to tell me a story about people who count their chickens"
+    },
+    {
+     "en": "twiddle one's thumbs",
+     "fa": "بی‌کار نشستن و منتظر ماندن",
+     "note": "وقت را با انتظار و بی‌کاری گذراندن.",
+     "ex": "Did Zoe expect me to twiddle my thuns until her arrival?"
+    },
+    {
+     "en": "hit a wall",
+     "fa": "به دیوار خوردن و به بن‌بست رسیدن",
+     "note": "وقتی مسیر پیشرفت ناگهان کاملاً بسته می‌شود.",
+     "ex": "Once word got out, it was like I hit a wall and nobody took me seriously."
+    },
+    {
+     "en": "sleep your way to the middle",
+     "fa": "با رابطه به جایی رسیدن",
+     "note": "استفاده از رابطه‌ی جنسی برای پیشرفت شغلی؛ اینجا با لحن تند جنین به کار رفته است.",
+     "ex": "That's not worth fucking your way to the middle."
+    },
+    {
+     "en": "come on to someone",
+     "fa": "به کسی پیشنهاد و نزدیک شدن عاشقانه کردن",
+     "note": "نشانه‌های علاقه‌ی جنسی یا عاشقانه نشان دادن.",
+     "ex": "You're telling me that none of them have come on to you?"
+    },
+    {
+     "en": "give off a vibe",
+     "fa": "حسی را منتقل کردن",
+     "note": "برداشتی که دیگران از رفتار و ظاهر یک نفر می‌گیرند.",
+     "ex": "I guess I don't really give off that vibe."
+    },
+    {
+     "en": "come down to the wire",
+     "fa": "تا لحظه‌ی آخر کشیده شدن",
+     "note": "رقابت یا رأی‌گیری‌ای که نتیجه‌اش تا آخرین لحظه نامعلوم است.",
+     "ex": "going to come down to the wire on this one."
+    },
+    {
+     "en": "up in arms",
+     "fa": "به‌شدت معترض و برافروخته بودن",
+     "note": "واکنش تند و اعتراضی یک گروه به یک تصمیم.",
+     "ex": "Foreign affairs is up in arms."
+    },
+    {
+     "en": "go hat in hand",
+     "fa": "با کلاه در دست و ملتمسانه رفتن",
+     "note": "برای درخواست کمک با فروتنی و التماس پیش کسی رفتن.",
+     "ex": "I think you don't want to go hat and hand to somebody who used to work for you."
+    },
+    {
+     "en": "do the trick",
+     "fa": "کارساز بودن و جواب دادن",
+     "note": "راه‌حلی که دقیقاً مشکل را حل می‌کند.",
+     "ex": "You meet with them later and patch them up."
+    },
+    {
+     "en": "patch someone up",
+     "fa": "کسی را وصله‌پینه و آرام کردن",
+     "note": "بعد از فشار و تهدید، با مهربانی طرف را همراه کردن.",
+     "ex": "I'll meet with them tomorrow."
+    },
+    {
+     "en": "on board",
+     "fa": "همراه و موافق بودن",
+     "note": "کسی که سرانجام حمایت و موافقت خود را اعلام کرده است.",
+     "ex": "Vanderberg and Abrams are on board."
+    },
+    {
+     "en": "play favorites",
+     "fa": "طرفداری و پارتی‌بازی کردن",
+     "note": "با بعضی‌ها بهتر از بقیه رفتار کردن.",
+     "ex": "Well, I can't appear to be playing favorites now, can I?"
+    },
+    {
+     "en": "win someone over",
+     "fa": "دل کسی را به دست آوردن و مجذوب کردن",
+     "note": "کسی را که تردید داشت به حامی تبدیل کردن.",
+     "ex": "But over the last few days, traveling around the state with Peter,"
+    },
+    {
+     "en": "a fresh start",
+     "fa": "شروعی تازه",
+     "note": "آغاز دوباره بعد از یک دوره‌ی بد یا پر از اشتباه.",
+     "ex": "He's smart, he's energetic, and most important, he's a fighter."
+    },
+    {
+     "en": "over the hump",
+     "fa": "از قله و سخت‌ترین بخش گذشتن",
+     "note": "عبور از دشوارترین مرحله‌ی یک مشکل یا بیماری.",
+     "ex": "So exciting."
+    },
+    {
+     "en": "look out for each other",
+     "fa": "مراقب یکدیگر بودن",
+     "note": "حتی با وجود اختلاف، از هم حمایت کردن.",
+     "ex": "We may have our disagreements, Linda."
+    },
+    {
+     "en": "aim for a middle ground",
+     "fa": "به دنبال حد وسط بودن",
+     "note": "راه‌حل میانه‌ای که برای هر دو طرف قابل قبول باشد.",
+     "ex": "That's why we aim for a middle ground."
+    },
+    {
+     "en": "get your facts straight",
+     "fa": "حقایقت را درست بدان",
+     "note": "قبل از اظهار نظر، اطلاعاتت را بررسی و اصلاح کن.",
+     "ex": "You should get your facts straight."
+    },
+    {
+     "en": "sabotage a campaign",
+     "fa": "کارزار کسی را خراب کردن",
+     "note": "عمداً به تلاش انتخاباتی یک نفر آسیب زدن.",
+     "ex": "The DNC is running a man with zero track record, except for substance abuse, to fill my shoes."
+    },
+    {
+     "en": "hijack the microphone",
+     "fa": "میکروفون را ربودن",
+     "note": "کنترل صحبت و صحنه را از سخنران اصلی گرفتن.",
+     "ex": "You're hijacking the microphone."
+    },
+    {
+     "en": "vote along party lines",
+     "fa": "بر اساس خط حزبی رأی دادن",
+     "note": "رأی دادن مطابق موضع حزب، نه نظر شخصی.",
+     "ex": "Everyone's voting along party lines."
+    },
+    {
+     "en": "poach someone's people",
+     "fa": "افراد کسی را قاپیدن",
+     "note": "کارمندان یا متحدان یک نفر را با پیشنهاد بهتر جذب کردن.",
+     "ex": "He's poaching too many of my people."
+    },
+    {
+     "en": "a bargain",
+     "fa": "یک معامله‌ی خوب و ارزان",
+     "note": "چیزی که نسبت به ارزشش قیمت کمی دارد.",
+     "ex": "These filters are only worth 200,000."
+    },
+    {
+     "en": "kill a bill",
+     "fa": "لایحه‌ای را کشتن و متوقف کردن",
+     "note": "جلوی تصویب یک لایحه را کاملاً گرفتن.",
+     "ex": "You want it amended?"
+    }
+   ],
+   "quiz": [
+    {
+     "q": "رأی‌گیری نهایی لایحه‌ی حوزه‌ی آبخیز (HR 4913) در پایان قسمت چه نتیجه‌ای داشت؟",
+     "options": [
+      "با اختلاف زیاد تصویب شد",
+      "شکست خورد",
+      "به ماه بعد موکول شد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "رمی در ازای کمک به رساندن فیلترهای آب سی‌دبلیوآی از سودان جنوبی، از کلیر چه خواست؟",
+     "options": [
+      "اینکه سی‌دبلیوآی علناً از سنکورپ حمایت مالی کند",
+      "اینکه کلیر لایحه‌ی حوزه‌ی آبخیز را کاملاً متوقف کند",
+      "اینکه فرانک از کنگره استعفا دهد"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "زوئی در دیدارش با فرانک چه تصمیمی را به او گفت؟",
+     "options": [
+      "می‌خواهد رابطه‌ی غیرحرفه‌ای‌شان را تمام کند، اما همکاری کاری ادامه یابد",
+      "می‌خواهد از روزنامه استعفا دهد",
+      "می‌خواهد شمارش آرا را منتشر کند"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "معاون رئیس‌جمهور، جیم متیوز، در پایان تور در بریستول چه کرد؟",
+     "options": [
+      "پیتر را در سخنرانی تنها گذاشت و به واشنگتن برگشت",
+      "برخلاف تردیدهای قبلی‌اش، از پیتر حمایت کرد و او را فرماندار بعدی پنسیلوانیا خواند",
+      "اعلام کرد خودش دوباره برای فرمانداری نامزد می‌شود"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "ریچل چرا شغل پیشخدمتی‌اش را از دست داد؟",
+     "options": [
+      "چون چند بار دیر سر کار رفت",
+      "چون مدیر رستوران، لئون، به او پیشنهاد نامناسب داد و او نپذیرفت",
+      "چون رستوران برای همیشه تعطیل شد"
+     ],
+     "answer": 1
+    }
+   ]
   }
  ]
 }
