@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-24",
+ "theme": "money & shopping",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "bigger (size)",
+   "pos": "adjective",
+   "meaning": "Larger in size.",
+   "example": "I need a bigger shirt.",
+   "example_fa": "من به یک پیراهن بزرگ‌تر نیاز دارم.",
+   "pronunciation": "ˈbɪɡər",
+   "persian": "بزرگتر",
+   "photo": "media/a1/2026-12-24/photos/bigger-size.jpg",
+   "word_audio": "media/a1/2026-12-24/word-audio/bigger-size.mp3"
+  },
+  {
+   "word": "bookshop",
+   "pos": "noun",
+   "meaning": "A shop that sells books.",
+   "example": "I bought a new book at the bookshop.",
+   "example_fa": "من یک کتاب جدید از کتابفروشی خریدم.",
+   "pronunciation": "ˈbʊkʃɑp",
+   "persian": "کتابفروشی",
+   "photo": "media/a1/2026-12-24/photos/bookshop.jpg",
+   "word_audio": "media/a1/2026-12-24/word-audio/bookshop.mp3"
+  },
+  {
+   "word": "butcher(’ s)",
+   "pos": "noun",
+   "meaning": "A shop that sells meat.",
+   "example": "I bought some chicken at the butcher's.",
+   "example_fa": "من مقداری مرغ از قصابی خریدم.",
+   "pronunciation": "ˈbʊtʃərz",
+   "persian": "قصابی",
+   "photo": "media/a1/2026-12-24/photos/butchers.jpg",
+   "word_audio": "media/a1/2026-12-24/word-audio/butchers.mp3"
+  },
+  {
+   "word": "carrier bag",
+   "pos": "noun",
+   "meaning": "A bag for carrying things you buy from a shop.",
+   "example": "I put my groceries in a carrier bag.",
+   "example_fa": "من خریدهایم را در یک کیسهٔ خرید گذاشتم.",
+   "pronunciation": "ˈkæriər ˈbæɡ",
+   "persian": "کیسه خرید",
+   "photo": "media/a1/2026-12-24/photos/carrier-bag.jpg",
+   "word_audio": "media/a1/2026-12-24/word-audio/carrier-bag.mp3"
+  },
+  {
+   "word": "cash desk",
+   "pos": "noun",
+   "meaning": "The place in a shop where you pay.",
+   "example": "Please go to the cash desk to pay.",
+   "example_fa": "لطفاً برای پرداخت به صندوق فروشگاه بروید.",
+   "pronunciation": "ˈkæʃ ˈdesk",
+   "persian": "صندوق فروشگاه",
+   "photo": "media/a1/2026-12-24/photos/cash-desk.jpg",
+   "word_audio": "media/a1/2026-12-24/word-audio/cash-desk.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-24/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Shopping at the Shops",
+  "audio": "media/a1/2026-12-24/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-24/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-24/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Day at the Shops",
+  "audio": "media/a1/2026-12-24/shadowing.mp3",
+  "transcript": "media/a1/2026-12-24/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-24/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-24/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-24/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'bigger (size)' mean?",
+   "options": [
+    "Larger in size.",
+    "A shop that sells books.",
+    "A shop that sells meat.",
+    "The place in a shop where you pay."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'bookshop' mean?",
+   "options": [
+    "Larger in size.",
+    "A bag for carrying things you buy from a shop.",
+    "A shop that sells meat.",
+    "A shop that sells books."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'butcher(’ s)' mean?",
+   "options": [
+    "A shop that sells meat.",
+    "The place in a shop where you pay.",
+    "Larger in size.",
+    "A bag for carrying things you buy from a shop."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'carrier bag' mean?",
+   "options": [
+    "Larger in size.",
+    "A bag for carrying things you buy from a shop.",
+    "A shop that sells books.",
+    "The place in a shop where you pay."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'cash desk' mean?",
+   "options": [
+    "A bag for carrying things you buy from a shop.",
+    "A shop that sells meat.",
+    "A shop that sells books.",
+    "The place in a shop where you pay."
+   ],
+   "answer": 3
+  }
+ ]
+}

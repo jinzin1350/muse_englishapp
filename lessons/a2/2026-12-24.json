@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-24",
+ "theme": "cities & daily life",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "call a friend",
+   "pos": "phrase",
+   "meaning": "To phone a friend.",
+   "example": "I need to call a friend after work.",
+   "example_fa": "من باید بعد از کار به یک دوست زنگ بزنم.",
+   "pronunciation": "ˈkɔl ə ˈfrɛnd",
+   "persian": "به دوست زنگ زدن",
+   "photo": "media/a2/2026-12-24/photos/call-a-friend.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/call-a-friend.mp3"
+  },
+  {
+   "word": "carpet",
+   "pos": "noun",
+   "meaning": "A thick covering for floors, often made of wool.",
+   "example": "We have a soft carpet in our living room.",
+   "example_fa": "ما در اتاق نشیمن‌مان یک فرش نرم داریم.",
+   "pronunciation": "ˈkɑrpət",
+   "persian": "فرش، قالی",
+   "photo": "media/a2/2026-12-24/photos/carpet.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/carpet.mp3"
+  },
+  {
+   "word": "central heating",
+   "pos": "noun",
+   "meaning": "A system that heats a whole building.",
+   "example": "Our house has central heating, so it's warm.",
+   "example_fa": "خانهٔ ما گرمایش مرکزی دارد، پس گرم است.",
+   "pronunciation": "ˈsɛntrəl ˈhitɪŋ",
+   "persian": "شوفاژ، گرمایش مرکزی",
+   "photo": "media/a2/2026-12-24/photos/central-heating.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/central-heating.mp3"
+  },
+  {
+   "word": "cereal",
+   "pos": "noun",
+   "meaning": "A breakfast food made from grain, eaten with milk.",
+   "example": "I eat cereal with milk every morning.",
+   "example_fa": "من هر صبح غلات صبحانه با شیر می‌خورم.",
+   "pronunciation": "ˈsɪriəl",
+   "persian": "غلات صبحانه",
+   "photo": "media/a2/2026-12-24/photos/cereal.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/cereal.mp3"
+  },
+  {
+   "word": "character [good qualities]",
+   "pos": "noun",
+   "meaning": "Strong and good moral qualities.",
+   "example": "He showed great character by helping others.",
+   "example_fa": "او با کمک به دیگران شخصیت بزرگی از خود نشان داد.",
+   "pronunciation": "ˈkɛrɪktər",
+   "persian": "شخصیت، خصلت",
+   "photo": "media/a2/2026-12-24/photos/character-good-qualities.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/character-good-qualities.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-24/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: A Warm Home in the City",
+  "audio": "media/a2/2026-12-24/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-24/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-24/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Warm Home for Sara",
+  "audio": "media/a2/2026-12-24/shadowing.mp3",
+  "transcript": "media/a2/2026-12-24/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-24/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-24/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-24/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'call a friend' mean?",
+   "options": [
+    "A thick covering for floors, often made of wool.",
+    "A breakfast food made from grain, eaten with milk.",
+    "To phone a friend.",
+    "A system that heats a whole building."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'carpet' mean?",
+   "options": [
+    "A breakfast food made from grain, eaten with milk.",
+    "A system that heats a whole building.",
+    "A thick covering for floors, often made of wool.",
+    "To phone a friend."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'central heating' mean?",
+   "options": [
+    "A breakfast food made from grain, eaten with milk.",
+    "A system that heats a whole building.",
+    "To phone a friend.",
+    "A thick covering for floors, often made of wool."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'cereal' mean?",
+   "options": [
+    "A breakfast food made from grain, eaten with milk.",
+    "A thick covering for floors, often made of wool.",
+    "To phone a friend.",
+    "A system that heats a whole building."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'character [good qualities]' mean?",
+   "options": [
+    "To phone a friend.",
+    "A system that heats a whole building.",
+    "A thick covering for floors, often made of wool.",
+    "Strong and good moral qualities."
+   ],
+   "answer": 3
+  }
+ ]
+}
