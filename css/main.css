@@ -6331,6 +6331,16 @@ html.askm-on,html.askm-on body{overflow:hidden}
 .tchm2-prod.on .tchm2-radio{background:#F97316;border-color:#F97316;color:#fff}
 .tchm2-prod.on .tchm2-prod-price{background:#F97316;color:#fff}
 .tchm2-book{padding:1rem;font-size:1.05rem;font-weight:800;border-radius:16px;background:linear-gradient(135deg,#FB923C,#F97316);box-shadow:0 10px 24px rgba(249,115,22,.35)}
+/* Discount code box at class checkout (private + semi-private, 2026-12-24) */
+.disc-box{margin-top:1rem;background:#fff;border:1px solid #F0DECB;border-radius:14px;padding:.8rem .9rem}
+.disc-row{display:flex;gap:.5rem;align-items:stretch}
+.disc-row input{flex:1;min-width:0;border:1px solid #E7DFCF;border-radius:10px;padding:.55rem .8rem;font:inherit;background:#fff;color:#14244B}
+.disc-msg{font-size:.85rem;margin-top:.45rem;min-height:1em;color:#677187}
+.disc-msg.ok{color:#1d7a3a}
+.disc-msg.err{color:#c0392b}
+.disc-sum-row{display:flex;justify-content:space-between;gap:.8rem;padding:.22rem 0;color:#44506B;font-size:.93rem}
+.disc-sum-row.off{color:#1d7a3a}
+.disc-sum-row.fin{border-top:1px dashed #EFE6D6;margin-top:.25rem;padding-top:.45rem;font-weight:800;color:#112551}
 .tchm-day{border-radius:14px;box-shadow:0 2px 8px rgba(23,39,94,.04)}
 .tchm-time{border-radius:12px}
 

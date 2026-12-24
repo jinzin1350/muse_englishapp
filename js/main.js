@@ -3626,7 +3626,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=3f381e8b';
+var STAFF_JS_URL = '/js/staff.js?v=9bc2bbbc';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -16884,7 +16884,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612241955';
+var APP_VERSION = '202612242003';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19933,8 +19933,12 @@ function grpPaintBuyForm(v, g, t) {
   var free = taken === null ? g.capacity : Math.max(0, g.capacity - taken);
   var maxSeats = Math.max(1, Math.min(4, free));
   var per = grpAmt(product, g.teacher_id);
+  var disc = null;
+  function pairFor(n2) { return { irr: per.irr * n2, cad: per.cad * n2 }; }
   function totalLabel(n) {
-    return grpFmtMoney(per.irr * n, per.cad * n);
+    var p = pairFor(n);
+    if (disc) p = tchDiscSplit(p, disc.percent).fin;
+    return grpFmtMoney(p.irr, p.cad);
   }
   function bookLabel(n) {
     return tchT('Enroll ' + n + (n > 1 ? ' people' : ' person') + ' — ' + totalLabel(n),
@@ -19956,18 +19960,52 @@ function grpPaintBuyForm(v, g, t) {
           'قبول می‌کنم جلسه ضبط بشه و ضبط و متنش فقط برای اعضای همین گروه قابل دیدن باشه.')) + '</label></div>' +
     '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(3) + '</span>' +
       esc(tchT('Confirm enrollment', 'تأیید ثبت‌نام')) + '</div>' +
+      /* Discount code for this group's teacher (see 28-teachers.js). */
+      '<div class="disc-box">' +
+        '<div class="disc-row"><input type="text" id="grp-disc-code" autocomplete="off" placeholder="' + esc(tchT('Discount code', 'کد تخفیف')) + '">' +
+        '<button type="button" class="btn btn-ghost" id="grp-disc-apply">' + esc(tchT('Apply', 'اعمال')) + '</button></div>' +
+        '<div class="disc-msg" id="grp-disc-msg"></div>' +
+        '<div class="disc-sum" id="grp-disc-sum"></div>' +
+      '</div>' +
       '<button class="btn btn-orange btn-block tchm2-book grp-finalbtn" id="grp-do-buy" disabled></button>' +
       '<div id="grp-buy-result"></div></div></div>';
   var n = 1;
   var nEl = box.querySelector('#grp-n');
   var buyBtn = box.querySelector('#grp-do-buy'), consent = box.querySelector('#grp-consent');
   var minusBtn = box.querySelector('#grp-minus'), plusBtn = box.querySelector('#grp-plus');
+  var discSum = box.querySelector('#grp-disc-sum');
+  var discMsg = box.querySelector('#grp-disc-msg');
+  function paintDisc() {
+    if (discSum) discSum.innerHTML = disc ? tchDiscSummaryHTML(pairFor(n), disc) : '';
+    if (disc && discMsg) {
+      discMsg.className = 'disc-msg ok';
+      discMsg.textContent = '✅ ' + tchT('Discount code applied: ' + disc.percent + '% off',
+        'کد تخفیف اعمال شد: ' + faNum(String(disc.percent)) + '٪ تخفیف');
+    }
+  }
   function sync() {
     nEl.textContent = tchFa() ? faNum(String(n)) : String(n);
     buyBtn.textContent = bookLabel(n);
     minusBtn.disabled = n <= 1;
     plusBtn.disabled = n >= maxSeats;
+    paintDisc();
   }
+  var dApply = box.querySelector('#grp-disc-apply');
+  if (dApply) dApply.addEventListener('click', async function () {
+    var inp = box.querySelector('#grp-disc-code');
+    var code = inp ? (inp.value || '').trim() : '';
+    if (!code) return;
+    dApply.disabled = true;
+    if (discMsg) { discMsg.className = 'disc-msg'; discMsg.textContent = tchT('Checking…', 'در حال بررسی…'); }
+    var pct = await tchDiscountValidate(g.teacher_id, code);
+    dApply.disabled = false;
+    if (pct) { disc = { code: code, percent: pct }; }
+    else {
+      disc = null;
+      if (discMsg) { discMsg.className = 'disc-msg err'; discMsg.textContent = tchT('This discount code is not valid.', 'این کد تخفیف معتبر نیست.'); }
+    }
+    sync();
+  });
   minusBtn.addEventListener('click', function () { n = Math.max(1, n - 1); sync(); });
   plusBtn.addEventListener('click', function () { n = Math.min(maxSeats, n + 1); sync(); });
   if (consent) consent.addEventListener('change', function () {
@@ -19976,24 +20014,43 @@ function grpPaintBuyForm(v, g, t) {
     if (row) row.classList.toggle('need', !consent.checked);
   });
   sync();
-  buyBtn.addEventListener('click', function () { grpDoBuy(v, g, product, n, buyBtn, box); });
+  buyBtn.addEventListener('click', function () { grpDoBuy(v, g, product, n, buyBtn, box, disc); });
 }
-async function grpDoBuy(v, g, product, n, buyBtn, box) {
+async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
   var res = box.querySelector('#grp-buy-result');
   buyBtn.disabled = true; buyBtn.textContent = tchT('Enrolling…', 'در حال ثبت‌نام…');
   trackEvent('group_seat_start', { group: g.id, product: product, seats: n });
   try {
     var iran = tchIran();
     var per = grpAmt(product, g.teacher_id);
-    var amount = (iran ? per.irr : per.cad) * n;
-    var orderIns = await sb.from('class_orders').insert({
+    var fullPair = { irr: per.irr * n, cad: per.cad * n };
+    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
+      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var orderRow = {
       learner_id: state.user.id, teacher_id: g.teacher_id, product: product,
-      amount: amount, currency: iran ? 'IRR' : 'CAD',
+      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: GRP_SESSIONS_BY_PRODUCT[product] || 1, sessions_used: 0
-    }).select().single();
+    };
+    if (disc) {
+      orderRow.discount_code = disc.code;
+      orderRow.discount_percent = disc.percent;
+      orderRow.discount_amount = amounts.discount_amount;
+    }
+    var orderIns = await sb.from('class_orders').insert(orderRow).select().single();
     if (orderIns.error || !orderIns.data) throw orderIns.error || new Error('order');
     var order = orderIns.data;
+    /* Redeem the code before any seat is held: a refusal has already
+       restored the order to full price, and the enrollment stops here. */
+    if (disc) {
+      var rd = await tchDiscountRedeem(order.id, g.teacher_id, disc.code);
+      if (!rd.ok) {
+        if (rd.rpcError) await tchDiscountUndo(order);
+        if (res) res.innerHTML = '<div class="form-error">' + esc(tchT('This discount code can no longer be used. Please try again.', 'این کد تخفیف دیگه قابل استفاده نیست. دوباره تلاش کن.')) + '</div>';
+        buyBtn.disabled = false; buyBtn.textContent = tchT('Try again', 'تلاش دوباره');
+        return;
+      }
+    }
     var holdExp = new Date(Date.now() + 24 * 3600000).toISOString();
     var seats = [];
     for (var i = 0; i < n; i++) {
@@ -21221,6 +21278,16 @@ async function tchPaintSched(v, t) {
           return '<button class="tchm-time' + (tchM.sel.slot === iso ? ' on' : '') + '" data-slot="' + iso + '">' + esc(tchTimeLabel(iso)) + '</button>';
         }).join('') + '</div></div>';
     }).join('') + '</div>' +
+    /* Discount code entry (not for package-credit rebooks — those are
+       already paid). Validated against the DISPLAY teacher; see the
+       discount helpers above tchDoCheckout. */
+    (tchM.sel.orderId ? '' :
+    '<div class="disc-box" dir="' + (tchFa() ? 'rtl' : 'ltr') + '">' +
+      '<div class="disc-row"><input type="text" id="tchm-disc-code" autocomplete="off" placeholder="' + esc(tchT('Discount code', 'کد تخفیف')) + '"' + (tchM.sel.discount ? ' value="' + esc(tchM.sel.discount.code) + '"' : '') + '>' +
+      '<button type="button" class="btn btn-ghost" id="tchm-disc-apply">' + esc(tchT('Apply', 'اعمال')) + '</button></div>' +
+      '<div class="disc-msg" id="tchm-disc-msg"></div>' +
+      '<div class="disc-sum" id="tchm-disc-sum"></div>' +
+    '</div>') +
     '<button class="btn btn-orange btn-block tchm2-book" id="tchm-book" style="margin-top:1rem"' + (tchM.sel.slot ? '' : ' disabled') + '>' + esc(tchBookLabel()) + '</button>' +
     '<p class="muted" style="text-align:center;margin-top:.6rem;font-size:.88rem">' +
       esc(tchT('Free cancellation or reschedule up to 48 hours before the class.',
@@ -21239,6 +21306,41 @@ async function tchPaintSched(v, t) {
   });
   var bk = host.querySelector('#tchm-book');
   if (bk) bk.addEventListener('click', function () { tchDoCheckout(v, t); });
+  /* Discount code: paint the applied state (it survives product switches,
+     since tchPaintSched re-renders) and wire the Apply button. */
+  function tchPaintDisc() {
+    var sumEl = host.querySelector('#tchm-disc-sum');
+    var msgEl = host.querySelector('#tchm-disc-msg');
+    if (!sumEl) return;
+    if (tchM.sel.discount) {
+      sumEl.innerHTML = tchDiscSummaryHTML(tchAmt(tchM.sel.product, t.id), tchM.sel.discount);
+      if (msgEl) {
+        msgEl.className = 'disc-msg ok';
+        msgEl.textContent = '✅ ' + tchT('Discount code applied: ' + tchM.sel.discount.percent + '% off',
+          'کد تخفیف اعمال شد: ' + faNum(String(tchM.sel.discount.percent)) + '٪ تخفیف');
+      }
+    } else { sumEl.innerHTML = ''; }
+  }
+  var dApply = host.querySelector('#tchm-disc-apply');
+  if (dApply) dApply.addEventListener('click', async function () {
+    var inp = host.querySelector('#tchm-disc-code');
+    var msgEl = host.querySelector('#tchm-disc-msg');
+    var code = inp ? (inp.value || '').trim() : '';
+    if (!code) return;
+    dApply.disabled = true;
+    if (msgEl) { msgEl.className = 'disc-msg'; msgEl.textContent = tchT('Checking…', 'در حال بررسی…'); }
+    var pct = await tchDiscountValidate(t.id, code);
+    dApply.disabled = false;
+    if (pct) {
+      tchM.sel.discount = { code: code, percent: pct };
+      tchPaintDisc();
+    } else {
+      tchM.sel.discount = null;
+      tchPaintDisc();
+      if (msgEl) { msgEl.className = 'disc-msg err'; msgEl.textContent = tchT('This discount code is not valid.', 'این کد تخفیف معتبر نیست.'); }
+    }
+  });
+  tchPaintDisc();
 }
 function tchResultHTML(v, html) {
   var r = v.querySelector('#tchm-result');
@@ -21269,6 +21371,70 @@ async function tchMeetSync(bookingId, action) {
       body: JSON.stringify({ booking_id: bookingId, action: action || 'ensure' })
     });
   } catch (e) {}
+}
+/* ---------------- discount codes (Alireza, 2026-12-24) ----------------
+   Percent codes per teacher, created by the admin in the portal
+   (class_discount_codes + validate/redeem RPCs — class-discount-codes.sql,
+   run by Alireza). Until that SQL runs the RPCs do not exist: validation
+   reports every code as not valid and checkout is completely unaffected.
+   Flow: the learner applies a code -> validate_discount_code (read-only,
+   burns nothing) -> the discount is priced into the order row at insert
+   -> right after the insert, redeem_discount_code atomically re-checks
+   the code and counts the use. If redeem refuses, it restores the order
+   to full price itself and checkout aborts before any payment step.
+   Codes are validated/redeemed against the DISPLAY teacher (the card
+   that was booked — the funnel/fake teachers included); the order
+   itself belongs to the funnel teacher, exactly as before. */
+async function tchDiscountValidate(teacherId, code) {
+  if (!sb || !teacherId || !code) return null;
+  try {
+    var r = await sb.rpc('validate_discount_code', { p_teacher_id: teacherId, p_code: code });
+    if (r.error || r.data == null) return null;
+    var pct = parseInt(r.data, 10);
+    return (pct >= 1 && pct <= 90) ? pct : null;
+  } catch (e) { return null; }
+}
+async function tchDiscountRedeem(orderId, teacherId, code) {
+  try {
+    var r = await sb.rpc('redeem_discount_code', { p_order_id: orderId, p_teacher_id: teacherId, p_code: code });
+    if (r.error || !r.data) return { ok: false, rpcError: true };
+    return { ok: !!r.data.ok, rpcError: false };
+  } catch (e) { return { ok: false, rpcError: true }; }
+}
+/* Fallback restore — only for the (practically impossible) case where
+   validation succeeded but redeem is unreachable: put the order back to
+   full price from the client before checkout aborts. */
+async function tchDiscountUndo(order) {
+  try {
+    await sb.from('class_orders').update({
+      amount: (order.amount || 0) + (order.discount_amount || 0),
+      discount_code: null, discount_percent: null, discount_amount: null
+    }).eq('id', order.id);
+  } catch (e) {}
+}
+/* Split a {irr, cad} price pair by a percent code. */
+function tchDiscSplit(pair, percent) {
+  var oi = Math.round((pair.irr || 0) * percent / 100);
+  var oc = Math.round((pair.cad || 0) * percent / 100);
+  return { off: { irr: oi, cad: oc }, fin: { irr: (pair.irr || 0) - oi, cad: (pair.cad || 0) - oc } };
+}
+/* The charged amount + the discount amount, in the order's currency. */
+function tchDiscOrderAmounts(pair, percent) {
+  var s = tchDiscSplit(pair, percent);
+  return tchIran()
+    ? { amount: s.fin.irr, discount_amount: s.off.irr }
+    : { amount: s.fin.cad, discount_amount: s.off.cad };
+}
+/* Original / discount / final lines, in the learner's currency. */
+function tchDiscSummaryHTML(pair, disc) {
+  if (!disc) return '';
+  var s = tchDiscSplit(pair, disc.percent);
+  function row(label, p, cls) {
+    return '<div class="disc-sum-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b><bdi>' + esc(grpFmtMoney(p.irr, p.cad)) + '</bdi></b></div>';
+  }
+  return row(tchT('Price', 'قیمت'), pair, '') +
+    row(tchT('Discount (' + disc.percent + '% off)', 'تخفیف (' + faNum(String(disc.percent)) + '٪)'), s.off, 'off') +
+    row(tchT('Total to pay', 'مبلغ قابل پرداخت'), s.fin, 'fin');
 }
 async function tchDoCheckout(v, t) {
   var sel = tchM.sel;
@@ -21307,14 +21473,39 @@ async function tchDoCheckout(v, t) {
     }
     var prod = CLASS_PRODUCTS[sel.product];
     var iran = tchIran();
-    var orderIns = await sb.from('class_orders').insert({
+    /* Discount: priced off the DISPLAY teacher's price (t.id), like the
+       amount always was; the order's teacher stays the funnel teacher. */
+    var fullPair = tchAmt(sel.product, t.id);
+    var disc = sel.discount || null;
+    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
+      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var orderRow = {
       learner_id: state.user.id, teacher_id: et.id, product: sel.product,
-      amount: iran ? tchAmt(sel.product, t.id).irr : tchAmt(sel.product, t.id).cad, currency: iran ? 'IRR' : 'CAD',
+      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
-    }).select().single();
+    };
+    if (disc) {
+      orderRow.discount_code = disc.code;
+      orderRow.discount_percent = disc.percent;
+      orderRow.discount_amount = amounts.discount_amount;
+    }
+    var orderIns = await sb.from('class_orders').insert(orderRow).select().single();
     if (orderIns.error || !orderIns.data) throw orderIns.error || new Error('order');
     var order = orderIns.data;
+    /* Redeem the code now that the order exists: a refusal has already
+       restored the order to full price, and checkout stops here — before
+       the booking insert and before any payment step. */
+    if (disc) {
+      var rd = await tchDiscountRedeem(order.id, t.id, disc.code);
+      if (!rd.ok) {
+        if (rd.rpcError) await tchDiscountUndo(order);
+        sel.discount = null;
+        await tchPaintSched(v, t);
+        tchResultHTML(v, '<div class="form-error">' + esc(tchT('This discount code can no longer be used. Please try again.', 'این کد تخفیف دیگه قابل استفاده نیست. دوباره تلاش کن.')) + '</div>');
+        return;
+      }
+    }
     var kind = sel.product === 'trial' ? 'trial' : (prod.sessions > 1 ? 'package' : 'single');
     var bIns = await sb.from('bookings').insert({
       order_id: order.id, teacher_id: et.id, learner_id: state.user.id,

@@ -464,8 +464,12 @@ function grpPaintBuyForm(v, g, t) {
   var free = taken === null ? g.capacity : Math.max(0, g.capacity - taken);
   var maxSeats = Math.max(1, Math.min(4, free));
   var per = grpAmt(product, g.teacher_id);
+  var disc = null;
+  function pairFor(n2) { return { irr: per.irr * n2, cad: per.cad * n2 }; }
   function totalLabel(n) {
-    return grpFmtMoney(per.irr * n, per.cad * n);
+    var p = pairFor(n);
+    if (disc) p = tchDiscSplit(p, disc.percent).fin;
+    return grpFmtMoney(p.irr, p.cad);
   }
   function bookLabel(n) {
     return tchT('Enroll ' + n + (n > 1 ? ' people' : ' person') + ' — ' + totalLabel(n),
@@ -487,18 +491,52 @@ function grpPaintBuyForm(v, g, t) {
           'قبول می‌کنم جلسه ضبط بشه و ضبط و متنش فقط برای اعضای همین گروه قابل دیدن باشه.')) + '</label></div>' +
     '<div class="grp-step"><div class="grp-steptitle"><span class="grp-stepn">' + grpStepN(3) + '</span>' +
       esc(tchT('Confirm enrollment', 'تأیید ثبت‌نام')) + '</div>' +
+      /* Discount code for this group's teacher (see 28-teachers.js). */
+      '<div class="disc-box">' +
+        '<div class="disc-row"><input type="text" id="grp-disc-code" autocomplete="off" placeholder="' + esc(tchT('Discount code', 'کد تخفیف')) + '">' +
+        '<button type="button" class="btn btn-ghost" id="grp-disc-apply">' + esc(tchT('Apply', 'اعمال')) + '</button></div>' +
+        '<div class="disc-msg" id="grp-disc-msg"></div>' +
+        '<div class="disc-sum" id="grp-disc-sum"></div>' +
+      '</div>' +
       '<button class="btn btn-orange btn-block tchm2-book grp-finalbtn" id="grp-do-buy" disabled></button>' +
       '<div id="grp-buy-result"></div></div></div>';
   var n = 1;
   var nEl = box.querySelector('#grp-n');
   var buyBtn = box.querySelector('#grp-do-buy'), consent = box.querySelector('#grp-consent');
   var minusBtn = box.querySelector('#grp-minus'), plusBtn = box.querySelector('#grp-plus');
+  var discSum = box.querySelector('#grp-disc-sum');
+  var discMsg = box.querySelector('#grp-disc-msg');
+  function paintDisc() {
+    if (discSum) discSum.innerHTML = disc ? tchDiscSummaryHTML(pairFor(n), disc) : '';
+    if (disc && discMsg) {
+      discMsg.className = 'disc-msg ok';
+      discMsg.textContent = '✅ ' + tchT('Discount code applied: ' + disc.percent + '% off',
+        'کد تخفیف اعمال شد: ' + faNum(String(disc.percent)) + '٪ تخفیف');
+    }
+  }
   function sync() {
     nEl.textContent = tchFa() ? faNum(String(n)) : String(n);
     buyBtn.textContent = bookLabel(n);
     minusBtn.disabled = n <= 1;
     plusBtn.disabled = n >= maxSeats;
+    paintDisc();
   }
+  var dApply = box.querySelector('#grp-disc-apply');
+  if (dApply) dApply.addEventListener('click', async function () {
+    var inp = box.querySelector('#grp-disc-code');
+    var code = inp ? (inp.value || '').trim() : '';
+    if (!code) return;
+    dApply.disabled = true;
+    if (discMsg) { discMsg.className = 'disc-msg'; discMsg.textContent = tchT('Checking…', 'در حال بررسی…'); }
+    var pct = await tchDiscountValidate(g.teacher_id, code);
+    dApply.disabled = false;
+    if (pct) { disc = { code: code, percent: pct }; }
+    else {
+      disc = null;
+      if (discMsg) { discMsg.className = 'disc-msg err'; discMsg.textContent = tchT('This discount code is not valid.', 'این کد تخفیف معتبر نیست.'); }
+    }
+    sync();
+  });
   minusBtn.addEventListener('click', function () { n = Math.max(1, n - 1); sync(); });
   plusBtn.addEventListener('click', function () { n = Math.min(maxSeats, n + 1); sync(); });
   if (consent) consent.addEventListener('change', function () {
@@ -507,24 +545,43 @@ function grpPaintBuyForm(v, g, t) {
     if (row) row.classList.toggle('need', !consent.checked);
   });
   sync();
-  buyBtn.addEventListener('click', function () { grpDoBuy(v, g, product, n, buyBtn, box); });
+  buyBtn.addEventListener('click', function () { grpDoBuy(v, g, product, n, buyBtn, box, disc); });
 }
-async function grpDoBuy(v, g, product, n, buyBtn, box) {
+async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
   var res = box.querySelector('#grp-buy-result');
   buyBtn.disabled = true; buyBtn.textContent = tchT('Enrolling…', 'در حال ثبت‌نام…');
   trackEvent('group_seat_start', { group: g.id, product: product, seats: n });
   try {
     var iran = tchIran();
     var per = grpAmt(product, g.teacher_id);
-    var amount = (iran ? per.irr : per.cad) * n;
-    var orderIns = await sb.from('class_orders').insert({
+    var fullPair = { irr: per.irr * n, cad: per.cad * n };
+    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
+      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var orderRow = {
       learner_id: state.user.id, teacher_id: g.teacher_id, product: product,
-      amount: amount, currency: iran ? 'IRR' : 'CAD',
+      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: GRP_SESSIONS_BY_PRODUCT[product] || 1, sessions_used: 0
-    }).select().single();
+    };
+    if (disc) {
+      orderRow.discount_code = disc.code;
+      orderRow.discount_percent = disc.percent;
+      orderRow.discount_amount = amounts.discount_amount;
+    }
+    var orderIns = await sb.from('class_orders').insert(orderRow).select().single();
     if (orderIns.error || !orderIns.data) throw orderIns.error || new Error('order');
     var order = orderIns.data;
+    /* Redeem the code before any seat is held: a refusal has already
+       restored the order to full price, and the enrollment stops here. */
+    if (disc) {
+      var rd = await tchDiscountRedeem(order.id, g.teacher_id, disc.code);
+      if (!rd.ok) {
+        if (rd.rpcError) await tchDiscountUndo(order);
+        if (res) res.innerHTML = '<div class="form-error">' + esc(tchT('This discount code can no longer be used. Please try again.', 'این کد تخفیف دیگه قابل استفاده نیست. دوباره تلاش کن.')) + '</div>';
+        buyBtn.disabled = false; buyBtn.textContent = tchT('Try again', 'تلاش دوباره');
+        return;
+      }
+    }
     var holdExp = new Date(Date.now() + 24 * 3600000).toISOString();
     var seats = [];
     for (var i = 0; i < n; i++) {

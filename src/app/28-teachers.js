@@ -730,6 +730,16 @@ async function tchPaintSched(v, t) {
           return '<button class="tchm-time' + (tchM.sel.slot === iso ? ' on' : '') + '" data-slot="' + iso + '">' + esc(tchTimeLabel(iso)) + '</button>';
         }).join('') + '</div></div>';
     }).join('') + '</div>' +
+    /* Discount code entry (not for package-credit rebooks — those are
+       already paid). Validated against the DISPLAY teacher; see the
+       discount helpers above tchDoCheckout. */
+    (tchM.sel.orderId ? '' :
+    '<div class="disc-box" dir="' + (tchFa() ? 'rtl' : 'ltr') + '">' +
+      '<div class="disc-row"><input type="text" id="tchm-disc-code" autocomplete="off" placeholder="' + esc(tchT('Discount code', 'کد تخفیف')) + '"' + (tchM.sel.discount ? ' value="' + esc(tchM.sel.discount.code) + '"' : '') + '>' +
+      '<button type="button" class="btn btn-ghost" id="tchm-disc-apply">' + esc(tchT('Apply', 'اعمال')) + '</button></div>' +
+      '<div class="disc-msg" id="tchm-disc-msg"></div>' +
+      '<div class="disc-sum" id="tchm-disc-sum"></div>' +
+    '</div>') +
     '<button class="btn btn-orange btn-block tchm2-book" id="tchm-book" style="margin-top:1rem"' + (tchM.sel.slot ? '' : ' disabled') + '>' + esc(tchBookLabel()) + '</button>' +
     '<p class="muted" style="text-align:center;margin-top:.6rem;font-size:.88rem">' +
       esc(tchT('Free cancellation or reschedule up to 48 hours before the class.',
@@ -748,6 +758,41 @@ async function tchPaintSched(v, t) {
   });
   var bk = host.querySelector('#tchm-book');
   if (bk) bk.addEventListener('click', function () { tchDoCheckout(v, t); });
+  /* Discount code: paint the applied state (it survives product switches,
+     since tchPaintSched re-renders) and wire the Apply button. */
+  function tchPaintDisc() {
+    var sumEl = host.querySelector('#tchm-disc-sum');
+    var msgEl = host.querySelector('#tchm-disc-msg');
+    if (!sumEl) return;
+    if (tchM.sel.discount) {
+      sumEl.innerHTML = tchDiscSummaryHTML(tchAmt(tchM.sel.product, t.id), tchM.sel.discount);
+      if (msgEl) {
+        msgEl.className = 'disc-msg ok';
+        msgEl.textContent = '✅ ' + tchT('Discount code applied: ' + tchM.sel.discount.percent + '% off',
+          'کد تخفیف اعمال شد: ' + faNum(String(tchM.sel.discount.percent)) + '٪ تخفیف');
+      }
+    } else { sumEl.innerHTML = ''; }
+  }
+  var dApply = host.querySelector('#tchm-disc-apply');
+  if (dApply) dApply.addEventListener('click', async function () {
+    var inp = host.querySelector('#tchm-disc-code');
+    var msgEl = host.querySelector('#tchm-disc-msg');
+    var code = inp ? (inp.value || '').trim() : '';
+    if (!code) return;
+    dApply.disabled = true;
+    if (msgEl) { msgEl.className = 'disc-msg'; msgEl.textContent = tchT('Checking…', 'در حال بررسی…'); }
+    var pct = await tchDiscountValidate(t.id, code);
+    dApply.disabled = false;
+    if (pct) {
+      tchM.sel.discount = { code: code, percent: pct };
+      tchPaintDisc();
+    } else {
+      tchM.sel.discount = null;
+      tchPaintDisc();
+      if (msgEl) { msgEl.className = 'disc-msg err'; msgEl.textContent = tchT('This discount code is not valid.', 'این کد تخفیف معتبر نیست.'); }
+    }
+  });
+  tchPaintDisc();
 }
 function tchResultHTML(v, html) {
   var r = v.querySelector('#tchm-result');
@@ -778,6 +823,70 @@ async function tchMeetSync(bookingId, action) {
       body: JSON.stringify({ booking_id: bookingId, action: action || 'ensure' })
     });
   } catch (e) {}
+}
+/* ---------------- discount codes (Alireza, 2026-12-24) ----------------
+   Percent codes per teacher, created by the admin in the portal
+   (class_discount_codes + validate/redeem RPCs — class-discount-codes.sql,
+   run by Alireza). Until that SQL runs the RPCs do not exist: validation
+   reports every code as not valid and checkout is completely unaffected.
+   Flow: the learner applies a code -> validate_discount_code (read-only,
+   burns nothing) -> the discount is priced into the order row at insert
+   -> right after the insert, redeem_discount_code atomically re-checks
+   the code and counts the use. If redeem refuses, it restores the order
+   to full price itself and checkout aborts before any payment step.
+   Codes are validated/redeemed against the DISPLAY teacher (the card
+   that was booked — the funnel/fake teachers included); the order
+   itself belongs to the funnel teacher, exactly as before. */
+async function tchDiscountValidate(teacherId, code) {
+  if (!sb || !teacherId || !code) return null;
+  try {
+    var r = await sb.rpc('validate_discount_code', { p_teacher_id: teacherId, p_code: code });
+    if (r.error || r.data == null) return null;
+    var pct = parseInt(r.data, 10);
+    return (pct >= 1 && pct <= 90) ? pct : null;
+  } catch (e) { return null; }
+}
+async function tchDiscountRedeem(orderId, teacherId, code) {
+  try {
+    var r = await sb.rpc('redeem_discount_code', { p_order_id: orderId, p_teacher_id: teacherId, p_code: code });
+    if (r.error || !r.data) return { ok: false, rpcError: true };
+    return { ok: !!r.data.ok, rpcError: false };
+  } catch (e) { return { ok: false, rpcError: true }; }
+}
+/* Fallback restore — only for the (practically impossible) case where
+   validation succeeded but redeem is unreachable: put the order back to
+   full price from the client before checkout aborts. */
+async function tchDiscountUndo(order) {
+  try {
+    await sb.from('class_orders').update({
+      amount: (order.amount || 0) + (order.discount_amount || 0),
+      discount_code: null, discount_percent: null, discount_amount: null
+    }).eq('id', order.id);
+  } catch (e) {}
+}
+/* Split a {irr, cad} price pair by a percent code. */
+function tchDiscSplit(pair, percent) {
+  var oi = Math.round((pair.irr || 0) * percent / 100);
+  var oc = Math.round((pair.cad || 0) * percent / 100);
+  return { off: { irr: oi, cad: oc }, fin: { irr: (pair.irr || 0) - oi, cad: (pair.cad || 0) - oc } };
+}
+/* The charged amount + the discount amount, in the order's currency. */
+function tchDiscOrderAmounts(pair, percent) {
+  var s = tchDiscSplit(pair, percent);
+  return tchIran()
+    ? { amount: s.fin.irr, discount_amount: s.off.irr }
+    : { amount: s.fin.cad, discount_amount: s.off.cad };
+}
+/* Original / discount / final lines, in the learner's currency. */
+function tchDiscSummaryHTML(pair, disc) {
+  if (!disc) return '';
+  var s = tchDiscSplit(pair, disc.percent);
+  function row(label, p, cls) {
+    return '<div class="disc-sum-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b><bdi>' + esc(grpFmtMoney(p.irr, p.cad)) + '</bdi></b></div>';
+  }
+  return row(tchT('Price', 'قیمت'), pair, '') +
+    row(tchT('Discount (' + disc.percent + '% off)', 'تخفیف (' + faNum(String(disc.percent)) + '٪)'), s.off, 'off') +
+    row(tchT('Total to pay', 'مبلغ قابل پرداخت'), s.fin, 'fin');
 }
 async function tchDoCheckout(v, t) {
   var sel = tchM.sel;
@@ -816,14 +925,39 @@ async function tchDoCheckout(v, t) {
     }
     var prod = CLASS_PRODUCTS[sel.product];
     var iran = tchIran();
-    var orderIns = await sb.from('class_orders').insert({
+    /* Discount: priced off the DISPLAY teacher's price (t.id), like the
+       amount always was; the order's teacher stays the funnel teacher. */
+    var fullPair = tchAmt(sel.product, t.id);
+    var disc = sel.discount || null;
+    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
+      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var orderRow = {
       learner_id: state.user.id, teacher_id: et.id, product: sel.product,
-      amount: iran ? tchAmt(sel.product, t.id).irr : tchAmt(sel.product, t.id).cad, currency: iran ? 'IRR' : 'CAD',
+      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
       method: iran ? 'manual' : 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
-    }).select().single();
+    };
+    if (disc) {
+      orderRow.discount_code = disc.code;
+      orderRow.discount_percent = disc.percent;
+      orderRow.discount_amount = amounts.discount_amount;
+    }
+    var orderIns = await sb.from('class_orders').insert(orderRow).select().single();
     if (orderIns.error || !orderIns.data) throw orderIns.error || new Error('order');
     var order = orderIns.data;
+    /* Redeem the code now that the order exists: a refusal has already
+       restored the order to full price, and checkout stops here — before
+       the booking insert and before any payment step. */
+    if (disc) {
+      var rd = await tchDiscountRedeem(order.id, t.id, disc.code);
+      if (!rd.ok) {
+        if (rd.rpcError) await tchDiscountUndo(order);
+        sel.discount = null;
+        await tchPaintSched(v, t);
+        tchResultHTML(v, '<div class="form-error">' + esc(tchT('This discount code can no longer be used. Please try again.', 'این کد تخفیف دیگه قابل استفاده نیست. دوباره تلاش کن.')) + '</div>');
+        return;
+      }
+    }
     var kind = sel.product === 'trial' ? 'trial' : (prod.sessions > 1 ? 'package' : 'single');
     var bIns = await sb.from('bookings').insert({
       order_id: order.id, teacher_id: et.id, learner_id: state.user.id,

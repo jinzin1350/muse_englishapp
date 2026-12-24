@@ -9708,6 +9708,10 @@ async function apPaintTeacherPrices(host, active) {
     }).join('') +
     '<p class="muted" style="font-size:0.82rem;margin:.4rem 0">Empty group field = the global group price is used. Staircase rule: a bigger pack may never cost more per session than a smaller one.</p>' +
     '<button class="btn btn-sm" id="app-save">Save prices</button> <span class="muted" id="app-msg"></span>' +
+    '<hr style="border:none;border-top:1px solid #eee;margin:1.1rem 0">' +
+    '<h4 style="margin:.4rem 0 .2rem">🏷️ Discount codes (selected teacher)</h4>' +
+    '<p class="muted" style="font-size:0.82rem;margin:.2rem 0 .5rem">Percent codes the teacher’s students can enter before paying for a private or semi-private class. Codes are per teacher and case-insensitive.</p>' +
+    '<div id="app-disc"></div>' +
     '</div>';
   var sel = box.querySelector('#app-t');
   var note = box.querySelector('#app-note');
@@ -9734,6 +9738,7 @@ async function apPaintTeacherPrices(host, active) {
     if (note) note.textContent = teacherTableMissing
       ? 'Run class-pricing-teacher.sql to enable per-teacher prices.'
       : (own ? 'This teacher has their own price row.' : 'This teacher uses the global prices — saving creates their row.');
+    apPaintDiscountCodes(box, tid);
   }
   if (sel) sel.addEventListener('change', function () { if (msg) msg.textContent = ''; fill(); });
   fill();
@@ -9799,6 +9804,101 @@ async function apPaintTeacherPrices(host, active) {
       fill();
     } catch (e) { if (msg) msg.textContent = 'Could not save — try again.'; }
     saveBtn.disabled = false;
+  });
+}
+/* ---------------- admin panel: per-teacher discount codes ----------------
+   Lives inside the per-teacher prices card above (Alireza, 2026-12-24).
+   Data: class_discount_codes (class-discount-codes.sql, run by Alireza).
+   Until that SQL runs, the section shows a "run the SQL" note and the
+   learner-side code field simply never validates — nothing breaks. */
+async function apPaintDiscountCodes(box, tid) {
+  var host = box.querySelector('#app-disc');
+  if (!host || !tid) return;
+  host.innerHTML = '<p class="muted">Loading…</p>';
+  var rows = null;
+  try {
+    var r = await sb.from('class_discount_codes').select('*')
+      .eq('teacher_id', tid).order('created_at', { ascending: false });
+    if (r.error) throw r.error;
+    rows = r.data || [];
+  } catch (e) {
+    host.innerHTML = '<p class="muted">Discount codes are not set up yet — run <b>class-discount-codes.sql</b> in Supabase first. Until then, codes students enter at checkout simply will not apply.</p>';
+    return;
+  }
+  function usesTxt(x) {
+    return (x.used_count || 0) + '/' + (x.max_uses == null ? '∞' : x.max_uses);
+  }
+  function expTxt(x) {
+    return x.expires_at ? String(x.expires_at).slice(0, 10) : 'no expiry';
+  }
+  host.innerHTML =
+    (rows.length ? rows.map(function (x) {
+      return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.35rem 0">' +
+        '<code style="font-weight:700">' + esc(x.code) + '</code>' +
+        '<span>' + esc(String(x.percent)) + '% off</span>' +
+        '<span class="muted" style="font-size:0.82rem">used ' + esc(usesTxt(x)) + ' · ' + esc(expTxt(x)) + ' · ' + (x.active ? '✅ active' : '⏸ off') + '</span>' +
+        '<button class="btn btn-ghost btn-sm" data-disc-toggle="' + x.id + '">' + (x.active ? 'Turn off' : 'Turn on') + '</button>' +
+        '<button class="btn btn-ghost btn-sm" data-disc-del="' + x.id + '">Delete</button>' +
+      '</div>';
+    }).join('') : '<p class="muted" style="font-size:0.85rem">No codes for this teacher yet.</p>') +
+    '<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem">' +
+      '<input type="text" id="app-disc-code" class="tw-input" placeholder="CODE" maxlength="32" style="width:130px" aria-label="Discount code">' +
+      '<label class="muted">% <input type="number" id="app-disc-pct" class="tw-input" min="1" max="90" step="1" style="width:70px" aria-label="Percent off"></label>' +
+      '<label class="muted">Max uses <input type="number" id="app-disc-max" class="tw-input" min="1" step="1" style="width:80px" placeholder="∞" aria-label="Max uses (optional)"></label>' +
+      '<label class="muted">Expires <input type="date" id="app-disc-exp" class="tw-input" style="width:150px" aria-label="Expiry date (optional)"></label>' +
+      '<button class="btn btn-sm" id="app-disc-add">Add code</button>' +
+    '</div>' +
+    '<span class="muted" id="app-disc-msg"></span>';
+  var msg = host.querySelector('#app-disc-msg');
+  host.querySelectorAll('[data-disc-toggle]').forEach(function (b) {
+    b.addEventListener('click', async function () {
+      var row = rows.filter(function (x) { return x.id === b.getAttribute('data-disc-toggle'); })[0];
+      if (!row) return;
+      b.disabled = true;
+      try {
+        var ru = await sb.from('class_discount_codes').update({ active: !row.active }).eq('id', row.id);
+        if (ru.error) throw ru.error;
+        apPaintDiscountCodes(box, tid);
+      } catch (e) { if (msg) msg.textContent = 'Could not update — try again.'; b.disabled = false; }
+    });
+  });
+  host.querySelectorAll('[data-disc-del]').forEach(function (b) {
+    b.addEventListener('click', async function () {
+      if (!window.confirm('Delete this discount code? Orders already paid with it are not affected.')) return;
+      b.disabled = true;
+      try {
+        var rd = await sb.from('class_discount_codes').delete().eq('id', b.getAttribute('data-disc-del'));
+        if (rd.error) throw rd.error;
+        apPaintDiscountCodes(box, tid);
+      } catch (e) { if (msg) msg.textContent = 'Could not delete — try again.'; b.disabled = false; }
+    });
+  });
+  var addBtn = host.querySelector('#app-disc-add');
+  if (addBtn) addBtn.addEventListener('click', async function () {
+    var codeTxt = (host.querySelector('#app-disc-code').value || '').trim();
+    var pct = parseInt(host.querySelector('#app-disc-pct').value, 10);
+    var maxTxt = (host.querySelector('#app-disc-max').value || '').trim();
+    var maxUses = maxTxt === '' ? null : parseInt(maxTxt, 10);
+    var expVal = host.querySelector('#app-disc-exp').value || '';
+    if (msg) msg.textContent = '';
+    if (!codeTxt) { if (msg) msg.textContent = 'Enter a code first.'; return; }
+    if (!(pct >= 1 && pct <= 90)) { if (msg) msg.textContent = 'Percent must be between 1 and 90.'; return; }
+    if (maxUses != null && !(maxUses >= 1)) { if (msg) msg.textContent = 'Max uses must be 1 or more (or empty).'; return; }
+    addBtn.disabled = true;
+    try {
+      var ri = await sb.from('class_discount_codes').insert({
+        teacher_id: tid, code: codeTxt, percent: pct,
+        max_uses: maxUses,
+        expires_at: expVal ? new Date(expVal + 'T23:59:59').toISOString() : null
+      });
+      if (ri.error) throw ri.error;
+      apPaintDiscountCodes(box, tid);
+    } catch (e) {
+      if (msg) msg.textContent = /duplicate|unique/i.test(String((e && e.message) || ''))
+        ? 'This teacher already has that code.'
+        : 'Could not add — try again.';
+      addBtn.disabled = false;
+    }
   });
 }
 /* ---------------- admin panel: telegram bot ---------------- */
