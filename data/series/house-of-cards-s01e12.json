@@ -1,0 +1,4372 @@
+[
+ {
+  "t": 24.1,
+  "en": "Paul Kappa, I'm here to see you.",
+  "fa": "پل کاپرا هستم، اومدم شما رو ببینم."
+ },
+ {
+  "t": 25.3,
+  "en": "Oh, it's right this way, Mr.",
+  "fa": "اوه، از این طرفه، آقای..."
+ },
+ {
+  "t": 26.3,
+  "en": "Kappa.",
+  "fa": "کاپرا."
+ },
+ {
+  "t": 26.5,
+  "en": "She's expecting you.",
+  "fa": "منتظر شما هستن."
+ },
+ {
+  "t": 34.7,
+  "en": "Paul,",
+  "fa": "پل،"
+ },
+ {
+  "t": 38.7,
+  "en": "it's good to see you.",
+  "fa": "خوشحالم می‌بینمت."
+ },
+ {
+  "t": 39.5,
+  "en": "Yeah, you too.",
+  "fa": "آره، من هم همین‌طور."
+ },
+ {
+  "t": 40.0,
+  "en": "Can I get you anything?",
+  "fa": "چیزی برات بیارم؟"
+ },
+ {
+  "t": 40.8,
+  "en": "No, no, I grabbed some breakfast in a way, though.",
+  "fa": "نه، نه، ولی یه‌جورایی صبحانه خوردم."
+ },
+ {
+  "t": 42.6,
+  "en": "I have seat.",
+  "fa": "بفرما بشین."
+ },
+ {
+  "t": 43.0,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 43.4,
+  "en": "Thank you.",
+  "fa": "ممنون."
+ },
+ {
+  "t": 52.4,
+  "en": "I asked you down here because I spoke to D-Trip and the DNC.",
+  "fa": "خواستم بیای اینجا چون با دی‌تریپ و کمیته‌ی ملی دموکرات‌ها صحبت کردم."
+ },
+ {
+  "t": 56.0,
+  "en": "We'd like you to run for Peter's",
+  "fa": "دوست داریم برای کرسی پیتر نامزد بشی،"
+ },
+ {
+  "t": 57.9,
+  "en": "seat, as you probably know the election's been set for the first week of February.",
+  "fa": "همون‌طور که احتمالاً می‌دونی، انتخابات برای هفته‌ی اول فوریه تعیین شده."
+ },
+ {
+  "t": 62.5,
+  "en": "You want me to run?",
+  "fa": "می‌خواید من نامزد بشم؟"
+ },
+ {
+  "t": 63.6,
+  "en": "With your satchel in the community or grass roots organizing experience?",
+  "fa": "با جایگاهت توی جامعه و تجربه‌ت در سازمان‌دهی مردمی؟"
+ },
+ {
+  "t": 67.8,
+  "en": "You're saying to hold on.",
+  "fa": "می‌گی دست نگه دارم؟"
+ },
+ {
+  "t": 69.2,
+  "en": "I know it's a lot to consider.",
+  "fa": "می‌دونم چیز زیادیه که باید بهش فکر کنی."
+ },
+ {
+  "t": 70.9,
+  "en": "It's only been a month.",
+  "fa": "فقط یک ماه گذشته."
+ },
+ {
+  "t": 72.3,
+  "en": "We still have to govern, Paul.",
+  "fa": "ما هنوز باید حکومت کنیم، پل."
+ },
+ {
+  "t": 74.0,
+  "en": "I thought you asked me down here because you wanted to talk or something.",
+  "fa": "فکر کردم خواستی بیام اینجا چون می‌خواستی حرف بزنیم یا همچین چیزی."
+ },
+ {
+  "t": 78.2,
+  "en": "I do.",
+  "fa": "می‌خوام."
+ },
+ {
+  "t": 78.5,
+  "en": "About the elections.",
+  "fa": "درباره‌ی انتخابات."
+ },
+ {
+  "t": 79.6,
+  "en": "I mean about Peter.",
+  "fa": "منظورم درباره‌ی پیتره."
+ },
+ {
+  "t": 83.7,
+  "en": "How could we den't go to the funeral?",
+  "fa": "چطور نتونستیم بریم مراسم خاک‌سپاری؟"
+ },
+ {
+  "t": 87.1,
+  "en": "I couldn't.",
+  "fa": "نتونستم."
+ },
+ {
+  "t": 90.1,
+  "en": "I ave been holding up.",
+  "fa": "چطور سرپا موندی؟"
+ },
+ {
+  "t": 91.9,
+  "en": "I'm all right.",
+  "fa": "خوبم."
+ },
+ {
+  "t": 92.7,
+  "en": "It's been hard keeping the office on track.",
+  "fa": "سرپا نگه داشتن دفتر سخت بوده."
+ },
+ {
+  "t": 95.4,
+  "en": "Jesus, screw the office.",
+  "fa": "خدایا، دفتر رو بی‌خیال شو."
+ },
+ {
+  "t": 96.9,
+  "en": "What about you?",
+  "fa": "تو چی؟"
+ },
+ {
+  "t": 97.8,
+  "en": "You're allowed to grieve, Christina.",
+  "fa": "حق داری سوگواری کنی، کریستینا."
+ },
+ {
+  "t": 101.1,
+  "en": "Paul,",
+  "fa": "پل،"
+ },
+ {
+  "t": 103.5,
+  "en": "there are 600,000 people counting on us.",
+  "fa": "۶۰۰ هزار نفر روی ما حساب می‌کنن."
+ },
+ {
+  "t": 105.8,
+  "en": "I can't let my feelings get in the way of that.",
+  "fa": "نمی‌تونم بذارم احساساتم جلوی این رو بگیره."
+ },
+ {
+  "t": 110.0,
+  "en": "Will you hear me out about running for Peter's seat?",
+  "fa": "حرفم رو درباره‌ی نامزد شدن برای کرسی پیتر می‌شنوی؟"
+ },
+ {
+  "t": 231.0,
+  "en": "You",
+  "fa": "تو"
+ },
+ {
+  "t": 239.1,
+  "en": "passed the voting process with flying colors.",
+  "fa": "فرآیند بررسی صلاحیت رو با موفقیت چشمگیر پشت سر گذاشتی."
+ },
+ {
+  "t": 242.4,
+  "en": "Is there anything we might have missed?",
+  "fa": "چیزی هست که از قلم انداخته باشیم؟"
+ },
+ {
+  "t": 244.1,
+  "en": "No, sir.",
+  "fa": "نه، قربان."
+ },
+ {
+  "t": 247.2,
+  "en": "Tell me about your experience as the chair of the Oversight Reform Committee.",
+  "fa": "از تجربه‌ت به‌عنوان رئیس کمیته‌ی نظارت و اصلاحات بگو."
+ },
+ {
+  "t": 252.8,
+  "en": "It's been very rewarding.",
+  "fa": "خیلی پربار بوده."
+ },
+ {
+  "t": 259.0,
+  "en": "What are the biggest challenges you've had to face?",
+  "fa": "بزرگ‌ترین چالش‌هایی که باهاش روبه‌رو شدی چی بوده؟"
+ },
+ {
+  "t": 261.4,
+  "en": "Partisanship.",
+  "fa": "جناح‌بازی."
+ },
+ {
+  "t": 271.4,
+  "en": "I suppose a room filled with 435 big egos isn't the most hospitable place for oversight.",
+  "fa": "فکر کنم اتاقی پر از ۴۳۵ آدم خودبزرگ‌بین، مناسب‌ترین جا برای نظارت نیست."
+ },
+ {
+  "t": 279.1,
+  "en": "Do",
+  "fa": "آیا"
+ },
+ {
+  "t": 286.0,
+  "en": "you want to be Vice President Tabitha?",
+  "fa": "می‌خوای معاون رئیس‌جمهور بشی، تابیتا؟"
+ },
+ {
+  "t": 288.6,
+  "en": "It would be a great honor, sir.",
+  "fa": "افتخار بزرگیه، قربان."
+ },
+ {
+  "t": 299.4,
+  "en": "We'll be in touch.",
+  "fa": "در تماس خواهیم بود."
+ },
+ {
+  "t": 302.0,
+  "en": "That's all?",
+  "fa": "همین؟"
+ },
+ {
+  "t": 302.6,
+  "en": "For the time being.",
+  "fa": "فعلاً آره."
+ },
+ {
+  "t": 303.6,
+  "en": "Thank you, Mr.",
+  "fa": "ممنون، آقای..."
+ },
+ {
+  "t": 304.4,
+  "en": "President.",
+  "fa": "رئیس‌جمهور."
+ },
+ {
+  "t": 310.2,
+  "en": "I have to cross her off.",
+  "fa": "باید خطش بزنم."
+ },
+ {
+  "t": 311.4,
+  "en": "I agree.",
+  "fa": "موافقم."
+ },
+ {
+  "t": 311.8,
+  "en": "She could put a crack addict to sleep.",
+  "fa": "حرف زدنش یه معتاد به کراک رو هم خواب می‌کنه."
+ },
+ {
+  "t": 313.6,
+  "en": "What is she doing on the goddamn list?",
+  "fa": "اون توی این لیست لعنتی چی کار می‌کنه؟"
+ },
+ {
+  "t": 315.4,
+  "en": "Tabitha's a very gifted legislator.",
+  "fa": "تابیتا قانون‌گذار خیلی بااستعدادیه."
+ },
+ {
+  "t": 317.0,
+  "en": "I don't want people who make sense on paper.",
+  "fa": "آدم‌هایی رو نمی‌خوام که فقط روی کاغذ خوب به نظر می‌رسن."
+ },
+ {
+  "t": 319.1,
+  "en": "I need at least one viable option.",
+  "fa": "دست‌کم یه گزینه‌ی عملی لازم دارم."
+ },
+ {
+  "t": 320.7,
+  "en": "The two of you created this list and have  proceeded to cross off every name you've put on it.",
+  "fa": "شما دو نفر این لیست رو درست کردید و بعد هر اسمی رو که توش گذاشتید خط زدید."
+ },
+ {
+  "t": 325.2,
+  "en": "It's just a first pass, sir.",
+  "fa": "این فقط یه بررسی اولیه‌ست، قربان."
+ },
+ {
+  "t": 326.5,
+  "en": "We need time to fully vet all.",
+  "fa": "برای بررسی کامل همه به زمان نیاز داریم."
+ },
+ {
+  "t": 327.9,
+  "en": "Jim is going to win this thing in Pennsylvania.",
+  "fa": "جیم قراره این انتخابات رو در پنسیلوانیا ببره."
+ },
+ {
+  "t": 330.1,
+  "en": "We're no closer to naming his replacement than we were a month ago.",
+  "fa": "به انتخاب جانشینش هیچ نزدیک‌تر از یک ماه پیش نیستیم."
+ },
+ {
+  "t": 333.3,
+  "en": "Let us take another crack at it and give you a few more names to consider.",
+  "fa": "بذارید یه بار دیگه تلاش کنیم و چند اسم دیگه برای بررسی بهتون بدیم."
+ },
+ {
+  "t": 336.8,
+  "en": "I just want one name.",
+  "fa": "فقط یه اسم می‌خوام."
+ },
+ {
+  "t": 337.8,
+  "en": "We'll have something for you by tomorrow morning.",
+  "fa": "تا فردا صبح چیزی براتون آماده می‌کنیم."
+ },
+ {
+  "t": 340.5,
+  "en": "Thank you, Mr.",
+  "fa": "ممنون، آقای..."
+ },
+ {
+  "t": 341.0,
+  "en": "President.",
+  "fa": "رئیس‌جمهور."
+ },
+ {
+  "t": 347.3,
+  "en": "He's ready to say yes to anything.",
+  "fa": "آماده‌ست به هر چیزی بگه آره."
+ },
+ {
+  "t": 348.6,
+  "en": "For this to work, I don't think you can be there, not when I first mentioned it.",
+  "fa": "برای اینکه این کار جواب بده، فکر نکنم تو بتونی اونجا باشی، نه وقتی اولین بار مطرحش می‌کنم."
+ },
+ {
+  "t": 351.7,
+  "en": "I agree.",
+  "fa": "موافقم."
+ },
+ {
+  "t": 352.0,
+  "en": "You bring it up in your morning brief, and when I show up, I'll act surprised.",
+  "fa": "تو در جلسه‌ی توجیهی صبح مطرحش کن، و وقتی من اومدم، وانمود می‌کنم غافلگیر شدم."
+ },
+ {
+  "t": 355.0,
+  "en": "Assuming he's open to the idea.",
+  "fa": "به شرطی که با این ایده موافق باشه."
+ },
+ {
+  "t": 356.2,
+  "en": "But all we have to do tomorrow is plant the",
+  "fa": "ولی فردا تنها کاری که باید بکنیم اینه که"
+ },
+ {
+  "t": 357.8,
+  "en": "notion in his head.",
+  "fa": "این فکر رو توی ذهنش بکاریم."
+ },
+ {
+  "t": 358.5,
+  "en": "I'm sure you'll be persuasive.",
+  "fa": "مطمئنم قانع‌کننده خواهی بود."
+ },
+ {
+  "t": 363.3,
+  "en": "Mr.",
+  "fa": "آقای..."
+ },
+ {
+  "t": 363.5,
+  "en": "Capra?",
+  "fa": "کاپرا؟"
+ },
+ {
+  "t": 363.9,
+  "en": "Yeah, who's this?",
+  "fa": "بله، شما؟"
+ },
+ {
+  "t": 364.9,
+  "en": "Jeanine Skorsky from Slugline.",
+  "fa": "جنین اسکورسکی هستم، از اسلاگ‌لاین."
+ },
+ {
+  "t": 366.7,
+  "en": "We spoke when I wrote the piece about Congresswoman Grusso's passing.",
+  "fa": "وقتی مطلبم رو درباره‌ی درگذشت نماینده‌ی کنگره، گروسو، نوشتم با هم صحبت کردیم."
+ },
+ {
+  "t": 370.8,
+  "en": "I'm done giving interviews about Peter, okay?",
+  "fa": "دیگه درباره‌ی پیتر مصاحبه نمی‌کنم، باشه؟"
+ },
+ {
+  "t": 373.4,
+  "en": "He was a troubled guy.",
+  "fa": "آدم آشفته‌ای بود."
+ },
+ {
+  "t": 374.7,
+  "en": "End of story.",
+  "fa": "تمام."
+ },
+ {
+  "t": 375.5,
+  "en": "This is not about his death.",
+  "fa": "این درباره‌ی مرگش نیست."
+ },
+ {
+  "t": 377.2,
+  "en": "I'm calling you because my sources at the DCCC are telling me that you might be running for his seat.",
+  "fa": "زنگ زدم چون منابع من در کمیته‌ی مبارزات انتخاباتی دموکرات‌های کنگره می‌گن ممکنه برای کرسی اون نامزد بشی."
+ },
+ {
+  "t": 383.2,
+  "en": "I'm not talking about that.",
+  "fa": "درباره‌ی اون حرف نمی‌زنم."
+ },
+ {
+  "t": 384.8,
+  "en": "But you did have a meeting this morning with Christina Gallagher, correct?",
+  "fa": "ولی امروز صبح با کریستینا گالاگر جلسه داشتی، درسته؟"
+ },
+ {
+  "t": 389.2,
+  "en": "I'm driving right now.",
+  "fa": "الان دارم رانندگی می‌کنم."
+ },
+ {
+  "t": 390.5,
+  "en": "I really should be on the phone.",
+  "fa": "واقعاً نباید پشت تلفن باشم."
+ },
+ {
+  "t": 392.4,
+  "en": "If you do run,",
+  "fa": "اگه نامزد بشی،"
+ },
+ {
+  "t": 393.5,
+  "en": "I would like to know about your involvement in the closing of the Philadelphia shipyard.",
+  "fa": "دوست دارم درباره‌ی نقشت در تعطیلی کشتی‌سازی فیلادلفیا بدونم."
+ },
+ {
+  "t": 398.8,
+  "en": "That decision was made in Washington.",
+  "fa": "اون تصمیم در واشنگتن گرفته شد."
+ },
+ {
+  "t": 401.1,
+  "en": "The association wasn't consulted.",
+  "fa": "با اتحادیه مشورت نشد."
+ },
+ {
+  "t": 404.5,
+  "en": "Forgive me.",
+  "fa": "ببخشید."
+ },
+ {
+  "t": 405.2,
+  "en": "I find that hard to believe.",
+  "fa": "باورش برام سخته."
+ },
+ {
+  "t": 406.8,
+  "en": "I read all of the transcripts from the Brack Commission.",
+  "fa": "همه‌ی صورت‌جلسه‌های کمیسیون برک رو خوندم."
+ },
+ {
+  "t": 410.0,
+  "en": "Congressman Grusso didn't give any testimony.",
+  "fa": "نماینده روسو هیچ شهادتی نداد."
+ },
+ {
+  "t": 412.5,
+  "en": "So are you saying that he didn't consult with you once before",
+  "fa": "پس داری می‌گی اون حتی یک بار هم قبلش با تو مشورت نکرد"
+ },
+ {
+  "t": 416.0,
+  "en": "he...",
+  "fa": "اون..."
+ },
+ {
+  "t": 416.4,
+  "en": "Do you know who ould have pressured him?",
+  "fa": "می‌دونی چه کسی ممکنه بهش فشار آورده باشه؟"
+ },
+ {
+  "t": 419.2,
+  "en": "I don't know.",
+  "fa": "نمی‌دونم."
+ },
+ {
+  "t": 420.1,
+  "en": "He just said people of the full chain.",
+  "fa": "فقط گفت آدم‌هایی در رده‌های بالاتر."
+ },
+ {
+  "t": 422.7,
+  "en": "Did he say anything more specific about...",
+  "fa": "چیز مشخص‌تری درباره‌ی... گفت؟"
+ },
+ {
+  "t": 425.7,
+  "en": "You know what?",
+  "fa": "می‌دونی چیه؟"
+ },
+ {
+  "t": 426.7,
+  "en": "It's tragic.",
+  "fa": "غم‌انگیزه."
+ },
+ {
+  "t": 427.5,
+  "en": "I gotta go.",
+  "fa": "باید برم."
+ },
+ {
+  "t": 428.3,
+  "en": "Mr.",
+  "fa": "آقای..."
+ },
+ {
+  "t": 428.5,
+  "en": "Capra, I would love...",
+  "fa": "کاپرا، خیلی دوست دارم..."
+ },
+ {
+  "t": 441.7,
+  "en": "Should I be prepared to do press?",
+  "fa": "باید برای مطبوعات آماده باشم؟"
+ },
+ {
+  "t": 443.6,
+  "en": "If he's amenable.",
+  "fa": "اگه موافق باشه."
+ },
+ {
+  "t": 446.5,
+  "en": "What do you think our chances are?",
+  "fa": "فکر می‌کنی شانس‌مون چقدره؟"
+ },
+ {
+  "t": 450.4,
+  "en": "Better than 50-50, if I had to say.",
+  "fa": "اگه مجبور باشم بگم، بیشتر از پنجاه‌پنجاه."
+ },
+ {
+  "t": 452.8,
+  "en": "It",
+  "fa": "این"
+ },
+ {
+  "t": 454.7,
+  "en": "won't announce until after Matthews wins, though.",
+  "fa": "ولی تا بعد از پیروزی متیوز اعلام نمی‌شه."
+ },
+ {
+  "t": 459.6,
+  "en": "I hate to admit it, but I'm nervous.",
+  "fa": "از اعترافش بدم میاد، ولی عصبی‌ام."
+ },
+ {
+  "t": 461.5,
+  "en": "So am I.",
+  "fa": "من هم همین‌طور."
+ },
+ {
+  "t": 461.9,
+  "en": "It's just the last time we found ourselves.",
+  "fa": "فقط دفعه‌ی آخری که در چنین وضعی بودیم..."
+ },
+ {
+  "t": 464.3,
+  "en": "It's my fear, too.",
+  "fa": "ترس من هم همینه."
+ },
+ {
+  "t": 467.8,
+  "en": "You call me, either way.",
+  "fa": "در هر صورت بهم زنگ بزن."
+ },
+ {
+  "t": 481.8,
+  "en": "Lynn has been in there far too long.",
+  "fa": "لین خیلی وقته اون توئه."
+ },
+ {
+  "t": 483.6,
+  "en": "If the president takes this much convincing it doesn't bode well, I can feel it, his... his itation on the other side of that door.",
+  "fa": "اگه رئیس‌جمهور این‌قدر نیاز به قانع شدن داشته باشه، نشانه‌ی خوبی نیست؛ حسش می‌کنم، تردیدش رو اون طرف اون در حس می‌کنم."
+ },
+ {
+  "t": 491.1,
+  "en": "I know it's pointless to worry until I know what cards I'm holding.",
+  "fa": "می‌دونم تا وقتی ندونم چه کارت‌هایی دستمه، نگرانی بی‌فایده‌ست."
+ },
+ {
+  "t": 494.1,
+  "en": "Perhaps he just got interrupted by s...",
+  "fa": "شاید فقط چیزی حرفش رو قطع کرده..."
+ },
+ {
+  "t": 497.0,
+  "en": "He wants to tap Raymond Tusk.",
+  "fa": "می‌خواد ریموند تاسک رو انتخاب کنه."
+ },
+ {
+  "t": 501.7,
+  "en": "He thinks it's a bold idea.",
+  "fa": "فکر می‌کنه ایده‌ی جسورانه‌ایه."
+ },
+ {
+  "t": 503.0,
+  "en": "That's an idiotic idea.",
+  "fa": "ایده‌ی احمقانه‌ایه."
+ },
+ {
+  "t": 504.1,
+  "en": "The man's never held public office.",
+  "fa": "اون مرد هرگز منصب دولتی نداشته."
+ },
+ {
+  "t": 505.7,
+  "en": "That's one of the things the president said he likes about him.",
+  "fa": "این یکی از چیزهاییه که رئیس‌جمهور گفت درباره‌ی اون دوست داره."
+ },
+ {
+  "t": 508.7,
+  "en": "The president wants to nominate a multi-billionaire in a  struggling economy he'll alienate half the country.",
+  "fa": "رئیس‌جمهور می‌خواد در اقتصادی بحران‌زده یه میلیاردر چندمیلیاردی رو نامزد کنه؛ نیمی از کشور رو از خودش بیگانه می‌کنه."
+ },
+ {
+  "t": 513.8,
+  "en": "Which is exactly what I said to him, but he made it very clear he does not want me to fight him on this.",
+  "fa": "دقیقاً همین رو بهش گفتم، ولی خیلی روشن گفت نمی‌خواد سر این موضوع باهاش درگیر بشم."
+ },
+ {
+  "t": 518.7,
+  "en": "So you didn't mention me at all?",
+  "fa": "پس اصلاً اسمی از من نبردی؟"
+ },
+ {
+  "t": 520.2,
+  "en": "I never had the chance.",
+  "fa": "اصلاً فرصتش پیش نیومد."
+ },
+ {
+  "t": 521.3,
+  "en": "His mind was made up before I could say a word.",
+  "fa": "قبل از اینکه بتونم حرفی بزنم تصمیمش رو گرفته بود."
+ },
+ {
+  "t": 523.5,
+  "en": "Well, we have to un-make it.",
+  "fa": "خب، باید تصمیمش رو عوض کنیم."
+ },
+ {
+  "t": 524.8,
+  "en": "Well, you can try, but if you do, my guess is he's going to cut you out of the process altogether.",
+  "fa": "خب، می‌تونی تلاش کنی، ولی اگه این کار رو بکنی، حدس من اینه که کلاً تو رو از این فرآیند کنار می‌ذاره."
+ },
+ {
+  "t": 529.4,
+  "en": "He seemed adamant.",
+  "fa": "مصمم به نظر می‌رسید."
+ },
+ {
+  "t": 531.5,
+  "en": "We should go in there.",
+  "fa": "باید بریم اون تو."
+ },
+ {
+  "t": 540.9,
+  "en": "Mr.",
+  "fa": "آقای..."
+ },
+ {
+  "t": 541.0,
+  "en": "President.",
+  "fa": "رئیس‌جمهور."
+ },
+ {
+  "t": 541.5,
+  "en": "Morning, Frank.",
+  "fa": "صبح بخیر، فرانک."
+ },
+ {
+  "t": 543.4,
+  "en": "Will you give us a few minutes, Linda?",
+  "fa": "لیندا، چند دقیقه به ما وقت می‌دی؟"
+ },
+ {
+  "t": 546.4,
+  "en": "Of course.",
+  "fa": "البته."
+ },
+ {
+  "t": 551.7,
+  "en": "Linda, fill you in.",
+  "fa": "لیندا، تو را در جریان می‌گذارد."
+ },
+ {
+  "t": 557.5,
+  "en": "I think Raymond Tusk...",
+  "fa": "فکر می‌کنم ریموند تاسک..."
+ },
+ {
+  "t": 561.1,
+  "en": "is an exciting, bold idea.",
+  "fa": "ایده‌ای هیجان‌انگیز و جسورانه است."
+ },
+ {
+  "t": 565.9,
+  "en": "Well, I'm glad you agree.",
+  "fa": "خب، خوشحالم که موافقی."
+ },
+ {
+  "t": 567.1,
+  "en": "Linda didn't think so.",
+  "fa": "لیندا این‌طور فکر نمی‌کرد."
+ },
+ {
+  "t": 568.2,
+  "en": "He's a proven businessman, brilliant, but down to earth.",
+  "fa": "او تاجری کارآزموده و باهوش است، اما خاکی و بی‌تکلف."
+ },
+ {
+  "t": 570.9,
+  "en": "Do you know him personally?",
+  "fa": "شخصاً او را می‌شناسی؟"
+ },
+ {
+  "t": 572.1,
+  "en": "I met him briefly once at a fundraiser.",
+  "fa": "یک بار در یک مراسم جمع‌آوری کمک مالی، مدت کوتاهی او را دیدم."
+ },
+ {
+  "t": 574.0,
+  "en": "Last night when I called him was the first time we had a meaningful conversation.",
+  "fa": "دیشب که به او زنگ زدم، اولین باری بود که گفت‌وگوی معناداری داشتیم."
+ },
+ {
+  "t": 577.9,
+  "en": "Did he seem open to the idea?",
+  "fa": "به نظر می‌رسید از این ایده استقبال می‌کند؟"
+ },
+ {
+  "t": 579.3,
+  "en": "I sense a good deal of reluctance.",
+  "fa": "حس می‌کنم تردید زیادی دارد."
+ },
+ {
+  "t": 580.9,
+  "en": "He wanted a few days to consider.",
+  "fa": "چند روز فرصت خواست تا فکر کند."
+ },
+ {
+  "t": 582.5,
+  "en": "Well, good.",
+  "fa": "خب، خوب است."
+ },
+ {
+  "t": 583.0,
+  "en": "That gives us time to start vetting him.",
+  "fa": "این به ما فرصت می‌دهد بررسی صلاحیتش را شروع کنیم."
+ },
+ {
+  "t": 584.9,
+  "en": "He's clean.",
+  "fa": "سابقه‌اش پاک است."
+ },
+ {
+  "t": 585.5,
+  "en": "I had him vetted last year when I was considering him for Secretary of the Treasury.",
+  "fa": "پارسال که او را برای وزارت خزانه‌داری در نظر داشتم، صلاحیتش را بررسی کردم."
+ },
+ {
+  "t": 590.8,
+  "en": "And did he say why he's reluctant?",
+  "fa": "و گفت چرا مردد است؟"
+ },
+ {
+  "t": 592.4,
+  "en": "No, didn't give a reason.",
+  "fa": "نه، دلیلی نیاورد."
+ },
+ {
+  "t": 593.6,
+  "en": "Just wanted to mull it over.",
+  "fa": "فقط می‌خواست درباره‌اش فکر کند."
+ },
+ {
+  "t": 598.1,
+  "en": "I want to send someone to St.",
+  "fa": "می‌خواهم کسی را به سنت..."
+ },
+ {
+  "t": 600.1,
+  "en": "Louis to speak to him in person.",
+  "fa": "لوئیس بفرستم تا حضوری با او صحبت کند."
+ },
+ {
+  "t": 602.3,
+  "en": "Convince him to accept the nomination.",
+  "fa": "او را متقاعد کند نامزدی را بپذیرد."
+ },
+ {
+  "t": 604.9,
+  "en": "And who are you thinking of?",
+  "fa": "و به چه کسی فکر می‌کنی؟"
+ },
+ {
+  "t": 606.8,
+  "en": "I'd send Linda, but there's so much work for her to do here.",
+  "fa": "لیندا را می‌فرستادم، اما اینجا کار زیادی دارد که باید انجام دهد."
+ },
+ {
+  "t": 610.9,
+  "en": "She can be abrasive at times.",
+  "fa": "گاهی می‌تواند تند و زننده باشد."
+ },
+ {
+  "t": 612.9,
+  "en": "She can be a bit tough.",
+  "fa": "می‌تواند کمی سرسخت باشد."
+ },
+ {
+  "t": 614.5,
+  "en": "I want someone with gravitas.",
+  "fa": "کسی را می‌خواهم که وقار و وزن داشته باشد."
+ },
+ {
+  "t": 618.0,
+  "en": "Birch is a possibility.",
+  "fa": "برچ یک گزینه است."
+ },
+ {
+  "t": 619.0,
+  "en": "But he's not always been our strongest ally.",
+  "fa": "اما او همیشه قوی‌ترین متحد ما نبوده است."
+ },
+ {
+  "t": 622.7,
+  "en": "我不确定我会相信Bob with something like this.",
+  "fa": "مطمئن نیستم در چنین موضوعی به باب اعتماد کنم."
+ },
+ {
+  "t": 625.4,
+  "en": "I would be happy to go myself, sir.",
+  "fa": "با کمال میل خودم می‌روم، قربان."
+ },
+ {
+  "t": 629.9,
+  "en": "我会很高兴去自己.",
+  "fa": "با کمال میل خودم می‌روم."
+ },
+ {
+  "t": 630.4,
+  "en": "I can use a light touch and give him the respect he deserves.",
+  "fa": "می‌توانم با ملایمت برخورد کنم و احترامی را که شایسته‌اش است به او بگذارم."
+ },
+ {
+  "t": 634.3,
+  "en": "Good.",
+  "fa": "خوب است."
+ },
+ {
+  "t": 634.6,
+  "en": "I'll let his people know you're coming.",
+  "fa": "به اطرافیانش خبر می‌دهم که می‌آیی."
+ },
+ {
+  "t": 636.7,
+  "en": "Thank you, Mr.",
+  "fa": "متشکرم، آقای..."
+ },
+ {
+  "t": 637.5,
+  "en": "President.",
+  "fa": "رئیس‌جمهور."
+ },
+ {
+  "t": 638.0,
+  "en": "Thank you, Frank.",
+  "fa": "متشکرم، فرانک."
+ },
+ {
+  "t": 645.2,
+  "en": "It's good we were prepared for anything.",
+  "fa": "خوب است که برای هر چیزی آماده بودیم."
+ },
+ {
+  "t": 647.4,
+  "en": "I have to fly to St.",
+  "fa": "باید به سنت..."
+ },
+ {
+  "t": 648.5,
+  "en": "Louis tonight.",
+  "fa": "لوئیس پرواز کنم، امشب."
+ },
+ {
+  "t": 650.3,
+  "en": "Somebody was strong-irming him, and when I asked him who, he said, quote, people up the food chain.",
+  "fa": "کسی داشت او را تحت فشار می‌گذاشت، و وقتی پرسیدم چه کسی، گفت، نقل‌قول می‌کنم، آدم‌هایی بالاتر در زنجیره‌ی قدرت."
+ },
+ {
+  "t": 655.3,
+  "en": "It's Washington.",
+  "fa": "اینجا واشنگتن است."
+ },
+ {
+  "t": 656.1,
+  "en": "Congressman gets strong-irmed all the",
+  "fa": "نماینده‌ی کنگره مدام تحت فشار قرار می‌گیرد، همه‌ی..."
+ },
+ {
+  "t": 658.0,
+  "en": "time.",
+  "fa": "وقت."
+ },
+ {
+  "t": 658.2,
+  "en": "My gut says it was Frank Underwood.",
+  "fa": "حس درونی‌ام می‌گوید کار فرانک آندروود بود."
+ },
+ {
+  "t": 660.1,
+  "en": "He had nothing to do with Russo before the shipyard closing, and then suddenly he's propping him up.",
+  "fa": "او پیش از تعطیلی کشتی‌سازی هیچ کاری با روسو نداشت، و بعد ناگهان دارد از او حمایت می‌کند."
+ },
+ {
+  "t": 665.6,
+  "en": "That doesn't mean he was cut the bullshit once and for all, Zoe.",
+  "fa": "این معنایش این نیست که او... چرندیات را تمام کن، یک بار برای همیشه، زوئی."
+ },
+ {
+  "t": 669.1,
+  "en": "I know he's been feeding you your stories.",
+  "fa": "می‌دانم او بوده که خبرهایت را به تو می‌رسانده."
+ },
+ {
+  "t": 671.3,
+  "en": "I don't want to screw you over, but I'm not going to stop digging on this.",
+  "fa": "نمی‌خواهم زیرآبت را بزنم، اما دست از کندوکاو در این ماجرا برنمی‌دارم."
+ },
+ {
+  "t": 675.4,
+  "en": "I won't say he was a source, but you do know each other.",
+  "fa": "نمی‌گویم او منبعت بوده، اما شما همدیگر را می‌شناسید."
+ },
+ {
+  "t": 680.3,
+  "en": "Show me your notes, and I'll talk to him.",
+  "fa": "یادداشت‌هایت را نشانم بده، با او صحبت می‌کنم."
+ },
+ {
+  "t": 683.8,
+  "en": "These are the notes from the Capricall, and these are the transcripts from the Brack hearing.",
+  "fa": "این‌ها یادداشت‌های تماس کاپریکا هستند، و این‌ها متن جلسه‌ی استماع برک هستند."
+ },
+ {
+  "t": 688.8,
+  "en": "When they get to the Philadelphia shipyard, Russo doesn't say anything.",
+  "fa": "وقتی به کشتی‌سازی فیلادلفیا می‌رسند، روسو هیچ چیزی نمی‌گوید."
+ },
+ {
+  "t": 697.2,
+  "en": "Yeah, I would just put both of them in that corner.",
+  "fa": "بله، من هر دوی آن‌ها را در آن گوشه می‌گذاشتم."
+ },
+ {
+  "t": 700.4,
+  "en": "Claire, I just got a call from the PR office at Sand Corp saying they wanted to send a film crew to take footage of our filtration project in Botswana.",
+  "fa": "کلیر، همین الان از دفتر روابط عمومی سند کورپ تماس گرفتند و گفتند می‌خواهند یک گروه فیلم‌برداری بفرستند تا از پروژه‌ی تصفیه‌ی ما در بوتسوانا فیلم بگیرند."
+ },
+ {
+  "t": 708.3,
+  "en": "Right.",
+  "fa": "درست است."
+ },
+ {
+  "t": 708.7,
+  "en": "They're just using that for promotional material.",
+  "fa": "آن‌ها فقط از آن برای مطالب تبلیغاتی استفاده می‌کنند."
+ },
+ {
+  "t": 711.2,
+  "en": "Sand",
+  "fa": "سند"
+ },
+ {
+  "t": 712.9,
+  "en": "Corp bought us on the watershed bill.",
+  "fa": "کورپ در لایحه‌ی حوزه‌ی آبریز هوای ما را داشت."
+ },
+ {
+  "t": 715.0,
+  "en": "They helped us get the filters out of South Sudan.",
+  "fa": "آن‌ها کمک کردند فیلترها را از سودان جنوبی خارج کنیم."
+ },
+ {
+  "t": 717.9,
+  "en": "I",
+  "fa": "من"
+ },
+ {
+  "t": 718.0,
+  "en": "thought that was the State Department.",
+  "fa": "فکر می‌کردم آن کار وزارت خارجه بود."
+ },
+ {
+  "t": 720.1,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 720.2,
+  "en": "You remember Remy Danton?",
+  "fa": "رمی دانتون را یادت هست؟"
+ },
+ {
+  "t": 721.6,
+  "en": "You met him in your office right after you started working here.",
+  "fa": "درست بعد از اینکه کارت را اینجا شروع کردی، او را در دفترت دیدی."
+ },
+ {
+  "t": 725.2,
+  "en": "The lobbyist, I asked him for his help.",
+  "fa": "همان لابی‌گر، از او کمک خواستم."
+ },
+ {
+  "t": 727.3,
+  "en": "We're just returning the favor.",
+  "fa": "ما فقط داریم لطفش را جبران می‌کنیم."
+ },
+ {
+  "t": 729.0,
+  "en": "That's all.",
+  "fa": "همین و بس."
+ },
+ {
+  "t": 733.3,
+  "en": "Claire, they're against everything we stand for.",
+  "fa": "کلیر، آن‌ها مخالف همه‌ی چیزهایی هستند که ما برایشان ایستاده‌ایم."
+ },
+ {
+  "t": 736.0,
+  "en": "It's harmless.",
+  "fa": "بی‌ضرر است."
+ },
+ {
+  "t": 736.8,
+  "en": "They'll send the video to a few of their investors and make some commercials.",
+  "fa": "ویدئو را برای چند نفر از سرمایه‌گذارانشان می‌فرستند و چند تبلیغ می‌سازند."
+ },
+ {
+  "t": 741.1,
+  "en": "This makes me very uncomfortable, the idea.",
+  "fa": "این ایده خیلی معذبم می‌کند."
+ },
+ {
+  "t": 743.5,
+  "en": "They are  sending the film crew, Jillian, so please work with them on that.",
+  "fa": "آن‌ها گروه فیلم‌برداری را می‌فرستند، جیلیان، پس لطفاً در این مورد با آن‌ها همکاری کن."
+ },
+ {
+  "t": 759.5,
+  "en": "One of my colleagues is looking into Peter Russo.",
+  "fa": "یکی از همکارانم دارد درباره‌ی پیتر روسو تحقیق می‌کند."
+ },
+ {
+  "t": 762.4,
+  "en": "The assumption is you strong arm Tim into closing the shipyard.",
+  "fa": "فرض این است که تو تیم را با زور وادار کردی کشتی‌سازی را تعطیل کند."
+ },
+ {
+  "t": 766.1,
+  "en": "Where does your colleague get their information?",
+  "fa": "همکارت اطلاعاتش را از کجا می‌آورد؟"
+ },
+ {
+  "t": 768.9,
+  "en": "I don't",
+  "fa": "نمی‌..."
+ },
+ {
+  "t": 771.0,
+  "en": "know.",
+  "fa": "دانم."
+ },
+ {
+  "t": 771.3,
+  "en": "Allocating the DOD budget is always a free for all.",
+  "fa": "تخصیص بودجه‌ی وزارت دفاع همیشه یک هرج‌ومرج تمام‌عیار است."
+ },
+ {
+  "t": 773.8,
+  "en": "Did you pressure him?",
+  "fa": "او را تحت فشار گذاشتی؟"
+ },
+ {
+  "t": 774.8,
+  "en": "There were certain people that were  going to benefit from the",
+  "fa": "آدم‌های خاصی بودند که قرار بود از..."
+ },
+ {
+  "t": 777.9,
+  "en": "base closing sooner rather than later.",
+  "fa": "تعطیلی زودتر پایگاه، نه دیرتر، سود ببرند."
+ },
+ {
+  "t": 780.0,
+  "en": "I didn't strong arm Peter.",
+  "fa": "من پیتر را با زور تحت فشار نگذاشتم."
+ },
+ {
+  "t": 781.4,
+  "en": "I advised  him to trade in a losing hand for a winning one.",
+  "fa": "به او توصیه کردم دست بازنده را با یک دست برنده عوض کند."
+ },
+ {
+  "t": 784.8,
+  "en": "How did  he stand to win?",
+  "fa": "او چطور قرار بود سود کند؟"
+ },
+ {
+  "t": 786.2,
+  "en": "He made allies out of enemies.",
+  "fa": "از دشمنانش متحد ساخت."
+ },
+ {
+  "t": 787.8,
+  "en": "It was a very valuable thing in Congress.",
+  "fa": "این در کنگره چیز بسیار ارزشمندی بود."
+ },
+ {
+  "t": 790.1,
+  "en": "I wish I could give you something juicier, but the  shipyard closing was just politics as usual.",
+  "fa": "کاش می‌توانستم چیز جذاب‌تری به تو بدهم، اما تعطیلی کشتی‌سازی فقط سیاست‌بازی معمول بود."
+ },
+ {
+  "t": 795.5,
+  "en": "I assume your colleague is Miss Skorsky.",
+  "fa": "فرض می‌کنم همکارت خانم اسکورسکی است."
+ },
+ {
+  "t": 800.9,
+  "en": "She know we're talking.",
+  "fa": "او می‌داند داریم صحبت می‌کنیم؟"
+ },
+ {
+  "t": 802.1,
+  "en": "No, of course not.",
+  "fa": "نه، البته که نه."
+ },
+ {
+  "t": 804.5,
+  "en": "Be in touch.",
+  "fa": "در تماس باش."
+ },
+ {
+  "t": 809.8,
+  "en": "More than you ever wanted to know about Raymond Allen Tusk.",
+  "fa": "بیشتر از آن چیزی که هرگز می‌خواستی درباره‌ی ریموند آلن تاسک بدانی."
+ },
+ {
+  "t": 813.3,
+  "en": "Companies he  controls, political contributions, GQ article entitled  Backwoods Billionaires  about his humble mid-western lifestyle.",
+  "fa": "شرکت‌هایی که کنترل می‌کند، کمک‌های مالی سیاسی، مقاله‌ی جی‌کیو با عنوان «میلیاردرهای دورافتاده» درباره‌ی سبک زندگی ساده‌اش در غرب میانه."
+ },
+ {
+  "t": 821.3,
+  "en": "Jesus.",
+  "fa": "خدای من."
+ },
+ {
+  "t": 822.7,
+  "en": "There's also  copy the financial disclosure requirements and details of the  blind trust.",
+  "fa": "همچنین نسخه‌ای از الزامات افشای مالی و جزئیات تراست کور هم هست."
+ },
+ {
+  "t": 826.3,
+  "en": "I think the trust is where you want to focus.",
+  "fa": "فکر می‌کنم تراست همان جایی است که باید روی آن تمرکز کنی."
+ },
+ {
+  "t": 830.5,
+  "en": "Could Linda be behind all this?",
+  "fa": "ممکن است لیندا پشت همه‌ی این‌ها باشد؟"
+ },
+ {
+  "t": 832.0,
+  "en": "To what end?",
+  "fa": "با چه هدفی؟"
+ },
+ {
+  "t": 832.6,
+  "en": "To get you out of town for a few days while  they continue the search without your interference.",
+  "fa": "تا تو را چند روزی از شهر دور کند تا آن‌ها بدون دخالت تو به جست‌وجو ادامه دهند."
+ },
+ {
+  "t": 837.1,
+  "en": "The president has",
+  "fa": "رئیس‌جمهور..."
+ },
+ {
+  "t": 837.9,
+  "en": "no reason to mistrust me.",
+  "fa": "هیچ دلیلی برای بی‌اعتمادی به من ندارد."
+ },
+ {
+  "t": 839.1,
+  "en": "Unless Linda  totaled me with the vice presidency.",
+  "fa": "مگر اینکه لیندا با موضوع معاونت ریاست‌جمهوری مرا فریب داده باشد."
+ },
+ {
+  "t": 841.7,
+  "en": "She's in way too deep.",
+  "fa": "او بیش از حد درگیر شده است."
+ },
+ {
+  "t": 842.8,
+  "en": "We misjudged her on the secretary state nomination.",
+  "fa": "در نامزدی وزارت خارجه درباره‌ی او اشتباه قضاوت کردیم."
+ },
+ {
+  "t": 845.4,
+  "en": "That was different.",
+  "fa": "آن فرق داشت."
+ },
+ {
+  "t": 846.3,
+  "en": "She  blindsided me.",
+  "fa": "او مرا غافلگیر کرد."
+ },
+ {
+  "t": 847.3,
+  "en": "Now  she knows my eyes are wide open.",
+  "fa": "حالا می‌داند که چشمانم کاملاً باز است."
+ },
+ {
+  "t": 849.1,
+  "en": "Do you want  the gaffney bag or regular business?",
+  "fa": "کیف گافنی را می‌خواهی یا وسایل کاری معمولی را؟"
+ },
+ {
+  "t": 851.6,
+  "en": "Regular business.",
+  "fa": "وسایل کاری معمولی."
+ },
+ {
+  "t": 852.5,
+  "en": "Tusk  can  dress down if he  wants to, but I'm representing  the White House.",
+  "fa": "تاسک اگر بخواهد می‌تواند لباس غیررسمی بپوشد، اما من نماینده‌ی کاخ سفید هستم."
+ },
+ {
+  "t": 856.4,
+  "en": "Oh, and get Walter Doyle on  to Tusk.",
+  "fa": "اوه، و والتر دویل را مأمور تاسک کن."
+ },
+ {
+  "t": 858.2,
+  "en": "Let's see  if we  can dig up anything.",
+  "fa": "ببینیم می‌توانیم چیزی پیدا کنیم یا نه."
+ },
+ {
+  "t": 860.1,
+  "en": "I'll call him right now.",
+  "fa": "همین الان به او زنگ می‌زنم."
+ },
+ {
+  "t": 861.4,
+  "en": "And keep your  eye on  Janine Skorsky while   I'm away.",
+  "fa": "و تا وقتی نیستم، حواست به جنین اسکورسکی باشد."
+ },
+ {
+  "t": 864.1,
+  "en": "She's some prying in to Russo.",
+  "fa": "او دارد درباره‌ی روسو فضولی و کندوکاو می‌کند."
+ },
+ {
+  "t": 865.6,
+  "en": "What does she know?",
+  "fa": "او چه می‌داند؟"
+ },
+ {
+  "t": 866.6,
+  "en": "She knows the right",
+  "fa": "او سؤال‌های درست را..."
+ },
+ {
+  "t": 867.6,
+  "en": "questions to  ask.",
+  "fa": "می‌داند که بپرسد."
+ },
+ {
+  "t": 868.3,
+  "en": "I want to  make sure  she doesn't get the right answer.",
+  "fa": "می‌خواهم مطمئن شوم که به پاسخ درست نمی‌رسد."
+ },
+ {
+  "t": 870.6,
+  "en": "Come on in.",
+  "fa": "بیا داخل."
+ },
+ {
+  "t": 879.5,
+  "en": "What was that?",
+  "fa": "آن چه بود؟"
+ },
+ {
+  "t": 880.5,
+  "en": "McCudden Air Force Base.",
+  "fa": "پایگاه نیروی هوایی مک‌کادن."
+ },
+ {
+  "t": 883.5,
+  "en": "Frack hearing was there on April 12th.",
+  "fa": "جلسه‌ی استماع فرکینگ در ۱۲ آوریل آنجا بود."
+ },
+ {
+  "t": 886.0,
+  "en": "David Rasmussen stepped down  less than a  week later.",
+  "fa": "دیوید راسموسن کمتر از یک هفته بعد کناره‌گیری کرد."
+ },
+ {
+  "t": 889.5,
+  "en": "Womack takes his place in maybe...",
+  "fa": "وومک جای او را می‌گیرد، شاید در..."
+ },
+ {
+  "t": 891.8,
+  "en": "Where is he?",
+  "fa": "او کجاست؟"
+ },
+ {
+  "t": 892.6,
+  "en": "Go down.",
+  "fa": "برو پایین."
+ },
+ {
+  "t": 895.2,
+  "en": "McCudden is in his district.",
+  "fa": "مک‌کادن در حوزه‌ی انتخابیه‌ی اوست."
+ },
+ {
+  "t": 897.4,
+  "en": "Is that the",
+  "fa": "آیا آن همان..."
+ },
+ {
+  "t": 897.7,
+  "en": "shipyard thing?",
+  "fa": "ماجرای کشتی‌سازی است؟"
+ },
+ {
+  "t": 901.2,
+  "en": "Janine, call me back.",
+  "fa": "جنین، به من زنگ بزن."
+ },
+ {
+  "t": 902.6,
+  "en": "I think  it was  Womack who  pressured Russo.",
+  "fa": "فکر می‌کنم وومک بود که روسو را تحت فشار گذاشت."
+ },
+ {
+  "t": 905.4,
+  "en": "Russo  was probably just  earning a favor he  could cash in  later.",
+  "fa": "روسو احتمالاً فقط داشت لطفی به دست می‌آورد که بعداً بتواند از آن استفاده کند."
+ },
+ {
+  "t": 909.7,
+  "en": "I'm around.",
+  "fa": "همین دور و برها هستم."
+ },
+ {
+  "t": 914.0,
+  "en": "Did  you  ever have to  fight  her to  kill a story?",
+  "fa": "آیا تا به حال مجبور شدی با او بجنگی تا یک خبر را متوقف کنی؟"
+ },
+ {
+  "t": 915.9,
+  "en": "Janine?",
+  "fa": "جنین؟"
+ },
+ {
+  "t": 916.1,
+  "en": "Yeah, when  she worked for you?",
+  "fa": "بله، وقتی برای تو کار می‌کرد؟"
+ },
+ {
+  "t": 917.3,
+  "en": "Only when  I knew  she was wrong.",
+  "fa": "فقط وقتی می‌دانستم اشتباه می‌کند."
+ },
+ {
+  "t": 918.5,
+  "en": "She   was wrong.",
+  "fa": "او اشتباه می‌کرد."
+ },
+ {
+  "t": 920.6,
+  "en": "She  was trying to  draw up this whole conspiracy  thing with Russo  and Frank Underwood  and  the  whole  shipyard  closing, but I'm  pretty  sure  she's wrong.",
+  "fa": "او داشت سعی می‌کرد یک ماجرای توطئه‌ی کامل با روسو و فرانک آندروود و کل تعطیلی کشتی‌سازی سر هم کند، اما تقریباً مطمئنم که اشتباه می‌کند."
+ },
+ {
+  "t": 929.3,
+  "en": "Pretty  sure  isn't  the  same  as  certain?",
+  "fa": "تقریباً مطمئن بودن با قطعاً مطمئن بودن یکی نیست، مگر نه؟"
+ },
+ {
+  "t": 931.7,
+  "en": "No, I am  certain.",
+  "fa": "نه، من مطمئنم."
+ },
+ {
+  "t": 932.6,
+  "en": "How  d'you know?",
+  "fa": "از کجا می‌دانی؟"
+ },
+ {
+  "t": 933.5,
+  "en": "I have  sources.",
+  "fa": "منابعی دارم."
+ },
+ {
+  "t": 934.4,
+  "en": "Underwood?",
+  "fa": "آندروود؟"
+ },
+ {
+  "t": 934.9,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 937.7,
+  "en": "No,  never mind.",
+  "fa": "نه، بی‌خیال."
+ },
+ {
+  "t": 938.4,
+  "en": "I'll  figure it out.",
+  "fa": "خودم یه راهی پیدا می‌کنم."
+ },
+ {
+  "t": 999.0,
+  "en": "You  have  invited me to stay here.",
+  "fa": "شما از من دعوت کردید این‌جا بمونم."
+ },
+ {
+  "t": 1001.1,
+  "en": "Oh, why  lace the  taxpayers' money  on a hotel when  we have a  perfectly good bed?",
+  "fa": "اوه، چرا پول مالیات‌دهنده‌ها رو صرف هتل کنیم وقتی یه تخت کاملاً خوب داریم؟"
+ },
+ {
+  "t": 1006.1,
+  "en": "Well, both  they  and I are very grateful.",
+  "fa": "خب، هم اون‌ها و هم من خیلی سپاسگزاریم."
+ },
+ {
+  "t": 1008.6,
+  "en": "I'm sorry Raymond  isn't  awake to greet you.",
+  "fa": "متأسفم که ریموند بیدار نیست تا بهتون خوش‌آمد بگه."
+ },
+ {
+  "t": 1011.3,
+  "en": "He  goes to bed.",
+  "fa": "اون زود می‌خوابه."
+ },
+ {
+  "t": 1012.3,
+  "en": "I know he  is an early riser.",
+  "fa": "می‌دونم که سحرخیزه."
+ },
+ {
+  "t": 1016.7,
+  "en": "Would  you like a wake up",
+  "fa": "دوست دارید برای بیدار کردنتون"
+ },
+ {
+  "t": 1018.0,
+  "en": "knock?",
+  "fa": "در بزنن؟"
+ },
+ {
+  "t": 1018.5,
+  "en": "No, I have an alarm on my phone.",
+  "fa": "نه، روی گوشیم زنگ بیدارباش گذاشتم."
+ },
+ {
+  "t": 1021.2,
+  "en": "Sleep tight.",
+  "fa": "خوب بخوابید."
+ },
+ {
+  "t": 1022.2,
+  "en": "Thank  you so much.",
+  "fa": "خیلی ممنونم."
+ },
+ {
+  "t": 1078.7,
+  "en": "And  too much noise?",
+  "fa": "و سر و صدای زیادی؟"
+ },
+ {
+  "t": 1080.4,
+  "en": "No, I smell  bacon.",
+  "fa": "نه، بوی بیکن به مشامم می‌رسه."
+ },
+ {
+  "t": 1089.8,
+  "en": "咖啡   booze.",
+  "fa": "قهوه یا مشروب؟"
+ },
+ {
+  "t": 1090.6,
+  "en": "2am you  can  go  either way.",
+  "fa": "ساعت دو نصف‌شبه؛ هر دوش ممکنه."
+ },
+ {
+  "t": 1092.6,
+  "en": "I just  watered for  now.",
+  "fa": "فعلاً فقط آب می‌خورم."
+ },
+ {
+  "t": 1108.8,
+  "en": "It's  filtered.",
+  "fa": "فیلترشده‌ست."
+ },
+ {
+  "t": 1109.5,
+  "en": "Your wife  would  approve.",
+  "fa": "همسرتون تأییدش می‌کنه."
+ },
+ {
+  "t": 1113.6,
+  "en": "Have you ever  been  the  same Louis before?",
+  "fa": "تا حالا سنت لوئیس اومدید؟"
+ },
+ {
+  "t": 1116.3,
+  "en": "Just the airport.",
+  "fa": "فقط فرودگاهش."
+ },
+ {
+  "t": 1117.0,
+  "en": "What do you  think so far?",
+  "fa": "تا این‌جا نظرتون چیه؟"
+ },
+ {
+  "t": 1118.2,
+  "en": "Well, I've  only  seen your neighborhood and  whatever I  could  see out  the  window on the  interstate.",
+  "fa": "خب، فقط محله‌ی شما رو دیدم و هر چی از پنجره، توی بزرگراه بین‌ایالتی دیده می‌شد."
+ },
+ {
+  "t": 1122.7,
+  "en": "Good enough.",
+  "fa": "همین کافیه."
+ },
+ {
+  "t": 1123.3,
+  "en": "It's  all  pretty  much the  same.",
+  "fa": "کم‌وبیش همه‌جاش همینه."
+ },
+ {
+  "t": 1126.2,
+  "en": "Excuse me.",
+  "fa": "ببخشید."
+ },
+ {
+  "t": 1132.8,
+  "en": "Do you  know?",
+  "fa": "می‌دونی؟"
+ },
+ {
+  "t": 1136.7,
+  "en": "Well, my  strong",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1137.6,
+  "en": "way like.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1140.6,
+  "en": "Listen.",
+  "fa": "گوش کن."
+ },
+ {
+  "t": 1141.1,
+  "en": "I  still  haven't  showered.",
+  "fa": "هنوز دوش نگرفتم."
+ },
+ {
+  "t": 1142.8,
+  "en": "My mind  is on  china here.",
+  "fa": "ذهنم این‌جا درگیر چینه."
+ },
+ {
+  "t": 1144.5,
+  "en": "What  do you  say you  get a few more z's and we  try this again in a few hours with our  clothes on.",
+  "fa": "نظرت چیه یه کم دیگه بخوابی و چند ساعت دیگه، با لباس، دوباره این کار رو بکنیم؟"
+ },
+ {
+  "t": 1150.7,
+  "en": "Sounds like a plan.",
+  "fa": "به نظرم برنامه‌ی خوبیه."
+ },
+ {
+  "t": 1151.9,
+  "en": "Meet me at my  office at 9 30.",
+  "fa": "ساعت نه و نیم بیا دفترم."
+ },
+ {
+  "t": 1153.7,
+  "en": "I'll have a driver  pick you up.",
+  "fa": "می‌گم یه راننده بیاد دنبالت."
+ },
+ {
+  "t": 1157.4,
+  "en": "Can I  ask why you do that?",
+  "fa": "می‌تونم بپرسم چرا این کار رو می‌کنید؟"
+ },
+ {
+  "t": 1160.6,
+  "en": "Do  what?",
+  "fa": "چه کاری؟"
+ },
+ {
+  "t": 1161.2,
+  "en": "Tap your ring like that.",
+  "fa": "این‌طوری با انگشترتون به میز می‌زنید."
+ },
+ {
+  "t": 1162.6,
+  "en": "I've  seen you do it on TV.",
+  "fa": "دیدم توی تلویزیون این کار رو می‌کنید."
+ },
+ {
+  "t": 1164.3,
+  "en": "2 taps every time you  get up from a table or leave a  lectern.",
+  "fa": "هر بار که از پشت میز بلند می‌شید یا از پشت تریبون کنار می‌رید، دو بار می‌زنید."
+ },
+ {
+  "t": 1168.1,
+  "en": "Some of things my father taught me.",
+  "fa": "از چیزهایی‌ست که پدرم بهم یاد داد."
+ },
+ {
+  "t": 1170.3,
+  "en": "It's meant to harden your knuckles so you don't break them  if you get into a fight.",
+  "fa": "برای اینه که بند انگشت‌هات سفت بشن تا اگه دعوات شد، نشکنن."
+ },
+ {
+  "t": 1175.4,
+  "en": "It  also has to be added.",
+  "fa": "یه فایده‌ی اضافه هم داره:"
+ },
+ {
+  "t": 1176.9,
+  "en": "Beneath it of knocking on wood.",
+  "fa": "مثل به تخته زدنه."
+ },
+ {
+  "t": 1178.8,
+  "en": "My father believed that  success is a  mixture of preparation and luck.",
+  "fa": "پدرم معتقد بود موفقیت ترکیبی از آمادگی و شانسه."
+ },
+ {
+  "t": 1183.1,
+  "en": "Tapping the table kills both birds with one stone.",
+  "fa": "زدن روی میز با یه تیر دو نشونه."
+ },
+ {
+  "t": 1186.2,
+  "en": "Your father was a peach farmer?",
+  "fa": "پدرتون هلوکار بود؟"
+ },
+ {
+  "t": 1189.8,
+  "en": "Yes he was.",
+  "fa": "بله، بود."
+ },
+ {
+  "t": 1191.7,
+  "en": "Not a very successful one.",
+  "fa": "البته نه یه هلوکار خیلی موفق."
+ },
+ {
+  "t": 1193.1,
+  "en": "Like a preparation or like a block?",
+  "fa": "آمادگی کم داشت یا شانس؟"
+ },
+ {
+  "t": 1195.0,
+  "en": "Like a both.",
+  "fa": "هر دو رو."
+ },
+ {
+  "t": 1195.7,
+  "en": "He was better at giving it a try and still",
+  "fa": "اون توی نصیحت کردن بهتر بود"
+ },
+ {
+  "t": 1198.0,
+  "en": "advice than following it.",
+  "fa": "تا عمل کردن به نصیحت‌های خودش."
+ },
+ {
+  "t": 1202.4,
+  "en": "喂",
+  "fa": "الو؟"
+ },
+ {
+  "t": 1205.2,
+  "en": ",我你的 報告啦。",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1210.0,
+  "en": "最可以對封 居家 養的。",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1233.7,
+  "en": "Miss, your car.",
+  "fa": "خانم، ماشینتون."
+ },
+ {
+  "t": 1236.3,
+  "en": "Thank you.",
+  "fa": "ممنونم."
+ },
+ {
+  "t": 1251.2,
+  "en": "Miss Gallagher.",
+  "fa": "خانم گالاگر."
+ },
+ {
+  "t": 1252.1,
+  "en": "My  name is Janine Skorsky.",
+  "fa": "اسم من جنین اسکورسکیه."
+ },
+ {
+  "t": 1253.6,
+  "en": "I'm a reporter at Slugline.",
+  "fa": "خبرنگار اسلاگ‌لاینم."
+ },
+ {
+  "t": 1255.1,
+  "en": "I wrote the profile on congressman.",
+  "fa": "من شرح‌حال اون نماینده‌ی کنگره رو نوشتم."
+ },
+ {
+  "t": 1257.1,
+  "en": "I remember.",
+  "fa": "یادمه."
+ },
+ {
+  "t": 1257.7,
+  "en": "Do you",
+  "fa": "می‌شه"
+ },
+ {
+  "t": 1258.0,
+  "en": "have a minute?",
+  "fa": "یه دقیقه وقت بدید؟"
+ },
+ {
+  "t": 1258.8,
+  "en": "If this is about Peter, I...",
+  "fa": "اگه درباره‌ی پیتره، من..."
+ },
+ {
+  "t": 1260.5,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 1260.6,
+  "en": "It's about Paul Capra.",
+  "fa": "درباره‌ی پل کاپراست."
+ },
+ {
+  "t": 1261.9,
+  "en": "We know that he might be running for congressman Russo's old seat.",
+  "fa": "می‌دونیم که شاید برای کرسی قدیمی نماینده روسو نامزد بشه."
+ },
+ {
+  "t": 1265.8,
+  "en": "I can't comment on that.",
+  "fa": "نمی‌تونم در این باره اظهار نظر کنم."
+ },
+ {
+  "t": 1267.2,
+  "en": "We're just trying to do some background on the shipyard closing last April.",
+  "fa": "فقط داریم درباره‌ی تعطیلی کشتی‌سازی در آوریل گذشته یه کم تحقیق می‌کنیم."
+ },
+ {
+  "t": 1271.6,
+  "en": "I just want to eat my breakfast.",
+  "fa": "فقط می‌خوام صبحانه‌م رو بخورم."
+ },
+ {
+  "t": 1274.6,
+  "en": "We have sources that are saying that the congressman was being pressured by someone to not fight the closure.",
+  "fa": "منابعی داریم که می‌گن یه نفر به نماینده فشار می‌آورد که با تعطیلی مبارزه نکنه."
+ },
+ {
+  "t": 1283.2,
+  "en": "So, that's what I'm trying to figure out.",
+  "fa": "پس، دارم سعی می‌کنم همین رو بفهمم."
+ },
+ {
+  "t": 1286.2,
+  "en": "This is completely off the record.",
+  "fa": "این کاملاً غیررسمی و محرمانه‌ست."
+ },
+ {
+  "t": 1288.6,
+  "en": "I promise.",
+  "fa": "قول می‌دم."
+ },
+ {
+  "t": 1289.4,
+  "en": "Hi Christina.",
+  "fa": "سلام کریستینا."
+ },
+ {
+  "t": 1291.5,
+  "en": "Hi.",
+  "fa": "سلام."
+ },
+ {
+  "t": 1291.7,
+  "en": "How are you holding up?",
+  "fa": "چه‌طوری داری دوام می‌آری؟"
+ },
+ {
+  "t": 1293.4,
+  "en": "I'm okay.",
+  "fa": "خوبم."
+ },
+ {
+  "t": 1295.2,
+  "en": "I'm good.",
+  "fa": "من خوبم."
+ },
+ {
+  "t": 1295.7,
+  "en": "I saw you sitting over here.",
+  "fa": "دیدم این‌جا نشستی."
+ },
+ {
+  "t": 1297.3,
+  "en": "You mind if I...",
+  "fa": "اشکالی نداره اگه من..."
+ },
+ {
+  "t": 1298.2,
+  "en": "No, please.",
+  "fa": "نه، بفرمایید."
+ },
+ {
+  "t": 1299.9,
+  "en": "Miss Skorsky, right?",
+  "fa": "خانم اسکورسکی، درسته؟"
+ },
+ {
+  "t": 1302.0,
+  "en": "I believe we spoke a few times when you used to work on the Herald.",
+  "fa": "فکر کنم چند باری با هم صحبت کردیم، وقتی توی هرالد کار می‌کردید."
+ },
+ {
+  "t": 1305.5,
+  "en": "Whenever I could get past the press office gauntlet to you.",
+  "fa": "هر وقت می‌تونستم از سد دفتر مطبوعات رد بشم و به شما برسم."
+ },
+ {
+  "t": 1308.6,
+  "en": "You like to run a tight ship?",
+  "fa": "دوست دارید همه‌چیز رو محکم و منظم نگه دارید؟"
+ },
+ {
+  "t": 1310.1,
+  "en": "Mm-hmm.",
+  "fa": "اوهوم."
+ },
+ {
+  "t": 1310.5,
+  "en": "So what brings you to the capital?",
+  "fa": "خب، چی شما رو به پایتخت کشونده؟"
+ },
+ {
+  "t": 1312.3,
+  "en": "I was just asking Miss Gallagher who was running to fill the vacant seat in Pennsylvania's first.",
+  "fa": "فقط داشتم از خانم گالاگر می‌پرسیدم چه کسی برای پر کردن کرسی خالی حوزه‌ی اول پنسیلوانیا نامزد می‌شه."
+ },
+ {
+  "t": 1317.3,
+  "en": "Well, the",
+  "fa": "خب،"
+ },
+ {
+  "t": 1317.8,
+  "en": "honest answer is we don't know.",
+  "fa": "جواب صادقانه اینه که نمی‌دونیم."
+ },
+ {
+  "t": 1325.0,
+  "en": "Thank you for your time, Miss Gallagher.",
+  "fa": "از وقتی که گذاشتید ممنونم، خانم گالاگر."
+ },
+ {
+  "t": 1337.1,
+  "en": "Anyone starts harassing you and questions you don't want to answer, you let me know.",
+  "fa": "اگه کسی شروع کرد به اذیت کردنت و پرسیدن سؤال‌هایی که نمی‌خوای جواب بدی، بهم خبر بده."
+ },
+ {
+  "t": 1340.9,
+  "en": "I'll handle them.",
+  "fa": "خودم بهشون رسیدگی می‌کنم."
+ },
+ {
+  "t": 1343.2,
+  "en": "You got enough when you're playing right now.",
+  "fa": "همین حالا هم به‌اندازه‌ی کافی گرفتاری داری."
+ },
+ {
+  "t": 1346.3,
+  "en": "Thanks, sir.",
+  "fa": "ممنونم، آقا."
+ },
+ {
+  "t": 1348.2,
+  "en": "I appreciate that.",
+  "fa": "واقعاً ممنونم."
+ },
+ {
+  "t": 1349.2,
+  "en": "Hang in there, okay?",
+  "fa": "دوام بیار، باشه؟"
+ },
+ {
+  "t": 1374.6,
+  "en": "Yes.",
+  "fa": "بله."
+ },
+ {
+  "t": 1380.7,
+  "en": "Uganda.",
+  "fa": "اوگاندا."
+ },
+ {
+  "t": 1381.8,
+  "en": "Peru, Nepal, Indonesia,",
+  "fa": "پرو، نپال، اندونزی،"
+ },
+ {
+  "t": 1386.6,
+  "en": "Nicaragua.",
+  "fa": "نیکاراگوئه."
+ },
+ {
+  "t": 1387.3,
+  "en": "Well, you are quite the well-traveled man.",
+  "fa": "خب، شما واقعاً مرد جهان‌دیده‌ای هستید."
+ },
+ {
+  "t": 1390.2,
+  "en": "No, I'm the man who stays at home.",
+  "fa": "نه، من مردی‌ام که توی خونه می‌مونه."
+ },
+ {
+  "t": 1392.6,
+  "en": "Jean brought those back for me.",
+  "fa": "جین این‌ها رو برام آورد."
+ },
+ {
+  "t": 1394.8,
+  "en": "Mr.",
+  "fa": "آقای"
+ },
+ {
+  "t": 1395.0,
+  "en": "Tusk, I'm...",
+  "fa": "تاسک، من..."
+ },
+ {
+  "t": 1395.8,
+  "en": "First names, after all, we have broken bacon together.",
+  "fa": "اسم کوچک؛ بالاخره با هم بیکن خوردیم."
+ },
+ {
+  "t": 1399.5,
+  "en": "We can safely assume that we're familiar.",
+  "fa": "با خیال راحت می‌تونیم فرض کنیم با هم خودمونی هستیم."
+ },
+ {
+  "t": 1402.4,
+  "en": "Raymond, I realize that you are a very busy man, so I'm going to cut right to the chase.",
+  "fa": "ریموند، می‌دونم مرد خیلی پرمشغله‌ای هستی، پس مستقیم می‌رم سر اصل مطلب."
+ },
+ {
+  "t": 1409.9,
+  "en": "The president sincerely would like you to become the next vice president.",
+  "fa": "رئیس‌جمهور صمیمانه دوست داره معاون رئیس‌جمهور بعدی بشی."
+ },
+ {
+  "t": 1414.2,
+  "en": "That part I already knew.",
+  "fa": "اون قسمتش رو از قبل می‌دونستم."
+ },
+ {
+  "t": 1415.7,
+  "en": "And I'm here to convince you to say yes.",
+  "fa": "و من این‌جام تا قانعت کنم بگی بله."
+ },
+ {
+  "t": 1418.1,
+  "en": "Another thing I already knew.",
+  "fa": "این هم یه چیز دیگه‌ست که از قبل می‌دونستم."
+ },
+ {
+  "t": 1419.9,
+  "en": "Well, I don't know that I can tell you anything you don't already know, but perhaps you can tell me what your hesitation is.",
+  "fa": "خب، نمی‌دونم بتونم چیزی بگم که از قبل ندونی، ولی شاید تو بتونی بگی تردیدت چیه."
+ },
+ {
+  "t": 1430.8,
+  "en": "Speak?",
+  "fa": "بگو؟"
+ },
+ {
+  "t": 1436.8,
+  "en": "Yes.",
+  "fa": "بله."
+ },
+ {
+  "t": 1439.2,
+  "en": "Now, I understand you might have some  concerns about the financial disclosures meeting.",
+  "fa": "حالا، می‌فهمم که شاید درباره‌ی جلسه‌ی افشای اطلاعات مالی نگرانی‌هایی داشته باشی."
+ },
+ {
+  "t": 1447.2,
+  "en": "Speak.",
+  "fa": "بگو."
+ },
+ {
+  "t": 1452.6,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 1455.4,
+  "en": "I have eight people representing me at eight simultaneous meetings in six time zones right now.",
+  "fa": "همین حالا هشت نفر از طرف من در هشت جلسه‌ی هم‌زمان در شش منطقه‌ی زمانی حضور دارن."
+ },
+ {
+  "t": 1462.7,
+  "en": "I sit here and answer their questions,  provided they come in the form of a single yes or no proposition.",
+  "fa": "این‌جا می‌شینم و به سؤال‌هاشون جواب می‌دم، به شرطی که به شکل یه گزاره‌ی واحدِ بله یا خیر مطرح بشن."
+ },
+ {
+  "t": 1470.7,
+  "en": "Well, then let me give that a try.",
+  "fa": "خب، پس بذار امتحان کنم."
+ },
+ {
+  "t": 1476.0,
+  "en": "Would you like to be the vice president, yes or no?",
+  "fa": "دوست داری معاون رئیس‌جمهور بشی، بله یا خیر؟"
+ },
+ {
+  "t": 1485.3,
+  "en": "Hold on a minute.",
+  "fa": "یه دقیقه صبر کن."
+ },
+ {
+  "t": 1487.1,
+  "en": "I am very sorry.",
+  "fa": "خیلی متأسفم."
+ },
+ {
+  "t": 1488.1,
+  "en": "Let me have 20 minutes to wrap up these meetings.",
+  "fa": "بذار بیست دقیقه‌ای این جلسه‌ها رو جمع‌وجور کنم."
+ },
+ {
+  "t": 1491.3,
+  "en": "And then what do you say we get out of the office and away from this damn phone?",
+  "fa": "و بعدش نظرت چیه از دفتر بزنیم بیرون و از دست این تلفن لعنتی راحت بشیم؟"
+ },
+ {
+  "t": 1497.7,
+  "en": "Meet",
+  "fa": "بیا"
+ },
+ {
+  "t": 1497.9,
+  "en": "me at my car.",
+  "fa": "پیش ماشینم."
+ },
+ {
+  "t": 1498.4,
+  "en": "I bet he can tell you where it's parked.",
+  "fa": "مطمئنم اون می‌تونه بگه کجا پارک شده."
+ },
+ {
+  "t": 1502.5,
+  "en": "Go ahead.",
+  "fa": "بفرمایید."
+ },
+ {
+  "t": 1504.1,
+  "en": "He's deflecting.",
+  "fa": "داره طفره می‌ره."
+ },
+ {
+  "t": 1504.9,
+  "en": "What I can't tell is whether it's because he's inclined to say no or wants to be wooed to say yes.",
+  "fa": "چیزی که نمی‌تونم بفهمم اینه که آیا متمایله بگه نه، یا می‌خواد برای بله گفتن نازش رو بکشن."
+ },
+ {
+  "t": 1510.3,
+  "en": "Either way, I'll have to ease him into the conversation and I'll be so blunt.",
+  "fa": "در هر صورت، باید آروم‌آروم وارد بحثش کنم و نمی‌تونم این‌قدر رک باشم."
+ },
+ {
+  "t": 1516.2,
+  "en": "This trip may take longer than I thought.",
+  "fa": "این سفر شاید بیشتر از اونی که فکر می‌کردم طول بکشه."
+ },
+ {
+  "t": 1519.6,
+  "en": "We've looked through all the file cabinets.",
+  "fa": "همه‌ی کمدهای بایگانی رو گشتیم."
+ },
+ {
+  "t": 1522.5,
+  "en": "They're not on this computer?",
+  "fa": "توی این کامپیوتر نیستن؟"
+ },
+ {
+  "t": 1524.5,
+  "en": "Not with the congressman's handwritten notes.",
+  "fa": "نه با یادداشت‌های دست‌نویس نماینده."
+ },
+ {
+  "t": 1527.5,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 1528.2,
+  "en": "I'll check his office.",
+  "fa": "دفترش را چک می‌کنم."
+ },
+ {
+  "t": 1624.4,
+  "en": "There is a comfort to these woods,",
+  "fa": "این جنگل‌ها حس آرامشی دارند،"
+ },
+ {
+  "t": 1631.4,
+  "en": "like they're my backyard.",
+  "fa": "انگار حیاط خلوت من‌اند."
+ },
+ {
+  "t": 1638.0,
+  "en": "Well, they are my backyard in a way.",
+  "fa": "خب، به یک معنا واقعاً حیاط خلوت من‌اند."
+ },
+ {
+  "t": 1639.6,
+  "en": "I own them.",
+  "fa": "مالکشان هستم."
+ },
+ {
+  "t": 1641.2,
+  "en": "How much land?",
+  "fa": "چقدر زمین؟"
+ },
+ {
+  "t": 1643.0,
+  "en": "Six thousand acres.",
+  "fa": "شش هزار ایکر."
+ },
+ {
+  "t": 1645.8,
+  "en": "You think I ould get a tour of your Fulton plant while I'm in town?",
+  "fa": "فکر می‌کنی وقتی در شهر هستم بتوانم از کارخانه‌ات در فولتن بازدید کنم؟"
+ },
+ {
+  "t": 1650.8,
+  "en": "If you like.",
+  "fa": "اگر دوست داشته باشی."
+ },
+ {
+  "t": 1651.6,
+  "en": "But I don't know why you ould want to be there when you ould be out here.",
+  "fa": "اما نمی‌دانم چرا بخواهی آنجا باشی وقتی می‌توانی اینجا بیرون باشی."
+ },
+ {
+  "t": 1656.4,
+  "en": "I've never seen a nuclear plant.",
+  "fa": "هیچ‌وقت یک نیروگاه هسته‌ای ندیده‌ام."
+ },
+ {
+  "t": 1658.5,
+  "en": "Not much to see.",
+  "fa": "چیز زیادی برای دیدن ندارد."
+ },
+ {
+  "t": 1660.6,
+  "en": "Steel, concrete, a lot of steam.",
+  "fa": "فولاد، بتن، و کلی بخار."
+ },
+ {
+  "t": 1663.3,
+  "en": "The",
+  "fa": "رئیس‌جمهور"
+ },
+ {
+  "t": 1666.0,
+  "en": "president hasn't exactly been a big supporter of nuclear power.",
+  "fa": "دقیقاً حامی بزرگ انرژی هسته‌ای نبوده است."
+ },
+ {
+  "t": 1669.7,
+  "en": "Is that part of your hesitation that fear that the administration might...",
+  "fa": "آیا بخشی از تردیدت همین ترس است که دولت شاید..."
+ },
+ {
+  "t": 1674.1,
+  "en": "He's just being savvy.",
+  "fa": "او فقط دارد زرنگی می‌کند."
+ },
+ {
+  "t": 1676.8,
+  "en": "Nuclear energy is",
+  "fa": "انرژی هسته‌ای"
+ },
+ {
+  "t": 1677.9,
+  "en": "a tough sell after Japan.",
+  "fa": "بعد از ژاپن، قبولاندنش سخت است."
+ },
+ {
+  "t": 1680.7,
+  "en": "But it's the only option we have right now that doesn't completely trash the planet.",
+  "fa": "اما در حال حاضر تنها گزینه‌ای است که سیاره را کاملاً نابود نمی‌کند."
+ },
+ {
+  "t": 1686.9,
+  "en": "The argument against nuclear power is an emotional one.",
+  "fa": "استدلال علیه انرژی هسته‌ای، استدلالی احساسی است."
+ },
+ {
+  "t": 1693.7,
+  "en": "And you don't make decisions based on emotion.",
+  "fa": "و تو بر اساس احساسات تصمیم نمی‌گیری."
+ },
+ {
+  "t": 1698.5,
+  "en": "Decisions based on emotion aren't decisions at all.",
+  "fa": "تصمیم‌هایی که بر اساس احساس گرفته شوند اصلاً تصمیم نیستند."
+ },
+ {
+  "t": 1705.0,
+  "en": "Instincts, which can be of value.",
+  "fa": "غرایزند، که می‌توانند ارزشمند باشند."
+ },
+ {
+  "t": 1707.4,
+  "en": "The rational and the irrational complimenting each other.",
+  "fa": "عقلانی و غیرعقلانی یکدیگر را کامل می‌کنند."
+ },
+ {
+  "t": 1711.6,
+  "en": "Individually, they're far less powerful.",
+  "fa": "به‌تنهایی، قدرت بسیار کمتری دارند."
+ },
+ {
+  "t": 1716.8,
+  "en": "And which category do your thoughts on the vice presidency fall into?",
+  "fa": "و افکارت دربارهٔ معاونت ریاست‌جمهوری در کدام دسته قرار می‌گیرد؟"
+ },
+ {
+  "t": 1724.9,
+  "en": "Do you hear that song?",
+  "fa": "آن آواز را می‌شنوی؟"
+ },
+ {
+  "t": 1728.1,
+  "en": "It's a hermit thrush.",
+  "fa": "یک توکای گوشه‌گیر است."
+ },
+ {
+  "t": 1731.2,
+  "en": "Can't see him.",
+  "fa": "نمی‌توانم ببینمش."
+ },
+ {
+  "t": 1734.9,
+  "en": "Solitary, the thrush,",
+  "fa": "تنها، توکا،"
+ },
+ {
+  "t": 1741.1,
+  "en": "the hermit, withdrawn to himself.",
+  "fa": "گوشه‌گیر، در خود فرو رفته."
+ },
+ {
+  "t": 1746.0,
+  "en": "Avoiding the settlements,",
+  "fa": "از آبادی‌ها دوری می‌کند،"
+ },
+ {
+  "t": 1749.0,
+  "en": "sings by himself a song.",
+  "fa": "و تنها برای خودش آواز می‌خواند."
+ },
+ {
+  "t": 1755.1,
+  "en": "Do you know the poem?",
+  "fa": "آن شعر را می‌شناسی؟"
+ },
+ {
+  "t": 1756.5,
+  "en": "No, I don't.",
+  "fa": "نه، نمی‌شناسم."
+ },
+ {
+  "t": 1757.3,
+  "en": "Walt Whitman.",
+  "fa": "والت ویتمن."
+ },
+ {
+  "t": 1759.3,
+  "en": "It's about the death of Abraham Lincoln.",
+  "fa": "دربارهٔ مرگ آبراهام لینکلن است."
+ },
+ {
+  "t": 1761.2,
+  "en": "He's over there somewhere.",
+  "fa": "آن طرف‌ها جایی است."
+ },
+ {
+  "t": 1764.8,
+  "en": "Yes, I know the damn poem.",
+  "fa": "بله، آن شعر لعنتی را می‌شناسم."
+ },
+ {
+  "t": 1766.3,
+  "en": "We studded it at the Sentinel.",
+  "fa": "در سنتینل آن را خواندیم."
+ },
+ {
+  "t": 1768.1,
+  "en": "I said to my professor, why 'm more on the death of presidents, or anyone for that matter, the dead can't hear us.",
+  "fa": "به استادم گفتم، چرا برای مرگ رئیس‌جمهورها، یا اصلاً هر کسی، سوگواری کنیم، مرده‌ها که صدای ما را نمی‌شنوند."
+ },
+ {
+  "t": 1774.8,
+  "en": "And he asked me if I believed in heaven.",
+  "fa": "و او از من پرسید آیا به بهشت باور دارم."
+ },
+ {
+  "t": 1777.1,
+  "en": "I said, no.",
+  "fa": "گفتم، نه."
+ },
+ {
+  "t": 1777.8,
+  "en": "And then he asked if I had no faith in God.",
+  "fa": "و بعد پرسید آیا به خدا ایمان ندارم."
+ },
+ {
+  "t": 1780.3,
+  "en": "I said, you haven't wrong.",
+  "fa": "گفتم، اشتباه می‌کنی."
+ },
+ {
+  "t": 1781.8,
+  "en": "God has no faith in us.",
+  "fa": "خدا به ما ایمان ندارد."
+ },
+ {
+  "t": 1784.9,
+  "en": "Deeper into the woods.",
+  "fa": "عمیق‌تر به داخل جنگل."
+ },
+ {
+  "t": 1787.2,
+  "en": "I think of being paranoid.",
+  "fa": "فکر می‌کنم دارم پارانوئید می‌شوم."
+ },
+ {
+  "t": 1788.7,
+  "en": "He came up right after I sat down.",
+  "fa": "درست بعد از اینکه نشستم، آمد سراغم."
+ },
+ {
+  "t": 1790.7,
+  "en": "It was creepy.",
+  "fa": "وحشتناک و عجیب بود."
+ },
+ {
+  "t": 1791.5,
+  "en": "I'm telling you, it was Womack.",
+  "fa": "بهت می‌گویم، ومک بود."
+ },
+ {
+  "t": 1793.4,
+  "en": "Is that what Underwood said?",
+  "fa": "آندروود این را گفت؟"
+ },
+ {
+  "t": 1795.0,
+  "en": "They didn't name names, but who else?",
+  "fa": "اسم کسی را نیاوردند، اما چه کس دیگری؟"
+ },
+ {
+  "t": 1797.8,
+  "en": "What's the big deal?",
+  "fa": "مگر چه اتفاق بزرگی افتاده؟"
+ },
+ {
+  "t": 1799.0,
+  "en": "Congressman trade favors.",
+  "fa": "نمایندگان کنگره با هم معاملهٔ لطف می‌کنند."
+ },
+ {
+  "t": 1800.4,
+  "en": "One of these congressmen committed suicide.",
+  "fa": "یکی از همین نمایندگان کنگره خودکشی کرده است."
+ },
+ {
+  "t": 1803.0,
+  "en": "I think you're stretching here.",
+  "fa": "فکر می‌کنم داری زیاده‌روی می‌کنی و قضیه را کش می‌دهی."
+ },
+ {
+  "t": 1804.8,
+  "en": "I have gone after Big Fish before.",
+  "fa": "قبلاً هم سراغ ماهی‌های بزرگ رفته‌ام."
+ },
+ {
+  "t": 1806.8,
+  "en": "I know what it feels like to be watched.",
+  "fa": "می‌دانم تحت نظر بودن چه حسی دارد."
+ },
+ {
+  "t": 1815.7,
+  "en": "Underwood's education bill went to the floor just three days after Womack became majority leader.",
+  "fa": "لایحهٔ آموزش آندروود فقط سه روز بعد از اینکه ومک رهبر اکثریت شد به صحن رفت."
+ },
+ {
+  "t": 1820.8,
+  "en": "You leaked the education bill, and then there was the Kern article.",
+  "fa": "تو لایحهٔ آموزش را لو دادی، و بعد هم آن مقالهٔ کرن پیش آمد."
+ },
+ {
+  "t": 1824.4,
+  "en": "Those are two completely different stories.",
+  "fa": "آن‌ها دو ماجرای کاملاً متفاوت‌اند."
+ },
+ {
+  "t": 1826.6,
+  "en": "Wait, what was that guy?",
+  "fa": "صبر کن، آن مرد چه کسی بود؟"
+ },
+ {
+  "t": 1827.9,
+  "en": "What was his name?",
+  "fa": "اسمش چه بود؟"
+ },
+ {
+  "t": 1828.8,
+  "en": "He's the one who told that Kern wrote the article for the school paper.",
+  "fa": "او همان کسی است که گفت کرن آن مقاله را برای روزنامهٔ مدرسه نوشته بود."
+ },
+ {
+  "t": 1832.6,
+  "en": "Roy Capeniak.",
+  "fa": "روی کاپنیاک."
+ },
+ {
+  "t": 1833.3,
+  "en": "You should go talk to him.",
+  "fa": "باید بروی با او صحبت کنی."
+ },
+ {
+  "t": 1834.6,
+  "en": "There's no link, except you.",
+  "fa": "هیچ ارتباطی وجود ندارد، به‌جز تو."
+ },
+ {
+  "t": 1839.3,
+  "en": "Underwood's been using you, Zoe.",
+  "fa": "آندروود دارد از تو استفاده می‌کند، زوئی."
+ },
+ {
+  "t": 1840.7,
+  "en": "Don't you want to know why?",
+  "fa": "نمی‌خواهی بدانی چرا؟"
+ },
+ {
+  "t": 1853.4,
+  "en": "Hello, Remy.",
+  "fa": "سلام، رمی."
+ },
+ {
+  "t": 1858.0,
+  "en": "They said Gillian Cole isn't being cooperative.",
+  "fa": "گفتند گیلیان کول همکاری نمی‌کند."
+ },
+ {
+  "t": 1861.5,
+  "en": "Hasn't gotten back to them, you mean?",
+  "fa": "منظورت این است که به آن‌ها جواب نداده؟"
+ },
+ {
+  "t": 1863.4,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 1863.6,
+  "en": "Told them point-blank.",
+  "fa": "رک و پوست‌کنده به آن‌ها گفته است."
+ },
+ {
+  "t": 1864.8,
+  "en": "She doesn't want the film",
+  "fa": "او آن فیلم را نمی‌خواهد"
+ },
+ {
+  "t": 1870.0,
+  "en": "project and local community.",
+  "fa": "پروژه و جامعهٔ محلی."
+ },
+ {
+  "t": 1871.3,
+  "en": "Is that her or is that coming from you?",
+  "fa": "این نظر خودش است یا از طرف توست؟"
+ },
+ {
+  "t": 1873.1,
+  "en": "No, I made it very clear that I wanted her to work with them.",
+  "fa": "نه، خیلی واضح گفتم که می‌خواهم با آن‌ها کار کند."
+ },
+ {
+  "t": 1875.9,
+  "en": "Well, it seems like she's doing the opposite.",
+  "fa": "خب، به نظر می‌رسد دارد برعکسش را انجام می‌دهد."
+ },
+ {
+  "t": 1880.2,
+  "en": "I will speak to her.",
+  "fa": "با او صحبت خواهم کرد."
+ },
+ {
+  "t": 1881.4,
+  "en": "And then I'll sort things out with the PR team, personally.",
+  "fa": "و بعد شخصاً مسائل را با تیم روابط عمومی حل‌وفصل می‌کنم."
+ },
+ {
+  "t": 1884.9,
+  "en": "Thank you, Claire.",
+  "fa": "ممنون، کلیر."
+ },
+ {
+  "t": 1885.9,
+  "en": "You bet.",
+  "fa": "حتماً."
+ },
+ {
+  "t": 1900.2,
+  "en": "Is Gillian at lunch?",
+  "fa": "گیلیان رفته ناهار؟"
+ },
+ {
+  "t": 1901.1,
+  "en": "She didn't come in yet today.",
+  "fa": "امروز هنوز نیامده است."
+ },
+ {
+  "t": 1902.5,
+  "en": "She's not feeling well.",
+  "fa": "حالش خوب نیست."
+ },
+ {
+  "t": 1904.7,
+  "en": "Let me know when she gets here.",
+  "fa": "وقتی آمد به من خبر بده."
+ },
+ {
+  "t": 1906.3,
+  "en": "What time is your flight?",
+  "fa": "پروازت ساعت چند است؟"
+ },
+ {
+  "t": 1907.6,
+  "en": "6.40.",
+  "fa": "شش و چهل دقیقه."
+ },
+ {
+  "t": 1907.9,
+  "en": "You should get going.",
+  "fa": "باید راه بیفتی."
+ },
+ {
+  "t": 1909.0,
+  "en": "She's gonna be traffic.",
+  "fa": "ترافیک خواهد بود."
+ },
+ {
+  "t": 1910.2,
+  "en": "Well, moves ready.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 1916.0,
+  "en": "I've been thinking,",
+  "fa": "داشتم فکر می‌کردم،"
+ },
+ {
+  "t": 1917.9,
+  "en": "the older man you ere with, was it Underwood?",
+  "fa": "آن مرد مسن‌تری که با او بودی، آندروود بود؟"
+ },
+ {
+  "t": 1929.9,
+  "en": "So, what this is really about is covering your own ass.",
+  "fa": "پس، اصل ماجرا این است که می‌خواهی خودت را نجات دهی."
+ },
+ {
+  "t": 1934.0,
+  "en": "That is not true.",
+  "fa": "این درست نیست."
+ },
+ {
+  "t": 1934.7,
+  "en": "You ould want anybody know you ere sleeping with them.",
+  "fa": "نمی‌خواستی کسی بداند با او می‌خوابیدی."
+ },
+ {
+  "t": 1937.0,
+  "en": "Not exactly objective reporting.",
+  "fa": "این دقیقاً گزارشگری بی‌طرفانه نیست."
+ },
+ {
+  "t": 1938.4,
+  "en": "Don't fucking lecture me on journalistic ethics.",
+  "fa": "دربارهٔ اخلاق روزنامه‌نگاری برایم سخنرانی نکن، لعنتی."
+ },
+ {
+  "t": 1940.5,
+  "en": "How many of the stories you brought me to the Herald were because you were...",
+  "fa": "چند تا از خبرهایی که برایم به هرالد آوردی به خاطر این بود که تو..."
+ },
+ {
+  "t": 1943.8,
+  "en": "I'm not gonna have this conversation.",
+  "fa": "قرار نیست این گفت‌وگو را داشته باشم."
+ },
+ {
+  "t": 1945.3,
+  "en": "Fine, maybe you ould take a cab to you.",
+  "fa": "خیلی خب، شاید بهتر باشد تاکسی بگیری."
+ },
+ {
+  "t": 1947.0,
+  "en": "Don't punish me for being honest.",
+  "fa": "مرا به خاطر صادق بودن تنبیه نکن."
+ },
+ {
+  "t": 1948.4,
+  "en": "You haven't been honest.",
+  "fa": "تو صادق نبوده‌ای."
+ },
+ {
+  "t": 1949.5,
+  "en": "I had to ask.",
+  "fa": "مجبور بودم بپرسم."
+ },
+ {
+  "t": 1950.0,
+  "en": "And you still haven't given me a straight answer.",
+  "fa": "و هنوز جواب سرراستی به من نداده‌ای."
+ },
+ {
+  "t": 1952.1,
+  "en": "Yes.",
+  "fa": "بله."
+ },
+ {
+  "t": 1955.3,
+  "en": "It was him.",
+  "fa": "خودش بود."
+ },
+ {
+  "t": 1959.3,
+  "en": "I...",
+  "fa": "من..."
+ },
+ {
+  "t": 1959.5,
+  "en": "I don't know if I ould do this to tell you.",
+  "fa": "نمی‌دانم آیا باید این را به تو می‌گفتم یا نه."
+ },
+ {
+  "t": 1961.3,
+  "en": "Do what?",
+  "fa": "چه کار؟"
+ },
+ {
+  "t": 1961.6,
+  "en": "You fucked a congressman to get ahead.",
+  "fa": "برای پیشرفت با یک نمایندهٔ کنگره خوابیدی."
+ },
+ {
+  "t": 1963.2,
+  "en": "I'm not the first person to ever do something like that, Lucas.",
+  "fa": "من اولین نفری نیستم که چنین کاری کرده، لوکاس."
+ },
+ {
+  "t": 1965.8,
+  "en": "But I'm not sleeping with those other people, am I?",
+  "fa": "اما من که با آن آدم‌های دیگر نمی‌خوابم، مگر نه؟"
+ },
+ {
+  "t": 1967.9,
+  "en": "What, so you just hate me now?",
+  "fa": "چی، پس حالا از من متنفری؟"
+ },
+ {
+  "t": 1969.1,
+  "en": "No, I probably love you.",
+  "fa": "نه، احتمالاً عاشقتم."
+ },
+ {
+  "t": 1970.1,
+  "en": "That is the fucking problem.",
+  "fa": "مشکل دقیقاً همین لعنتی است."
+ },
+ {
+  "t": 1978.8,
+  "en": "Let's go.",
+  "fa": "برویم."
+ },
+ {
+  "t": 1979.3,
+  "en": "I'm part of the people.",
+  "fa": "من بخشی از مردم هستم."
+ },
+ {
+  "t": 1983.4,
+  "en": "So, I hear you went stopping through the woods today.",
+  "fa": "شنیدم امروز در جنگل قدم می‌زدی."
+ },
+ {
+  "t": 1986.5,
+  "en": "We did, and then Raymond was kind enough to arrange a tour of the Fulton plant.",
+  "fa": "بله، و بعد ریموند لطف کرد و بازدیدی از کارخانهٔ فولتن ترتیب داد."
+ },
+ {
+  "t": 1991.1,
+  "en": "I'm sure you were wondering when is this old fool gonna get around to brass tacks.",
+  "fa": "مطمئنم با خودت می‌گفتی این پیرمرد احمق کی می‌خواهد برود سر اصل مطلب."
+ },
+ {
+  "t": 1995.9,
+  "en": "I'm here to simply answer questions.",
+  "fa": "من اینجا هستم تا فقط به سؤال‌ها جواب بدهم."
+ },
+ {
+  "t": 1998.0,
+  "en": "I figured that you ould make up your mind when you're ready.",
+  "fa": "فکر کردم وقتی آماده باشی تصمیمت را می‌گیری."
+ },
+ {
+  "t": 2003.1,
+  "en": "There are two minds here.",
+  "fa": "اینجا دو نفر باید تصمیم بگیرند."
+ },
+ {
+  "t": 2006.3,
+  "en": "We know all about the Blind Trust.",
+  "fa": "همه چیز را دربارهٔ تراست کور می‌دانیم."
+ },
+ {
+  "t": 2010.4,
+  "en": "Does it concern either of you?",
+  "fa": "آیا این موضوع هیچ‌کدام از شما را نگران می‌کند؟"
+ },
+ {
+  "t": 2012.2,
+  "en": "The words Blind and Trust are not among my favorites in the English language, but I have no problem with it, in theory.",
+  "fa": "کلمات «کور» و «اعتماد» از کلمات مورد علاقه‌ام در زبان انگلیسی نیستند، اما در تئوری مشکلی با آن ندارم."
+ },
+ {
+  "t": 2019.5,
+  "en": "Not managing our assets for a few years could unburden us from a great deal of stress.",
+  "fa": "چند سال دارایی‌هایمان را مدیریت نکردن می‌تواند بار استرس زیادی را از دوشمان بردارد."
+ },
+ {
+  "t": 2024.8,
+  "en": "Well, then what does your reluctant stem from?",
+  "fa": "خب، پس بی‌میلی‌ات از کجا ناشی می‌شود؟"
+ },
+ {
+  "t": 2027.7,
+  "en": "Why do you think the president wants me?",
+  "fa": "فکر می‌کنی چرا رئیس‌جمهور مرا می‌خواهد؟"
+ },
+ {
+  "t": 2030.1,
+  "en": "Well, I can't speak on his behalf, but if I were...",
+  "fa": "خب، نمی‌توانم از طرف او صحبت کنم، اما اگر من بودم..."
+ },
+ {
+  "t": 2033.3,
+  "en": "Aren't you here to do just that?",
+  "fa": "مگر اینجا نیستی که دقیقاً همین کار را بکنی؟"
+ },
+ {
+  "t": 2035.3,
+  "en": "Speak on his behalf?",
+  "fa": "از طرف او صحبت کنی؟"
+ },
+ {
+  "t": 2038.8,
+  "en": "If I were to speculate, I think the president would have...",
+  "fa": "اگر بخواهم حدس بزنم، فکر می‌کنم رئیس‌جمهور..."
+ },
+ {
+  "t": 2041.9,
+  "en": "Speculation is a poor form of investment and an equally poor form of politics.",
+  "fa": "حدس و گمان شکل بدی از سرمایه‌گذاری است و به همان اندازه شکل بدی از سیاست."
+ },
+ {
+  "t": 2046.1,
+  "en": "Tell me what you know.",
+  "fa": "آنچه می‌دانی به من بگو."
+ },
+ {
+  "t": 2048.5,
+  "en": "I don't know what you mean.",
+  "fa": "نمی‌دانم منظورت چیست."
+ },
+ {
+  "t": 2052.3,
+  "en": "Well, what do you think I should do?",
+  "fa": "خب، فکر می‌کنی چه کار باید بکنم؟"
+ },
+ {
+  "t": 2054.6,
+  "en": "You, personally, Frank Underwood.",
+  "fa": "تو، شخصاً، فرانک آندروود."
+ },
+ {
+  "t": 2056.7,
+  "en": "My opinion isn't what matters here.",
+  "fa": "نظر من اینجا مهم نیست."
+ },
+ {
+  "t": 2059.0,
+  "en": "Does it mean?",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 2059.8,
+  "en": "Should I do it?",
+  "fa": "باید این کار را بکنم؟"
+ },
+ {
+  "t": 2060.8,
+  "en": "Yes or no?",
+  "fa": "بله یا نه؟"
+ },
+ {
+  "t": 2064.9,
+  "en": "There's a great number of things to consider.",
+  "fa": "چیزهای زیادی هست که باید در نظر گرفت."
+ },
+ {
+  "t": 2067.4,
+  "en": "And I'm sure you've considered them all.",
+  "fa": "و مطمئنم همه‌شان را در نظر گرفته‌ای."
+ },
+ {
+  "t": 2069.6,
+  "en": "Yes or no, Frank?",
+  "fa": "بله یا نه، فرانک؟"
+ },
+ {
+  "t": 2074.8,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 2074.9,
+  "en": "I will not answer that question.",
+  "fa": "به آن سؤال جواب نمی‌دهم."
+ },
+ {
+  "t": 2076.8,
+  "en": "Because you think I shouldn't?",
+  "fa": "چون فکر می‌کنی نباید جواب بدهم؟"
+ },
+ {
+  "t": 2078.6,
+  "en": "Because it's not relevant.",
+  "fa": "چون ربطی به موضوع ندارد."
+ },
+ {
+  "t": 2080.1,
+  "en": "All right, then let me ask you another way.",
+  "fa": "باشد، پس بگذار طور دیگری از تو بپرسم."
+ },
+ {
+  "t": 2084.6,
+  "en": "Would you take the job?",
+  "fa": "آن شغل را قبول می‌کنی؟"
+ },
+ {
+  "t": 2085.8,
+  "en": "It hasn't been offered to me.",
+  "fa": "به من پیشنهاد نشده است."
+ },
+ {
+  "t": 2087.3,
+  "en": "What if it were?",
+  "fa": "اگر پیشنهاد می‌شد چه؟"
+ },
+ {
+  "t": 2090.7,
+  "en": "I have a distaste for hypotheticals just the same as you have a distaste for speculation.",
+  "fa": "من از فرض و گمان بدم می‌آید، همان‌طور که تو از حدس و گمان بدت می‌آید."
+ },
+ {
+  "t": 2096.1,
+  "en": "Just",
+  "fa": "فقط"
+ },
+ {
+  "t": 2100.3,
+  "en": "for now.",
+  "fa": "فعلاً."
+ },
+ {
+  "t": 2100.6,
+  "en": "We ould discuss it more tomorrow.",
+  "fa": "می‌توانیم فردا بیشتر درباره‌اش صحبت کنیم."
+ },
+ {
+  "t": 2161.1,
+  "en": "Get in there, Bruce.",
+  "fa": "برو تو، بروس."
+ },
+ {
+  "t": 2163.6,
+  "en": "Sorry to bother you, ma'am.",
+  "fa": "ببخشید که مزاحم شدم، خانم."
+ },
+ {
+  "t": 2165.4,
+  "en": "I'm looking for Roy Kapeniak.",
+  "fa": "دنبال روی کاپنیاک می‌گردم."
+ },
+ {
+  "t": 2167.3,
+  "en": "I thought his trailer was over here.",
+  "fa": "فکر می‌کردم تریلرش این طرف‌هاست."
+ },
+ {
+  "t": 2169.7,
+  "en": "Am I in the right place?",
+  "fa": "جای درستی آمده‌ام؟"
+ },
+ {
+  "t": 2171.2,
+  "en": "You're in the right place a month ago.",
+  "fa": "یک ماه پیش جای درستی بود."
+ },
+ {
+  "t": 2173.8,
+  "en": "He got evicted.",
+  "fa": "بیرونش کردند."
+ },
+ {
+  "t": 2174.7,
+  "en": "He's shooting off his gun too much in the yard.",
+  "fa": "توی حیاط زیادی با تفنگش شلیک می‌کرد."
+ },
+ {
+  "t": 2177.8,
+  "en": "Do you know where I can find him?",
+  "fa": "می‌دانید کجا می‌توانم پیدایش کنم؟"
+ },
+ {
+  "t": 2180.0,
+  "en": "Why?",
+  "fa": "چرا؟"
+ },
+ {
+  "t": 2180.3,
+  "en": "I'm a relative.",
+  "fa": "از بستگانش هستم."
+ },
+ {
+  "t": 2181.3,
+  "en": "His niece.",
+  "fa": "دختر برادرش."
+ },
+ {
+  "t": 2181.9,
+  "en": "He skipped towns, what I heard.",
+  "fa": "شنیده‌ام از شهر رفته است."
+ },
+ {
+  "t": 2184.0,
+  "en": "I had a girl living with him.",
+  "fa": "دختری داشتم که با او زندگی می‌کرد."
+ },
+ {
+  "t": 2185.9,
+  "en": "Maybe she knows.",
+  "fa": "شاید او بداند."
+ },
+ {
+  "t": 2187.0,
+  "en": "The name was Echo.",
+  "fa": "اسمش اکو بود."
+ },
+ {
+  "t": 2188.1,
+  "en": "Echo?",
+  "fa": "اکو؟"
+ },
+ {
+  "t": 2188.5,
+  "en": "That's what she went by, at least.",
+  "fa": "دست‌کم با این اسم شناخته می‌شد."
+ },
+ {
+  "t": 2190.7,
+  "en": "Works at the titty bar over on 40.",
+  "fa": "توی آن بارِ استریپ کنار جاده‌ی ۴۰ کار می‌کند."
+ },
+ {
+  "t": 2193.0,
+  "en": "Highway",
+  "fa": "بزرگراه"
+ },
+ {
+  "t": 2193.4,
+  "en": "40?",
+  "fa": "۴۰؟"
+ },
+ {
+  "t": 2195.3,
+  "en": "Across from the Burger King.",
+  "fa": "روبه‌روی برگر کینگ."
+ },
+ {
+  "t": 2197.0,
+  "en": "Okay, thank you.",
+  "fa": "باشد، ممنون."
+ },
+ {
+  "t": 2200.9,
+  "en": "See why he called me?",
+  "fa": "می‌بینی چرا به من زنگ زد؟"
+ },
+ {
+  "t": 2202.5,
+  "en": "Did he ever tell you?",
+  "fa": "هیچ‌وقت به تو گفت؟"
+ },
+ {
+  "t": 2204.1,
+  "en": "I was there.",
+  "fa": "من آنجا بودم."
+ },
+ {
+  "t": 2205.1,
+  "en": "Where?",
+  "fa": "کجا؟"
+ },
+ {
+  "t": 2205.5,
+  "en": "When the guy showed up.",
+  "fa": "وقتی آن مرد آمد."
+ },
+ {
+  "t": 2208.5,
+  "en": "Who?",
+  "fa": "کی؟"
+ },
+ {
+  "t": 2212.4,
+  "en": "I won't name names.",
+  "fa": "اسم نمی‌برم."
+ },
+ {
+  "t": 2215.3,
+  "en": "Fuck Roy Kapeniak.",
+  "fa": "لعنت به روی کاپنیاک."
+ },
+ {
+  "t": 2216.3,
+  "en": "You don't know him shit.",
+  "fa": "تو اصلاً او را نمی‌شناسی."
+ },
+ {
+  "t": 2222.0,
+  "en": "Some guy who said he was a congressman.",
+  "fa": "مردی که می‌گفت نماینده‌ی کنگره است."
+ },
+ {
+  "t": 2228.7,
+  "en": "What was it?",
+  "fa": "چه بود؟"
+ },
+ {
+  "t": 2233.7,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 2233.9,
+  "en": "He's younger, tall, not much hair.",
+  "fa": "جوان‌تر است، قدبلند، موهایش کم است."
+ },
+ {
+  "t": 2236.8,
+  "en": "Pretty good looking.",
+  "fa": "خیلی خوش‌قیافه است."
+ },
+ {
+  "t": 2244.0,
+  "en": "Yeah, that was him.",
+  "fa": "بله، خودش بود."
+ },
+ {
+  "t": 2245.1,
+  "en": "You're absolutely sure.",
+  "fa": "کاملاً مطمئنی."
+ },
+ {
+  "t": 2246.4,
+  "en": "For a bourbon, blow, stayed the whole night.",
+  "fa": "برای یک بوربن و کوکائین، تمام شب ماند."
+ },
+ {
+  "t": 2249.0,
+  "en": "The whole thing was his idea.",
+  "fa": "همه‌اش ایده‌ی خودش بود."
+ },
+ {
+  "t": 2250.6,
+  "en": "What, to say that Kern wrote the editorial?",
+  "fa": "چه، اینکه بگوید کرن آن سرمقاله را نوشته؟"
+ },
+ {
+  "t": 2253.1,
+  "en": "Like I didn't write anything.",
+  "fa": "انگار من چیزی ننوشته‌ام."
+ },
+ {
+  "t": 2254.8,
+  "en": "It was all Roy.",
+  "fa": "همه‌اش کار روی بود."
+ },
+ {
+  "t": 2269.4,
+  "en": "Stamper, it's midnight.",
+  "fa": "استمپر، نیمه‌شب است."
+ },
+ {
+  "t": 2270.7,
+  "en": "Two things, boss.",
+  "fa": "دو چیز، رئیس."
+ },
+ {
+  "t": 2271.7,
+  "en": "First, Janine Skorsky ambushed Christina this morning.",
+  "fa": "اول، جنین اسکورسکی امروز صبح سر راه کریستینا سبز شد."
+ },
+ {
+  "t": 2274.7,
+  "en": "I intercepted her before she could ask too much.",
+  "fa": "قبل از اینکه بتواند زیادی سؤال بپرسد، جلویش را گرفتم."
+ },
+ {
+  "t": 2277.4,
+  "en": "Should we",
+  "fa": "باید"
+ },
+ {
+  "t": 2277.9,
+  "en": "be worried?",
+  "fa": "نگران باشیم؟"
+ },
+ {
+  "t": 2278.5,
+  "en": "I can keep this contained, sir.",
+  "fa": "می‌توانم قضیه را مهار کنم، قربان."
+ },
+ {
+  "t": 2280.2,
+  "en": "I just wanted you to know.",
+  "fa": "فقط خواستم در جریان باشید."
+ },
+ {
+  "t": 2281.6,
+  "en": "What's the other thing?",
+  "fa": "چیز دوم چیست؟"
+ },
+ {
+  "t": 2282.8,
+  "en": "Doyle came back with his research.",
+  "fa": "دویل با تحقیقاتش برگشت."
+ },
+ {
+  "t": 2284.6,
+  "en": "I just emailed it to you.",
+  "fa": "همین الان برایتان ایمیلش کردم."
+ },
+ {
+  "t": 2286.0,
+  "en": "The president told you that he and Tess didn't know each other, right?",
+  "fa": "رئیس‌جمهور به تو گفت که او و تس همدیگر را نمی‌شناختند، درست است؟"
+ },
+ {
+  "t": 2289.7,
+  "en": "Yeah, he said they met once, I think, at a fund raiser.",
+  "fa": "بله، گفت فکر کنم یک بار در یک مراسم جمع‌آوری کمک مالی همدیگر را دیده‌اند."
+ },
+ {
+  "t": 2292.7,
+  "en": "I would appear to be a lie.",
+  "fa": "به نظر می‌رسد دروغ بوده باشد."
+ },
+ {
+  "t": 2294.1,
+  "en": "All right, I have it in front of me, no?",
+  "fa": "باشد، جلوی رویم است، نه؟"
+ },
+ {
+  "t": 2296.3,
+  "en": "Doyle catalogued all the instances he could find in which the two of them were in the same city at the same time.",
+  "fa": "دویل همه‌ی مواردی را که پیدا کرده و آن دو در یک زمان در یک شهر بوده‌اند، فهرست کرده است."
+ },
+ {
+  "t": 2302.3,
+  "en": "Items in red are events they both attended.",
+  "fa": "موارد قرمز، مراسم‌هایی هستند که هر دو در آن‌ها شرکت کرده‌اند."
+ },
+ {
+  "t": 2304.6,
+  "en": "And he found something else.",
+  "fa": "و چیز دیگری هم پیدا کرده است."
+ },
+ {
+  "t": 2306.1,
+  "en": "Back in Walker's private sector",
+  "fa": "در دوران بخش خصوصی واکر،"
+ },
+ {
+  "t": 2307.8,
+  "en": "days, he was a CEO of Pioneer Airlines.",
+  "fa": "او مدیرعامل شرکت هواپیمایی پایونیر بود."
+ },
+ {
+  "t": 2309.7,
+  "en": "Guess who owned a third of the stock when it was sold to United?",
+  "fa": "حدس بزن وقتی آن شرکت به یونایتد فروخته شد، چه کسی مالک یک‌سوم سهامش بود؟"
+ },
+ {
+  "t": 2315.5,
+  "en": "Raymond Tusk.",
+  "fa": "ریموند تاسک."
+ },
+ {
+  "t": 2316.1,
+  "en": "My guess is that he and Walker know each other quite well.",
+  "fa": "حدس من این است که او و واکر خیلی خوب همدیگر را می‌شناسند."
+ },
+ {
+  "t": 2321.3,
+  "en": "All right, let me look this over.",
+  "fa": "باشد، بگذار نگاهی به آن بیندازم."
+ },
+ {
+  "t": 2322.3,
+  "en": "I'll call you back.",
+  "fa": "به تو زنگ می‌زنم."
+ },
+ {
+  "t": 2344.5,
+  "en": "Did",
+  "fa": "باز هم"
+ },
+ {
+  "t": 2346.9,
+  "en": "I wake you again?",
+  "fa": "بیدارت کردم؟"
+ },
+ {
+  "t": 2348.6,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 2348.9,
+  "en": "I'd like to talk.",
+  "fa": "می‌خواهم صحبت کنم."
+ },
+ {
+  "t": 2350.6,
+  "en": "Give me a moment.",
+  "fa": "یک لحظه به من فرصت بده."
+ },
+ {
+  "t": 2357.9,
+  "en": "我刚刚说,我要知道",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 2360.7,
+  "en": "现在是什么",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 2371.8,
+  "en": "?我体验。就这样。",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 2382.6,
+  "en": "Carolina Perrakeet.",
+  "fa": "طوطی کارولینا."
+ },
+ {
+  "t": 2383.6,
+  "en": "You're wrong, but you're close.",
+  "fa": "اشتباه می‌کنی، ولی نزدیکی."
+ },
+ {
+  "t": 2387.5,
+  "en": "This is the son, Kanya.",
+  "fa": "این طوطی خورشیدی است."
+ },
+ {
+  "t": 2389.2,
+  "en": "They look very similar, but the Carolina Perrakeet is extinct.",
+  "fa": "خیلی شبیه هم به نظر می‌رسند، ولی طوطی کارولینا منقرض شده است."
+ },
+ {
+  "t": 2394.0,
+  "en": "Was killed off because it was considered a pest.",
+  "fa": "از بین رفت چون آفت محسوب می‌شد."
+ },
+ {
+  "t": 2397.6,
+  "en": "An",
+  "fa": "گونه‌ی"
+ },
+ {
+  "t": 2397.8,
+  "en": "interesting species, though. for racious appetite.",
+  "fa": "جالبی بود، با آن اشتهای سیری‌ناپذیرش."
+ },
+ {
+  "t": 2401.9,
+  "en": "And he was poisoned.",
+  "fa": "و مسموم هم شده بود."
+ },
+ {
+  "t": 2403.6,
+  "en": "Cats who ate him died.",
+  "fa": "گربه‌هایی که او را خوردند، مردند."
+ },
+ {
+  "t": 2408.4,
+  "en": "This bird is not the only thing you've misidentified since you've been in St.",
+  "fa": "این پرنده تنها چیزی نیست که از وقتی به سنت"
+ },
+ {
+  "t": 2413.4,
+  "en": "Louis.",
+  "fa": "لوئیس آمده‌ای، اشتباه گرفته‌ای."
+ },
+ {
+  "t": 2413.7,
+  "en": "You and Walker are old friends.",
+  "fa": "تو و واکر دوستان قدیمی هستید."
+ },
+ {
+  "t": 2415.8,
+  "en": "I wasn't sent here to vet you.",
+  "fa": "من برای ارزیابی تو به اینجا فرستاده نشده‌ام."
+ },
+ {
+  "t": 2419.1,
+  "en": "Very good.",
+  "fa": "خیلی خوب."
+ },
+ {
+  "t": 2419.8,
+  "en": "Tell me why I am here, then.",
+  "fa": "پس بگو چرا اینجا هستم."
+ },
+ {
+  "t": 2422.1,
+  "en": "So I can vet you for the vice presidency.",
+  "fa": "تا تو را برای معاونت ریاست‌جمهوری ارزیابی کنم."
+ },
+ {
+  "t": 2426.4,
+  "en": "The president values my advice, and he tends to follow it, like when I advised him not to make you secretary of state.",
+  "fa": "رئیس‌جمهور برای توصیه‌ی من ارزش قائل است و معمولاً از آن پیروی می‌کند؛ مثل وقتی که به او توصیه کردم تو را وزیر خارجه نکند."
+ },
+ {
+  "t": 2439.4,
+  "en": "That was very bad advice.",
+  "fa": "توصیه‌ی خیلی بدی بود."
+ },
+ {
+  "t": 2441.5,
+  "en": "Yes, it was.",
+  "fa": "بله، بود."
+ },
+ {
+  "t": 2442.6,
+  "en": "One of the larger mistakes I've made, and I very rarely make mistakes of any size.",
+  "fa": "یکی از بزرگ‌ترین اشتباه‌هایی که مرتکب شده‌ام، و من به‌ندرت اشتباهی در هر اندازه‌ای مرتکب می‌شوم."
+ },
+ {
+  "t": 2449.7,
+  "en": "You've proven yourself to be quite difficult.",
+  "fa": "ثابت کرده‌ای که آدم خیلی سرسختی هستی."
+ },
+ {
+  "t": 2454.7,
+  "en": "Kern, the teacher's strike.",
+  "fa": "کرن، اعتصاب معلمان."
+ },
+ {
+  "t": 2457.3,
+  "en": "Now,",
+  "fa": "حالا،"
+ },
+ {
+  "t": 2457.7,
+  "en": "Matthews, you attribute all that to me, if I had to guess.",
+  "fa": "متیوز؛ حدس می‌زنم همه‌ی آن‌ها را به من نسبت می‌دهی."
+ },
+ {
+  "t": 2461.4,
+  "en": "A smart man once said to me that speculation is a poor form of politics.",
+  "fa": "مرد عاقلی زمانی به من گفت که حدس و گمان شکل ضعیفی از سیاست است."
+ },
+ {
+  "t": 2465.9,
+  "en": "Why don't you stick to what you know, Raymond?",
+  "fa": "چرا به همان چیزی که می‌دانی نمی‌چسبی، ریموند؟"
+ },
+ {
+  "t": 2471.4,
+  "en": "What I know is you are extremely effective at what you set your mind to.",
+  "fa": "آنچه می‌دانم این است که در هر کاری که اراده کنی، فوق‌العاده مؤثری."
+ },
+ {
+  "t": 2476.8,
+  "en": "That is valuable to me, and I have already told Garrett that it could be valuable to him.",
+  "fa": "این برای من ارزشمند است، و قبلاً به گرت گفته‌ام که می‌تواند برای او هم ارزشمند باشد."
+ },
+ {
+  "t": 2483.4,
+  "en": "Somebody at his side with one foot in the executive branch and one in the legislative.",
+  "fa": "کسی در کنارش که یک پایش در قوه‌ی مجریه باشد و یک پایش در قوه‌ی مقننه."
+ },
+ {
+  "t": 2489.8,
+  "en": "He is very open to the idea.",
+  "fa": "او خیلی از این ایده استقبال می‌کند."
+ },
+ {
+  "t": 2494.7,
+  "en": "My turn to speculate.",
+  "fa": "نوبت من است که حدس بزنم."
+ },
+ {
+  "t": 2497.5,
+  "en": "Your recommendation comes",
+  "fa": "توصیه‌ی تو"
+ },
+ {
+  "t": 2501.8,
+  "en": "at a price.",
+  "fa": "بهایی دارد."
+ },
+ {
+  "t": 2510.5,
+  "en": "Have something that you want.",
+  "fa": "چیزی دارم که تو می‌خواهی."
+ },
+ {
+  "t": 2513.1,
+  "en": "You have something that I want.",
+  "fa": "تو چیزی داری که من می‌خواهم."
+ },
+ {
+  "t": 2515.4,
+  "en": "Have I said something amusing?",
+  "fa": "حرف خنده‌داری زدم؟"
+ },
+ {
+  "t": 2518.9,
+  "en": "Oh, I've just said too many times on your side of the table not to enjoy the irony of finding myself on this side of it.",
+  "fa": "اوه، فقط آن‌قدر آن طرف میز نشسته‌ام که از طنزِ حالا این طرف میز بودن لذت نبرم."
+ },
+ {
+  "t": 2526.3,
+  "en": "Would you like to hear what I want?",
+  "fa": "می‌خواهی بشنوی چه می‌خواهم؟"
+ },
+ {
+  "t": 2528.5,
+  "en": "I don't shackle myself to people I don't know.",
+  "fa": "خودم را به آدم‌هایی که نمی‌شناسم زنجیر نمی‌کنم."
+ },
+ {
+  "t": 2531.3,
+  "en": "What I want is one favor.",
+  "fa": "آنچه می‌خواهم یک لطف است."
+ },
+ {
+  "t": 2534.2,
+  "en": "One.",
+  "fa": "یک."
+ },
+ {
+  "t": 2535.8,
+  "en": "And only one.",
+  "fa": "و فقط یک."
+ },
+ {
+  "t": 2536.8,
+  "en": "Which is?",
+  "fa": "که چیست؟"
+ },
+ {
+  "t": 2537.4,
+  "en": "I need to be certain you'll grab it before I'll take the risk of being more specific.",
+  "fa": "باید مطمئن شوم که آن را قبول می‌کنی، قبل از اینکه ریسک کنم و مشخص‌تر بگویم."
+ },
+ {
+  "t": 2543.9,
+  "en": "A blank check.",
+  "fa": "یک چک سفیدامضا."
+ },
+ {
+  "t": 2544.9,
+  "en": "Of sorts?",
+  "fa": "تا حدودی؟"
+ },
+ {
+  "t": 2545.6,
+  "en": "You would never grant anyone a blank check.",
+  "fa": "تو هیچ‌وقت به کسی چک سفیدامضا نمی‌دهی."
+ },
+ {
+  "t": 2548.9,
+  "en": "No, but I'm not sitting on that side of the table.",
+  "fa": "نه، ولی من آن طرف میز ننشسته‌ام."
+ },
+ {
+  "t": 2555.1,
+  "en": "We still believe in handshakes where I come from.",
+  "fa": "جایی که من از آن می‌آیم، هنوز به دست دادن اعتقاد داریم."
+ },
+ {
+  "t": 2558.0,
+  "en": "Do they still mean anything in Washington?",
+  "fa": "در واشنگتن هنوز معنایی دارد؟"
+ },
+ {
+  "t": 2560.4,
+  "en": "Who are you calling?",
+  "fa": "به کی زنگ می‌زنی؟"
+ },
+ {
+  "t": 2561.5,
+  "en": "Car service to get me to the airport.",
+  "fa": "به سرویس ماشین که مرا به فرودگاه برساند."
+ },
+ {
+  "t": 2563.7,
+  "en": "Frank,",
+  "fa": "فرانک،"
+ },
+ {
+  "t": 2567.4,
+  "en": "I will tell the president that I want until Friday to think things over before I make my recommendation.",
+  "fa": "به رئیس‌جمهور می‌گویم که تا جمعه وقت می‌خواهم تا قبل از ارائه‌ی توصیه‌ام، درباره‌ی همه‌چیز فکر کنم."
+ },
+ {
+  "t": 2572.7,
+  "en": "Let me know if you change your mind and let me arrange the car for you.",
+  "fa": "اگه نظرت عوض شد بهم خبر بده و بذار من ماشین رو برات هماهنگ کنم."
+ },
+ {
+  "t": 2576.4,
+  "en": "Hi, I'd like to arrange a car,",
+  "fa": "سلام، می‌خوام یه ماشین هماهنگ کنم،"
+ },
+ {
+  "t": 2577.9,
+  "en": "please.",
+  "fa": "لطفاً."
+ },
+ {
+  "t": 2584.3,
+  "en": "How are you feeling?",
+  "fa": "حالت چطوره؟"
+ },
+ {
+  "t": 2585.4,
+  "en": "Better than yesterday.",
+  "fa": "بهتر از دیروز."
+ },
+ {
+  "t": 2586.7,
+  "en": "I might take off errally if the nausea comes back.",
+  "fa": "ممکنه اگه حالت تهوع برگرده، زودتر مرخصی بگیرم و برم."
+ },
+ {
+  "t": 2589.4,
+  "en": "I find it interesting that you stay home the day after you blow off the sandcourt people.",
+  "fa": "برام جالبه که درست روز بعد از این‌که آدم‌های سندکورت رو پیچوندی، خونه موندی."
+ },
+ {
+  "t": 2595.7,
+  "en": "You weren't feeling sick, Jillian.",
+  "fa": "حالت بد نبود، جیلیان."
+ },
+ {
+  "t": 2598.0,
+  "en": "I find it extremely offensive that you'd accuse me of hiding behind my pregnancy.",
+  "fa": "این‌که منو متهم می‌کنی پشت بارداریم قایم شدم، به نظرم بی‌نهایت توهین‌آمیزه."
+ },
+ {
+  "t": 2603.4,
+  "en": "You knew what I wanted.",
+  "fa": "تو می‌دونستی من چی می‌خوام."
+ },
+ {
+  "t": 2604.9,
+  "en": "The Botswana project is mine.",
+  "fa": "پروژه‌ی بوتسوانا مال منه."
+ },
+ {
+  "t": 2606.8,
+  "en": "Under my umbrella, using money I raised, you promised me autonomy.",
+  "fa": "زیر چتر من، با پولی که من جمع کردم؛ بهم قول داده بودی که اختیار داشته باشم."
+ },
+ {
+  "t": 2613.6,
+  "en": "Excuse ous, for a moment, please.",
+  "fa": "ببخشید، لطفاً یه لحظه ما رو تنها بذارید."
+ },
+ {
+  "t": 2621.1,
+  "en": "I promise to empower you.",
+  "fa": "قول می‌دم بهت قدرت و اختیار بدم."
+ },
+ {
+  "t": 2622.4,
+  "en": "That 's not the ame thing as you doing as you choose without consulting me.",
+  "fa": "ولی این با این فرق داره که هر کاری دلت خواست بکنی، بدون این‌که با من مشورت کنی."
+ },
+ {
+  "t": 2626.3,
+  "en": "I'm not going to allow a project I put almost three years of my life into.",
+  "fa": "اجازه نمی‌دم پروژه‌ای که تقریباً سه سال از عمرم رو صرفش کردم، از دستم بره."
+ },
+ {
+  "t": 2630.2,
+  "en": "Your project ouldn't be happening if it weren't for sandcourt.",
+  "fa": "پروژه‌ت اگه سندکورت نبود، اصلاً اتفاق نمی‌افتاد."
+ },
+ {
+  "t": 2633.5,
+  "en": "I didn't ask for their help.",
+  "fa": "من ازشون درخواست کمک نکرده بودم."
+ },
+ {
+  "t": 2634.9,
+  "en": "How bout consulting me before you struck a deal?",
+  "fa": "چطوره قبل از این‌که معامله کنی، با من مشورت کنی؟"
+ },
+ {
+  "t": 2637.4,
+  "en": "Let's get",
+  "fa": "بذار"
+ },
+ {
+  "t": 2637.9,
+  "en": "something very clear.",
+  "fa": "یه چیز رو کاملاً روشن کنیم."
+ },
+ {
+  "t": 2639.3,
+  "en": "I run the organization.",
+  "fa": "من این سازمان رو اداره می‌کنم."
+ },
+ {
+  "t": 2640.9,
+  "en": "You work for it.",
+  "fa": "تو برای اون کار می‌کنی."
+ },
+ {
+  "t": 2643.4,
+  "en": "Our agreement is an affiliation, Claire.",
+  "fa": "توافق ما یه همکاری وابسته‌ست، کلیر."
+ },
+ {
+  "t": 2645.4,
+  "en": "Worldwell isn't your vassal.",
+  "fa": "ورلدول زیردست تو نیست."
+ },
+ {
+  "t": 2646.8,
+  "en": "Yes, it is.",
+  "fa": "چرا، هست."
+ },
+ {
+  "t": 2647.4,
+  "en": "Entirely.",
+  "fa": "کاملاً."
+ },
+ {
+  "t": 2647.8,
+  "en": "If we're going to be blunt about it.",
+  "fa": "اگه قراره رک و راست باشیم."
+ },
+ {
+  "t": 2649.7,
+  "en": "That's not what you proposed six months ago.",
+  "fa": "این چیزی نبود که شش ماه پیش پیشنهاد دادی."
+ },
+ {
+  "t": 2651.9,
+  "en": "It's what you signed up for when you signed the contract.",
+  "fa": "این همون چیزیه که وقتی قرارداد رو امضا کردی، قبولش کردی."
+ },
+ {
+  "t": 2654.8,
+  "en": "There was a good faith understanding.",
+  "fa": "یه تفاهم مبتنی بر حسن نیت وجود داشت."
+ },
+ {
+  "t": 2656.7,
+  "en": "And you dissolved that good faith by disobeying me.",
+  "fa": "و تو اون حسن نیت رو با سرپیچی از من از بین بردی."
+ },
+ {
+  "t": 2661.9,
+  "en": "Disobeying you?",
+  "fa": "سرپیچی از تو؟"
+ },
+ {
+  "t": 2663.1,
+  "en": "Yes.",
+  "fa": "بله."
+ },
+ {
+  "t": 2666.8,
+  "en": "I threaten you, don't I?",
+  "fa": "من تهدیدت می‌کنم، مگه نه؟"
+ },
+ {
+  "t": 2669.3,
+  "en": "Nothing about you threatens me.",
+  "fa": "هیچ چیزی در تو منو تهدید نمی‌کنه."
+ },
+ {
+  "t": 2672.0,
+  "en": "But maybe you should take a leave of absence.",
+  "fa": "ولی شاید بهتر باشه یه مرخصی بگیری."
+ },
+ {
+  "t": 2675.3,
+  "en": "Are you firing me?",
+  "fa": "داری اخراجم می‌کنی؟"
+ },
+ {
+  "t": 2676.4,
+  "en": "That's up to you, but right now you should leave.",
+  "fa": "این به خودت بستگی داره، ولی الان باید بری."
+ },
+ {
+  "t": 2684.7,
+  "en": "Did you get her on record?",
+  "fa": "تونستی حرف‌هاش رو به‌صورت رسمی و قابل استناد ثبت کنی؟"
+ },
+ {
+  "t": 2686.1,
+  "en": "No, she wouldn't talk to me otherwise.",
+  "fa": "نه، وگرنه باهام حرف نمی‌زد."
+ },
+ {
+  "t": 2688.1,
+  "en": "Well, we need hard proof that Underwood was behind it.",
+  "fa": "خب، ما به مدرک محکمی نیاز داریم که آندروود پشت این ماجرا بوده."
+ },
+ {
+  "t": 2690.9,
+  "en": "This whole thing is making me really nervous.",
+  "fa": "همه‌ی این ماجرا واقعاً داره عصبی‌ام می‌کنه."
+ },
+ {
+  "t": 2693.3,
+  "en": "Is it you'll be exposed?",
+  "fa": "نگران اینی که لو بری؟"
+ },
+ {
+  "t": 2695.7,
+  "en": "Not that.",
+  "fa": "نه، اون نیست."
+ },
+ {
+  "t": 2701.2,
+  "en": "If this really goes as deep nd as we think nd he's already watching you.",
+  "fa": "اگه این ماجرا واقعاً به همون عمقی برسه که فکر می‌کنیم و اون هم از قبل تو رو زیر نظر داشته باشه."
+ },
+ {
+  "t": 2705.5,
+  "en": "You say he's dangerous?",
+  "fa": "می‌گی اون آدم خطرناکیه؟"
+ },
+ {
+  "t": 2706.8,
+  "en": "I know he is.",
+  "fa": "می‌دونم که هست."
+ },
+ {
+  "t": 2707.6,
+  "en": "Then that's why we have to keep going.",
+  "fa": "پس دقیقاً به همین دلیله که باید ادامه بدیم."
+ },
+ {
+  "t": 2711.7,
+  "en": "Crush ous people.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 2718.8,
+  "en": "Hey, Cal.",
+  "fa": "سلام، کال."
+ },
+ {
+  "t": 2719.8,
+  "en": "Hey.",
+  "fa": "سلام."
+ },
+ {
+  "t": 2726.7,
+  "en": "Look, if you weren't afraid, you wouldn't be doing your job.",
+  "fa": "ببین، اگه نمی‌ترسیدی، یعنی کارت رو درست انجام نمی‌دادی."
+ },
+ {
+  "t": 2729.8,
+  "en": "The only articles that ive ever written that truly mattered scared the shit out of me.",
+  "fa": "تنها مقاله‌هایی که تا حالا نوشتم و واقعاً مهم بودن، منو حسابی ترسوندن."
+ },
+ {
+  "t": 2734.3,
+  "en": "We need to know about anything that might have happened with Russo.",
+  "fa": "باید بدونیم در مورد روسو چه اتفاقی ممکنه افتاده باشه."
+ },
+ {
+  "t": 2737.7,
+  "en": "Something Underwood could have held over him.",
+  "fa": "یه چیزی که آندروود می‌تونسته ازش علیه اون استفاده کنه."
+ },
+ {
+  "t": 2741.4,
+  "en": "We have to go back to Kristina Gallagher.",
+  "fa": "باید دوباره برگردیم پیش کریستینا گالاگر."
+ },
+ {
+  "t": 2743.5,
+  "en": "See if she'll give us something.",
+  "fa": "ببینیم چیزی بهمون می‌ده یا نه."
+ },
+ {
+  "t": 2745.0,
+  "en": "It can't be me.",
+  "fa": "نمی‌تونه من باشم."
+ },
+ {
+  "t": 2745.8,
+  "en": "If I go back for a second time.",
+  "fa": "اگه برای بار دوم برگردم پیشش."
+ },
+ {
+  "t": 2747.3,
+  "en": "I'll do it.",
+  "fa": "من انجامش می‌دم."
+ },
+ {
+  "t": 2749.5,
+  "en": "You honestly had no idea that the president and Tusk were close?",
+  "fa": "تو واقعاً نمی‌دونستی رئیس‌جمهور و تاسک به هم نزدیکن؟"
+ },
+ {
+  "t": 2753.0,
+  "en": "He never showed up once on any call sheet, phone log or schedule during the campaign or since",
+  "fa": "اون هیچ‌وقت توی هیچ فهرست تماس، سابقه‌ی تلفن یا برنامه‌ای در طول کارزار انتخاباتی یا از وقتی"
+ },
+ {
+  "t": 2758.0,
+  "en": "we ve been in office.",
+  "fa": "به قدرت رسیدیم، دیده نشده."
+ },
+ {
+  "t": 2759.0,
+  "en": "I love to believe you, Linda, but I'm finding it very difficult.",
+  "fa": "دوست دارم باورت کنم، لیندا، ولی برام خیلی سخته."
+ },
+ {
+  "t": 2762.0,
+  "en": "What would I gain by keeping you in the dark?",
+  "fa": "با در تاریکی نگه داشتن تو چی به دست می‌آرم؟"
+ },
+ {
+  "t": 2764.0,
+  "en": "I'm as shocked as you are, Frank.",
+  "fa": "من به اندازه‌ی تو شوکه‌ام، فرانک."
+ },
+ {
+  "t": 2765.6,
+  "en": "Well, don't let on that you know.",
+  "fa": "خب، بروز نده که می‌دونی."
+ },
+ {
+  "t": 2767.1,
+  "en": "Of course not.",
+  "fa": "حتماً نمی‌دم."
+ },
+ {
+  "t": 2767.8,
+  "en": "What's the president saying?",
+  "fa": "رئیس‌جمهور چی می‌گه؟"
+ },
+ {
+  "t": 2769.1,
+  "en": "He wants to meet with you Tuesday to get your report on Tusk.",
+  "fa": "می‌خواد سه‌شنبه باهات دیدار کنه تا گزارشت رو درباره‌ی تاسک بگیره."
+ },
+ {
+  "t": 2771.9,
+  "en": "That's a farce.",
+  "fa": "این یه نمایش مسخره‌ست."
+ },
+ {
+  "t": 2772.6,
+  "en": "Should I come up with a reason to delay the meeting?",
+  "fa": "یه بهانه‌ای جور کنم که جلسه رو عقب بندازم؟"
+ },
+ {
+  "t": 2775.0,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 2775.2,
+  "en": "Maybe we'll learn something.",
+  "fa": "شاید یه چیزی دستگیرمون بشه."
+ },
+ {
+  "t": 2776.5,
+  "en": "What time?",
+  "fa": "چه ساعتی؟"
+ },
+ {
+  "t": 2776.9,
+  "en": "2 p.m.",
+  "fa": "ساعت دو بعدازظهر."
+ },
+ {
+  "t": 2777.2,
+  "en": "All right.",
+  "fa": "باشه."
+ },
+ {
+  "t": 2777.7,
+  "en": "I'll be there.",
+  "fa": "اونجا خواهم بود."
+ },
+ {
+  "t": 2778.3,
+  "en": "Thank you, Linda.",
+  "fa": "ممنون، لیندا."
+ },
+ {
+  "t": 2780.9,
+  "en": "We have one week to accomplish what exactly?",
+  "fa": "دقیقاً یه هفته وقت داریم که چی کار کنیم؟"
+ },
+ {
+  "t": 2783.8,
+  "en": "To force Tusk's hand.",
+  "fa": "که تاسک رو مجبور کنیم دستش رو رو کنه."
+ },
+ {
+  "t": 2785.2,
+  "en": "He wants me beholden to him.",
+  "fa": "اون می‌خواد من مدیونش باشم."
+ },
+ {
+  "t": 2787.1,
+  "en": "No.",
+  "fa": "نه."
+ },
+ {
+  "t": 2787.3,
+  "en": "We have to make him come crawling to me.",
+  "fa": "باید کاری کنیم که خزون و التماس‌کنان بیاد پیش من."
+ },
+ {
+  "t": 2789.9,
+  "en": "What's his weakness?",
+  "fa": "نقطه ضعفش چیه؟"
+ },
+ {
+  "t": 2794.2,
+  "en": "His fortune.",
+  "fa": "ثروتش."
+ },
+ {
+  "t": 2794.9,
+  "en": "When you say that's his strength?",
+  "fa": "مگه نمی‌گی اون نقطه قوتشه؟"
+ },
+ {
+  "t": 2796.7,
+  "en": "Not if it's slipping away.",
+  "fa": "نه اگه در حال از دست رفتن باشه."
+ },
+ {
+  "t": 2799.2,
+  "en": "How do you make $40 billion disappear overnight?",
+  "fa": "چطور چهل میلیارد دلار رو یه‌شبه ناپدید می‌کنی؟"
+ },
+ {
+  "t": 2802.1,
+  "en": "We can't, but maybe we can create the illusion that it's in danger.",
+  "fa": "نمی‌تونیم، ولی شاید بتونیم این توهم رو ایجاد کنیم که در خطره."
+ },
+ {
+  "t": 2806.0,
+  "en": "The brief you gave me on his assets.",
+  "fa": "گزارش خلاصه‌ای که درباره‌ی دارایی‌هاش بهم دادی."
+ },
+ {
+  "t": 2808.1,
+  "en": "How much of his total net worth is in nuclear power?",
+  "fa": "چه مقدار از کل دارایی خالصش در انرژی هسته‌ایه؟"
+ },
+ {
+  "t": 2811.2,
+  "en": "About a third.",
+  "fa": "حدود یک‌سوم."
+ },
+ {
+  "t": 2812.0,
+  "en": "16 reactors here in the States.",
+  "fa": "شانزده رآکتور همین‌جا در آمریکا."
+ },
+ {
+  "t": 2813.9,
+  "en": "37 more wine.",
+  "fa": "[صدای نامفهوم]"
+ },
+ {
+  "t": 2814.6,
+  "en": "Well, that's what we hit him with.",
+  "fa": "خب، دقیقاً با همون بهش ضربه می‌زنیم."
+ },
+ {
+  "t": 2816.6,
+  "en": "We go after his nuclear",
+  "fa": "به سراغ منافع هسته‌ای اون می‌ریم"
+ },
+ {
+  "t": 2818.0,
+  "en": "interests.",
+  "fa": "منافعش."
+ },
+ {
+  "t": 2818.5,
+  "en": "Even so.",
+  "fa": "با این حال."
+ },
+ {
+  "t": 2818.9,
+  "en": "He's got $25 billion in other investments.",
+  "fa": "اون بیست‌وپنج میلیارد دلار سرمایه‌گذاری‌های دیگه داره."
+ },
+ {
+  "t": 2821.1,
+  "en": "This is a man who built his fortune from nothing.",
+  "fa": "این مردیه که ثروتش رو از هیچ ساخته."
+ },
+ {
+  "t": 2823.6,
+  "en": "The money doesn't mean anything to him.",
+  "fa": "پول براش هیچ معنایی نداره."
+ },
+ {
+  "t": 2825.6,
+  "en": "It's what it represents.",
+  "fa": "مهم اینه که پول نماد چیه."
+ },
+ {
+  "t": 2826.8,
+  "en": "Which is what?",
+  "fa": "نماد چی؟"
+ },
+ {
+  "t": 2827.5,
+  "en": "His life's work.",
+  "fa": "حاصل عمرش."
+ },
+ {
+  "t": 2828.3,
+  "en": "Get Remi Danton on the phone.",
+  "fa": "رمی دانتون رو برام بگیر."
+ },
+ {
+  "t": 2829.8,
+  "en": "Set up a meeting as quickly as you can.",
+  "fa": "هر چه سریع‌تر یه جلسه ترتیب بده."
+ },
+ {
+  "t": 2834.9,
+  "en": "Tusk understands the difference between power and money.",
+  "fa": "تاسک تفاوت بین قدرت و پول رو می‌فهمه."
+ },
+ {
+  "t": 2839.0,
+  "en": "Precisely, but makes him dangerous.",
+  "fa": "دقیقاً، ولی همین اون رو خطرناک می‌کنه."
+ },
+ {
+  "t": 2841.0,
+  "en": "He doesn't measure his wealth in private jets, but purchase souls.",
+  "fa": "اون ثروتش رو با جت‌های خصوصی نمی‌سنجه، بلکه با روح‌هایی که خریده."
+ },
+ {
+  "t": 2844.8,
+  "en": "I've worked too hard to get with an arm's reach to the prize, only to have my hand cut off just before I seize it.",
+  "fa": "خیلی سخت تلاش کردم تا به فاصله‌ی یه قدمی جایزه برسم، فقط برای این‌که درست قبل از گرفتنش دستم رو قطع کنن."
+ },
+ {
+  "t": 2853.0,
+  "en": "Zoe Barnes, here to see Christina Gallagher.",
+  "fa": "زوئی بارنز، برای دیدن کریستینا گالاگر اومدم."
+ },
+ {
+  "t": 2857.6,
+  "en": "I'm sorry, I don't see an appointment.",
+  "fa": "متأسفم، قراری به این اسم نمی‌بینم."
+ },
+ {
+  "t": 2859.2,
+  "en": "Oh, there must be a mistake.",
+  "fa": "اوه، حتماً اشتباهی شده."
+ },
+ {
+  "t": 2860.4,
+  "en": "I have an 1130.",
+  "fa": "من ساعت یازده‌ونیم قرار دارم."
+ },
+ {
+  "t": 2861.1,
+  "en": "One second.",
+  "fa": "یه لحظه."
+ },
+ {
+  "t": 2866.0,
+  "en": "My name is Zoe Barnes.",
+  "fa": "اسمم زوئی بارنزه."
+ },
+ {
+  "t": 2867.1,
+  "en": "I work at Slugline.",
+  "fa": "در اسلاگ‌لاین کار می‌کنم."
+ },
+ {
+  "t": 2868.0,
+  "en": "You spoke to my colleague Janine Scorsky.",
+  "fa": "شما با همکارم، جنین اسکورسکی، صحبت کردید."
+ },
+ {
+  "t": 2870.1,
+  "en": "Miss.",
+  "fa": "خانم."
+ },
+ {
+  "t": 2870.4,
+  "en": "Oh, we're fine.",
+  "fa": "اوه، ما خوبیم."
+ },
+ {
+  "t": 2871.1,
+  "en": "Thanks.",
+  "fa": "ممنون."
+ },
+ {
+  "t": 2873.7,
+  "en": "You can't just come in here.",
+  "fa": "نمی‌تونی همین‌طوری بیای تو."
+ },
+ {
+  "t": 2875.0,
+  "en": "There are things you don't know about Peter.",
+  "fa": "چیزهایی درباره‌ی پیتر هست که نمی‌دونی."
+ },
+ {
+  "t": 2877.1,
+  "en": "I wrote the article",
+  "fa": "من اون مقاله رو نوشتم"
+ },
+ {
+  "t": 2878.0,
+  "en": "about Roy Capeniaz.",
+  "fa": "درباره‌ی روی کاپنیاز."
+ },
+ {
+  "t": 2879.3,
+  "en": "Please leave.",
+  "fa": "لطفاً برو."
+ },
+ {
+  "t": 2880.1,
+  "en": "Right now.",
+  "fa": "همین الان."
+ },
+ {
+  "t": 2880.8,
+  "en": "It was Peter who convinced him to talk to me.",
+  "fa": "پیتر بود که اون رو قانع کرد با من صحبت کنه."
+ },
+ {
+  "t": 2883.9,
+  "en": "What?",
+  "fa": "چی؟"
+ },
+ {
+  "t": 2884.2,
+  "en": "I don't...",
+  "fa": "من نمی..."
+ },
+ {
+  "t": 2884.9,
+  "en": "I don't understand why somebody pressured him to do it.",
+  "fa": "نمی‌فهمم چرا کسی اون رو تحت فشار گذاشته که این کار رو بکنه."
+ },
+ {
+  "t": 2889.7,
+  "en": "The night of January 24th, that's when he went to speak to Capeniak.",
+  "fa": "شب بیست‌وچهارم ژانویه، همون شبی بود که اون رفت با کاپنیاک صحبت کنه."
+ },
+ {
+  "t": 2893.1,
+  "en": "Do you remember anything strange around the time of the inauguration?",
+  "fa": "آیا چیز عجیبی رو در حوالی زمان مراسم تحلیف به یاد می‌آری؟"
+ },
+ {
+  "t": 2897.6,
+  "en": "Anything that could have been held over?",
+  "fa": "چیزی که می‌تونستن ازش علیه اون استفاده کنن؟"
+ },
+ {
+  "t": 2900.0,
+  "en": "No, I don't.",
+  "fa": "نه، یادم نمی‌آد."
+ },
+ {
+  "t": 2900.7,
+  "en": "He was mixed up in things that in any way contributed to his suicide.",
+  "fa": "این‌که اون درگیر چیزهایی بوده که به‌نوعی در خودکشیش نقش داشتن."
+ },
+ {
+  "t": 2904.9,
+  "en": "Wouldn't you want to know?",
+  "fa": "تو نمی‌خوای بدونی؟"
+ },
+ {
+  "t": 2906.5,
+  "en": "I'm not trying to cause you any more pain.",
+  "fa": "سعی نمی‌کنم درد بیشتری بهت بدم."
+ },
+ {
+  "t": 2909.0,
+  "en": "I just want the truth.",
+  "fa": "فقط حقیقت رو می‌خوام."
+ },
+ {
+  "t": 2910.3,
+  "en": "And you deserve that more than anyone.",
+  "fa": "و تو بیشتر از هر کس دیگه‌ای سزاوار اونی."
+ },
+ {
+  "t": 2915.8,
+  "en": "What was the date?",
+  "fa": "تاریخش چی بود؟"
+ },
+ {
+  "t": 2916.7,
+  "en": "The 24th of January?",
+  "fa": "بیست‌وچهارم ژانویه؟"
+ }
+]
