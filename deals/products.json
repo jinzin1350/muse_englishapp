@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "irobot-roomba-vac-q011",
+      "name_fa": "جارو رباتیک آی‌ربات رومبا وک Q011",
+      "name_en": "iRobot Roomba Vac Robot Vacuum (Q011)",
+      "price_cad": 199.99,
+      "regular_cad": 369.99,
+      "discount_pct": 46,
+      "added_fa": "پنجشنبه، ۲۴ دسامبر ۲۰۲۶",
+      "image": "img/irobot-roomba-vac-q011.jpg",
+      "url": "https://www.amazon.ca/dp/B0CNKX4429?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "نظافت خودکار خانه با مکش قوی و شارژ خودکار؛ ۱۷۰ دلار ارزان‌تر از قیمت قبلی آمازون"
+    },
+    {
+      "id": "sony-wf-c510-earbuds",
+      "name_fa": "ایرباد بی‌سیم سونی WF-C510",
+      "name_en": "Sony WF-C510 Truly Wireless Earbuds, Black",
+      "price_cad": 58.0,
+      "regular_cad": 98.0,
+      "discount_pct": 41,
+      "added_fa": "پنجشنبه، ۲۴ دسامبر ۲۰۲۶",
+      "image": "img/sony-wf-c510-earbuds.jpg",
+      "url": "https://www.amazon.ca/dp/B0D9R4GYTN?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "صدای سونی با ۲۲ ساعت شارژ و اتصال هم‌زمان به دو دستگاه؛ سبک و راحت برای استفادهٔ روزانه"
+    },
+    {
       "id": "sunbeam-premium-heating-pad-king",
       "name_fa": "پد گرمایشی سان‌بیم سایز کینگ",
       "name_en": "Sunbeam Premium Heating Pad with XpressHeat Technology - King Size",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "پخش ۴K با وای‌فای ۶ و دالبی ویژن؛ تلویزیون معمولی رو هوشمند می‌کنه"
-    },
-    {
-      "id": "echo-show-8-3rd-gen",
-      "name_fa": "نمایشگر هوشمند اکو شو ۸ (نسل سوم)",
-      "name_en": "Amazon Echo Show 8 (3rd Gen, 2023 release) Smart Display with Alexa",
-      "price_cad": 129.99,
-      "regular_cad": 199.99,
-      "discount_pct": 35,
-      "added_fa": "یکشنبه، ۲۰ دسامبر ۲۰۲۶",
-      "image": "img/echo-show-8-3rd-gen.jpg",
-      "url": "https://www.amazon.ca/dp/B0BLS3QJTX?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "نمایشگر ۸ اینچی با الکسا، مرکز کنترل خانه هوشمند"
-    },
-    {
-      "id": "nespresso-vertuo-pop-plus-deluxe",
-      "name_fa": "دستگاه قهوه‌ساز نسپرسو ورتو پاپ پلاس دلوکس",
-      "name_en": "Nespresso Vertuo Pop+ Deluxe Coffee and Espresso Machine by Breville - Matte Black and Gold",
-      "price_cad": 93.99,
-      "regular_cad": 189,
-      "discount_pct": 50,
-      "added_fa": "یکشنبه، ۲۰ دسامبر ۲۰۲۶",
-      "image": "img/nespresso-vertuo-pop-plus-deluxe.jpg",
-      "url": "https://www.amazon.ca/dp/B0D712DKKD?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "قهوه و اسپرسو با یک دکمه، جمع‌وجور و شیک برای آشپزخانه"
     }
   ],
-  "updated_fa": "چهارشنبه ۲ دی"
+  "updated_fa": "پنجشنبه ۳ دی"
 }
