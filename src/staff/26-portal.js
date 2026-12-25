@@ -2101,15 +2101,18 @@ async function apRenderTeachers(v) {
   }
 }
 /* ---------------- admin panel: per-teacher prices (admin-set) ----------------
-   Pricing model (Alireza, 2026-12-24): teachers set ONLY their Toman
-   prices (their own dashboard). ALL dollar prices and ALL group seat
-   prices are set here, by the admin, per teacher. Saving writes
-   class_pricing_teacher; the teacher's Toman columns are shown read-only
-   and are never modified from here. Group fields left empty are saved as
-   NULL, which the app resolves to the global group price. Dollar fields
-   are pre-filled with the price currently in effect (the class_pricing_
-   teacher *_cad columns are NOT NULL, so an emptied dollar field saves
-   the global dollar price). */
+   Pricing model (Alireza, 2026-12-25): ALL selling prices are CAD only
+   and are set HERE, by the admin, per teacher (private + group seats).
+   What a teacher enters in their own panel is their DECLARED GOING RATE
+   (the declared_*_cad columns, from teacher-declared-rate-cad.sql) —
+   information for the admin only, shown read-only below; it is never a
+   selling price and no learner ever sees it. Saving writes
+   class_pricing_teacher; the legacy second-currency columns are NOT
+   NULL, so saves carry their current values through untouched (nothing
+   reads them). Group fields left empty are saved as NULL, which the app
+   resolves to the global group price. Dollar fields are pre-filled with
+   the price currently in effect (an emptied dollar field saves the
+   global dollar price). */
 async function apPaintTeacherPrices(host, active) {
   var box = host.querySelector('#ap-prices-host');
   if (!box) return;
@@ -2132,11 +2135,17 @@ async function apPaintTeacherPrices(host, active) {
     if (r2.error) throw r2.error;
     (r2.data || []).forEach(function (row) { if (row.teacher_id) teacherRows[row.teacher_id] = row; });
   } catch (e) { teacherTableMissing = true; }
-  var grpCols = ('group_single_irr' in globalRow);
+  /* Declared-rate columns exist only after teacher-declared-rate-cad.sql. */
+  var declaredCols = false;
+  try {
+    var rp = await sb.from('class_pricing_teacher').select('declared_single_cad').limit(1);
+    declaredCols = !rp.error;
+  } catch (e) {}
+  var grpCols = ('group_single_cad' in globalRow);
   function raw(rowObj, key, cur) {
     return (rowObj && rowObj[key + '_' + cur] != null) ? +rowObj[key + '_' + cur] : null;
   }
-  function ownIrr(tid, key) {
+  function ownLegacy(tid, key) {
     var v = raw(teacherRows[tid], key, 'irr');
     return v != null ? v : raw(globalRow, key, 'irr');
   }
@@ -2146,20 +2155,24 @@ async function apPaintTeacherPrices(host, active) {
     if (v == null) v = TWP_PRICE_DEFAULTS[key][1];
     return v;
   }
-  function effGroup(tid, key, cur) {
-    var v = raw(teacherRows[tid], key, cur);
-    if (v == null) v = raw(globalRow, key, cur);
-    if (v == null) v = TWP_GROUP_DEFAULTS[key][cur === 'irr' ? 0 : 1];
+  function effGroupCad(tid, key) {
+    var v = raw(teacherRows[tid], key, 'cad');
+    if (v == null) v = raw(globalRow, key, 'cad');
+    if (v == null) v = TWP_GROUP_DEFAULTS[key][1];
     return v;
   }
-  function fmtToman(n) { return Number(n || 0).toLocaleString('en-US') + ' Toman'; }
+  function fmtCadCents(n) {
+    var c = (n || 0) / 100;
+    return 'CA$' + (c % 1 === 0 ? String(c) : c.toFixed(2));
+  }
   function rowLine(label, inner) {
     return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
       '<b style="min-width:200px">' + label + '</b>' + inner + '</div>';
   }
   box.innerHTML = '<div class="card"><h3>💲 Per-teacher prices (admin)</h3>' +
-    '<p class="muted" style="font-size:0.85rem">Teachers set their own <b>Toman</b> prices in their dashboard. ' +
-    'Dollar prices and group seat prices are set <b>here, by admin only</b>, per teacher. ' +
+    '<p class="muted" style="font-size:0.85rem">All selling prices are <b>CA$ only</b> and are set <b>here, by admin only</b>, per teacher. ' +
+    'What a teacher enters in their own panel is their <b>declared going rate</b> — information for you only, shown read-only below; ' +
+    'students never see it and it never sets a price. ' +
     'A teacher’s pay for a group hour is their fixed class price — it does not change with the number of learners.</p>' +
     '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 .6rem">' +
       '<b style="min-width:200px">Prices for</b>' +
@@ -2168,9 +2181,9 @@ async function apPaintTeacherPrices(host, active) {
           return '<option value="' + esc(t.id) + '">' + esc(t.display_name || t.ref_code || '') + '</option>';
         }).join('') +
       '</select><span class="muted" id="app-note"></span></div>' +
-    '<h4 style="margin:.8rem 0 .2rem">Teacher’s own Toman prices (read-only)</h4>' +
+    '<h4 style="margin:.8rem 0 .2rem">Teacher’s declared going rate (read-only — never shown to students)</h4>' +
     '<div id="app-own" class="muted" style="font-size:0.88rem;line-height:1.7"></div>' +
-    '<h4 style="margin:.9rem 0 .2rem">Dollar prices — CA$ (students outside Iran)</h4>' +
+    '<h4 style="margin:.9rem 0 .2rem">Selling prices — CA$ (what students pay)</h4>' +
     TWP_PRICE_KEYS.map(function (pk) {
       return rowLine(pk[1], '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="app-' + pk[0] + '-cad" style="width:100px"></label>');
     }).join('') +
@@ -2178,7 +2191,6 @@ async function apPaintTeacherPrices(host, active) {
     (grpCols ? '' : '<p class="muted">Group price columns are not in the database yet — run group-classes.sql to enable them.</p>') +
     TWP_GROUP_KEYS.map(function (pk) {
       return rowLine(pk[1],
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="app-g-' + pk[0] + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="app-g-' + pk[0] + '-cad" style="width:100px"></label>');
     }).join('') +
     '<p class="muted" style="font-size:0.82rem;margin:.4rem 0">Empty group field = the global group price is used. Staircase rule: a bigger pack may never cost more per session than a smaller one.</p>' +
@@ -2194,20 +2206,21 @@ async function apPaintTeacherPrices(host, active) {
   function fill() {
     var tid = sel.value;
     var own = teacherRows[tid];
-    box.querySelector('#app-own').innerHTML = TWP_PRICE_KEYS.map(function (pk) {
-      var v = raw(own, pk[0], 'irr');
-      return esc(pk[1]) + ': <b>' + fmtToman(v != null ? v : raw(globalRow, pk[0], 'irr')) + '</b>' +
-        (v != null ? '' : ' <span class="muted">(global — teacher has not set their own)</span>');
-    }).join('<br>');
+    if (!declaredCols) {
+      box.querySelector('#app-own').innerHTML = 'Not enabled yet — run <b>teacher-declared-rate-cad.sql</b> to see the rate each teacher shares with the team.';
+    } else {
+      box.querySelector('#app-own').innerHTML = TWP_PRICE_KEYS.map(function (pk) {
+        var v = (own && own['declared_' + pk[0] + '_cad'] != null) ? +own['declared_' + pk[0] + '_cad'] : null;
+        return esc(pk[1]) + ': ' + (v != null ? '<b>' + fmtCadCents(v) + '</b>' : '<span class="muted">— not shared yet</span>');
+      }).join('<br>');
+    }
     TWP_PRICE_KEYS.forEach(function (pk) {
       var el = box.querySelector('#app-' + pk[0] + '-cad');
       if (el) el.value = effCad(tid, pk[0]) / 100;
     });
     TWP_GROUP_KEYS.forEach(function (pk) {
-      var irrEl = box.querySelector('#app-g-' + pk[0] + '-irr');
       var cadEl = box.querySelector('#app-g-' + pk[0] + '-cad');
-      var vi = raw(own, pk[0], 'irr'), vc = raw(own, pk[0], 'cad');
-      if (irrEl) { irrEl.value = vi != null ? vi : ''; irrEl.placeholder = 'Global: ' + Number(raw(globalRow, pk[0], 'irr') || 0).toLocaleString('en-US'); irrEl.disabled = !grpCols; }
+      var vc = raw(own, pk[0], 'cad');
       if (cadEl) { cadEl.value = vc != null ? vc / 100 : ''; cadEl.placeholder = 'Global: $' + ((raw(globalRow, pk[0], 'cad') || 0) / 100); cadEl.disabled = !grpCols; }
     });
     if (note) note.textContent = teacherTableMissing
@@ -2224,16 +2237,18 @@ async function apPaintTeacherPrices(host, active) {
     if (teacherTableMissing) { if (msg) msg.textContent = 'Run class-pricing-teacher.sql first.'; return; }
     var own = teacherRows[tid];
     var payload = { teacher_id: tid, updated_at: new Date().toISOString() };
-    /* Private prices: Toman is the teacher's own (never edited here —
-       carry the effective value so a fresh row satisfies NOT NULL);
-       dollar is admin's: entered value, or the global price when empty. */
+    /* Private selling prices (CA$, admin's): entered value, or the
+       global price when empty. The legacy second-currency columns are
+       NOT NULL, so the current value is carried through untouched —
+       nothing reads it. The teacher's declared_* rate is never in this
+       payload either: it belongs to the teacher alone. */
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
       var cadEl = box.querySelector('#app-' + k + '-cad');
       var cadTxt = cadEl ? cadEl.value.trim() : '';
       var cadVal = cadTxt === '' ? raw(globalRow, k, 'cad') : Math.round(parseFloat(cadTxt) * 100);
       if (!(cadVal >= 0)) { if (msg) msg.textContent = 'Check the dollar numbers first.'; return; }
-      payload[k + '_irr'] = ownIrr(tid, k);
+      payload[k + '_irr'] = ownLegacy(tid, k);
       payload[k + '_cad'] = cadVal;
     }
     /* Group seat prices: empty = NULL = global fallback. */
@@ -2241,29 +2256,23 @@ async function apPaintTeacherPrices(host, active) {
       var gEntered = {};
       for (var gi = 0; gi < TWP_GROUP_KEYS.length; gi++) {
         var gk = TWP_GROUP_KEYS[gi][0];
-        var gIrrEl = box.querySelector('#app-g-' + gk + '-irr');
         var gCadEl = box.querySelector('#app-g-' + gk + '-cad');
-        var gIrrTxt = gIrrEl ? gIrrEl.value.trim() : '';
         var gCadTxt = gCadEl ? gCadEl.value.trim() : '';
-        var gIrr = gIrrTxt === '' ? null : parseInt(gIrrTxt, 10);
         var gCad = gCadTxt === '' ? null : Math.round(parseFloat(gCadTxt) * 100);
-        if ((gIrr != null && !(gIrr >= 0)) || (gCad != null && !(gCad >= 0))) {
+        if (gCad != null && !(gCad >= 0)) {
           if (msg) msg.textContent = 'Check the group price numbers first.'; return;
         }
-        gEntered[gk] = { irr: gIrr, cad: gCad };
-        payload[gk + '_irr'] = gIrr;
+        gEntered[gk] = gCad;
         payload[gk + '_cad'] = gCad;
       }
       /* Staircase rule on the values learners would actually see. */
       var stairBad = '';
-      ['irr', 'cad'].forEach(function (cur) {
-        function eff(k2) {
-          var e = gEntered[k2][cur];
-          return e != null ? e : effGroup(tid, k2, cur);
-        }
-        if (eff('group_pack4') / 4 > eff('group_single')) stairBad = 'Pack of 4';
-        if (eff('group_pack8') / 8 > eff('group_pack4') / 4) stairBad = 'Pack of 8';
-      });
+      function effG(k2) {
+        var e = gEntered[k2];
+        return e != null ? e : effGroupCad(tid, k2);
+      }
+      if (effG('group_pack4') / 4 > effG('group_single')) stairBad = 'Pack of 4';
+      if (effG('group_pack8') / 8 > effG('group_pack4') / 4) stairBad = 'Pack of 8';
       if (stairBad) {
         if (msg) msg.textContent = '⚠️ Staircase rule: the ' + stairBad +
           ' group price is higher per session than the smaller pack. Lower it first — nothing was saved.';

@@ -348,63 +348,66 @@ async function twOnbPaintClasses(c, t) {
   if (state.user && state.user.isAdmin) { priceHost.innerHTML = ''; return; }
   if (!tid) { priceHost.innerHTML = ''; return; }
   if (!gi.certified) {
-    priceHost.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🔒</h3>' +
-      '<div class="tw-onb-note locked">Certified teachers set their own (premium) class prices. ' +
-      'That unlocks at <b>100% Certified — ' + TEACHER_TIER_CFG.certifiedHours + ' teaching hours</b>. ' +
-      'You have ' + twOnbH(hrs.hours) + ' h · ' + twOnbH(Math.max(0, TEACHER_TIER_CFG.certifiedHours - hrs.hours)) + ' h to go. ' +
-      'Until then your classes use the standard prices.</div>';
+    priceHost.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🔒</h3>' +
+      '<div class="tw-onb-note locked">Class prices are set by the Muse English team — students always see those prices, never yours. ' +
+      'At <b>100% Certified — ' + TEACHER_TIER_CFG.certifiedHours + ' teaching hours</b> you can share <b>your own going rate</b> with the team here: ' +
+      'what you currently charge for your own classes. It is information for the team only, and it helps us price your classes well. ' +
+      'You have ' + twOnbH(hrs.hours) + ' h · ' + twOnbH(Math.max(0, TEACHER_TIER_CFG.certifiedHours - hrs.hours)) + ' h to go.</div>';
     return;
   }
   twOnbPriceForm(priceHost, tid);
 }
 
-/* Certified teacher's own price editor. Reads class_pricing_teacher /
-   class_pricing (public reads), writes go through SECURITY DEFINER RPCs
-   — the table itself stays admin-write-only.
-   Pricing model (Alireza, 2026-12-24): teachers set ONLY their Toman
-   prices. Dollar (CA$) prices and group seat prices are set by the admin
-   per teacher and are never editable here. Saves prefer the IRR-only
-   RPC from teacher-prices-irr-only.sql (updates just the Toman columns,
-   leaving the admin's dollar/group values untouched); until Alireza runs
-   that SQL, the form falls back to the original RPC and passes the
-   current effective CA$ values through unchanged, so nothing the admin
-   set is lost. Reset likewise uses the IRR-only RPC — the old reset
-   deleted the whole row, which would now wipe the admin's prices too,
-   so it is NOT used as a fallback. */
+/* Certified teacher's DECLARED GOING RATE form (Alireza, 2026-12-25).
+   Pricing model now: ALL selling prices are CAD only and are set by the
+   ADMIN. What the teacher enters here is NOT a selling price — it is
+   the rate they currently charge for their own classes, shared with the
+   Muse English team only, so the admin knows their level when setting
+   the selling prices. It is stored in the declared_*_cad columns of
+   class_pricing_teacher (teacher-declared-rate-cad.sql) and is never
+   read by any learner-facing or checkout code.
+   Writes go through the SECURITY DEFINER RPC from that SQL file; until
+   Alireza runs it, the columns/RPC do not exist, the form shows a
+   "not enabled yet" note, and saves fail safe — nothing is written and
+   selling prices are never touched from here. */
 async function twOnbPriceForm(host, tid) {
-  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🏆</h3>' +
+  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🏆</h3>' +
     '<div class="tw-emptybox"><p class="muted">Loading…</p></div>';
-  var own = null, globalRow = null;
+  var own = null, enabled = false;
   try {
-    var r = await sb.from('class_pricing_teacher').select('*').eq('teacher_id', tid).maybeSingle();
-    if (!r.error) own = r.data;
-    var g = await sb.from('class_pricing').select('*').eq('id', 1).maybeSingle();
-    if (!g.error) globalRow = g.data;
+    var probe = await sb.from('class_pricing_teacher').select('declared_single_cad').limit(1);
+    enabled = !probe.error;
   } catch (e) {}
-  function rawVal(rowObj, key, cur) {
-    return (rowObj && rowObj[key + '_' + cur] != null) ? +rowObj[key + '_' + cur] : null;
+  if (enabled) {
+    try {
+      var r = await sb.from('class_pricing_teacher').select('*').eq('teacher_id', tid).maybeSingle();
+      if (!r.error) own = r.data;
+    } catch (e) {}
   }
-  function effVal(key, cur) {
-    var v = rawVal(own, key, cur);
-    if (v == null) v = rawVal(globalRow, key, cur);
-    if (v == null) v = TWP_PRICE_DEFAULTS[key][cur === 'irr' ? 0 : 1];
-    return v;
+  function declaredVal(key) {
+    return (own && own['declared_' + key + '_cad'] != null) ? +own['declared_' + key + '_cad'] : null;
   }
-  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🏆</h3>' +
+  var hasRate = TWP_PRICE_KEYS.some(function (pk) { return declaredVal(pk[0]) != null; });
+  if (!enabled) {
+    host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🏆</h3>' +
+      '<div class="tw-onb-note locked">Sharing your going rate is not enabled yet — the admin needs to run ' +
+      '<b>teacher-declared-rate-cad.sql</b> first. Your class prices are set by the Muse English team either way.</div>';
+    return;
+  }
+  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🏆</h3>' +
     '<div class="tw-linkcard"><div class="tw-link-main" style="width:100%">' +
-    '<p class="muted" style="margin:.1rem 0 .6rem">You are 100% Certified, so your classes can carry your own prices ' +
-    '(the platform commission stays 25%). Students see these prices on your card and at checkout. ' +
-    (own ? 'You currently have your own prices.' : 'You are on the standard prices — saving creates your own.') + '</p>' +
-    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only — everything else is handled ' +
-    'by the Muse English team.</p>' +
+    '<p class="muted" style="margin:.1rem 0 .6rem">Tell us what <b>you</b> currently charge for your own classes (in CA$). ' +
+    'This is <b>for the Muse English team only</b> — it helps us know your level and price your classes well. ' +
+    'Students <b>never</b> see these numbers: the prices students see are set by Muse English.</p>' +
     TWP_PRICE_KEYS.map(function (pk) {
       var k = pk[0];
+      var v = declaredVal(k);
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twonb-' + k + '-irr" style="width:130px" value="' + effVal(k, 'irr') + '"></label></div>';
+        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twonb-' + k + '-cad" style="width:100px" placeholder="e.g. 30" value="' + (v != null ? (v / 100) : '') + '"></label></div>';
     }).join('') +
-    '<button class="tw-btn tw-btn-orange" id="twonb-save" style="margin-top:.6rem">Save my prices</button> ' +
-    (own ? '<button class="tw-btn" id="twonb-reset" style="margin-top:.6rem">Reset to standard prices</button> ' : '') +
+    '<button class="tw-btn tw-btn-orange" id="twonb-save" style="margin-top:.6rem">Share my rate</button> ' +
+    (hasRate ? '<button class="tw-btn" id="twonb-reset" style="margin-top:.6rem">Clear my rate</button> ' : '') +
     '<span class="muted" id="twonb-msg"></span>' +
     '</div></div>';
   var msg = host.querySelector('#twonb-msg');
@@ -412,42 +415,29 @@ async function twOnbPriceForm(host, tid) {
     var s = String((e && e.message) || e || '');
     return s.indexOf(fn) >= 0 || s.indexOf('Could not find the function') >= 0 || s.indexOf('PGRST202') >= 0;
   }
-  function notEnabled(e) {
-    return fnMissing(e, 'set_my_teacher_prices') || fnMissing(e, 'reset_my_teacher_prices');
-  }
   var save = host.querySelector('#twonb-save');
   if (save) save.addEventListener('click', async function () {
-    var irrVals = {};
+    var cadVals = {};
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
-      var irr = parseInt(host.querySelector('#twonb-' + k + '-irr').value, 10);
-      if (!(irr >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
-      irrVals[k] = irr;
+      var el = host.querySelector('#twonb-' + k + '-cad');
+      var txt = el ? el.value.trim() : '';
+      var dollars = txt === '' ? 0 : parseFloat(txt);
+      if (!(dollars >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
+      cadVals[k] = Math.round(dollars * 100);
     }
     save.disabled = true;
     try {
-      /* Preferred: IRR-only RPC — dollar/group columns stay as the admin set them. */
-      var r = await sb.rpc('set_my_teacher_prices_irr', {
-        p_trial_irr: irrVals.trial, p_single_irr: irrVals.single,
-        p_pack4_irr: irrVals.pack4, p_pack8_irr: irrVals.pack8
+      var r = await sb.rpc('set_my_teacher_declared_cad', {
+        p_trial_cad: cadVals.trial, p_single_cad: cadVals.single,
+        p_pack4_cad: cadVals.pack4, p_pack8_cad: cadVals.pack8
       });
-      if (r.error && fnMissing(r.error, 'set_my_teacher_prices_irr')) {
-        /* Fallback until teacher-prices-irr-only.sql runs: the original
-           RPC, with the current effective CA$ passed through unchanged. */
-        var payload = {};
-        TWP_PRICE_KEYS.forEach(function (pk) {
-          var kk = pk[0];
-          payload['p_' + kk + '_irr'] = irrVals[kk];
-          payload['p_' + kk + '_cad'] = effVal(kk, 'cad');
-        });
-        r = await sb.rpc('set_my_teacher_prices', payload);
-      }
       if (r.error) throw r.error;
-      if (msg) msg.textContent = '✅ Saved — your prices are live.';
+      if (msg) msg.textContent = '✅ Saved — thanks! Only the Muse English team can see your rate.';
       save.disabled = false;
     } catch (e) {
-      if (msg) msg.textContent = notEnabled(e)
-        ? 'Premium pricing is not enabled yet — the admin needs to run teacher-onboarding.sql first.'
+      if (msg) msg.textContent = fnMissing(e, 'set_my_teacher_declared_cad')
+        ? 'Sharing your rate is not enabled yet — the admin needs to run teacher-declared-rate-cad.sql first.'
         : 'Could not save: ' + ((e && e.message) || e);
       save.disabled = false;
     }
@@ -456,18 +446,15 @@ async function twOnbPriceForm(host, tid) {
   if (reset) reset.addEventListener('click', async function () {
     reset.disabled = true;
     try {
-      /* IRR-only reset: clears just this teacher's Toman prices. The old
-         reset_my_teacher_prices deletes the whole row — including the
-         admin's dollar and group prices — so it is never used here. */
-      var r = await sb.rpc('reset_my_teacher_prices_irr');
+      /* Clears ONLY the declared_* columns — selling prices (the admin's)
+         and everything else in the row stay exactly as they are. */
+      var r = await sb.rpc('reset_my_teacher_declared_cad');
       if (r.error) throw r.error;
       twOnbPriceForm(host, tid);
     } catch (e) {
-      if (msg) msg.textContent = fnMissing(e, 'reset_my_teacher_prices_irr')
-        ? 'Reset is not enabled yet — the admin needs to run teacher-prices-irr-only.sql first.'
-        : (notEnabled(e)
-          ? 'Premium pricing is not enabled yet — the admin needs to run teacher-onboarding.sql first.'
-          : 'Could not reset — try again.');
+      if (msg) msg.textContent = fnMissing(e, 'reset_my_teacher_declared_cad')
+        ? 'Clearing your rate is not enabled yet — the admin needs to run teacher-declared-rate-cad.sql first.'
+        : 'Could not clear — try again.';
       reset.disabled = false;
     }
   });

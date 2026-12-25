@@ -3631,7 +3631,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=c1a0a77b';
+var STAFF_JS_URL = '/js/staff.js?v=9fa08473';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -16889,7 +16889,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612251756';
+var APP_VERSION = '202612251807';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19500,11 +19500,12 @@ var GRP_TOPICS = {
 };
 var GRP_PRODUCT_BY_SESSIONS = { 1: 'group_single', 4: 'group_pack4', 8: 'group_pack8' };
 var GRP_SESSIONS_BY_PRODUCT = { group_single: 1, group_pack4: 4, group_pack8: 8 };
-/* Fallbacks = the seeded class_pricing values (plan v2 §3). CAD = cents. */
+/* Fallbacks = the seeded class_pricing values (plan v2 §3). CAD cents
+   only (2026-12-25 — single-currency, admin-set). */
 var GRP_DEFAULTS = {
-  group_single: { irr: 570000, cad: 1100 },
-  group_pack4:  { irr: 1900000, cad: 3900 },
-  group_pack8:  { irr: 3600000, cad: 6800 }
+  group_single: 1100,
+  group_pack4:  3900,
+  group_pack8:  6800
 };
 var GRP_WEEKDAYS_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
 var GRP_WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -19536,13 +19537,11 @@ function grpLoadPricing() {
   return grpPricePromise;
 }
 function grpClampStairs(t) {
-  ['irr', 'cad'].forEach(function (cur) {
-    var s = t.group_single[cur], p4 = t.group_pack4[cur], p8 = t.group_pack8[cur];
-    if (s > 0 && p4 > s * 4) p4 = s * 4;
-    if (p4 > 0 && p8 > (p4 / 4) * 8) p8 = (p4 / 4) * 8;
-    t.group_pack4[cur] = Math.round(p4);
-    t.group_pack8[cur] = Math.round(p8);
-  });
+  var s = t.group_single, p4 = t.group_pack4, p8 = t.group_pack8;
+  if (s > 0 && p4 > s * 4) p4 = s * 4;
+  if (p4 > 0 && p8 > (p4 / 4) * 8) p8 = (p4 / 4) * 8;
+  t.group_pack4 = Math.round(p4);
+  t.group_pack8 = Math.round(p8);
   return t;
 }
 var grpTripleCache = {};
@@ -19553,31 +19552,30 @@ function grpTriple(teacherId) {
   var out = {};
   Object.keys(GRP_DEFAULTS).forEach(function (prod) {
     var v = null;
-    if (trow && trow[prod + '_irr'] != null) {
-      v = { irr: +trow[prod + '_irr'] || 0, cad: +trow[prod + '_cad'] || 0 };
-    } else if (grpCfgRow && grpCfgRow[prod + '_irr'] != null) {
-      v = { irr: +grpCfgRow[prod + '_irr'] || 0, cad: +grpCfgRow[prod + '_cad'] || 0 };
+    if (trow && trow[prod + '_cad'] != null) {
+      v = +trow[prod + '_cad'] || 0;
+    } else if (grpCfgRow && grpCfgRow[prod + '_cad'] != null) {
+      v = +grpCfgRow[prod + '_cad'] || 0;
     }
-    out[prod] = v || { irr: GRP_DEFAULTS[prod].irr, cad: GRP_DEFAULTS[prod].cad };
+    out[prod] = (v != null) ? v : GRP_DEFAULTS[prod];
   });
   grpTripleCache[cacheKey] = grpClampStairs(out);
   return grpTripleCache[cacheKey];
 }
+/* The seat price in CAD cents. */
 function grpAmt(product, teacherId) { return grpTriple(teacherId)[product]; }
-/* Money formatting: byte-for-byte the private marketplace's own helpers
-   (tchPriceHTML / tchFmtNum in 28-teachers.js) — Persian digits via
-   faNum, thousands via tchFmtNum, "CA$" glued to the amount. Every grp
-   price/total goes through here so the two sections can never drift. */
-function grpFmtMoney(irr, cad) {
-  if (!irr && !cad) return '';
-  if (tchIran()) return tchFmtNum(irr) + (tchFa() ? ' تومان' : ' Toman');
-  var c = cad / 100;
+/* Money formatting: byte-for-byte the private marketplace's own helper
+   (tchCadHTML in 28-teachers.js) — "CA$" glued to the amount, Persian
+   digits via faNum. Every grp price/total goes through here so the two
+   sections can never drift. */
+function grpFmtMoney(cadCents) {
+  if (!cadCents) return '';
+  var c = cadCents / 100;
   var s = (c % 1 === 0) ? String(c) : c.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
 }
 function grpPriceHTML(product, teacherId) {
-  var p = grpAmt(product, teacherId);
-  return grpFmtMoney(p.irr, p.cad);
+  return grpFmtMoney(grpAmt(product, teacherId));
 }
 /* Direction for grp text containers: the strings are authored per
    uiLang, so pin the container direction explicitly — Persian copy in an
@@ -19589,10 +19587,8 @@ function grpDir() { return tchFa() ? 'rtl' : 'ltr'; }
 function grpPerSessionNote(product, teacherId) {
   var n = GRP_SESSIONS_BY_PRODUCT[product] || 1;
   if (n < 2) return '';
-  var p = grpAmt(product, teacherId);
-  var per = tchIran() ? Math.round(p.irr / n) : (p.cad / n / 100);
-  var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
-    : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
+  var per = grpAmt(product, teacherId) / n / 100;
+  var s = 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
   return tchT(s + ' per session', 'هر جلسه = ' + s);
 }
 function grpProductLabel(product) {
@@ -19939,11 +19935,11 @@ function grpPaintBuyForm(v, g, t) {
   var maxSeats = Math.max(1, Math.min(4, free));
   var per = grpAmt(product, g.teacher_id);
   var disc = null;
-  function pairFor(n2) { return { irr: per.irr * n2, cad: per.cad * n2 }; }
+  function totalFor(n2) { return per * n2; }
   function totalLabel(n) {
-    var p = pairFor(n);
-    if (disc) p = tchDiscSplit(p, disc.percent).fin;
-    return grpFmtMoney(p.irr, p.cad);
+    var tot = totalFor(n);
+    if (disc) tot = tchDiscSplit(tot, disc.percent).fin;
+    return grpFmtMoney(tot);
   }
   function bookLabel(n) {
     return tchT('Enroll ' + n + (n > 1 ? ' people' : ' person') + ' — ' + totalLabel(n),
@@ -19981,7 +19977,7 @@ function grpPaintBuyForm(v, g, t) {
   var discSum = box.querySelector('#grp-disc-sum');
   var discMsg = box.querySelector('#grp-disc-msg');
   function paintDisc() {
-    if (discSum) discSum.innerHTML = disc ? tchDiscSummaryHTML(pairFor(n), disc) : '';
+    if (discSum) discSum.innerHTML = disc ? tchDiscSummaryHTML(totalFor(n), disc) : '';
     if (disc && discMsg) {
       discMsg.className = 'disc-msg ok';
       discMsg.textContent = '✅ ' + tchT('Discount code applied: ' + disc.percent + '% off',
@@ -20026,15 +20022,14 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
   buyBtn.disabled = true; buyBtn.textContent = tchT('Enrolling…', 'در حال ثبت‌نام…');
   trackEvent('group_seat_start', { group: g.id, product: product, seats: n });
   try {
-    var iran = tchIran();
     var per = grpAmt(product, g.teacher_id);
-    var fullPair = { irr: per.irr * n, cad: per.cad * n };
-    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
-      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var fullAmt = per * n;
+    var amounts = disc ? tchDiscOrderAmounts(fullAmt, disc.percent)
+      : { amount: fullAmt, discount_amount: 0 };
     var orderRow = {
       learner_id: state.user.id, teacher_id: g.teacher_id, product: product,
-      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
-      method: iran ? 'manual' : 'stripe', status: 'pending',
+      amount: amounts.amount, currency: 'CAD',
+      method: 'stripe', status: 'pending',
       sessions_total: GRP_SESSIONS_BY_PRODUCT[product] || 1, sessions_used: 0
     };
     if (disc) {
@@ -20069,7 +20064,7 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
     var sIns = await sb.from('group_seats').insert(seats).select('id,claim_token,is_guest_seat');
     if (sIns.error) throw sIns.error;
     grpCountsTried = false; grpCounts = null;   /* seat counts changed */
-    trackEvent('class_order_created', { product: product, method: iran ? 'manual' : 'stripe', group: g.id });
+    trackEvent('class_order_created', { product: product, method: 'stripe', group: g.id });
     /* 100% code: the total is 0 — activate the order as paid (the seats
        flip held -> paid via the usual reconcile/worker) instead of asking
        for a payment that does not exist. On failure we fall through to
@@ -20085,15 +20080,6 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
         buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
         return;
       }
-    }
-    if (iran) {
-      res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
-        'Your enrollment is held for 24 hours. To pay in Toman, message Support and mention this semi-private class — once they confirm your payment, your enrollment is final.',
-        'ثبت‌نامت ۲۴ ساعت نگه داشته شد. برای پرداخت تومان، از ساپورت پیام بده و این کلاس نیمه‌خصوصی رو بگو — وقتی پرداختت تأیید بشه، ثبت‌نامت قطعی می‌شه.')) +
-        '<br><a class="btn btn-orange btn-block" href="#/support" style="margin-top:.8rem">' + esc(tchT('Message Support to pay', 'پیام به ساپورت برای پرداخت')) + '</a>' +
-        '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:.5rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
-      buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
-      return;
     }
     res.innerHTML = '<div class="empty">' + esc(tchT('Connecting to the payment page…', 'در حال اتصال به درگاه پرداخت…')) + '</div>';
     var sess = await sb.auth.getSession();
@@ -20569,9 +20555,9 @@ function notifCampShow(path) {
 }
 /* Teacher Class Marketplace — Phase 1 (2026-12-11, Alireza's decisions).
    Learner side: #/teachers (list), #/teachers/<id> (profile + booking),
-   #/my-classes (my bookings). Prices are FIXED in CLASS_PRICES below and
-   chosen by profile phone, exactly like vipAmount(): Iran phone -> Toman
-   (manual payment via Support), anything else -> CAD via Stripe
+   #/my-classes (my bookings). Prices are in CAD ONLY (Alireza,
+   2026-12-25: single-currency pricing) and are set by the ADMIN
+   (per teacher or global); everyone pays online by card via Stripe
    (functions/api/stripe-class-checkout.js; the webhook flips the order to
    paid and its bookings to booked). Platform commission is 25% — computed
    at payout time (Phase 2), shown only as info here.
@@ -20584,12 +20570,12 @@ function notifCampShow(path) {
    Styles: .tchm-* + .scnc-tch in css/main.css. */
 
 var CLASS_COMMISSION = 0.25;
-/* amount: IRR = Toman (integer), CAD = cents. */
+/* amount: CAD cents. */
 var CLASS_PRODUCTS = {
-  trial:  { sessions: 1, minutes: 15, irr: 50000,   cad: 500 },
-  single: { sessions: 1, minutes: 50, irr: 350000,  cad: 2500 },
-  pack4:  { sessions: 4, minutes: 50, irr: 1260000, cad: 9000 },
-  pack8:  { sessions: 8, minutes: 50, irr: 2240000, cad: 16000 }
+  trial:  { sessions: 1, minutes: 15, cad: 500 },
+  single: { sessions: 1, minutes: 50, cad: 2500 },
+  pack4:  { sessions: 4, minutes: 50, cad: 9000 },
+  pack8:  { sessions: 8, minutes: 50, cad: 16000 }
 };
 var CLASS_PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
 
@@ -20601,29 +20587,26 @@ var CLASS_PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
 var tchPriceCfg = null;
 var tchPriceByTeacher = {};
 var tchPricePromise = null;
+/* The selling price in CAD cents: the teacher's admin-set price ->
+   the global admin price -> the built-in default. (Teachers' own
+   declared going rates live in the declared_*_cad columns and are
+   NEVER read here — they are information for the admin only.) */
 function tchAmt(key, teacherId) {
   var d = CLASS_PRODUCTS[key] || {};
   var tc = teacherId && tchPriceByTeacher[teacherId];
-  var t = (tc && tc[key]) || null;
-  var g = (tchPriceCfg && tchPriceCfg[key]) || null;
-  /* Per-field resolution (2026-12-24): each currency falls back on its
-     own — teacher's value (admin-set for CA$) -> global -> built-in
-     default — so a teacher row that sets only Toman still shows the
-     admin/global dollar price instead of the stale built-in one. */
-  function pick(field, def) {
-    if (t && t[field] != null) return t[field];
-    if (g && g[field] != null) return g[field];
-    return def || 0;
-  }
-  return { irr: pick('irr', d.irr), cad: pick('cad', d.cad) };
+  var t = tc ? tc[key] : null;
+  var g = tchPriceCfg ? tchPriceCfg[key] : null;
+  if (t != null) return t;
+  if (g != null) return g;
+  return d.cad || 0;
 }
 function tchPriceRowMap(r) {
   function num(x) { return x == null ? null : +x; }
   return {
-    trial:  { irr: num(r.trial_irr),  cad: num(r.trial_cad) },
-    single: { irr: num(r.single_irr), cad: num(r.single_cad) },
-    pack4:  { irr: num(r.pack4_irr),  cad: num(r.pack4_cad) },
-    pack8:  { irr: num(r.pack8_irr),  cad: num(r.pack8_cad) }
+    trial:  num(r.trial_cad),
+    single: num(r.single_cad),
+    pack4:  num(r.pack4_cad),
+    pack8:  num(r.pack8_cad)
   };
 }
 function tchLoadPricing() {
@@ -20660,28 +20643,26 @@ function tchFmtNum(n) {
   var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return tchFa() ? faNum(s) : s;
 }
-function tchPriceHTML(key, teacherId) {
-  var p = tchAmt(key, teacherId);
-  if (!p.irr && !p.cad) return '';
-  if (tchIran()) return tchFmtNum(p.irr) + (tchFa() ? ' تومان' : ' Toman');
-  var cad = p.cad / 100;
-  var s = (cad % 1 === 0) ? String(cad) : cad.toFixed(2);
+function tchCadHTML(cadCents) {
+  var c = (cadCents || 0) / 100;
+  var s = (c % 1 === 0) ? String(c) : c.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
+}
+function tchPriceHTML(key, teacherId) {
+  var cad = tchAmt(key, teacherId);
+  if (!cad) return '';
+  return tchCadHTML(cad);
 }
 function tchPerSessionNote(key, teacherId) {
   var d = CLASS_PRODUCTS[key];
   if (!d || d.sessions < 2) return '';
-  var p = tchAmt(key, teacherId);
-  var per = tchIran() ? Math.round(p.irr / d.sessions) : (p.cad / d.sessions / 100);
-  var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
-    : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
+  var per = tchAmt(key, teacherId) / d.sessions / 100;
+  var s = 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
   return tchT(s + ' per class', 'هر جلسه = ' + s);
 }
 
 function tchFromPrice(t) {
-  var p = tchAmt('pack8', t && t.id);
-  if (tchIran()) return { amt: tchFmtNum((p.irr || 0) / 8), unit: tchFa() ? 'تومان' : 'Toman' };
-  var per = (p.cad || 0) / 8 / 100;
+  var per = (tchAmt('pack8', t && t.id) || 0) / 8 / 100;
   var s = (per % 1 === 0) ? String(per) : per.toFixed(2);
   return { amt: 'CA$' + (tchFa() ? faNum(s) : s), unit: '' };
 }
@@ -21452,27 +21433,24 @@ async function tchFreeActivate(orderId) {
     return { ok: !!(r.ok && d.free), url: d.url || '' };
   } catch (e) { return { ok: false, url: '' }; }
 }
-/* Split a {irr, cad} price pair by a percent code. */
-function tchDiscSplit(pair, percent) {
-  var oi = Math.round((pair.irr || 0) * percent / 100);
-  var oc = Math.round((pair.cad || 0) * percent / 100);
-  return { off: { irr: oi, cad: oc }, fin: { irr: (pair.irr || 0) - oi, cad: (pair.cad || 0) - oc } };
+/* Split a CAD-cents amount by a percent code. */
+function tchDiscSplit(cadAmt, percent) {
+  var off = Math.round((cadAmt || 0) * percent / 100);
+  return { off: off, fin: (cadAmt || 0) - off };
 }
-/* The charged amount + the discount amount, in the order's currency. */
-function tchDiscOrderAmounts(pair, percent) {
-  var s = tchDiscSplit(pair, percent);
-  return tchIran()
-    ? { amount: s.fin.irr, discount_amount: s.off.irr }
-    : { amount: s.fin.cad, discount_amount: s.off.cad };
+/* The charged amount + the discount amount (CAD cents). */
+function tchDiscOrderAmounts(cadAmt, percent) {
+  var s = tchDiscSplit(cadAmt, percent);
+  return { amount: s.fin, discount_amount: s.off };
 }
-/* Original / discount / final lines, in the learner's currency. */
-function tchDiscSummaryHTML(pair, disc) {
+/* Original / discount / final lines (CAD). */
+function tchDiscSummaryHTML(cadAmt, disc) {
   if (!disc) return '';
-  var s = tchDiscSplit(pair, disc.percent);
-  function row(label, p, cls) {
-    return '<div class="disc-sum-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b><bdi>' + esc(grpFmtMoney(p.irr, p.cad)) + '</bdi></b></div>';
+  var s = tchDiscSplit(cadAmt, disc.percent);
+  function row(label, cents, cls) {
+    return '<div class="disc-sum-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b><bdi>' + esc(grpFmtMoney(cents)) + '</bdi></b></div>';
   }
-  return row(tchT('Price', 'قیمت'), pair, '') +
+  return row(tchT('Price', 'قیمت'), cadAmt, '') +
     row(tchT('Discount (' + disc.percent + '% off)', 'تخفیف (' + faNum(String(disc.percent)) + '٪)'), s.off, 'off') +
     row(tchT('Total to pay', 'مبلغ قابل پرداخت'), s.fin, 'fin');
 }
@@ -21512,17 +21490,16 @@ async function tchDoCheckout(v, t) {
       return;
     }
     var prod = CLASS_PRODUCTS[sel.product];
-    var iran = tchIran();
     /* Discount: priced off the DISPLAY teacher's price (t.id), like the
        amount always was; the order's teacher stays the funnel teacher. */
-    var fullPair = tchAmt(sel.product, t.id);
+    var fullAmt = tchAmt(sel.product, t.id);
     var disc = sel.discount || null;
-    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
-      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var amounts = disc ? tchDiscOrderAmounts(fullAmt, disc.percent)
+      : { amount: fullAmt, discount_amount: 0 };
     var orderRow = {
       learner_id: state.user.id, teacher_id: et.id, product: sel.product,
-      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
-      method: iran ? 'manual' : 'stripe', status: 'pending',
+      amount: amounts.amount, currency: 'CAD',
+      method: 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
     };
     if (disc) {
@@ -21552,7 +21529,7 @@ async function tchDoCheckout(v, t) {
       starts_at: sel.slot, duration_min: prod.minutes, kind: kind, status: 'pending_payment'
     });
     if (bIns.error) throw bIns.error;
-    trackEvent('class_order_created', { product: sel.product, method: iran ? 'manual' : 'stripe' });
+    trackEvent('class_order_created', { product: sel.product, method: 'stripe' });
     /* 100% code: the total is 0 — activate the order as a free booking
        instead of asking for a payment that does not exist. On failure we
        fall through to the normal branches (the order stays pending and
@@ -21568,16 +21545,7 @@ async function tchDoCheckout(v, t) {
         return;
       }
     }
-    if (iran) {
-      tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Your spot is saved for ', 'جات برای ')) +
-        '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +
-        esc(tchT('. To pay in Toman, message Support and mention this class — once they confirm your payment, the booking is final.',
-          ' ذخیره شد. برای پرداخت تومان، از ساپورت پیام بده و این کلاس رو بگو — وقتی پرداختت تأیید بشه، رزرو نهایی می‌شه.')) +
-        '<br><a class="btn btn-orange btn-block" href="#/support" style="margin-top:.8rem">' + esc(tchT('Message Support to pay', 'پیام به ساپورت برای پرداخت')) + '</a>' +
-        '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:.5rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>');
-      return;
-    }
-    /* CAD: hand off to Stripe Checkout (same pattern as VIP). */
+    /* Hand off to Stripe Checkout (same pattern as VIP). */
     if (res) res.innerHTML = '<div class="empty">' + esc(tchT('Connecting to the payment page…', 'در حال اتصال به درگاه پرداخت…')) + '</div>';
     var sess = await sb.auth.getSession();
     var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';

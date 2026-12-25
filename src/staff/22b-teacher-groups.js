@@ -81,12 +81,11 @@ function twGrpOccurrences(startsOn, days, time, tz, count) {
   return out;
 }
 function twGrpMoney(amount, currency) {
-  if (currency === 'IRR') return Number(amount || 0).toLocaleString('en-US') + ' Toman';
   var cad = (amount || 0) / 100;
   return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
 }
 /* Admin-only money visibility (Alireza, 2026-12-24): group income totals
-   expose seat prices (Toman + CA$) and the teacher's share, so they are
+   expose seat prices (CA$) and the teacher's share, so they are
    rendered — and the orders behind them fetched — only when the LOGGED-IN
    user is an admin. A non-admin teacher's panel shows no prices at all. */
 function twGrpShowMoney() { return !!(state.user && state.user.isAdmin); }

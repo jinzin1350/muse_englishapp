@@ -8,9 +8,10 @@
  *     "return_to": "book" (the /book/ web booking page, 2026-12-24) sends
  *     Stripe's success/cancel URLs back to /book/ instead of the app;
  *     absent or anything else keeps the original app URLs exactly.
+ *     All class prices are CAD and paid by card (Alireza, 2026-12-25 —
+ *     the old phone-based currency split and the manual payment path are
+ *     gone), so every pending order here is a CAD Stripe order.
  *     -> 503 { error: "not_configured" } until STRIPE_SECRET_KEY exists
- *     -> 400 { error: "iran_region" } for Iran-phone profiles (they pay in
- *        Toman via Support — region from the profile phone, never IP)
  *     -> 404 { error: "order" } when the order is not the caller's / not a
  *        pending CAD Stripe order
  *     -> { url, free: true } when the pending order's amount is 0 (a 100%
@@ -18,7 +19,7 @@
  *        Stripe session the order is activated exactly like the webhook
  *        activates a paid one (order -> paid, its bookings -> booked,
  *        Meet ensured) and url is the caller's normal success URL. This
- *        applies to manual/Toman orders too — a free order never needs a
+ *        applies to any pending order — a free order never needs a
  *        payment step. Orders with amount > 0 are completely unaffected.
  *
  * The order row (class_orders) is created by the app first, with the price
@@ -50,19 +51,6 @@ function json(body, status) {
     status: status || 200,
     headers: { 'Content-Type': 'application/json' },
   });
-}
-
-/* Same rule as vipIsIranPhone() on the VIP page: +98 / 0098 / 989… / 09… */
-function isIranPhone(phone) {
-  if (!phone) return false;
-  var p = String(phone)
-    .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
-    .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
-    .replace(/[\s\-()]/g, '');
-  if (p.indexOf('+98') === 0 || p.indexOf('0098') === 0) return true;
-  if (/^09\d{9}$/.test(p)) return true;
-  if (/^989\d{9}$/.test(p)) return true;
-  return false;
 }
 
 export async function onRequestPost(context) {
@@ -113,12 +101,6 @@ async function handleCheckout(context) {
   if (order.currency !== 'CAD' || order.method !== 'stripe') {
     return json({ error: 'order' }, 404);
   }
-
-  const pRes = await fetch(SB_URL + '/rest/v1/profiles?id=eq.' + user.id + '&select=phone', { headers: sbHeaders });
-  if (!pRes.ok) return json({ error: 'profile' }, 500);
-  const prows = await pRes.json();
-  const prof = prows && prows[0];
-  if (prof && isIranPhone(prof.phone)) return json({ error: 'iran_region' }, 400);
 
   const form = new URLSearchParams();
   form.set('mode', 'payment');

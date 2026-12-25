@@ -4,8 +4,7 @@
    (learner, time, kind, status), can paste/edit the meeting link and mark
    a session done / learner no-show, and manages their weekly availability
    slots (teacher_availability). Admins additionally see ALL class_orders
-   and bookings, and can mark a manual (Toman) order paid — which flips
-   its pending bookings to booked. Payouts are Phase 2 (not built here).
+   and bookings. Payouts are Phase 2 (not built here).
    Tables come from teacher-marketplace-phase1.sql (run by Alireza); every
    query degrades to a muted "not enabled yet" note on error. */
 
@@ -17,7 +16,6 @@ function twClsWhen(iso) {
   catch (e) { return d.toString(); }
 }
 function twClsAmount(o) {
-  if (o.currency === 'IRR') return Number(o.amount || 0).toLocaleString('en-US') + ' Toman';
   var cad = (o.amount || 0) / 100;
   return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
 }
@@ -220,9 +218,12 @@ async function twClsPaintAvail(c, t) {
   });
 }
 
-/* Admin: editable class prices (class_pricing row id=1; CAD shown in dollars,
-   stored in cents; IRR in Toman). Until class-pricing.sql runs, the card
-   says so and the app keeps using its built-in prices. */
+/* Admin: editable class prices (class_pricing row id=1; CAD shown in
+   dollars, stored in cents). Prices are CAD only since 2026-12-25; the
+   legacy *_irr columns still exist (NOT NULL) and saves carry their
+   current values through untouched — nothing reads them any more.
+   Until class-pricing.sql runs, the card says so and the app keeps
+   using its built-in prices. */
 var TWP_PRICE_KEYS = [
   ['trial', 'Trial · 15 min'], ['single', 'Single class · 50 min'],
   ['pack4', 'Pack of 4 classes'], ['pack8', 'Pack of 8 classes']
@@ -294,7 +295,6 @@ async function twClsPaintPrices(c) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') +
     '<div id="twp-group-block"><h4 style="margin:1rem 0 .3rem">Group seat prices (per seat)</h4>' +
@@ -303,7 +303,6 @@ async function twClsPaintPrices(c) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-g-' + k + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-g-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') + '</div>' +
     '<button class="tw-btn tw-btn-orange" id="twp-save" style="margin-top:.6rem">Save prices</button> ' +
@@ -319,16 +318,12 @@ async function twClsPaintPrices(c) {
     var tid = sel.value || '';
     TWP_PRICE_KEYS.forEach(function (pk) {
       var k = pk[0];
-      var irrEl = host.querySelector('#twp-' + k + '-irr');
       var cadEl = host.querySelector('#twp-' + k + '-cad');
-      if (irrEl) irrEl.value = effVal(tid, k, 'irr');
       if (cadEl) cadEl.value = effVal(tid, k, 'cad') / 100;
     });
     TWP_GROUP_KEYS.forEach(function (pk) {
       var k = pk[0];
-      var irrEl = host.querySelector('#twp-g-' + k + '-irr');
       var cadEl = host.querySelector('#twp-g-' + k + '-cad');
-      if (irrEl) { irrEl.value = effGroupVal(tid, k, 'irr'); irrEl.disabled = !grpCols; }
       if (cadEl) { cadEl.value = effGroupVal(tid, k, 'cad') / 100; cadEl.disabled = !grpCols; }
     });
     var gBlock = host.querySelector('#twp-group-block');
@@ -356,42 +351,39 @@ async function twClsPaintPrices(c) {
     var payload = { updated_at: new Date().toISOString() };
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
-      var irrEl = host.querySelector('#twp-' + k + '-irr');
       var cadEl = host.querySelector('#twp-' + k + '-cad');
-      var irr = parseInt(irrEl && irrEl.value, 10);
       var cadD = parseFloat(cadEl && cadEl.value);
-      if (!(irr >= 0) || !(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
-      payload[k + '_irr'] = irr;
+      if (!(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
+      /* The legacy second-currency columns are NOT NULL in the table:
+         carry the current effective value through untouched (nothing
+         reads them since the 2026-12-25 CAD-only change). */
+      payload[k + '_irr'] = effVal(tid, k, 'irr');
       payload[k + '_cad'] = Math.round(cadD * 100);
     }
     /* Group seat prices + the staircase rule (plan v2 §3): per-session
-       price of a bigger pack must not exceed the smaller pack's, in each
-       currency separately. Refuse to save when it would. */
+       price of a bigger pack must not exceed the smaller pack's.
+       Refuse to save when it would. */
     if (grpCols) {
       var gVals = {};
       for (var gi = 0; gi < TWP_GROUP_KEYS.length; gi++) {
         var gk = TWP_GROUP_KEYS[gi][0];
-        var gIrrEl = host.querySelector('#twp-g-' + gk + '-irr');
         var gCadEl = host.querySelector('#twp-g-' + gk + '-cad');
-        var gIrr = parseInt(gIrrEl && gIrrEl.value, 10);
         var gCadD = parseFloat(gCadEl && gCadEl.value);
-        if (!(gIrr >= 0) || !(gCadD >= 0)) { if (msg) msg.textContent = 'Check the group price numbers first.'; return; }
-        gVals[gk] = { irr: gIrr, cad: Math.round(gCadD * 100) };
+        if (!(gCadD >= 0)) { if (msg) msg.textContent = 'Check the group price numbers first.'; return; }
+        gVals[gk] = Math.round(gCadD * 100);
       }
       var stairBad = '';
-      ['irr', 'cad'].forEach(function (cur) {
-        var per = function (k) { return TWP_GROUP_SESSIONS[k] ? gVals[k][cur] / TWP_GROUP_SESSIONS[k] : 0; };
-        if (per('group_pack4') > per('group_single')) stairBad = 'Pack of 4';
-        if (per('group_pack8') > per('group_pack4')) stairBad = 'Pack of 8';
-      });
+      var perS = function (k) { return TWP_GROUP_SESSIONS[k] ? gVals[k] / TWP_GROUP_SESSIONS[k] : 0; };
+      if (perS('group_pack4') > perS('group_single')) stairBad = 'Pack of 4';
+      if (perS('group_pack8') > perS('group_pack4')) stairBad = 'Pack of 8';
       if (stairBad) {
         if (msg) msg.textContent = '⚠️ Staircase rule: the ' + stairBad +
           ' group price is higher per session than the smaller pack. Lower it first — nothing was saved.';
         return;
       }
       TWP_GROUP_KEYS.forEach(function (pk) {
-        payload[pk[0] + '_irr'] = gVals[pk[0]].irr;
-        payload[pk[0] + '_cad'] = gVals[pk[0]].cad;
+        payload[pk[0] + '_irr'] = effGroupVal(tid, pk[0], 'irr');
+        payload[pk[0] + '_cad'] = gVals[pk[0]];
       });
     }
     saveBtn.disabled = true;
@@ -428,7 +420,7 @@ async function twClsPaintPrices(c) {
   });
 }
 
-/* Admin: every order + latest bookings; mark a manual order paid. */
+/* Admin: every order + latest bookings. */
 async function twClsPaintAdmin(c) {
   var host = c.querySelector('#tcls-admin');
   if (!host) return;
@@ -457,8 +449,6 @@ async function twClsPaintAdmin(c) {
         ' · Teacher: ' + esc(tName[o.teacher_id] || '') +
         ' · Sessions ' + (o.sessions_used || 0) + '/' + (o.sessions_total || 0) +
         ' · ' + esc(twClsWhen(o.created_at)) + '</p></div>' +
-        (o.method === 'manual' && o.status === 'pending'
-          ? '<button class="tw-btn tw-btn-orange tw-btn-sm" data-tcls-pay="' + esc(o.id) + '">Mark paid</button>' : '') +
         '</div>';
     }).join('') : '<p class="muted">No orders yet.</p>') +
     '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Admin — latest bookings</h3>' +
@@ -468,34 +458,4 @@ async function twClsPaintAdmin(c) {
         '<p class="muted" style="margin:.2rem 0">' + esc(twClsLearnerLabel(profs, b.learner_id)) +
         ' · Teacher: ' + esc(tName[b.teacher_id] || '') + '</p></div></div>';
     }).join('') : '<p class="muted">No bookings yet.</p>');
-  host.querySelectorAll('[data-tcls-pay]').forEach(function (btn) {
-    btn.addEventListener('click', async function () {
-      var id = btn.getAttribute('data-tcls-pay');
-      btn.disabled = true; btn.textContent = 'Saving…';
-      try {
-        var r = await sb.from('class_orders')
-          .update({ status: 'paid', paid_at: new Date().toISOString() }).eq('id', id);
-        if (r.error) throw r.error;
-        await sb.from('bookings').update({ status: 'booked' })
-          .eq('order_id', id).eq('status', 'pending_payment');
-        /* Google Meet (2026-12-19): create the meeting space for each
-           booking that just became booked. Fire-and-forget — the endpoint
-           is dark until the Workspace secrets land, and /api/meet-sync
-           backfills any booking whose link is missing. */
-        try {
-          var rb = await sb.from('bookings').select('id').eq('order_id', id).eq('status', 'booked');
-          var sessM = await sb.auth.getSession();
-          var tokM = (sessM && sessM.data && sessM.data.session && sessM.data.session.access_token) || '';
-          if (!rb.error && rb.data && tokM) rb.data.forEach(function (row) {
-            fetch('/api/meet-booking', {
-              method: 'POST',
-              headers: { Authorization: 'Bearer ' + tokM, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ booking_id: row.id, action: 'ensure' })
-            }).catch(function () {});
-          });
-        } catch (e) {}
-        twShowSection('classes');
-      } catch (e) { btn.disabled = false; btn.textContent = 'Mark paid — retry'; }
-    });
-  });
 }

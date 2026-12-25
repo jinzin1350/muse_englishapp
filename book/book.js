@@ -7,8 +7,8 @@
        -> built-in defaults; charged price = the DISPLAY teacher's price
      - funnel teachers book onto the funnel teacher (availability,
        order, booking), exactly like the app
-     - currency by PROFILE PHONE only: Iran -> Toman manual payment via
-       Support; otherwise CAD via /api/stripe-class-checkout
+     - all prices CAD only (2026-12-25), paid online by card via
+       /api/stripe-class-checkout — no phone-based currency split
      - discount codes: validate_discount_code (read-only) at entry,
        redeem_discount_code after the order insert; a refused redeem
        restores the order to full price and aborts before payment —
@@ -29,10 +29,10 @@
   var FAKE_TEACHERS_PUBLIC = true; /* mirror of 28-teachers.js — keep in sync */
   var FOUNDING = { 'mehrad': 1, 'hamid-mollazadeh': 1 };
   var CLASS_PRODUCTS = {
-    trial:  { sessions: 1, minutes: 15, irr: 50000,   cad: 500 },
-    single: { sessions: 1, minutes: 50, irr: 350000,  cad: 2500 },
-    pack4:  { sessions: 4, minutes: 50, irr: 1260000, cad: 9000 },
-    pack8:  { sessions: 8, minutes: 50, irr: 2240000, cad: 16000 }
+    trial:  { sessions: 1, minutes: 15, cad: 500 },
+    single: { sessions: 1, minutes: 50, cad: 2500 },
+    pack4:  { sessions: 4, minutes: 50, cad: 9000 },
+    pack8:  { sessions: 8, minutes: 50, cad: 16000 }
   };
   var PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
   var PRODUCT_LABELS = {
@@ -66,13 +66,12 @@
     return s.replace(/[0-9]/g, function (d) { return FA[+d]; });
   }
   function faInt(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[+d]; }); }
-  function fmtToman(irr) { return faNum(irr) + ' تومان'; }
   function fmtCad(cents) {
-    var v = cents / 100;
+    var v = (cents || 0) / 100;
     var s = (v % 1 === 0) ? String(v) : v.toFixed(2);
     return 'CA$' + s;
   }
-  function fmtMoney(irr, cad) { return iran() ? fmtToman(irr) : fmtCad(cad); }
+  function fmtMoney(cad) { return fmtCad(cad); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -180,23 +179,21 @@
   function priceRowMap(r) {
     function num(x) { return x == null ? null : +x; }
     return {
-      trial:  { irr: num(r.trial_irr),  cad: num(r.trial_cad) },
-      single: { irr: num(r.single_irr), cad: num(r.single_cad) },
-      pack4:  { irr: num(r.pack4_irr),  cad: num(r.pack4_cad) },
-      pack8:  { irr: num(r.pack8_irr),  cad: num(r.pack8_cad) }
+      trial:  num(r.trial_cad),
+      single: num(r.single_cad),
+      pack4:  num(r.pack4_cad),
+      pack8:  num(r.pack8_cad)
     };
   }
+  /* Selling price in CAD cents: teacher (admin-set) -> global -> default. */
   function amt(key, teacherId) {
     var d = CLASS_PRODUCTS[key] || {};
     var tc = teacherId && S.priceByTeacher[teacherId];
-    var t = (tc && tc[key]) || null;
-    var g = (S.priceCfg && S.priceCfg[key]) || null;
-    function pick(field, def) {
-      if (t && t[field] != null) return t[field];
-      if (g && g[field] != null) return g[field];
-      return def || 0;
-    }
-    return { irr: pick('irr', d.irr), cad: pick('cad', d.cad) };
+    var t = tc ? tc[key] : null;
+    var g = S.priceCfg ? S.priceCfg[key] : null;
+    if (t != null) return t;
+    if (g != null) return g;
+    return d.cad || 0;
   }
   /* Snapshot teachers arrive with prices pre-resolved by the generator;
      fold them into the same maps amt() reads. */
@@ -279,7 +276,7 @@
       var label = k === 'trial' ? 'جلسه‌ی آشنایی' : k === 'single' ? 'کلاس خصوصی'
         : k === 'pack4' ? 'پکیج ۴ جلسه‌ای' : 'پکیج ۸ جلسه‌ای';
       return '<div class="bk-price-row"><span>' + label + ' <small>(' + mins + ')</small></span>' +
-        '<span class="bk-price"><b>' + fmtToman(p.irr) + '</b> <small dir="ltr">' + fmtCad(p.cad) + '</small></span></div>';
+        '<span class="bk-price"><b dir="ltr">' + fmtCad(p) + '</b></span></div>';
     }).join('');
     return '<article class="bk-card" data-ref="' + esc(t.ref_code) + '">' +
       '<div class="bk-card-head">' + photo + '<div class="bk-card-id"><h3>' + esc(t.display_name) + '</h3>' +
@@ -364,11 +361,11 @@
       var p = amt(k, t.id);
       var per = '';
       if (CLASS_PRODUCTS[k].sessions > 1) {
-        per = '<small>هر جلسه = ' + fmtMoney(Math.round(p.irr / CLASS_PRODUCTS[k].sessions), Math.round(p.cad / CLASS_PRODUCTS[k].sessions)) + '</small>';
+        per = '<small>هر جلسه = ' + fmtMoney(Math.round(p / CLASS_PRODUCTS[k].sessions)) + '</small>';
       }
       return '<button class="prod' + (S.sel.product === k ? ' on' : '') + '" data-prod="' + k + '">' +
         '<span><b>' + PRODUCT_LABELS[k] + '</b>' + per + '</span>' +
-        '<span class="prod-price">' + fmtToman(p.irr) + '<small dir="ltr">' + fmtCad(p.cad) + '</small></span></button>';
+        '<span class="prod-price"><span dir="ltr">' + fmtCad(p) + '</span></span></button>';
     }).join('');
     host.querySelectorAll('[data-prod]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -394,7 +391,7 @@
       host.innerHTML = '<div class="auth-ok">✅ وارد شدی: <b dir="ltr">' + esc(S.user.email || '') + '</b>' +
         (phone ? '<br>شماره موبایل: <b dir="ltr">' + esc(phone) + '</b>' : '') +
         '<br><button type="button" class="button small" id="bk-signout">خروج از حساب</button></div>' +
-        (phone ? '' : '<div class="field" style="margin-top:10px"><label for="bk-phone2">شماره موبایل (برای مشخص شدن نوع پرداخت)</label>' +
+        (phone ? '' : '<div class="field" style="margin-top:10px"><label for="bk-phone2">شماره موبایل</label>' +
           '<input id="bk-phone2" type="tel" dir="ltr" autocomplete="tel" placeholder="+98 …">' +
           '<button type="button" class="button primary small" id="bk-phone2-save" style="margin-top:6px">ذخیره شماره</button></div>') +
         '<div class="form-error" id="bk-auth-msg" role="alert"></div>';
@@ -662,15 +659,13 @@
       }).eq('id', order.id);
     } catch (e) {}
   }
-  function discSplit(pair, percent) {
-    var oi = Math.round((pair.irr || 0) * percent / 100);
-    var oc = Math.round((pair.cad || 0) * percent / 100);
-    return { off: { irr: oi, cad: oc }, fin: { irr: (pair.irr || 0) - oi, cad: (pair.cad || 0) - oc } };
+  function discSplit(cadAmt, percent) {
+    var off = Math.round((cadAmt || 0) * percent / 100);
+    return { off: off, fin: (cadAmt || 0) - off };
   }
-  function discOrderAmounts(pair, percent) {
-    var s = discSplit(pair, percent);
-    return iran() ? { amount: s.fin.irr, discount_amount: s.off.irr }
-                  : { amount: s.fin.cad, discount_amount: s.off.cad };
+  function discOrderAmounts(cadAmt, percent) {
+    var s = discSplit(cadAmt, percent);
+    return { amount: s.fin, discount_amount: s.off };
   }
   function wireDiscount() {
     var btn = $('bk-disc-apply');
@@ -718,24 +713,20 @@
         (S.sel.slot ? '<div class="sum-row"><span>زمان</span><b>' + esc(whenLabel(S.sel.slot)) + '</b></div>' : '');
       if (S.sel.discount) {
         var s = discSplit(pair, S.sel.discount.percent);
-        html += '<div class="sum-row"><span>قیمت</span><b>' + fmtMoney(pair.irr, pair.cad) + '</b></div>' +
-          '<div class="sum-row off"><span>تخفیف (' + faInt(S.sel.discount.percent) + '٪)</span><b>− ' + fmtMoney(s.off.irr, s.off.cad) + '</b></div>' +
-          '<div class="sum-row fin"><span>مبلغ قابل پرداخت</span><b>' + fmtMoney(s.fin.irr, s.fin.cad) + '</b></div>';
+        html += '<div class="sum-row"><span>قیمت</span><b>' + fmtMoney(pair) + '</b></div>' +
+          '<div class="sum-row off"><span>تخفیف (' + faInt(S.sel.discount.percent) + '٪)</span><b>− ' + fmtMoney(s.off) + '</b></div>' +
+          '<div class="sum-row fin"><span>مبلغ قابل پرداخت</span><b>' + fmtMoney(s.fin) + '</b></div>';
       } else {
-        html += '<div class="sum-row fin"><span>مبلغ قابل پرداخت</span><b>' + fmtMoney(pair.irr, pair.cad) + '</b></div>';
-      }
-      if (!S.user || !(S.profile && S.profile.phone)) {
-        html += '<p class="note">نوع پرداخت (تومان یا دلار) بعد از ورود، بر اساس شماره موبایلت مشخص می‌شه.</p>';
+        html += '<div class="sum-row fin"><span>مبلغ قابل پرداخت</span><b>' + fmtMoney(pair) + '</b></div>';
       }
       host.innerHTML = html;
     }
-    var ready = !!(S.sel.slot && S.user && S.profile && S.profile.phone);
+    var ready = !!(S.sel.slot && S.user);
     btn.disabled = !ready;
     btn.textContent = S.sel.credit ? 'ثبت رزرو جلسه‌ی بعدی'
       : (!S.user ? 'اول وارد حسابت شو'
-      : (!(S.profile && S.profile.phone) ? 'اول شماره موبایلت رو ذخیره کن'
       : (!S.sel.slot ? 'اول یه ساعت انتخاب کن'
-      : (iran() ? 'ثبت رزرو' : 'ثبت رزرو و پرداخت'))));
+      : 'ثبت رزرو و پرداخت'));
   }
 
   /* ---- checkout (port of tchDoCheckout) ---- */
@@ -768,9 +759,7 @@
       : kind === 'stripe-failed' ? 'رزروت ذخیره شد'
       : '✅ رزروت ثبت شد';
     var body = '';
-    if (kind === 'manual') {
-      body = '<p>برای پرداخت تومان، اپ Muse English رو باز کن و از بخش <b>پشتیبانی</b> پیام بده و این کلاس رو بگو — وقتی پرداختت تأیید بشه، رزرو نهایی می‌شه.</p>';
-    } else if (kind === 'paid') {
+    if (kind === 'paid') {
       body = '<p>پرداختت انجام شد و کلاست رزروه. لینک جلسه قبل از شروع توی اپ، بخش «کلاس‌های من» میاد.</p>';
     } else if (kind === 'credit') {
       body = '<p>جلسه‌ی بعدی پکیجت رزرو شد. لینک جلسه قبل از شروع توی اپ، بخش «کلاس‌های من» میاد.</p>';
@@ -818,15 +807,14 @@
         return;
       }
       var prod = CLASS_PRODUCTS[S.sel.product];
-      var ir = iran();
-      var fullPair = amt(S.sel.product, t.id);
+      var fullAmt = amt(S.sel.product, t.id);
       var disc = S.sel.discount || null;
-      var amounts = disc ? discOrderAmounts(fullPair, disc.percent)
-        : { amount: ir ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+      var amounts = disc ? discOrderAmounts(fullAmt, disc.percent)
+        : { amount: fullAmt, discount_amount: 0 };
       var orderRow = {
         learner_id: S.user.id, teacher_id: et.id, product: S.sel.product,
-        amount: amounts.amount, currency: ir ? 'IRR' : 'CAD',
-        method: ir ? 'manual' : 'stripe', status: 'pending',
+        amount: amounts.amount, currency: 'CAD',
+        method: 'stripe', status: 'pending',
         sessions_total: prod.sessions, sessions_used: 1
       };
       if (disc) {
@@ -871,11 +859,7 @@
         var fd = await fr.json().catch(function () { return {}; });
         if (fr.ok && fd.free && fd.url) { location.href = fd.url; return; }
       }
-      if (ir) {
-        showDone('manual', summaryLines(t.display_name, PRODUCT_LABELS[S.sel.product], S.sel.slot));
-        return;
-      }
-      /* CAD: hand off to Stripe Checkout, returning to /book/. */
+      /* Hand off to Stripe Checkout, returning to /book/. */
       try { sessionStorage.setItem('book_last', JSON.stringify({
         teacher: t.display_name, product: PRODUCT_LABELS[S.sel.product], slot: S.sel.slot })); } catch (e) {}
       var sess = await S.sb.auth.getSession();

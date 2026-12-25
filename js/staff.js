@@ -3917,8 +3917,7 @@ async function apRenderSeriesReport(v) {
    (learner, time, kind, status), can paste/edit the meeting link and mark
    a session done / learner no-show, and manages their weekly availability
    slots (teacher_availability). Admins additionally see ALL class_orders
-   and bookings, and can mark a manual (Toman) order paid — which flips
-   its pending bookings to booked. Payouts are Phase 2 (not built here).
+   and bookings. Payouts are Phase 2 (not built here).
    Tables come from teacher-marketplace-phase1.sql (run by Alireza); every
    query degrades to a muted "not enabled yet" note on error. */
 
@@ -3930,7 +3929,6 @@ function twClsWhen(iso) {
   catch (e) { return d.toString(); }
 }
 function twClsAmount(o) {
-  if (o.currency === 'IRR') return Number(o.amount || 0).toLocaleString('en-US') + ' Toman';
   var cad = (o.amount || 0) / 100;
   return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
 }
@@ -4133,9 +4131,12 @@ async function twClsPaintAvail(c, t) {
   });
 }
 
-/* Admin: editable class prices (class_pricing row id=1; CAD shown in dollars,
-   stored in cents; IRR in Toman). Until class-pricing.sql runs, the card
-   says so and the app keeps using its built-in prices. */
+/* Admin: editable class prices (class_pricing row id=1; CAD shown in
+   dollars, stored in cents). Prices are CAD only since 2026-12-25; the
+   legacy *_irr columns still exist (NOT NULL) and saves carry their
+   current values through untouched — nothing reads them any more.
+   Until class-pricing.sql runs, the card says so and the app keeps
+   using its built-in prices. */
 var TWP_PRICE_KEYS = [
   ['trial', 'Trial · 15 min'], ['single', 'Single class · 50 min'],
   ['pack4', 'Pack of 4 classes'], ['pack8', 'Pack of 8 classes']
@@ -4207,7 +4208,6 @@ async function twClsPaintPrices(c) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-' + k + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') +
     '<div id="twp-group-block"><h4 style="margin:1rem 0 .3rem">Group seat prices (per seat)</h4>' +
@@ -4216,7 +4216,6 @@ async function twClsPaintPrices(c) {
       var k = pk[0];
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twp-g-' + k + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twp-g-' + k + '-cad" style="width:90px"></label></div>';
     }).join('') + '</div>' +
     '<button class="tw-btn tw-btn-orange" id="twp-save" style="margin-top:.6rem">Save prices</button> ' +
@@ -4232,16 +4231,12 @@ async function twClsPaintPrices(c) {
     var tid = sel.value || '';
     TWP_PRICE_KEYS.forEach(function (pk) {
       var k = pk[0];
-      var irrEl = host.querySelector('#twp-' + k + '-irr');
       var cadEl = host.querySelector('#twp-' + k + '-cad');
-      if (irrEl) irrEl.value = effVal(tid, k, 'irr');
       if (cadEl) cadEl.value = effVal(tid, k, 'cad') / 100;
     });
     TWP_GROUP_KEYS.forEach(function (pk) {
       var k = pk[0];
-      var irrEl = host.querySelector('#twp-g-' + k + '-irr');
       var cadEl = host.querySelector('#twp-g-' + k + '-cad');
-      if (irrEl) { irrEl.value = effGroupVal(tid, k, 'irr'); irrEl.disabled = !grpCols; }
       if (cadEl) { cadEl.value = effGroupVal(tid, k, 'cad') / 100; cadEl.disabled = !grpCols; }
     });
     var gBlock = host.querySelector('#twp-group-block');
@@ -4269,42 +4264,39 @@ async function twClsPaintPrices(c) {
     var payload = { updated_at: new Date().toISOString() };
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
-      var irrEl = host.querySelector('#twp-' + k + '-irr');
       var cadEl = host.querySelector('#twp-' + k + '-cad');
-      var irr = parseInt(irrEl && irrEl.value, 10);
       var cadD = parseFloat(cadEl && cadEl.value);
-      if (!(irr >= 0) || !(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
-      payload[k + '_irr'] = irr;
+      if (!(cadD >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
+      /* The legacy second-currency columns are NOT NULL in the table:
+         carry the current effective value through untouched (nothing
+         reads them since the 2026-12-25 CAD-only change). */
+      payload[k + '_irr'] = effVal(tid, k, 'irr');
       payload[k + '_cad'] = Math.round(cadD * 100);
     }
     /* Group seat prices + the staircase rule (plan v2 §3): per-session
-       price of a bigger pack must not exceed the smaller pack's, in each
-       currency separately. Refuse to save when it would. */
+       price of a bigger pack must not exceed the smaller pack's.
+       Refuse to save when it would. */
     if (grpCols) {
       var gVals = {};
       for (var gi = 0; gi < TWP_GROUP_KEYS.length; gi++) {
         var gk = TWP_GROUP_KEYS[gi][0];
-        var gIrrEl = host.querySelector('#twp-g-' + gk + '-irr');
         var gCadEl = host.querySelector('#twp-g-' + gk + '-cad');
-        var gIrr = parseInt(gIrrEl && gIrrEl.value, 10);
         var gCadD = parseFloat(gCadEl && gCadEl.value);
-        if (!(gIrr >= 0) || !(gCadD >= 0)) { if (msg) msg.textContent = 'Check the group price numbers first.'; return; }
-        gVals[gk] = { irr: gIrr, cad: Math.round(gCadD * 100) };
+        if (!(gCadD >= 0)) { if (msg) msg.textContent = 'Check the group price numbers first.'; return; }
+        gVals[gk] = Math.round(gCadD * 100);
       }
       var stairBad = '';
-      ['irr', 'cad'].forEach(function (cur) {
-        var per = function (k) { return TWP_GROUP_SESSIONS[k] ? gVals[k][cur] / TWP_GROUP_SESSIONS[k] : 0; };
-        if (per('group_pack4') > per('group_single')) stairBad = 'Pack of 4';
-        if (per('group_pack8') > per('group_pack4')) stairBad = 'Pack of 8';
-      });
+      var perS = function (k) { return TWP_GROUP_SESSIONS[k] ? gVals[k] / TWP_GROUP_SESSIONS[k] : 0; };
+      if (perS('group_pack4') > perS('group_single')) stairBad = 'Pack of 4';
+      if (perS('group_pack8') > perS('group_pack4')) stairBad = 'Pack of 8';
       if (stairBad) {
         if (msg) msg.textContent = '⚠️ Staircase rule: the ' + stairBad +
           ' group price is higher per session than the smaller pack. Lower it first — nothing was saved.';
         return;
       }
       TWP_GROUP_KEYS.forEach(function (pk) {
-        payload[pk[0] + '_irr'] = gVals[pk[0]].irr;
-        payload[pk[0] + '_cad'] = gVals[pk[0]].cad;
+        payload[pk[0] + '_irr'] = effGroupVal(tid, pk[0], 'irr');
+        payload[pk[0] + '_cad'] = gVals[pk[0]];
       });
     }
     saveBtn.disabled = true;
@@ -4341,7 +4333,7 @@ async function twClsPaintPrices(c) {
   });
 }
 
-/* Admin: every order + latest bookings; mark a manual order paid. */
+/* Admin: every order + latest bookings. */
 async function twClsPaintAdmin(c) {
   var host = c.querySelector('#tcls-admin');
   if (!host) return;
@@ -4370,8 +4362,6 @@ async function twClsPaintAdmin(c) {
         ' · Teacher: ' + esc(tName[o.teacher_id] || '') +
         ' · Sessions ' + (o.sessions_used || 0) + '/' + (o.sessions_total || 0) +
         ' · ' + esc(twClsWhen(o.created_at)) + '</p></div>' +
-        (o.method === 'manual' && o.status === 'pending'
-          ? '<button class="tw-btn tw-btn-orange tw-btn-sm" data-tcls-pay="' + esc(o.id) + '">Mark paid</button>' : '') +
         '</div>';
     }).join('') : '<p class="muted">No orders yet.</p>') +
     '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Admin — latest bookings</h3>' +
@@ -4381,36 +4371,6 @@ async function twClsPaintAdmin(c) {
         '<p class="muted" style="margin:.2rem 0">' + esc(twClsLearnerLabel(profs, b.learner_id)) +
         ' · Teacher: ' + esc(tName[b.teacher_id] || '') + '</p></div></div>';
     }).join('') : '<p class="muted">No bookings yet.</p>');
-  host.querySelectorAll('[data-tcls-pay]').forEach(function (btn) {
-    btn.addEventListener('click', async function () {
-      var id = btn.getAttribute('data-tcls-pay');
-      btn.disabled = true; btn.textContent = 'Saving…';
-      try {
-        var r = await sb.from('class_orders')
-          .update({ status: 'paid', paid_at: new Date().toISOString() }).eq('id', id);
-        if (r.error) throw r.error;
-        await sb.from('bookings').update({ status: 'booked' })
-          .eq('order_id', id).eq('status', 'pending_payment');
-        /* Google Meet (2026-12-19): create the meeting space for each
-           booking that just became booked. Fire-and-forget — the endpoint
-           is dark until the Workspace secrets land, and /api/meet-sync
-           backfills any booking whose link is missing. */
-        try {
-          var rb = await sb.from('bookings').select('id').eq('order_id', id).eq('status', 'booked');
-          var sessM = await sb.auth.getSession();
-          var tokM = (sessM && sessM.data && sessM.data.session && sessM.data.session.access_token) || '';
-          if (!rb.error && rb.data && tokM) rb.data.forEach(function (row) {
-            fetch('/api/meet-booking', {
-              method: 'POST',
-              headers: { Authorization: 'Bearer ' + tokM, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ booking_id: row.id, action: 'ensure' })
-            }).catch(function () {});
-          });
-        } catch (e) {}
-        twShowSection('classes');
-      } catch (e) { btn.disabled = false; btn.textContent = 'Mark paid — retry'; }
-    });
-  });
 }
 /* Semi-private GROUP classes — staff side (2026-12-22, plan v2).
    «My Groups» block inside the portal Classes page (twPageClasses calls
@@ -4495,12 +4455,11 @@ function twGrpOccurrences(startsOn, days, time, tz, count) {
   return out;
 }
 function twGrpMoney(amount, currency) {
-  if (currency === 'IRR') return Number(amount || 0).toLocaleString('en-US') + ' Toman';
   var cad = (amount || 0) / 100;
   return 'CA$' + (cad % 1 === 0 ? String(cad) : cad.toFixed(2));
 }
 /* Admin-only money visibility (Alireza, 2026-12-24): group income totals
-   expose seat prices (Toman + CA$) and the teacher's share, so they are
+   expose seat prices (CA$) and the teacher's share, so they are
    rendered — and the orders behind them fetched — only when the LOGGED-IN
    user is an admin. A non-admin teacher's panel shows no prices at all. */
 function twGrpShowMoney() { return !!(state.user && state.user.isAdmin); }
@@ -9626,15 +9585,18 @@ async function apRenderTeachers(v) {
   }
 }
 /* ---------------- admin panel: per-teacher prices (admin-set) ----------------
-   Pricing model (Alireza, 2026-12-24): teachers set ONLY their Toman
-   prices (their own dashboard). ALL dollar prices and ALL group seat
-   prices are set here, by the admin, per teacher. Saving writes
-   class_pricing_teacher; the teacher's Toman columns are shown read-only
-   and are never modified from here. Group fields left empty are saved as
-   NULL, which the app resolves to the global group price. Dollar fields
-   are pre-filled with the price currently in effect (the class_pricing_
-   teacher *_cad columns are NOT NULL, so an emptied dollar field saves
-   the global dollar price). */
+   Pricing model (Alireza, 2026-12-25): ALL selling prices are CAD only
+   and are set HERE, by the admin, per teacher (private + group seats).
+   What a teacher enters in their own panel is their DECLARED GOING RATE
+   (the declared_*_cad columns, from teacher-declared-rate-cad.sql) —
+   information for the admin only, shown read-only below; it is never a
+   selling price and no learner ever sees it. Saving writes
+   class_pricing_teacher; the legacy second-currency columns are NOT
+   NULL, so saves carry their current values through untouched (nothing
+   reads them). Group fields left empty are saved as NULL, which the app
+   resolves to the global group price. Dollar fields are pre-filled with
+   the price currently in effect (an emptied dollar field saves the
+   global dollar price). */
 async function apPaintTeacherPrices(host, active) {
   var box = host.querySelector('#ap-prices-host');
   if (!box) return;
@@ -9657,11 +9619,17 @@ async function apPaintTeacherPrices(host, active) {
     if (r2.error) throw r2.error;
     (r2.data || []).forEach(function (row) { if (row.teacher_id) teacherRows[row.teacher_id] = row; });
   } catch (e) { teacherTableMissing = true; }
-  var grpCols = ('group_single_irr' in globalRow);
+  /* Declared-rate columns exist only after teacher-declared-rate-cad.sql. */
+  var declaredCols = false;
+  try {
+    var rp = await sb.from('class_pricing_teacher').select('declared_single_cad').limit(1);
+    declaredCols = !rp.error;
+  } catch (e) {}
+  var grpCols = ('group_single_cad' in globalRow);
   function raw(rowObj, key, cur) {
     return (rowObj && rowObj[key + '_' + cur] != null) ? +rowObj[key + '_' + cur] : null;
   }
-  function ownIrr(tid, key) {
+  function ownLegacy(tid, key) {
     var v = raw(teacherRows[tid], key, 'irr');
     return v != null ? v : raw(globalRow, key, 'irr');
   }
@@ -9671,20 +9639,24 @@ async function apPaintTeacherPrices(host, active) {
     if (v == null) v = TWP_PRICE_DEFAULTS[key][1];
     return v;
   }
-  function effGroup(tid, key, cur) {
-    var v = raw(teacherRows[tid], key, cur);
-    if (v == null) v = raw(globalRow, key, cur);
-    if (v == null) v = TWP_GROUP_DEFAULTS[key][cur === 'irr' ? 0 : 1];
+  function effGroupCad(tid, key) {
+    var v = raw(teacherRows[tid], key, 'cad');
+    if (v == null) v = raw(globalRow, key, 'cad');
+    if (v == null) v = TWP_GROUP_DEFAULTS[key][1];
     return v;
   }
-  function fmtToman(n) { return Number(n || 0).toLocaleString('en-US') + ' Toman'; }
+  function fmtCadCents(n) {
+    var c = (n || 0) / 100;
+    return 'CA$' + (c % 1 === 0 ? String(c) : c.toFixed(2));
+  }
   function rowLine(label, inner) {
     return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
       '<b style="min-width:200px">' + label + '</b>' + inner + '</div>';
   }
   box.innerHTML = '<div class="card"><h3>💲 Per-teacher prices (admin)</h3>' +
-    '<p class="muted" style="font-size:0.85rem">Teachers set their own <b>Toman</b> prices in their dashboard. ' +
-    'Dollar prices and group seat prices are set <b>here, by admin only</b>, per teacher. ' +
+    '<p class="muted" style="font-size:0.85rem">All selling prices are <b>CA$ only</b> and are set <b>here, by admin only</b>, per teacher. ' +
+    'What a teacher enters in their own panel is their <b>declared going rate</b> — information for you only, shown read-only below; ' +
+    'students never see it and it never sets a price. ' +
     'A teacher’s pay for a group hour is their fixed class price — it does not change with the number of learners.</p>' +
     '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 .6rem">' +
       '<b style="min-width:200px">Prices for</b>' +
@@ -9693,9 +9665,9 @@ async function apPaintTeacherPrices(host, active) {
           return '<option value="' + esc(t.id) + '">' + esc(t.display_name || t.ref_code || '') + '</option>';
         }).join('') +
       '</select><span class="muted" id="app-note"></span></div>' +
-    '<h4 style="margin:.8rem 0 .2rem">Teacher’s own Toman prices (read-only)</h4>' +
+    '<h4 style="margin:.8rem 0 .2rem">Teacher’s declared going rate (read-only — never shown to students)</h4>' +
     '<div id="app-own" class="muted" style="font-size:0.88rem;line-height:1.7"></div>' +
-    '<h4 style="margin:.9rem 0 .2rem">Dollar prices — CA$ (students outside Iran)</h4>' +
+    '<h4 style="margin:.9rem 0 .2rem">Selling prices — CA$ (what students pay)</h4>' +
     TWP_PRICE_KEYS.map(function (pk) {
       return rowLine(pk[1], '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="app-' + pk[0] + '-cad" style="width:100px"></label>');
     }).join('') +
@@ -9703,7 +9675,6 @@ async function apPaintTeacherPrices(host, active) {
     (grpCols ? '' : '<p class="muted">Group price columns are not in the database yet — run group-classes.sql to enable them.</p>') +
     TWP_GROUP_KEYS.map(function (pk) {
       return rowLine(pk[1],
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="app-g-' + pk[0] + '-irr" style="width:130px"></label>' +
         '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="app-g-' + pk[0] + '-cad" style="width:100px"></label>');
     }).join('') +
     '<p class="muted" style="font-size:0.82rem;margin:.4rem 0">Empty group field = the global group price is used. Staircase rule: a bigger pack may never cost more per session than a smaller one.</p>' +
@@ -9719,20 +9690,21 @@ async function apPaintTeacherPrices(host, active) {
   function fill() {
     var tid = sel.value;
     var own = teacherRows[tid];
-    box.querySelector('#app-own').innerHTML = TWP_PRICE_KEYS.map(function (pk) {
-      var v = raw(own, pk[0], 'irr');
-      return esc(pk[1]) + ': <b>' + fmtToman(v != null ? v : raw(globalRow, pk[0], 'irr')) + '</b>' +
-        (v != null ? '' : ' <span class="muted">(global — teacher has not set their own)</span>');
-    }).join('<br>');
+    if (!declaredCols) {
+      box.querySelector('#app-own').innerHTML = 'Not enabled yet — run <b>teacher-declared-rate-cad.sql</b> to see the rate each teacher shares with the team.';
+    } else {
+      box.querySelector('#app-own').innerHTML = TWP_PRICE_KEYS.map(function (pk) {
+        var v = (own && own['declared_' + pk[0] + '_cad'] != null) ? +own['declared_' + pk[0] + '_cad'] : null;
+        return esc(pk[1]) + ': ' + (v != null ? '<b>' + fmtCadCents(v) + '</b>' : '<span class="muted">— not shared yet</span>');
+      }).join('<br>');
+    }
     TWP_PRICE_KEYS.forEach(function (pk) {
       var el = box.querySelector('#app-' + pk[0] + '-cad');
       if (el) el.value = effCad(tid, pk[0]) / 100;
     });
     TWP_GROUP_KEYS.forEach(function (pk) {
-      var irrEl = box.querySelector('#app-g-' + pk[0] + '-irr');
       var cadEl = box.querySelector('#app-g-' + pk[0] + '-cad');
-      var vi = raw(own, pk[0], 'irr'), vc = raw(own, pk[0], 'cad');
-      if (irrEl) { irrEl.value = vi != null ? vi : ''; irrEl.placeholder = 'Global: ' + Number(raw(globalRow, pk[0], 'irr') || 0).toLocaleString('en-US'); irrEl.disabled = !grpCols; }
+      var vc = raw(own, pk[0], 'cad');
       if (cadEl) { cadEl.value = vc != null ? vc / 100 : ''; cadEl.placeholder = 'Global: $' + ((raw(globalRow, pk[0], 'cad') || 0) / 100); cadEl.disabled = !grpCols; }
     });
     if (note) note.textContent = teacherTableMissing
@@ -9749,16 +9721,18 @@ async function apPaintTeacherPrices(host, active) {
     if (teacherTableMissing) { if (msg) msg.textContent = 'Run class-pricing-teacher.sql first.'; return; }
     var own = teacherRows[tid];
     var payload = { teacher_id: tid, updated_at: new Date().toISOString() };
-    /* Private prices: Toman is the teacher's own (never edited here —
-       carry the effective value so a fresh row satisfies NOT NULL);
-       dollar is admin's: entered value, or the global price when empty. */
+    /* Private selling prices (CA$, admin's): entered value, or the
+       global price when empty. The legacy second-currency columns are
+       NOT NULL, so the current value is carried through untouched —
+       nothing reads it. The teacher's declared_* rate is never in this
+       payload either: it belongs to the teacher alone. */
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
       var cadEl = box.querySelector('#app-' + k + '-cad');
       var cadTxt = cadEl ? cadEl.value.trim() : '';
       var cadVal = cadTxt === '' ? raw(globalRow, k, 'cad') : Math.round(parseFloat(cadTxt) * 100);
       if (!(cadVal >= 0)) { if (msg) msg.textContent = 'Check the dollar numbers first.'; return; }
-      payload[k + '_irr'] = ownIrr(tid, k);
+      payload[k + '_irr'] = ownLegacy(tid, k);
       payload[k + '_cad'] = cadVal;
     }
     /* Group seat prices: empty = NULL = global fallback. */
@@ -9766,29 +9740,23 @@ async function apPaintTeacherPrices(host, active) {
       var gEntered = {};
       for (var gi = 0; gi < TWP_GROUP_KEYS.length; gi++) {
         var gk = TWP_GROUP_KEYS[gi][0];
-        var gIrrEl = box.querySelector('#app-g-' + gk + '-irr');
         var gCadEl = box.querySelector('#app-g-' + gk + '-cad');
-        var gIrrTxt = gIrrEl ? gIrrEl.value.trim() : '';
         var gCadTxt = gCadEl ? gCadEl.value.trim() : '';
-        var gIrr = gIrrTxt === '' ? null : parseInt(gIrrTxt, 10);
         var gCad = gCadTxt === '' ? null : Math.round(parseFloat(gCadTxt) * 100);
-        if ((gIrr != null && !(gIrr >= 0)) || (gCad != null && !(gCad >= 0))) {
+        if (gCad != null && !(gCad >= 0)) {
           if (msg) msg.textContent = 'Check the group price numbers first.'; return;
         }
-        gEntered[gk] = { irr: gIrr, cad: gCad };
-        payload[gk + '_irr'] = gIrr;
+        gEntered[gk] = gCad;
         payload[gk + '_cad'] = gCad;
       }
       /* Staircase rule on the values learners would actually see. */
       var stairBad = '';
-      ['irr', 'cad'].forEach(function (cur) {
-        function eff(k2) {
-          var e = gEntered[k2][cur];
-          return e != null ? e : effGroup(tid, k2, cur);
-        }
-        if (eff('group_pack4') / 4 > eff('group_single')) stairBad = 'Pack of 4';
-        if (eff('group_pack8') / 8 > eff('group_pack4') / 4) stairBad = 'Pack of 8';
-      });
+      function effG(k2) {
+        var e = gEntered[k2];
+        return e != null ? e : effGroupCad(tid, k2);
+      }
+      if (effG('group_pack4') / 4 > effG('group_single')) stairBad = 'Pack of 4';
+      if (effG('group_pack8') / 8 > effG('group_pack4') / 4) stairBad = 'Pack of 8';
       if (stairBad) {
         if (msg) msg.textContent = '⚠️ Staircase rule: the ' + stairBad +
           ' group price is higher per session than the smaller pack. Lower it first — nothing was saved.';
@@ -11254,63 +11222,66 @@ async function twOnbPaintClasses(c, t) {
   if (state.user && state.user.isAdmin) { priceHost.innerHTML = ''; return; }
   if (!tid) { priceHost.innerHTML = ''; return; }
   if (!gi.certified) {
-    priceHost.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🔒</h3>' +
-      '<div class="tw-onb-note locked">Certified teachers set their own (premium) class prices. ' +
-      'That unlocks at <b>100% Certified — ' + TEACHER_TIER_CFG.certifiedHours + ' teaching hours</b>. ' +
-      'You have ' + twOnbH(hrs.hours) + ' h · ' + twOnbH(Math.max(0, TEACHER_TIER_CFG.certifiedHours - hrs.hours)) + ' h to go. ' +
-      'Until then your classes use the standard prices.</div>';
+    priceHost.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🔒</h3>' +
+      '<div class="tw-onb-note locked">Class prices are set by the Muse English team — students always see those prices, never yours. ' +
+      'At <b>100% Certified — ' + TEACHER_TIER_CFG.certifiedHours + ' teaching hours</b> you can share <b>your own going rate</b> with the team here: ' +
+      'what you currently charge for your own classes. It is information for the team only, and it helps us price your classes well. ' +
+      'You have ' + twOnbH(hrs.hours) + ' h · ' + twOnbH(Math.max(0, TEACHER_TIER_CFG.certifiedHours - hrs.hours)) + ' h to go.</div>';
     return;
   }
   twOnbPriceForm(priceHost, tid);
 }
 
-/* Certified teacher's own price editor. Reads class_pricing_teacher /
-   class_pricing (public reads), writes go through SECURITY DEFINER RPCs
-   — the table itself stays admin-write-only.
-   Pricing model (Alireza, 2026-12-24): teachers set ONLY their Toman
-   prices. Dollar (CA$) prices and group seat prices are set by the admin
-   per teacher and are never editable here. Saves prefer the IRR-only
-   RPC from teacher-prices-irr-only.sql (updates just the Toman columns,
-   leaving the admin's dollar/group values untouched); until Alireza runs
-   that SQL, the form falls back to the original RPC and passes the
-   current effective CA$ values through unchanged, so nothing the admin
-   set is lost. Reset likewise uses the IRR-only RPC — the old reset
-   deleted the whole row, which would now wipe the admin's prices too,
-   so it is NOT used as a fallback. */
+/* Certified teacher's DECLARED GOING RATE form (Alireza, 2026-12-25).
+   Pricing model now: ALL selling prices are CAD only and are set by the
+   ADMIN. What the teacher enters here is NOT a selling price — it is
+   the rate they currently charge for their own classes, shared with the
+   Muse English team only, so the admin knows their level when setting
+   the selling prices. It is stored in the declared_*_cad columns of
+   class_pricing_teacher (teacher-declared-rate-cad.sql) and is never
+   read by any learner-facing or checkout code.
+   Writes go through the SECURITY DEFINER RPC from that SQL file; until
+   Alireza runs it, the columns/RPC do not exist, the form shows a
+   "not enabled yet" note, and saves fail safe — nothing is written and
+   selling prices are never touched from here. */
 async function twOnbPriceForm(host, tid) {
-  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🏆</h3>' +
+  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🏆</h3>' +
     '<div class="tw-emptybox"><p class="muted">Loading…</p></div>';
-  var own = null, globalRow = null;
+  var own = null, enabled = false;
   try {
-    var r = await sb.from('class_pricing_teacher').select('*').eq('teacher_id', tid).maybeSingle();
-    if (!r.error) own = r.data;
-    var g = await sb.from('class_pricing').select('*').eq('id', 1).maybeSingle();
-    if (!g.error) globalRow = g.data;
+    var probe = await sb.from('class_pricing_teacher').select('declared_single_cad').limit(1);
+    enabled = !probe.error;
   } catch (e) {}
-  function rawVal(rowObj, key, cur) {
-    return (rowObj && rowObj[key + '_' + cur] != null) ? +rowObj[key + '_' + cur] : null;
+  if (enabled) {
+    try {
+      var r = await sb.from('class_pricing_teacher').select('*').eq('teacher_id', tid).maybeSingle();
+      if (!r.error) own = r.data;
+    } catch (e) {}
   }
-  function effVal(key, cur) {
-    var v = rawVal(own, key, cur);
-    if (v == null) v = rawVal(globalRow, key, cur);
-    if (v == null) v = TWP_PRICE_DEFAULTS[key][cur === 'irr' ? 0 : 1];
-    return v;
+  function declaredVal(key) {
+    return (own && own['declared_' + key + '_cad'] != null) ? +own['declared_' + key + '_cad'] : null;
   }
-  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own prices 🏆</h3>' +
+  var hasRate = TWP_PRICE_KEYS.some(function (pk) { return declaredVal(pk[0]) != null; });
+  if (!enabled) {
+    host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🏆</h3>' +
+      '<div class="tw-onb-note locked">Sharing your going rate is not enabled yet — the admin needs to run ' +
+      '<b>teacher-declared-rate-cad.sql</b> first. Your class prices are set by the Muse English team either way.</div>';
+    return;
+  }
+  host.innerHTML = '<h3 class="tw-title-sm" style="margin:1.4rem 0 .6rem">Your own going rate 🏆</h3>' +
     '<div class="tw-linkcard"><div class="tw-link-main" style="width:100%">' +
-    '<p class="muted" style="margin:.1rem 0 .6rem">You are 100% Certified, so your classes can carry your own prices ' +
-    '(the platform commission stays 25%). Students see these prices on your card and at checkout. ' +
-    (own ? 'You currently have your own prices.' : 'You are on the standard prices — saving creates your own.') + '</p>' +
-    '<p class="muted" style="margin:.1rem 0 .6rem">Set your prices in <b>Toman</b> only — everything else is handled ' +
-    'by the Muse English team.</p>' +
+    '<p class="muted" style="margin:.1rem 0 .6rem">Tell us what <b>you</b> currently charge for your own classes (in CA$). ' +
+    'This is <b>for the Muse English team only</b> — it helps us know your level and price your classes well. ' +
+    'Students <b>never</b> see these numbers: the prices students see are set by Muse English.</p>' +
     TWP_PRICE_KEYS.map(function (pk) {
       var k = pk[0];
+      var v = declaredVal(k);
       return '<div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.45rem 0">' +
         '<b style="min-width:180px">' + pk[1] + '</b>' +
-        '<label class="muted">Toman <input type="number" min="0" step="1000" class="tw-input" id="twonb-' + k + '-irr" style="width:130px" value="' + effVal(k, 'irr') + '"></label></div>';
+        '<label class="muted">CA$ <input type="number" min="0" step="1" class="tw-input" id="twonb-' + k + '-cad" style="width:100px" placeholder="e.g. 30" value="' + (v != null ? (v / 100) : '') + '"></label></div>';
     }).join('') +
-    '<button class="tw-btn tw-btn-orange" id="twonb-save" style="margin-top:.6rem">Save my prices</button> ' +
-    (own ? '<button class="tw-btn" id="twonb-reset" style="margin-top:.6rem">Reset to standard prices</button> ' : '') +
+    '<button class="tw-btn tw-btn-orange" id="twonb-save" style="margin-top:.6rem">Share my rate</button> ' +
+    (hasRate ? '<button class="tw-btn" id="twonb-reset" style="margin-top:.6rem">Clear my rate</button> ' : '') +
     '<span class="muted" id="twonb-msg"></span>' +
     '</div></div>';
   var msg = host.querySelector('#twonb-msg');
@@ -11318,42 +11289,29 @@ async function twOnbPriceForm(host, tid) {
     var s = String((e && e.message) || e || '');
     return s.indexOf(fn) >= 0 || s.indexOf('Could not find the function') >= 0 || s.indexOf('PGRST202') >= 0;
   }
-  function notEnabled(e) {
-    return fnMissing(e, 'set_my_teacher_prices') || fnMissing(e, 'reset_my_teacher_prices');
-  }
   var save = host.querySelector('#twonb-save');
   if (save) save.addEventListener('click', async function () {
-    var irrVals = {};
+    var cadVals = {};
     for (var i = 0; i < TWP_PRICE_KEYS.length; i++) {
       var k = TWP_PRICE_KEYS[i][0];
-      var irr = parseInt(host.querySelector('#twonb-' + k + '-irr').value, 10);
-      if (!(irr >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
-      irrVals[k] = irr;
+      var el = host.querySelector('#twonb-' + k + '-cad');
+      var txt = el ? el.value.trim() : '';
+      var dollars = txt === '' ? 0 : parseFloat(txt);
+      if (!(dollars >= 0)) { if (msg) msg.textContent = 'Check the numbers first.'; return; }
+      cadVals[k] = Math.round(dollars * 100);
     }
     save.disabled = true;
     try {
-      /* Preferred: IRR-only RPC — dollar/group columns stay as the admin set them. */
-      var r = await sb.rpc('set_my_teacher_prices_irr', {
-        p_trial_irr: irrVals.trial, p_single_irr: irrVals.single,
-        p_pack4_irr: irrVals.pack4, p_pack8_irr: irrVals.pack8
+      var r = await sb.rpc('set_my_teacher_declared_cad', {
+        p_trial_cad: cadVals.trial, p_single_cad: cadVals.single,
+        p_pack4_cad: cadVals.pack4, p_pack8_cad: cadVals.pack8
       });
-      if (r.error && fnMissing(r.error, 'set_my_teacher_prices_irr')) {
-        /* Fallback until teacher-prices-irr-only.sql runs: the original
-           RPC, with the current effective CA$ passed through unchanged. */
-        var payload = {};
-        TWP_PRICE_KEYS.forEach(function (pk) {
-          var kk = pk[0];
-          payload['p_' + kk + '_irr'] = irrVals[kk];
-          payload['p_' + kk + '_cad'] = effVal(kk, 'cad');
-        });
-        r = await sb.rpc('set_my_teacher_prices', payload);
-      }
       if (r.error) throw r.error;
-      if (msg) msg.textContent = '✅ Saved — your prices are live.';
+      if (msg) msg.textContent = '✅ Saved — thanks! Only the Muse English team can see your rate.';
       save.disabled = false;
     } catch (e) {
-      if (msg) msg.textContent = notEnabled(e)
-        ? 'Premium pricing is not enabled yet — the admin needs to run teacher-onboarding.sql first.'
+      if (msg) msg.textContent = fnMissing(e, 'set_my_teacher_declared_cad')
+        ? 'Sharing your rate is not enabled yet — the admin needs to run teacher-declared-rate-cad.sql first.'
         : 'Could not save: ' + ((e && e.message) || e);
       save.disabled = false;
     }
@@ -11362,18 +11320,15 @@ async function twOnbPriceForm(host, tid) {
   if (reset) reset.addEventListener('click', async function () {
     reset.disabled = true;
     try {
-      /* IRR-only reset: clears just this teacher's Toman prices. The old
-         reset_my_teacher_prices deletes the whole row — including the
-         admin's dollar and group prices — so it is never used here. */
-      var r = await sb.rpc('reset_my_teacher_prices_irr');
+      /* Clears ONLY the declared_* columns — selling prices (the admin's)
+         and everything else in the row stay exactly as they are. */
+      var r = await sb.rpc('reset_my_teacher_declared_cad');
       if (r.error) throw r.error;
       twOnbPriceForm(host, tid);
     } catch (e) {
-      if (msg) msg.textContent = fnMissing(e, 'reset_my_teacher_prices_irr')
-        ? 'Reset is not enabled yet — the admin needs to run teacher-prices-irr-only.sql first.'
-        : (notEnabled(e)
-          ? 'Premium pricing is not enabled yet — the admin needs to run teacher-onboarding.sql first.'
-          : 'Could not reset — try again.');
+      if (msg) msg.textContent = fnMissing(e, 'reset_my_teacher_declared_cad')
+        ? 'Clearing your rate is not enabled yet — the admin needs to run teacher-declared-rate-cad.sql first.'
+        : 'Could not clear — try again.';
       reset.disabled = false;
     }
   });

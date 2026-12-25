@@ -1,8 +1,8 @@
 /* Teacher Class Marketplace — Phase 1 (2026-12-11, Alireza's decisions).
    Learner side: #/teachers (list), #/teachers/<id> (profile + booking),
-   #/my-classes (my bookings). Prices are FIXED in CLASS_PRICES below and
-   chosen by profile phone, exactly like vipAmount(): Iran phone -> Toman
-   (manual payment via Support), anything else -> CAD via Stripe
+   #/my-classes (my bookings). Prices are in CAD ONLY (Alireza,
+   2026-12-25: single-currency pricing) and are set by the ADMIN
+   (per teacher or global); everyone pays online by card via Stripe
    (functions/api/stripe-class-checkout.js; the webhook flips the order to
    paid and its bookings to booked). Platform commission is 25% — computed
    at payout time (Phase 2), shown only as info here.
@@ -15,12 +15,12 @@
    Styles: .tchm-* + .scnc-tch in css/main.css. */
 
 var CLASS_COMMISSION = 0.25;
-/* amount: IRR = Toman (integer), CAD = cents. */
+/* amount: CAD cents. */
 var CLASS_PRODUCTS = {
-  trial:  { sessions: 1, minutes: 15, irr: 50000,   cad: 500 },
-  single: { sessions: 1, minutes: 50, irr: 350000,  cad: 2500 },
-  pack4:  { sessions: 4, minutes: 50, irr: 1260000, cad: 9000 },
-  pack8:  { sessions: 8, minutes: 50, irr: 2240000, cad: 16000 }
+  trial:  { sessions: 1, minutes: 15, cad: 500 },
+  single: { sessions: 1, minutes: 50, cad: 2500 },
+  pack4:  { sessions: 4, minutes: 50, cad: 9000 },
+  pack8:  { sessions: 8, minutes: 50, cad: 16000 }
 };
 var CLASS_PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
 
@@ -32,29 +32,26 @@ var CLASS_PRODUCT_ORDER = ['trial', 'single', 'pack4', 'pack8'];
 var tchPriceCfg = null;
 var tchPriceByTeacher = {};
 var tchPricePromise = null;
+/* The selling price in CAD cents: the teacher's admin-set price ->
+   the global admin price -> the built-in default. (Teachers' own
+   declared going rates live in the declared_*_cad columns and are
+   NEVER read here — they are information for the admin only.) */
 function tchAmt(key, teacherId) {
   var d = CLASS_PRODUCTS[key] || {};
   var tc = teacherId && tchPriceByTeacher[teacherId];
-  var t = (tc && tc[key]) || null;
-  var g = (tchPriceCfg && tchPriceCfg[key]) || null;
-  /* Per-field resolution (2026-12-24): each currency falls back on its
-     own — teacher's value (admin-set for CA$) -> global -> built-in
-     default — so a teacher row that sets only Toman still shows the
-     admin/global dollar price instead of the stale built-in one. */
-  function pick(field, def) {
-    if (t && t[field] != null) return t[field];
-    if (g && g[field] != null) return g[field];
-    return def || 0;
-  }
-  return { irr: pick('irr', d.irr), cad: pick('cad', d.cad) };
+  var t = tc ? tc[key] : null;
+  var g = tchPriceCfg ? tchPriceCfg[key] : null;
+  if (t != null) return t;
+  if (g != null) return g;
+  return d.cad || 0;
 }
 function tchPriceRowMap(r) {
   function num(x) { return x == null ? null : +x; }
   return {
-    trial:  { irr: num(r.trial_irr),  cad: num(r.trial_cad) },
-    single: { irr: num(r.single_irr), cad: num(r.single_cad) },
-    pack4:  { irr: num(r.pack4_irr),  cad: num(r.pack4_cad) },
-    pack8:  { irr: num(r.pack8_irr),  cad: num(r.pack8_cad) }
+    trial:  num(r.trial_cad),
+    single: num(r.single_cad),
+    pack4:  num(r.pack4_cad),
+    pack8:  num(r.pack8_cad)
   };
 }
 function tchLoadPricing() {
@@ -91,28 +88,26 @@ function tchFmtNum(n) {
   var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return tchFa() ? faNum(s) : s;
 }
-function tchPriceHTML(key, teacherId) {
-  var p = tchAmt(key, teacherId);
-  if (!p.irr && !p.cad) return '';
-  if (tchIran()) return tchFmtNum(p.irr) + (tchFa() ? ' تومان' : ' Toman');
-  var cad = p.cad / 100;
-  var s = (cad % 1 === 0) ? String(cad) : cad.toFixed(2);
+function tchCadHTML(cadCents) {
+  var c = (cadCents || 0) / 100;
+  var s = (c % 1 === 0) ? String(c) : c.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
+}
+function tchPriceHTML(key, teacherId) {
+  var cad = tchAmt(key, teacherId);
+  if (!cad) return '';
+  return tchCadHTML(cad);
 }
 function tchPerSessionNote(key, teacherId) {
   var d = CLASS_PRODUCTS[key];
   if (!d || d.sessions < 2) return '';
-  var p = tchAmt(key, teacherId);
-  var per = tchIran() ? Math.round(p.irr / d.sessions) : (p.cad / d.sessions / 100);
-  var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
-    : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
+  var per = tchAmt(key, teacherId) / d.sessions / 100;
+  var s = 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
   return tchT(s + ' per class', 'هر جلسه = ' + s);
 }
 
 function tchFromPrice(t) {
-  var p = tchAmt('pack8', t && t.id);
-  if (tchIran()) return { amt: tchFmtNum((p.irr || 0) / 8), unit: tchFa() ? 'تومان' : 'Toman' };
-  var per = (p.cad || 0) / 8 / 100;
+  var per = (tchAmt('pack8', t && t.id) || 0) / 8 / 100;
   var s = (per % 1 === 0) ? String(per) : per.toFixed(2);
   return { amt: 'CA$' + (tchFa() ? faNum(s) : s), unit: '' };
 }
@@ -883,27 +878,24 @@ async function tchFreeActivate(orderId) {
     return { ok: !!(r.ok && d.free), url: d.url || '' };
   } catch (e) { return { ok: false, url: '' }; }
 }
-/* Split a {irr, cad} price pair by a percent code. */
-function tchDiscSplit(pair, percent) {
-  var oi = Math.round((pair.irr || 0) * percent / 100);
-  var oc = Math.round((pair.cad || 0) * percent / 100);
-  return { off: { irr: oi, cad: oc }, fin: { irr: (pair.irr || 0) - oi, cad: (pair.cad || 0) - oc } };
+/* Split a CAD-cents amount by a percent code. */
+function tchDiscSplit(cadAmt, percent) {
+  var off = Math.round((cadAmt || 0) * percent / 100);
+  return { off: off, fin: (cadAmt || 0) - off };
 }
-/* The charged amount + the discount amount, in the order's currency. */
-function tchDiscOrderAmounts(pair, percent) {
-  var s = tchDiscSplit(pair, percent);
-  return tchIran()
-    ? { amount: s.fin.irr, discount_amount: s.off.irr }
-    : { amount: s.fin.cad, discount_amount: s.off.cad };
+/* The charged amount + the discount amount (CAD cents). */
+function tchDiscOrderAmounts(cadAmt, percent) {
+  var s = tchDiscSplit(cadAmt, percent);
+  return { amount: s.fin, discount_amount: s.off };
 }
-/* Original / discount / final lines, in the learner's currency. */
-function tchDiscSummaryHTML(pair, disc) {
+/* Original / discount / final lines (CAD). */
+function tchDiscSummaryHTML(cadAmt, disc) {
   if (!disc) return '';
-  var s = tchDiscSplit(pair, disc.percent);
-  function row(label, p, cls) {
-    return '<div class="disc-sum-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b><bdi>' + esc(grpFmtMoney(p.irr, p.cad)) + '</bdi></b></div>';
+  var s = tchDiscSplit(cadAmt, disc.percent);
+  function row(label, cents, cls) {
+    return '<div class="disc-sum-row' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><b><bdi>' + esc(grpFmtMoney(cents)) + '</bdi></b></div>';
   }
-  return row(tchT('Price', 'قیمت'), pair, '') +
+  return row(tchT('Price', 'قیمت'), cadAmt, '') +
     row(tchT('Discount (' + disc.percent + '% off)', 'تخفیف (' + faNum(String(disc.percent)) + '٪)'), s.off, 'off') +
     row(tchT('Total to pay', 'مبلغ قابل پرداخت'), s.fin, 'fin');
 }
@@ -943,17 +935,16 @@ async function tchDoCheckout(v, t) {
       return;
     }
     var prod = CLASS_PRODUCTS[sel.product];
-    var iran = tchIran();
     /* Discount: priced off the DISPLAY teacher's price (t.id), like the
        amount always was; the order's teacher stays the funnel teacher. */
-    var fullPair = tchAmt(sel.product, t.id);
+    var fullAmt = tchAmt(sel.product, t.id);
     var disc = sel.discount || null;
-    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
-      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var amounts = disc ? tchDiscOrderAmounts(fullAmt, disc.percent)
+      : { amount: fullAmt, discount_amount: 0 };
     var orderRow = {
       learner_id: state.user.id, teacher_id: et.id, product: sel.product,
-      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
-      method: iran ? 'manual' : 'stripe', status: 'pending',
+      amount: amounts.amount, currency: 'CAD',
+      method: 'stripe', status: 'pending',
       sessions_total: prod.sessions, sessions_used: 1
     };
     if (disc) {
@@ -983,7 +974,7 @@ async function tchDoCheckout(v, t) {
       starts_at: sel.slot, duration_min: prod.minutes, kind: kind, status: 'pending_payment'
     });
     if (bIns.error) throw bIns.error;
-    trackEvent('class_order_created', { product: sel.product, method: iran ? 'manual' : 'stripe' });
+    trackEvent('class_order_created', { product: sel.product, method: 'stripe' });
     /* 100% code: the total is 0 — activate the order as a free booking
        instead of asking for a payment that does not exist. On failure we
        fall through to the normal branches (the order stays pending and
@@ -999,16 +990,7 @@ async function tchDoCheckout(v, t) {
         return;
       }
     }
-    if (iran) {
-      tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Your spot is saved for ', 'جات برای ')) +
-        '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +
-        esc(tchT('. To pay in Toman, message Support and mention this class — once they confirm your payment, the booking is final.',
-          ' ذخیره شد. برای پرداخت تومان، از ساپورت پیام بده و این کلاس رو بگو — وقتی پرداختت تأیید بشه، رزرو نهایی می‌شه.')) +
-        '<br><a class="btn btn-orange btn-block" href="#/support" style="margin-top:.8rem">' + esc(tchT('Message Support to pay', 'پیام به ساپورت برای پرداخت')) + '</a>' +
-        '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:.5rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>');
-      return;
-    }
-    /* CAD: hand off to Stripe Checkout (same pattern as VIP). */
+    /* Hand off to Stripe Checkout (same pattern as VIP). */
     if (res) res.innerHTML = '<div class="empty">' + esc(tchT('Connecting to the payment page…', 'در حال اتصال به درگاه پرداخت…')) + '</div>';
     var sess = await sb.auth.getSession();
     var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';

@@ -26,11 +26,12 @@ var GRP_TOPICS = {
 };
 var GRP_PRODUCT_BY_SESSIONS = { 1: 'group_single', 4: 'group_pack4', 8: 'group_pack8' };
 var GRP_SESSIONS_BY_PRODUCT = { group_single: 1, group_pack4: 4, group_pack8: 8 };
-/* Fallbacks = the seeded class_pricing values (plan v2 §3). CAD = cents. */
+/* Fallbacks = the seeded class_pricing values (plan v2 §3). CAD cents
+   only (2026-12-25 — single-currency, admin-set). */
 var GRP_DEFAULTS = {
-  group_single: { irr: 570000, cad: 1100 },
-  group_pack4:  { irr: 1900000, cad: 3900 },
-  group_pack8:  { irr: 3600000, cad: 6800 }
+  group_single: 1100,
+  group_pack4:  3900,
+  group_pack8:  6800
 };
 var GRP_WEEKDAYS_FA = ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'];
 var GRP_WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -62,13 +63,11 @@ function grpLoadPricing() {
   return grpPricePromise;
 }
 function grpClampStairs(t) {
-  ['irr', 'cad'].forEach(function (cur) {
-    var s = t.group_single[cur], p4 = t.group_pack4[cur], p8 = t.group_pack8[cur];
-    if (s > 0 && p4 > s * 4) p4 = s * 4;
-    if (p4 > 0 && p8 > (p4 / 4) * 8) p8 = (p4 / 4) * 8;
-    t.group_pack4[cur] = Math.round(p4);
-    t.group_pack8[cur] = Math.round(p8);
-  });
+  var s = t.group_single, p4 = t.group_pack4, p8 = t.group_pack8;
+  if (s > 0 && p4 > s * 4) p4 = s * 4;
+  if (p4 > 0 && p8 > (p4 / 4) * 8) p8 = (p4 / 4) * 8;
+  t.group_pack4 = Math.round(p4);
+  t.group_pack8 = Math.round(p8);
   return t;
 }
 var grpTripleCache = {};
@@ -79,31 +78,30 @@ function grpTriple(teacherId) {
   var out = {};
   Object.keys(GRP_DEFAULTS).forEach(function (prod) {
     var v = null;
-    if (trow && trow[prod + '_irr'] != null) {
-      v = { irr: +trow[prod + '_irr'] || 0, cad: +trow[prod + '_cad'] || 0 };
-    } else if (grpCfgRow && grpCfgRow[prod + '_irr'] != null) {
-      v = { irr: +grpCfgRow[prod + '_irr'] || 0, cad: +grpCfgRow[prod + '_cad'] || 0 };
+    if (trow && trow[prod + '_cad'] != null) {
+      v = +trow[prod + '_cad'] || 0;
+    } else if (grpCfgRow && grpCfgRow[prod + '_cad'] != null) {
+      v = +grpCfgRow[prod + '_cad'] || 0;
     }
-    out[prod] = v || { irr: GRP_DEFAULTS[prod].irr, cad: GRP_DEFAULTS[prod].cad };
+    out[prod] = (v != null) ? v : GRP_DEFAULTS[prod];
   });
   grpTripleCache[cacheKey] = grpClampStairs(out);
   return grpTripleCache[cacheKey];
 }
+/* The seat price in CAD cents. */
 function grpAmt(product, teacherId) { return grpTriple(teacherId)[product]; }
-/* Money formatting: byte-for-byte the private marketplace's own helpers
-   (tchPriceHTML / tchFmtNum in 28-teachers.js) — Persian digits via
-   faNum, thousands via tchFmtNum, "CA$" glued to the amount. Every grp
-   price/total goes through here so the two sections can never drift. */
-function grpFmtMoney(irr, cad) {
-  if (!irr && !cad) return '';
-  if (tchIran()) return tchFmtNum(irr) + (tchFa() ? ' تومان' : ' Toman');
-  var c = cad / 100;
+/* Money formatting: byte-for-byte the private marketplace's own helper
+   (tchCadHTML in 28-teachers.js) — "CA$" glued to the amount, Persian
+   digits via faNum. Every grp price/total goes through here so the two
+   sections can never drift. */
+function grpFmtMoney(cadCents) {
+  if (!cadCents) return '';
+  var c = cadCents / 100;
   var s = (c % 1 === 0) ? String(c) : c.toFixed(2);
   return tchFa() ? ('CA$' + faNum(s)) : ('CA$' + s);
 }
 function grpPriceHTML(product, teacherId) {
-  var p = grpAmt(product, teacherId);
-  return grpFmtMoney(p.irr, p.cad);
+  return grpFmtMoney(grpAmt(product, teacherId));
 }
 /* Direction for grp text containers: the strings are authored per
    uiLang, so pin the container direction explicitly — Persian copy in an
@@ -115,10 +113,8 @@ function grpDir() { return tchFa() ? 'rtl' : 'ltr'; }
 function grpPerSessionNote(product, teacherId) {
   var n = GRP_SESSIONS_BY_PRODUCT[product] || 1;
   if (n < 2) return '';
-  var p = grpAmt(product, teacherId);
-  var per = tchIran() ? Math.round(p.irr / n) : (p.cad / n / 100);
-  var s = tchIran() ? tchFmtNum(per) + (tchFa() ? ' تومان' : ' Toman')
-    : 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
+  var per = grpAmt(product, teacherId) / n / 100;
+  var s = 'CA$' + (per % 1 === 0 ? String(per) : per.toFixed(2));
   return tchT(s + ' per session', 'هر جلسه = ' + s);
 }
 function grpProductLabel(product) {
@@ -465,11 +461,11 @@ function grpPaintBuyForm(v, g, t) {
   var maxSeats = Math.max(1, Math.min(4, free));
   var per = grpAmt(product, g.teacher_id);
   var disc = null;
-  function pairFor(n2) { return { irr: per.irr * n2, cad: per.cad * n2 }; }
+  function totalFor(n2) { return per * n2; }
   function totalLabel(n) {
-    var p = pairFor(n);
-    if (disc) p = tchDiscSplit(p, disc.percent).fin;
-    return grpFmtMoney(p.irr, p.cad);
+    var tot = totalFor(n);
+    if (disc) tot = tchDiscSplit(tot, disc.percent).fin;
+    return grpFmtMoney(tot);
   }
   function bookLabel(n) {
     return tchT('Enroll ' + n + (n > 1 ? ' people' : ' person') + ' — ' + totalLabel(n),
@@ -507,7 +503,7 @@ function grpPaintBuyForm(v, g, t) {
   var discSum = box.querySelector('#grp-disc-sum');
   var discMsg = box.querySelector('#grp-disc-msg');
   function paintDisc() {
-    if (discSum) discSum.innerHTML = disc ? tchDiscSummaryHTML(pairFor(n), disc) : '';
+    if (discSum) discSum.innerHTML = disc ? tchDiscSummaryHTML(totalFor(n), disc) : '';
     if (disc && discMsg) {
       discMsg.className = 'disc-msg ok';
       discMsg.textContent = '✅ ' + tchT('Discount code applied: ' + disc.percent + '% off',
@@ -552,15 +548,14 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
   buyBtn.disabled = true; buyBtn.textContent = tchT('Enrolling…', 'در حال ثبت‌نام…');
   trackEvent('group_seat_start', { group: g.id, product: product, seats: n });
   try {
-    var iran = tchIran();
     var per = grpAmt(product, g.teacher_id);
-    var fullPair = { irr: per.irr * n, cad: per.cad * n };
-    var amounts = disc ? tchDiscOrderAmounts(fullPair, disc.percent)
-      : { amount: iran ? fullPair.irr : fullPair.cad, discount_amount: 0 };
+    var fullAmt = per * n;
+    var amounts = disc ? tchDiscOrderAmounts(fullAmt, disc.percent)
+      : { amount: fullAmt, discount_amount: 0 };
     var orderRow = {
       learner_id: state.user.id, teacher_id: g.teacher_id, product: product,
-      amount: amounts.amount, currency: iran ? 'IRR' : 'CAD',
-      method: iran ? 'manual' : 'stripe', status: 'pending',
+      amount: amounts.amount, currency: 'CAD',
+      method: 'stripe', status: 'pending',
       sessions_total: GRP_SESSIONS_BY_PRODUCT[product] || 1, sessions_used: 0
     };
     if (disc) {
@@ -595,7 +590,7 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
     var sIns = await sb.from('group_seats').insert(seats).select('id,claim_token,is_guest_seat');
     if (sIns.error) throw sIns.error;
     grpCountsTried = false; grpCounts = null;   /* seat counts changed */
-    trackEvent('class_order_created', { product: product, method: iran ? 'manual' : 'stripe', group: g.id });
+    trackEvent('class_order_created', { product: product, method: 'stripe', group: g.id });
     /* 100% code: the total is 0 — activate the order as paid (the seats
        flip held -> paid via the usual reconcile/worker) instead of asking
        for a payment that does not exist. On failure we fall through to
@@ -611,15 +606,6 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
         buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
         return;
       }
-    }
-    if (iran) {
-      res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
-        'Your enrollment is held for 24 hours. To pay in Toman, message Support and mention this semi-private class — once they confirm your payment, your enrollment is final.',
-        'ثبت‌نامت ۲۴ ساعت نگه داشته شد. برای پرداخت تومان، از ساپورت پیام بده و این کلاس نیمه‌خصوصی رو بگو — وقتی پرداختت تأیید بشه، ثبت‌نامت قطعی می‌شه.')) +
-        '<br><a class="btn btn-orange btn-block" href="#/support" style="margin-top:.8rem">' + esc(tchT('Message Support to pay', 'پیام به ساپورت برای پرداخت')) + '</a>' +
-        '<a class="btn btn-ghost btn-block" href="#/my-classes" style="margin-top:.5rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
-      buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
-      return;
     }
     res.innerHTML = '<div class="empty">' + esc(tchT('Connecting to the payment page…', 'در حال اتصال به درگاه پرداخت…')) + '</div>';
     var sess = await sb.auth.getSession();

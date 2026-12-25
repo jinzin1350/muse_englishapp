@@ -28,11 +28,11 @@ PROXY = "https://museenglishapp.com/sb"
 
 FAKE_TEACHERS_PUBLIC = True  # mirror of src/app/28-teachers.js — keep in sync
 FOUNDING = {"mehrad", "hamid-mollazadeh"}
-DEFAULTS = {  # CLASS_PRODUCTS in src/app/28-teachers.js (amounts only)
-    "trial":  {"irr": 50000,   "cad": 500},
-    "single": {"irr": 350000,  "cad": 2500},
-    "pack4":  {"irr": 1260000, "cad": 9000},
-    "pack8":  {"irr": 2240000, "cad": 16000},
+DEFAULTS = {  # CLASS_PRODUCTS in src/app/28-teachers.js (CAD cents only)
+    "trial":  500,
+    "single": 2500,
+    "pack4":  9000,
+    "pack8":  16000,
 }
 PRODUCTS = [
     ("trial",  "جلسه‌ی آشنایی", "۱۵ دقیقه"),
@@ -68,16 +68,20 @@ def row_map(r):
         return None
     def num(x):
         return None if x is None else int(x)
-    return {k: {"irr": num(r.get(k + "_irr")), "cad": num(r.get(k + "_cad"))}
+    return {k: num(r.get(k + "_cad"))
             for k in ("trial", "single", "pack4", "pack8")}
 
 def resolve(key, teacher_row, global_row):
-    d = DEFAULTS[key]
-    t = (teacher_row or {}).get(key) or {}
-    g = (global_row or {}).get(key) or {}
-    irr = t.get("irr") if t.get("irr") is not None else (g.get("irr") if g.get("irr") is not None else d["irr"])
-    cad = t.get("cad") if t.get("cad") is not None else (g.get("cad") if g.get("cad") is not None else d["cad"])
-    return {"irr": irr, "cad": cad}
+    """Selling price in CAD cents: teacher row -> global row -> default.
+    (The declared_*_cad columns are the teacher's own going rate — admin
+    information only — and are deliberately never read here.)"""
+    t = (teacher_row or {}).get(key)
+    g = (global_row or {}).get(key)
+    if t is not None:
+        return t
+    if g is not None:
+        return g
+    return DEFAULTS[key]
 
 def stars_html(n):
     if not n or n < 1:
@@ -141,8 +145,7 @@ def main():
             p = t["prices"][k]
             rows.append(
                 f'<div class="bk-price-row"><span>{label} <small>({mins})</small></span>'
-                f'<span class="bk-price"><b>{fa_num(p["irr"])} تومان</b> '
-                f'<small dir="ltr">CA${fa_cad(p["cad"])}</small></span></div>')
+                f'<span class="bk-price"><b dir="ltr">CA${fa_cad(p)}</b></span></div>')
         cards.append(
             f'<article class="bk-card" data-ref="{html.escape(t["ref_code"], quote=True)}">'
             f'<div class="bk-card-head">{photo}'
@@ -174,7 +177,7 @@ TEMPLATE = r"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رزرو کلاس خصوصی زبان انگلیسی با معلم | Muse English</title>
-<meta name="description" content="رزرو آنلاین کلاس خصوصی زبان انگلیسی با معلم‌های Muse English (%%NAMES%% و…) — جلسه‌ی آشنایی ۱۵ دقیقه‌ای، کلاس تکی و پکیج‌های ۴ و ۸ جلسه‌ای. پرداخت تومانی و دلاری، لغو رایگان تا ۴۸ ساعت قبل از کلاس. بدون نیاز به نصب اپ.">
+<meta name="description" content="رزرو آنلاین کلاس خصوصی زبان انگلیسی با معلم‌های Muse English (%%NAMES%% و…) — جلسه‌ی آشنایی ۱۵ دقیقه‌ای، کلاس تکی و پکیج‌های ۴ و ۸ جلسه‌ای. پرداخت آنلاین با کارت (دلار کانادا)، لغو رایگان تا ۴۸ ساعت قبل از کلاس. بدون نیاز به نصب اپ.">
 <meta name="theme-color" content="#14244B">
 <link rel="canonical" href="https://museenglishapp.com/book/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -182,7 +185,7 @@ TEMPLATE = r"""<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muse English">
 <meta property="og:title" content="رزرو کلاس خصوصی زبان انگلیسی با معلم | Muse English">
-<meta property="og:description" content="معلمت رو انتخاب کن، ساعت رو مشخص کن و همین‌جا رزرو و پرداخت کن — بدون نصب اپ. پرداخت تومانی و دلاری، لغو رایگان تا ۴۸ ساعت قبل.">
+<meta property="og:description" content="معلمت رو انتخاب کن، ساعت رو مشخص کن و همین‌جا رزرو و پرداخت کن — بدون نصب اپ. پرداخت آنلاین با کارت (دلار کانادا)، لغو رایگان تا ۴۸ ساعت قبل.">
 <meta property="og:url" content="https://museenglishapp.com/book/">
 <meta property="og:image" content="https://museenglishapp.com/icons/icon-512.png">
 <meta property="og:locale" content="fa_IR">
@@ -200,7 +203,7 @@ TEMPLATE = r"""<!doctype html>
 <section class="hero">
 <h1>کلاس خصوصی زبان انگلیسی، با معلم واقعی</h1>
 <p>معلمت رو انتخاب کن، ساعت رو مشخص کن و همین‌جا رزرو و پرداخت کن — بدون نیاز به نصب اپ. کلاس‌ها آنلاین و زنده برگزار می‌شن و لینک جلسه قبل از شروع برات میاد.</p>
-<div class="perks"><span>🎓 معلم‌های تأییدشده</span><span>🕒 ساعت به انتخاب تو</span><span>↩️ لغو رایگان تا ۴۸ ساعت قبل</span><span>💳 پرداخت تومان یا دلار کانادا</span></div>
+<div class="perks"><span>🎓 معلم‌های تأییدشده</span><span>🕒 ساعت به انتخاب تو</span><span>↩️ لغو رایگان تا ۴۸ ساعت قبل</span><span>💳 پرداخت آنلاین با کارت</span></div>
 </section>
 
 <section id="teachers-sec">
@@ -208,7 +211,7 @@ TEMPLATE = r"""<!doctype html>
 <div class="bk-grid" id="bk-grid">
 %%CARDS%%
 </div>
-<p class="note">قیمت نهایی بر اساس شماره موبایلت مشخص می‌شه: شماره‌ی ایران = تومان، بقیه = دلار کانادا — دقیقاً مثل داخل اپ.</p>
+<p class="note">همه‌ی قیمت‌ها به دلار کاناداست و پرداخت آنلاین و امن با کارت انجام می‌شه — دقیقاً مثل داخل اپ.</p>
 </section>
 
 <section class="panel" id="book-panel" hidden>
@@ -249,7 +252,7 @@ TEMPLATE = r"""<!doctype html>
 <section class="faq">
 <h2 class="sec-title">سؤالات پرتکرار</h2>
 <details><summary>کلاس کجا برگزار می‌شود؟</summary><p>آنلاین، با لینک ویدئویی (گوگل میت) که قبل از شروع جلسه توی اپ Muse English، بخش «کلاس‌های من» میاد. برای دیدن لینک و مدیریت رزروهات، اپ رو نصب کن — حسابت همینه، دوباره ثبت‌نام لازم نیست.</p></details>
-<details><summary>پرداخت چطور انجام می‌شود؟</summary><p>اگه شماره موبایلت ایرانیه، مبلغ به تومانه و پرداخت دستی از طریق پشتیبانی انجام می‌شه؛ رزروت ثبت می‌شه و بعد از تأیید پرداخت نهایی می‌شه. شماره‌های خارجی با کارت بانکی و به دلار کانادا از درگاه امن Stripe پرداخت می‌کنن.</p></details>
+<details><summary>پرداخت چطور انجام می‌شود؟</summary><p>پرداخت آنلاین با کارت بانکی و به دلار کانادا از درگاه امن Stripe انجام می‌شه؛ به‌محض پرداخت، رزروت نهایی می‌شه.</p></details>
 <details><summary>لغو یا جابه‌جایی چطوره؟</summary><p>تا ۴۸ ساعت قبل از شروع کلاس، لغو و جابه‌جایی رایگانه؛ از داخل اپ، بخش «کلاس‌های من».</p></details>
 <details><summary>کلاس نیمه‌خصوصی (گروهی) هم هست؟</summary><p>بله، کلاس‌های نیمه‌خصوصی ۲ تا ۴ نفره فعلاً فقط از داخل اپ قابل رزروه. <a href="/install">اپ رو نصب کن</a> و از بخش کلاس‌ها ببینشون.</p></details>
 <details><summary>حساب اپ رو دارم؛ باید دوباره ثبت‌نام کنم؟</summary><p>نه. با همون ایمیل و رمز اپ وارد شو؛ رزروت روی همون حساب ثبت می‌شه.</p></details>
