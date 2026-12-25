@@ -2677,6 +2677,11 @@ function showInstallGuide() {
       '<p class="muted inst-small">' + T('بعد از باز شدن توی مرورگر، دوباره همین راهنما رو باز کن.', 'Once it’s open in the browser, open this guide again.') + '</p>';
   } else {
     main = '<div class="inst-sec">' + title[kind] + '</div>' + instSteps(kind, fa);
+    /* 2026-12-24: Chrome falls back to "Create shortcut" when it can't install on that phone (e.g. Google's
+       install service is unreachable). The shortcut still works, so say so instead of leaving people stuck. */
+    if (kind === 'chrome') main += '<p class="muted inst-small">' + T(
+      'اگه کروم به‌جای «نصب» فقط «ساخت میان‌بر» نشون داد <span dir="ltr">(Create shortcut)</span>، همون رو بزن: آیکون میوز روی صفحهٔ گوشی میاد و با یه لمس سایت رو باز می‌کنه.',
+      'If Chrome only offers “Create shortcut” instead of “Install”, tap it: the Muse icon still goes on your home screen and opens the site with one tap.') + '</p>';
   }
   const quick = canPrompt
     ? '<div class="inst-quick"><span>' + T('روی گوشی تو یه راه کوتاه‌تر هم هست:', 'Your browser also offers a shortcut:') + '</span>' +
@@ -16884,7 +16889,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612242003';
+var APP_VERSION = '202612250046';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;

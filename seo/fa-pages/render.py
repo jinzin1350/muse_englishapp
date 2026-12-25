@@ -304,6 +304,7 @@ def page(p, css_v):
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/fa/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fa/assets/fa-site.css?v={css_v}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -329,7 +330,8 @@ document.addEventListener('click', function (e) {{
   if (b) {{ var h = b.closest('.lnav'); if (h) {{ var open = h.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }} return; }}
   var a = e.target.closest && e.target.closest('[data-home-lang]');
   if (a) {{ try {{ localStorage.setItem('muse_home_lang', a.getAttribute('data-home-lang')); }} catch (err) {{}} }}
-}});{refresh}
+}});
+{INSTALL_JS}{refresh}
 </script>
 </body>
 </html>
@@ -469,6 +471,24 @@ NAV_RE = re.compile(r'(?:<button class="lfa-burger"[^>]*>☰</button>\n?)?<nav c
 FOOT_RE = re.compile(r'(<div class="lfoot-col"><h4>صفحه‌های فارسی</h4><ul>).*?(</ul></div>)', re.S)
 CSS_RE = re.compile(r'/fa/assets/fa-site\.css\?v=[0-9a-f]+')
 
+# The app can be installed from every /fa/ page (2026-12-24): the page links the app manifest, so
+# Chrome's menu offers "Install app" instead of only "Create shortcut" (the home page FAQ tells
+# visitors to install from the browser menu). Chrome's own automatic install bar stays off, as in
+# the app (INSTALL_POPUPS_OFF). The installed app opens at / in standalone mode, which never
+# redirects to /fa/.
+MANIFEST_LINK = '<link rel="manifest" href="/manifest.json">'
+INSTALL_JS = "/* fa-install: no automatic install bar; installing from the browser menu still works. */\n" \
+             "window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); });\n"
+TOUCH_LINK = '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">'
+
+def ensure_install(src):
+    """Add the manifest link and the install-bar guard to a hand-built /fa/ page, once."""
+    if 'rel="manifest"' not in src and TOUCH_LINK in src:
+        src = src.replace(TOUCH_LINK, TOUCH_LINK + "\n" + MANIFEST_LINK, 1)
+    if "fa-install:" not in src and "</body>" in src:
+        src = src.replace("</body>", "<script>\n" + INSTALL_JS + "</script>\n</body>", 1)
+    return src
+
 def sync_chrome(css_v, rendered):
     """Hand-built /fa/ pages (not in content.py) share the same header menu, footer list and
     stylesheet version; rewrite just those three parts so every /fa/ page agrees."""
@@ -484,6 +504,7 @@ def sync_chrome(css_v, rendered):
         new = NAV_RE.sub(lambda m: nav_html(path), src, count=1)
         new = FOOT_RE.sub(lambda m: m.group(1) + fa_pages_html(path) + m.group(2), new, count=1)
         new = CSS_RE.sub("/fa/assets/fa-site.css?v=" + css_v, new)
+        new = ensure_install(new)
         if new != src:
             open(out, "w", encoding="utf-8").write(new)
             changed.append(path)

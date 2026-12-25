@@ -25,6 +25,7 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/fa/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fa/assets/fa-site.css?v=a0c4d9dc">
 <style>
@@ -190,6 +191,10 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.lfa-burger');
   if (b) { var h = b.closest('.lnav'); if (h) { var open = h.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); } }
 });
+</script>
+<script>
+/* fa-install: no automatic install bar; installing from the browser menu still works. */
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); });
 </script>
 </body>
 </html>
