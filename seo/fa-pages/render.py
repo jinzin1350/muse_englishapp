@@ -188,6 +188,18 @@ def teach_banner(t):
             '</div></section>') % (inline(t["eyebrow"]), inline(t["h2"]), inline(t["sub"]),
                                    esc(t["href"]), inline(t["cta"]), esc(t["href"]), inline(t["more"]))
 
+def book_banner(t):
+    """Mid-page navy band for teacher booking (Alireza's direct order 2026-12-25, added by Muse).
+    Reuses the .teach-banner look exactly (no new CSS, so fa-site.css and its hash stay unchanged);
+    rendered only on the home page, right after the «برای فارسی‌زبان‌ها ساخته شده» section.
+    Links to the /book-teachers/ landing; clicks sent to GTM as t["event"] via data-ga."""
+    return ('<section class="teach-banner" aria-labelledby="book-banner-h"><div class="teach-banner-in">'
+            '<h2 class="teach-banner-h" id="book-banner-h">%s</h2>'
+            '<p class="teach-banner-sub">%s</p>'
+            '<div class="teach-banner-ctas"><a class="teach-banner-cta" href="%s" data-ga="%s">%s</a></div>'
+            '</div></section>') % (inline(t["h2"]), inline(t["sub"]),
+                                   esc(t["href"]), esc(t["event"]), inline(t["cta"]))
+
 def hero_visual(p):
     if p["path"] == "/fa/":
         phone = re.search(r'<div class="lphone">.*?</div></div></div>', LANDING, re.S).group(0)
@@ -266,6 +278,8 @@ def page(p, css_v):
         body.append(today_section(p["today"]))
     for n, s in enumerate(p["sections"]):
         body.append(section(s, alt=(n % 2 == 0)))
+        if n == 2 and p.get("book_banner"):
+            body.append(book_banner(p["book_banner"]))
     if p.get("faq"):
         qa = "".join("<details><summary>%s</summary><p>%s</p></details>" % (inline(f["q"]), inline(f["a"])) for f in p["faq"])
         body.append('<section class="lsec%s" id="faq"><div class="lwrap"><div class="lsec-head"><div><h2>پرسش‌های رایج</h2></div></div>'

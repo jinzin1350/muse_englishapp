@@ -44,6 +44,17 @@ PAGES.append({
         "more": "جزئیات و شرایط ←",
         "href": "/teach/?utm_source=site&utm_medium=fa-home-banner&utm_campaign=teacher-recruit",
     },
+    # Mid-page booking band (Alireza's direct order 2026-12-25, added by Muse): same navy band
+    # family as teach_banner, rendered right after the «برای فارسی‌زبان‌ها ساخته شده» section;
+    # sends Persian speakers outside Iran to the teacher-booking landing. Copy per Alireza's
+    # approved 2026-12-24 brief.
+    "book_banner": {
+        "h2": "می‌خوای با استاد خصوصی جلو بری؟",
+        "sub": "فارسی‌زبانِ خارج از ایرانی؟ بهترین استادهای ایرانی رو با بهترین قیمت رزرو کن — آمادگی سلپیپ، آیلتس و پی‌تی‌ای، مکالمه‌ی روزانه و پارتنر زبان. کلاس خصوصی آنلاین از ۱۹ دلار کانادا؛ جلسه‌ی آشنایی فقط ۵ دلار.",
+        "cta": "رزرو کلاس",
+        "href": "https://museenglishapp.com/book-teachers/",
+        "event": "fa_book_banner_click",
+    },
     "status": "ready",
     "primary_keyword": "اپلیکیشن آموزش زبان انگلیسی رایگان",
     "secondary_keywords": ["اپلیکیشن آموزش زبان انگلیسی", "آموزش زبان انگلیسی رایگان", "یادگیری زبان انگلیسی با موبایل"],
