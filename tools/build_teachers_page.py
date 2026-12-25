@@ -143,8 +143,7 @@ def main():
 
     mins = {}
     for k, _, _ in bk.PRODUCTS:
-        mins[k] = {"cad": min(t["prices"][k]["cad"] for t in out),
-                   "irr": min(t["prices"][k]["irr"] for t in out)}
+        mins[k] = min(t["prices"][k] for t in out)
 
     cards = []
     for t in out:
@@ -170,11 +169,10 @@ def main():
             + (f'<p class="tc-bio">{html.escape(t["bio"])}</p>' if t["bio"] else "")
             + '<div class="tc-prices">'
             + f'<div class="tc-main-price"><span>کلاس خصوصی <small>(۵۰ دقیقه)</small></span>'
-              f'<span class="tc-price"><b>{cad(p["single"]["cad"])}</b> '
-              f'<small>{bk.fa_num(p["single"]["irr"])} تومان</small></span></div>'
-            + f'<div class="tc-sub-prices"><span>جلسه‌ی آشنایی {cad(p["trial"]["cad"])}</span>'
-              f'<span>پکیج ۴ جلسه‌ای {cad(p["pack4"]["cad"])}</span>'
-              f'<span>پکیج ۸ جلسه‌ای {cad(p["pack8"]["cad"])}</span></div>'
+              f'<span class="tc-price"><b>{cad(p["single"])}</b></span></div>'
+            + f'<div class="tc-sub-prices"><span>جلسه‌ی آشنایی {cad(p["trial"])}</span>'
+              f'<span>پکیج ۴ جلسه‌ای {cad(p["pack4"])}</span>'
+              f'<span>پکیج ۸ جلسه‌ای {cad(p["pack8"])}</span></div>'
             + '</div>'
             + '<a class="tc-book-btn" href="/book/">رزرو کلاس</a>'
             + '</article>')
@@ -183,8 +181,7 @@ def main():
     for k, label, mins_label in bk.PRODUCTS:
         price_rows.append(
             f'<div class="pr-row"><span>{label} <small>({mins_label})</small></span>'
-            f'<span class="pr-val">از <b>{cad(mins[k]["cad"])}</b> '
-            f'<small>({bk.fa_num(mins[k]["irr"])} تومان)</small></span></div>')
+            f'<span class="pr-val">از <b>{cad(mins[k])}</b></span></div>')
 
     goal_cards = []
     for gid, img, title, desc, alt in GOALS:
@@ -217,15 +214,14 @@ def main():
         .replace("%%TRUST_LINKED%%", trust_linked) \
         .replace("%%FAQ%%", faq_html) \
         .replace("%%FAQ_LD%%", faq_ld) \
-        .replace("%%MIN_SINGLE_CAD%%", bk.fa_cad(mins["single"]["cad"])) \
-        .replace("%%TRIAL_CAD%%", bk.fa_cad(mins["trial"]["cad"])) \
-        .replace("%%TRIAL_IRR%%", bk.fa_num(mins["trial"]["irr"]))
+        .replace("%%MIN_SINGLE_CAD%%", bk.fa_cad(mins["single"])) \
+        .replace("%%TRIAL_CAD%%", bk.fa_cad(mins["trial"]))
     dest = os.path.join(REPO, "book-teachers", "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="utf-8") as fh:
         fh.write(page)
     print(f"wrote {dest}: {len(out)} teachers, {len(page)} bytes; "
-          f"min single CA${mins['single']['cad']/100:.2f}, trial CA${mins['trial']['cad']/100:.2f}; "
+          f"min single CA${mins['single']/100:.2f}, trial CA${mins['trial']/100:.2f}; "
           f"linked learners floored: {linked}")
 
 
