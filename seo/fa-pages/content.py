@@ -26,10 +26,12 @@ PAGES.append({
     "today": {"h2": "درس‌های امروز", "sub": "درس تازهٔ امروز برای هر شش سطح. درس‌ها به انگلیسی ساده‌اند و بدون ثبت‌نام هم باز می‌شوند.", "see": "آرشیو درس‌ها ←", "href": "/blog/"},
     # Thin promo bar above the header, home page only (Alireza's brief 2026-12-24): sends Persian
     # speakers outside Iran to the teacher-booking landing. Text exactly as approved.
+    # 2026-12-25 (Muse, on Alireza's direct order): text completed to the FULL approved brief —
+    # the price clause was missing — and the href made absolute, per the brief.
     "promo_bar": {
-        "text": "🌍 خارج از ایرانی؟ بهترین اساتید ایرانی رو با بهترین قیمت رزرو کن — آمادگی سلپیپ، آیلتس و PTE، مکالمه و پارتنر زبان",
+        "text": "🌍 خارج از ایرانی؟ بهترین اساتید ایرانی رو با بهترین قیمت رزرو کن — آمادگی سلپیپ، آیلتس و PTE، مکالمه و پارتنر زبان؛ کلاس خصوصی آنلاین از ۱۹ دلار کانادا، جلسه‌ی آشنایی فقط ۵ دلار",
         "cta": "رزرو کلاس",
-        "href": "/book-teachers/",
+        "href": "https://museenglishapp.com/book-teachers/",
         "event": "fa_banner_book_click",
     },
     # Teacher-recruitment band right after the hero (Muse's request 2026-12-19). Same copy as the
