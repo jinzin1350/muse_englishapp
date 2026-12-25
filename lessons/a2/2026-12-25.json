@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-25",
+ "theme": "family and relationships",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "afraid of",
+   "pos": "adjective",
+   "meaning": "Feeling fear about something.",
+   "example": "Are you afraid of the dark?",
+   "example_fa": "آیا از تاریکی می‌ترسی؟",
+   "pronunciation": "əˈfreɪd əv",
+   "persian": "ترسیدن از",
+   "photo": "media/a2/2026-12-25/photos/afraid-of.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/afraid-of.mp3"
+  },
+  {
+   "word": "after",
+   "pos": "preposition",
+   "meaning": "later than something else",
+   "example": "We will go to the park after lunch.",
+   "example_fa": "بعد از ناهار به پارک می‌رویم.",
+   "pronunciation": "ˈæftər",
+   "persian": "بعد از، پس از",
+   "photo": "media/a2/2026-12-25/photos/after.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/after.mp3"
+  },
+  {
+   "word": "air",
+   "pos": "noun",
+   "meaning": "the gas around us that we breathe",
+   "example": "We need clean air to live.",
+   "example_fa": "ما برای زندگی به هوای پاک نیاز داریم.",
+   "pronunciation": "er",
+   "persian": "هوا",
+   "photo": "media/a2/2026-12-25/photos/air.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/air.mp3"
+  },
+  {
+   "word": "album",
+   "pos": "noun",
+   "meaning": "a collection of songs by one artist",
+   "example": "I bought her new music album.",
+   "example_fa": "آلبوم موسیقی جدید او را خریدم.",
+   "pronunciation": "ˈælbəm",
+   "persian": "آلبوم (موسیقی)",
+   "photo": "media/a2/2026-12-25/photos/album.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/album.mp3"
+  },
+  {
+   "word": "also",
+   "pos": "adverb",
+   "meaning": "In addition; too.",
+   "example": "I like pizza, and I also like pasta.",
+   "example_fa": "من پیتزا دوست دارم و پاستا را هم دوست دارم.",
+   "pronunciation": "ˈɔlsoʊ",
+   "persian": "همچنین، نیز",
+   "photo": "media/a2/2026-12-25/photos/also.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/also.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-25/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: A Family Evening",
+  "audio": "media/a2/2026-12-25/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-25/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-25/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Sara and the Evening Music",
+  "audio": "media/a2/2026-12-25/shadowing.mp3",
+  "transcript": "media/a2/2026-12-25/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-25/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-25/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-25/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'afraid of' mean?",
+   "options": [
+    "In addition; too.",
+    "later than something else",
+    "a collection of songs by one artist",
+    "Feeling fear about something."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'after' mean?",
+   "options": [
+    "Feeling fear about something.",
+    "later than something else",
+    "the gas around us that we breathe",
+    "In addition; too."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'air' mean?",
+   "options": [
+    "Feeling fear about something.",
+    "the gas around us that we breathe",
+    "In addition; too.",
+    "a collection of songs by one artist"
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'album' mean?",
+   "options": [
+    "later than something else",
+    "Feeling fear about something.",
+    "In addition; too.",
+    "a collection of songs by one artist"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'also' mean?",
+   "options": [
+    "Feeling fear about something.",
+    "In addition; too.",
+    "the gas around us that we breathe",
+    "a collection of songs by one artist"
+   ],
+   "answer": 1
+  }
+ ]
+}
