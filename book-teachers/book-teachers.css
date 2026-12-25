@@ -11,10 +11,15 @@
   --shadow:0 2px 10px rgba(20,36,75,.05),0 14px 34px rgba(20,36,75,.06);
   --shadow-img:0 12px 40px rgba(20,36,75,.16);
 }
+/* Persian text in Vazirmatn (the same files as the /fa/ pages), 2026-12-24 */
+@font-face{font-family:"Vazirmatn";src:url(/fa/fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url(/fa/fonts/Vazirmatn-Medium.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url(/fa/fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url(/fa/fonts/Vazirmatn-ExtraBold.woff2) format("woff2");font-weight:800 900;font-display:swap}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,-apple-system,sans-serif;
+body{margin:0;font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,-apple-system,sans-serif;
   background:var(--cream);color:var(--ink);line-height:1.9;font-size:16.5px;
   overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
@@ -201,3 +206,14 @@ a{color:var(--orange-d)}
   .goal-grid{grid-template-columns:repeat(3,1fr)}
   .goal-card:last-child{grid-column:auto}
 }
+
+/* ---------- 2026-12-24 rewrite: two real teachers, group box ---------- */
+.tc-grid.tc-two{max-width:760px;margin-left:auto;margin-right:auto}
+@media (min-width:960px){.tc-grid.tc-two{grid-template-columns:repeat(2,1fr)}}
+.tc-card-id h3 bdi{unicode-bidi:isolate}
+.grp-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:var(--s3);margin:var(--s4) auto 0;max-width:760px;text-align:center}
+.grp-box p{margin:0 0 var(--s3);color:var(--ink);font-size:16px}
+.hero-contrast span[dir="ltr"],.pr-val span[dir="ltr"]{unicode-bidi:isolate}
+.footer a{color:var(--muted)}
+.pr-row .pr-per{display:block;font-size:13px;line-height:1.6}
