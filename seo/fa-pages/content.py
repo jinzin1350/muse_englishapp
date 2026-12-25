@@ -24,6 +24,14 @@ PAGES.append({
               ["icon-photos", "۹٬۱۴۱ لغت", "با معنی فارسی"], ["badge-xp", "۱۰۰٪ رایگان", "بدون اشتراک"]],
     "hand": ["یاد بگیر", "تمرین کن", "پیشرفت کن"],
     "today": {"h2": "درس‌های امروز", "sub": "درس تازهٔ امروز برای هر شش سطح. درس‌ها به انگلیسی ساده‌اند و بدون ثبت‌نام هم باز می‌شوند.", "see": "آرشیو درس‌ها ←", "href": "/blog/"},
+    # Thin promo bar above the header, home page only (Alireza's brief 2026-12-24): sends Persian
+    # speakers outside Iran to the teacher-booking landing. Text exactly as approved.
+    "promo_bar": {
+        "text": "🌍 خارج از ایرانی؟ بهترین اساتید ایرانی رو با بهترین قیمت رزرو کن — آمادگی سلپیپ، آیلتس و PTE، مکالمه و پارتنر زبان",
+        "cta": "رزرو کلاس",
+        "href": "/book-teachers/",
+        "event": "fa_banner_book_click",
+    },
     # Teacher-recruitment band right after the hero (Muse's request 2026-12-19). Same copy as the
     # app landing's banner in index.html (.teach-banner, commit 4781ae3); /teach/ is a separate page.
     "teach_banner": {

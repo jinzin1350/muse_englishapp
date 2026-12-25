@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="preload" href="/fa/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fa/assets/fa-site.css?v=a0c4d9dc">
+<link rel="stylesheet" href="/fa/assets/fa-site.css?v=14d00b32">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://museenglishapp.com/fa/#webpage", "url": "https://museenglishapp.com/fa/", "name": "اپلیکیشن آموزش زبان انگلیسی رایگان | Muse English", "description": "هر روز یک درس کامل انگلیسی در سطح خودتان: لغت با معنی فارسی، پادکست، تمرین تلفظ و گرامر. از A1 تا C2، کاملاً رایگان و بدون اشتراک.", "inLanguage": "fa", "isPartOf": {"@type": "WebSite", "@id": "https://museenglishapp.com/#website", "name": "Muse English", "url": "https://museenglishapp.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "صفحهٔ اصلی", "item": "https://museenglishapp.com/fa/"}]}]}</script>
 <!-- Hotjar Tracking Code for https://muse-englishapp.pages.dev/ -->
   <!-- HOTJAR_AUTH_GATE (2026-11-24): after Google sign-in the page opens with the login tokens in the
@@ -59,6 +59,7 @@
 </head>
 <body>
 <div id="landing">
+<aside class="lfa-promo" aria-label="رزرو کلاس با استاد"><div class="lfa-promo-in"><p class="lfa-promo-txt">🌍 خارج از ایرانی؟ بهترین اساتید ایرانی رو با بهترین قیمت رزرو کن — آمادگی سلپیپ، آیلتس و <bdi>PTE</bdi>، مکالمه و پارتنر زبان</p><a class="lfa-promo-cta" href="/book-teachers/" data-ga="fa_banner_book_click">رزرو کلاس</a></div></aside>
 <header class="lnav"><div class="lnav-in">
 <a class="lbrand" href="/fa/"><img src="/icons/icon-192.png" alt="" width="34" height="34"><bdi>Muse English</bdi></a>
 <button class="lfa-burger" type="button" aria-label="منو" aria-expanded="false" aria-controls="lfa-nav">☰</button>
@@ -88,6 +89,8 @@
 document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.lfa-burger');
   if (b) { var h = b.closest('.lnav'); if (h) { var open = h.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); } return; }
+  var g = e.target.closest && e.target.closest('[data-ga]');
+  if (g) { try { (window.dataLayer = window.dataLayer || []).push({ event: g.getAttribute('data-ga'), link_url: g.href }); } catch (err) {} }
   var a = e.target.closest && e.target.closest('[data-home-lang]');
   if (a) { try { localStorage.setItem('muse_home_lang', a.getAttribute('data-home-lang')); } catch (err) {} }
 });

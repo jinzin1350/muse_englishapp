@@ -168,6 +168,14 @@ def today_section(t):
     return ('<section class="lsec" id="today"><div class="lwrap"><div class="lsec-head"><div><h2>%s</h2><p class="lsec-sub">%s</p></div>'
             '<a class="lsee" href="%s">%s</a></div>%s</div></section>') % (inline(t["h2"]), inline(t["sub"]), esc(t["href"]), inline(t["see"]), grid)
 
+def promo_bar(t):
+    """Thin full-width bar above the header (scrolls away with the page; the header below stays sticky).
+    No close button. Clicks are sent to GTM as t["event"] by the page script (data-ga)."""
+    return ('<aside class="lfa-promo" aria-label="رزرو کلاس با استاد"><div class="lfa-promo-in">'
+            '<p class="lfa-promo-txt">%s</p>'
+            '<a class="lfa-promo-cta" href="%s" data-ga="%s">%s</a>'
+            '</div></aside>\n') % (inline(t["text"]), esc(t["href"]), esc(t["event"]), inline(t["cta"]))
+
 def teach_banner(t):
     """Full-width navy band for teacher recruitment, right after the hero (mirrors .teach-banner in
     css/main.css on the app landing; links to the standalone /teach/ page). No JS, no images."""
@@ -216,6 +224,7 @@ def fa_pages_html(path):
 def page(p, css_v):
     path = p["path"]; url = SITE + path; home = path == "/fa/"
     nav = nav_html(path)
+    promo = promo_bar(p["promo_bar"]) if p.get("promo_bar") else ""
     hreflang = ""
     if home:
         hreflang = ('<link rel="alternate" hreflang="fa" href="%s/fa/">\n'
@@ -312,7 +321,7 @@ def page(p, css_v):
 </head>
 <body>
 <div id="landing">
-<header class="lnav"><div class="lnav-in">
+{promo}<header class="lnav"><div class="lnav-in">
 <a class="lbrand" href="/fa/"><img src="/icons/icon-192.png" alt="" width="34" height="34"><bdi>Muse English</bdi></a>
 {nav}
 <div class="lfa-acts"><a class="lfa-alink" href="/#/signin">ورود</a><a class="lnav-cta" href="/#/signup">شروع رایگان</a></div>
@@ -328,6 +337,8 @@ def page(p, css_v):
 document.addEventListener('click', function (e) {{
   var b = e.target.closest && e.target.closest('.lfa-burger');
   if (b) {{ var h = b.closest('.lnav'); if (h) {{ var open = h.classList.toggle('open'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }} return; }}
+  var g = e.target.closest && e.target.closest('[data-ga]');
+  if (g) {{ try {{ (window.dataLayer = window.dataLayer || []).push({{ event: g.getAttribute('data-ga'), link_url: g.href }}); }} catch (err) {{}} }}
   var a = e.target.closest && e.target.closest('[data-home-lang]');
   if (a) {{ try {{ localStorage.setItem('muse_home_lang', a.getAttribute('data-home-lang')); }} catch (err) {{}} }}
 }});
@@ -416,6 +427,19 @@ bdi{unicode-bidi:isolate}
 .lfa-sec-txt{display:flex;flex-direction:column;gap:6px;padding:16px 18px 20px}
 .lfa-sec-txt b{font-family:"Fredoka","Vazirmatn",system-ui,sans-serif;font-size:19px;color:#1c2430}
 .lfa-sec-txt span{color:#5b6472;font-size:14.5px;line-height:1.75}
+/* Promo bar above the /fa/ home header (book a teacher; not sticky, no close button). */
+.lfa-promo{background:#191930;color:#fff}
+.lfa-promo-in{max-width:1280px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:center;gap:14px}
+.lfa-promo-txt{margin:0;font-size:14.5px;line-height:1.6;font-weight:600;color:#fff}
+#landing .lfa-promo-cta{flex:none;background:#FF9600;color:#191930;font-weight:800;font-size:14px;line-height:1;padding:9px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
+#landing .lfa-promo-cta:hover{background:#FFAA33}
+#landing .lfa-promo-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:760px){
+  .lfa-promo-in{flex-direction:column;gap:6px;padding:7px 12px 8px;text-align:center}
+  .lfa-promo-txt{font-size:12.5px;line-height:1.6;font-weight:600}
+  #landing .lfa-promo-cta{font-size:13px;padding:7px 16px}
+}
+@media(max-width:370px){.lfa-promo-txt{font-size:12px}}
 /* Teacher-recruitment band after the /fa/ home hero (same look as .teach-banner in css/main.css). */
 .teach-banner{background:#14244B;color:#fff;padding:72px 20px;text-align:center}
 .teach-banner-in{max-width:880px;margin:0 auto}
