@@ -20,9 +20,9 @@ teachers, computed at generation time — never hardcoded. The trust-bar
 learner count is the live profiles.referred_by total for the two
 founding teachers, floored to the nearest 50.
 
-Imagery: flat editorial illustrations in book-teachers/assets/,
-generated 2026-12-25 via the gpt-image-2 style library (templates:
-illustration-art-style + scene-storytelling; no text inside images).
+Imagery (2026-12-25, Alireza): no illustrations. The hero is a coded preview
+of the booking screen and "what the teacher does" a sample chat. If photos
+are added they must be real photos, no hijab, no cartoons.
 
 Usage: python3 tools/build_teachers_page.py   (writes book-teachers/index.html)
 Reads the service key from ~/.config/supabase/service_role_key.
@@ -155,8 +155,8 @@ def main():
         stats = bk.TCH_STATS.get(t["ref_code"])
         stats_html = ""
         if stats:
-            stats_html = (f'<div class="tc-stats">👥 {bk.fa_num(stats["students"])} زبان‌آموز · '
-                          f'⭐ {bk.fa_num(stats["satisfaction"])}٪ رضایت</div>')
+            stats_html = (f'<div class="tc-stats">{bk.fa_num(stats["students"])} زبان‌آموز · '
+                          f'{bk.fa_num(stats["satisfaction"])}٪ رضایت</div>')
         p = t["prices"]
         cards.append(
             f'<article class="tc-card" data-ref="{html.escape(t["ref_code"], quote=True)}">'
@@ -164,7 +164,7 @@ def main():
             f'<div class="tc-card-id"><h3>{html.escape(t["display_name"])}</h3>'
             f'{stars_html(t["stars"])}'
             + (f'<div class="tc-spec">{html.escape(t["specialty"])}</div>' if t["specialty"] else "")
-            + (f'<div class="tc-exp">🎓 {bk.fa_num(t["experience_years"])} سال سابقه تدریس</div>' if t["experience_years"] else "")
+            + (f'<div class="tc-exp">{bk.fa_num(t["experience_years"])} سال سابقه تدریس</div>' if t["experience_years"] else "")
             + f'</div></div>'
             + stats_html
             + (f'<p class="tc-bio">{html.escape(t["bio"])}</p>' if t["bio"] else "")
@@ -190,7 +190,7 @@ def main():
     for gid, img, title, desc, alt in GOALS:
         goal_cards.append(
             f'<article class="goal-card" id="{gid}">'
-            f'<img src="{img}" alt="{html.escape(alt, quote=True)}" loading="lazy" width="900" height="675">'
+            f''
             f'<div class="goal-body"><h3>{title}</h3><p>{desc}</p>'
             f'<a class="goal-btn" href="/book/">رزرو کلاس</a></div></article>')
 
@@ -245,9 +245,9 @@ TEMPLATE = r"""<!doctype html>
 <meta property="og:title" content="بهترین استادهای ایران، با بهترین قیمت — برای فارسی‌زبان‌های خارج از ایران">
 <meta property="og:description" content="آمادگی سلپیپ، آیلتس و PTE، مکالمه‌ی روزانه و پارتنر زبان با استادهای منتخب ایران: کلاس خصوصی آنلاین از %%MIN_SINGLE_CAD%% دلار کانادا، جلسه‌ی آشنایی فقط %%TRIAL_CAD%% دلار کانادا. لغو رایگان تا ۴۸ ساعت قبل از کلاس.">
 <meta property="og:url" content="https://museenglishapp.com/book-teachers/">
-<meta property="og:image" content="https://museenglishapp.com/book-teachers/assets/hero.webp">
+<meta property="og:image" content="https://museenglishapp.com/media/landing/mascot-cta.webp">
 <meta property="og:locale" content="fa_IR">
-<link rel="stylesheet" href="book-teachers.css?v=2">
+<link rel="stylesheet" href="book-teachers.css?v=4">
 <script type="application/ld+json">%%FAQ_LD%%</script>
 </head>
 <body>
@@ -261,22 +261,22 @@ TEMPLATE = r"""<!doctype html>
 
 <main>
 <section class="hero">
-<div class="shell">
-<p class="hero-eyebrow">🌍 برای فارسی‌زبان‌های خارج از ایران</p>
+<div class="shell hero-grid">
+<div class="hero-text">
+<p class="hero-eyebrow">برای فارسی‌زبان‌های خارج از ایران</p>
 <h1>فارسی‌زبانِ خارج از ایران؟<br>بهترین استادهای ایران رو با بهترین قیمت رزرو کن</h1>
 <p class="hero-sub">کلاس خصوصی آنلاین برای آمادگی سلپیپ، آیلتس و PTE، برای مکالمه‌ی روزانه یا به‌عنوان پارتنر زبان — استادت رو خودت انتخاب می‌کنی، به وقت محلی خودت کلاس می‌ذاری، و کسری از قیمت استادهای خارج رو می‌دی.</p>
 <div class="hero-ctas">
 <a class="button primary big" href="/book/">رزرو کلاس</a>
 <a class="button big" href="#teachers">دیدن استادها</a>
 </div>
-<div class="chips" aria-label="هدف‌های یادگیری">
-<a class="chip" href="#goal-celpip">آمادگی سلپیپ</a>
-<a class="chip" href="#goal-ielts">آمادگی آیلتس</a>
-<a class="chip" href="#goal-pte">آمادگی PTE</a>
-<a class="chip" href="#goal-conversation">مکالمه‌ی روزانه</a>
-<a class="chip" href="#goal-partner">پارتنر زبان</a>
 </div>
-<img class="hero-img" src="assets/hero.webp" alt="کلاس آنلاین زبان؛ استاد ایرانی در تهران و زبان‌آموز در تورنتو در یک تماس ویدیویی" width="1280" height="720" fetchpriority="high">
+<div class="pv" role="img" aria-label="نمونه‌ی صفحه‌ی رزرو: انتخاب ساعت کلاس با استاد به وقت تورنتو"><div aria-hidden="true">
+<div class="pv-head"><img src="https://museenglishapp.com/sb/storage/v1/object/public/teacher-photos/f5048827-5181-4415-8144-b02e093e12c8/photo.jpeg" alt="" width="56" height="56"><div><b dir="ltr">Mehrad</b><span>کلاس خصوصی، ۵۰ دقیقه</span></div></div>
+<div class="pv-days"><span>شنبه</span><span class="on">یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span></div>
+<div class="pv-slots"><span>۱۰:۰۰</span><span>۱۱:۰۰</span><span class="on">۱۸:۰۰</span><span>۱۹:۰۰</span><span>۲۰:۰۰</span><span>۲۱:۰۰</span></div>
+<div class="pv-foot"><span>یکشنبه، ساعت ۱۸:۰۰</span><span class="pv-tz">به وقت تورنتو</span></div>
+</div></div>
 </div>
 </section>
 
@@ -296,21 +296,27 @@ TEMPLATE = r"""<!doctype html>
 <section class="shell section">
 <h2 class="sec-title">چرا استاد ایرانی؟</h2>
 <div class="why-grid">
-<div class="why-card"><div class="why-ico">⭐</div><h3>استادهای منتخب</h3><p>هر استاد قبل از اینکه اینجا بیاد بررسی و تأیید شده. ستاره و سابقه‌ش روی کارتش هست و خودت انتخاب می‌کنی.</p></div>
-<div class="why-card"><div class="why-ico">💰</div><h3>بهترین قیمت</h3><p>استادها توی ایران‌ان؛ برای همین همون کیفیت رو با کسری از قیمت استادهای کانادا و اروپا می‌گیری. کلاس خصوصی اون‌ور از ۵۰ تا ۸۰ دلار شروع می‌شه؛ اینجا از %%MIN_SINGLE_CAD%% دلار کانادا.</p></div>
-<div class="why-card"><div class="why-ico">🗣️</div><h3>هم‌زبان توئه</h3><p>هر جا گیر کردی، به فارسی برات توضیح می‌ده. برای رد شدن از غلط‌های ریشه‌ای، این از هر روشی سریع‌تره.</p></div>
-<div class="why-card"><div class="why-ico">🕒</div><h3>به وقت خودت</h3><p>ساعت کلاس‌ها رو به وقت محلی خودت می‌بینی و رزرو می‌کنی — تورنتو، لندن یا سیدنی، فرقی نمی‌کنه.</p></div>
+<div class="why-card"><h3>استادهای منتخب</h3><p>هر استاد قبل از اینکه اینجا بیاد بررسی و تأیید شده. ستاره و سابقه‌ش روی کارتش هست و خودت انتخاب می‌کنی.</p></div>
+<div class="why-card"><h3>بهترین قیمت</h3><p>استادها توی ایران‌ان؛ برای همین همون کیفیت رو با کسری از قیمت استادهای کانادا و اروپا می‌گیری. کلاس خصوصی اون‌ور از ۵۰ تا ۸۰ دلار شروع می‌شه؛ اینجا از %%MIN_SINGLE_CAD%% دلار کانادا.</p></div>
+<div class="why-card"><h3>هم‌زبان توئه</h3><p>هر جا گیر کردی، به فارسی برات توضیح می‌ده. برای رد شدن از غلط‌های ریشه‌ای، این از هر روشی سریع‌تره.</p></div>
+<div class="why-card"><h3>به وقت خودت</h3><p>ساعت کلاس‌ها رو به وقت محلی خودت می‌بینی و رزرو می‌کنی — تورنتو، لندن یا سیدنی، فرقی نمی‌کنه.</p></div>
 </div>
 </section>
 
 <section class="shell section">
 <h2 class="sec-title">استاد برات چیکار می‌کنه؟</h2>
-<img class="wide-img" src="assets/why.webp" alt="چت با استاد در اپ، تکلیف و چک‌لیست انجام‌شده و استاد در تماس ویدیویی" loading="lazy" width="1280" height="720">
+<div class="help-grid">
+<div class="ch" role="img" aria-label="نمونه‌ی چت زبان‌آموز با استاد"><div aria-hidden="true">
+<p class="ch-me">فرق <bdi>say</bdi> و <bdi>tell</bdi> رو قاطی می‌کنم</p>
+<p class="ch-t">بعد از <bdi>tell</bdi> همیشه می‌گی به کی<span class="ch-ex" dir="ltr">She <b>told me</b> the news.</span><span class="ch-ex" dir="ltr">She <b>said</b> she was tired.</span></p>
+<p class="ch-t">دو تا جمله با هر کدوم بنویس و بفرست</p>
+</div></div>
 <div class="why-grid">
-<div class="why-card"><div class="why-ico">💬</div><h3>چت واقعی با استاد</h3><p>سؤالت رو از یه آدم واقعی می‌پرسی، نه ربات. جواب رو خود استاد می‌ده.</p></div>
-<div class="why-card"><div class="why-ico">📝</div><h3>تکلیف و بازخورد</h3><p>بر اساس سطحت تکلیف می‌فرسته و جواب‌هات رو چک می‌کنه؛ وسط راه تنها نمی‌مونی.</p></div>
-<div class="why-card"><div class="why-ico">🧭</div><h3>برنامه‌ی مخصوص تو</h3><p>مسیر یادگیریت با نظر استاد جلو می‌ره — برای هدفت: امتحان، مکالمه، یا هر دو.</p></div>
-<div class="why-card"><div class="why-ico">🎥</div><h3>کلاس زنده</h3><p>خصوصی یا نیمه‌خصوصی (۲ تا ۴ نفره)، با گوگل میت؛ ضبط و متن جلسه داخل اپ می‌مونه.</p></div>
+<div class="why-card"><h3>چت واقعی با استاد</h3><p>سؤالت رو از یه آدم واقعی می‌پرسی، نه ربات. جواب رو خود استاد می‌ده.</p></div>
+<div class="why-card"><h3>تکلیف و بازخورد</h3><p>بر اساس سطحت تکلیف می‌فرسته و جواب‌هات رو چک می‌کنه؛ وسط راه تنها نمی‌مونی.</p></div>
+<div class="why-card"><h3>برنامه‌ی مخصوص تو</h3><p>مسیر یادگیریت با نظر استاد جلو می‌ره — برای هدفت: امتحان، مکالمه، یا هر دو.</p></div>
+<div class="why-card"><h3>کلاس زنده</h3><p>خصوصی یا نیمه‌خصوصی (۲ تا ۴ نفره)، با گوگل میت؛ ضبط و متن جلسه داخل اپ می‌مونه.</p></div>
+</div>
 </div>
 </section>
 
@@ -363,7 +369,6 @@ TEMPLATE = r"""<!doctype html>
 
 <section class="cta-band">
 <div class="shell">
-<img class="cta-img" src="assets/cta.webp" alt="زبان‌آموز خوشحال در کلاس آنلاین با استاد ایرانی؛ از تهران تا تورنتو" loading="lazy" width="1600" height="686">
 <h2>استادت منتظرته</h2>
 <p>جلسه‌ی آشنایی رو با %%TRIAL_CAD%% دلار کانادا رزرو کن؛ بدون تعهد، فقط امتحانش کن.</p>
 <div class="hero-ctas">
