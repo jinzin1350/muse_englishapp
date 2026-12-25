@@ -644,7 +644,7 @@
       var r = await S.sb.rpc('validate_discount_code', { p_teacher_id: teacherId, p_code: code });
       if (r.error || r.data == null) return null;
       var pct = parseInt(r.data, 10);
-      return (pct >= 1 && pct <= 90) ? pct : null;
+      return (pct >= 1 && pct <= 100) ? pct : null;
     } catch (e) { return null; }
   }
   async function discountRedeem(orderId, teacherId, code) {
@@ -854,6 +854,23 @@
         starts_at: S.sel.slot, duration_min: prod.minutes, kind: kind, status: 'pending_payment'
       });
       if (bIns.error) throw bIns.error;
+      /* 100% code: the total is 0 — the checkout function activates the
+         order as paid server-side and returns the usual success URL, so
+         no Stripe session and no "message Support to pay". On failure we
+         fall through to the normal branches below. */
+      if (!(amounts.amount > 0)) {
+        try { sessionStorage.setItem('book_last', JSON.stringify({
+          teacher: t.display_name, product: PRODUCT_LABELS[S.sel.product], slot: S.sel.slot })); } catch (e) {}
+        var fsess = await S.sb.auth.getSession();
+        var ftok = (fsess && fsess.data && fsess.data.session && fsess.data.session.access_token) || '';
+        var fr = await fetch('/api/stripe-class-checkout', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer ' + ftok, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order_id: order.id, return_to: 'book' })
+        });
+        var fd = await fr.json().catch(function () { return {}; });
+        if (fr.ok && fd.free && fd.url) { location.href = fd.url; return; }
+      }
       if (ir) {
         showDone('manual', summaryLines(t.display_name, PRODUCT_LABELS[S.sel.product], S.sel.slot));
         return;

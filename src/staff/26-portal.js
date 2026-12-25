@@ -2318,7 +2318,7 @@ async function apPaintDiscountCodes(box, tid) {
     }).join('') : '<p class="muted" style="font-size:0.85rem">No codes for this teacher yet.</p>') +
     '<div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.6rem">' +
       '<input type="text" id="app-disc-code" class="tw-input" placeholder="CODE" maxlength="32" style="width:130px" aria-label="Discount code">' +
-      '<label class="muted">% <input type="number" id="app-disc-pct" class="tw-input" min="1" max="90" step="1" style="width:70px" aria-label="Percent off"></label>' +
+      '<label class="muted">% <input type="number" id="app-disc-pct" class="tw-input" min="1" max="100" step="1" style="width:70px" aria-label="Percent off"></label>' +
       '<label class="muted">Max uses <input type="number" id="app-disc-max" class="tw-input" min="1" step="1" style="width:80px" placeholder="∞" aria-label="Max uses (optional)"></label>' +
       '<label class="muted">Expires <input type="date" id="app-disc-exp" class="tw-input" style="width:150px" aria-label="Expiry date (optional)"></label>' +
       '<button class="btn btn-sm" id="app-disc-add">Add code</button>' +
@@ -2357,7 +2357,7 @@ async function apPaintDiscountCodes(box, tid) {
     var expVal = host.querySelector('#app-disc-exp').value || '';
     if (msg) msg.textContent = '';
     if (!codeTxt) { if (msg) msg.textContent = 'Enter a code first.'; return; }
-    if (!(pct >= 1 && pct <= 90)) { if (msg) msg.textContent = 'Percent must be between 1 and 90.'; return; }
+    if (!(pct >= 1 && pct <= 100)) { if (msg) msg.textContent = 'Percent must be between 1 and 100.'; return; }
     if (maxUses != null && !(maxUses >= 1)) { if (msg) msg.textContent = 'Max uses must be 1 or more (or empty).'; return; }
     addBtn.disabled = true;
     try {

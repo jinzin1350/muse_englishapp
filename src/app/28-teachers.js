@@ -843,7 +843,7 @@ async function tchDiscountValidate(teacherId, code) {
     var r = await sb.rpc('validate_discount_code', { p_teacher_id: teacherId, p_code: code });
     if (r.error || r.data == null) return null;
     var pct = parseInt(r.data, 10);
-    return (pct >= 1 && pct <= 90) ? pct : null;
+    return (pct >= 1 && pct <= 100) ? pct : null;
   } catch (e) { return null; }
 }
 async function tchDiscountRedeem(orderId, teacherId, code) {
@@ -863,6 +863,25 @@ async function tchDiscountUndo(order) {
       discount_code: null, discount_percent: null, discount_amount: null
     }).eq('id', order.id);
   } catch (e) {}
+}
+/* Zero-total orders (a 100% code — discount-codes-100.sql): nothing to
+   charge, so no Stripe session and no "message Support to pay". The
+   checkout function recognises a pending order whose amount is 0 and
+   activates it server-side exactly like the Stripe webhook does (order
+   -> paid, its bookings -> booked), returning { free: true, url }. Used
+   by the private checkout here and the group buy in 27f-group-classes.js. */
+async function tchFreeActivate(orderId) {
+  try {
+    var sess = await sb.auth.getSession();
+    var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';
+    var r = await fetch('/api/stripe-class-checkout', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order_id: orderId })
+    });
+    var d = await r.json().catch(function () { return {}; });
+    return { ok: !!(r.ok && d.free), url: d.url || '' };
+  } catch (e) { return { ok: false, url: '' }; }
 }
 /* Split a {irr, cad} price pair by a percent code. */
 function tchDiscSplit(pair, percent) {
@@ -965,6 +984,21 @@ async function tchDoCheckout(v, t) {
     });
     if (bIns.error) throw bIns.error;
     trackEvent('class_order_created', { product: sel.product, method: iran ? 'manual' : 'stripe' });
+    /* 100% code: the total is 0 — activate the order as a free booking
+       instead of asking for a payment that does not exist. On failure we
+       fall through to the normal branches (the order stays pending and
+       can be finished from My classes). */
+    if (!(amounts.amount > 0)) {
+      var fa = await tchFreeActivate(order.id);
+      if (fa.ok) {
+        trackEvent('class_free_order', { product: sel.product });
+        tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Booked! Your class is on ', 'رزرو شد! کلاست ')) +
+          '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +
+          esc(tchT('. The meeting link will appear in My classes before the session.', ' ـه. لینک جلسه قبل از شروع توی «کلاس‌های من» میاد.')) +
+          '<br><a class="btn btn-orange btn-block" href="#/my-classes" style="margin-top:.8rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>');
+        return;
+      }
+    }
     if (iran) {
       tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Your spot is saved for ', 'جات برای ')) +
         '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +

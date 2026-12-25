@@ -13,6 +13,13 @@
  *        Toman via Support — region from the profile phone, never IP)
  *     -> 404 { error: "order" } when the order is not the caller's / not a
  *        pending CAD Stripe order
+ *     -> { url, free: true } when the pending order's amount is 0 (a 100%
+ *        discount code): there is nothing to charge, so instead of a
+ *        Stripe session the order is activated exactly like the webhook
+ *        activates a paid one (order -> paid, its bookings -> booked,
+ *        Meet ensured) and url is the caller's normal success URL. This
+ *        applies to manual/Toman orders too — a free order never needs a
+ *        payment step. Orders with amount > 0 are completely unaffected.
  *
  * The order row (class_orders) is created by the app first, with the price
  * snapshot from CLASS_PRICES in src/app/28-teachers.js; the amount charged
@@ -93,8 +100,17 @@ async function handleCheckout(context) {
   if (!oRes.ok) return json({ error: 'order' }, 500);
   const orows = await oRes.json();
   const order = orows && orows[0];
-  if (!order || order.learner_id !== user.id || order.status !== 'pending' ||
-      order.currency !== 'CAD' || order.method !== 'stripe') {
+  if (!order || order.learner_id !== user.id || order.status !== 'pending') {
+    return json({ error: 'order' }, 404);
+  }
+
+  /* Zero-total order (100% discount code): activate it as a free order
+     instead of opening a CA$0 Stripe session, which Stripe rejects. */
+  if (!(Number(order.amount) > 0)) {
+    return await activateFreeOrder(context, order, user, body);
+  }
+
+  if (order.currency !== 'CAD' || order.method !== 'stripe') {
     return json({ error: 'order' }, 404);
   }
 
@@ -140,4 +156,55 @@ async function handleCheckout(context) {
     return json({ error: 'stripe', detail: err.code || 'unknown', message: err.message || '' }, 500);
   }
   return json({ url: session.url });
+}
+
+/* Zero-total orders: flip the order to paid and its held bookings to
+   booked with the service role — the exact writes stripe-webhook.js does
+   on checkout.session.completed — then answer with the caller's normal
+   success URL so the client lands where a paid checkout would land. */
+async function activateFreeOrder(context, order, user, body) {
+  const env = context.env;
+  const srk = env.SUPABASE_SERVICE_ROLE_KEY || '';
+  if (!srk) return json({ error: 'not_configured' }, 503);
+  const sbHeaders = {
+    apikey: srk, Authorization: 'Bearer ' + srk,
+    'Content-Type': 'application/json', Prefer: 'return=minimal',
+  };
+  async function patchTable(table, filter, fields) {
+    const r = await fetch(SB_URL + '/rest/v1/' + table + '?' + filter, {
+      method: 'PATCH', headers: sbHeaders, body: JSON.stringify(fields),
+    });
+    return r.ok;
+  }
+  const ok1 = await patchTable('class_orders', 'id=eq.' + order.id + '&status=eq.pending', {
+    status: 'paid', paid_at: new Date().toISOString(),
+  });
+  const ok2 = await patchTable('bookings', 'order_id=eq.' + order.id + '&status=eq.pending_payment', {
+    status: 'booked',
+  });
+  if (!ok1 || !ok2) return json({ error: 'db_update_failed' }, 500);
+  /* Google Meet: same best-effort ensure as the webhook — a Meet failure
+     must never fail the activation; /api/meet-sync also backfills. */
+  try {
+    const internal = env.MEET_INTERNAL_SECRET || '';
+    if (internal) {
+      const br = await fetch(SB_URL + '/rest/v1/bookings?order_id=eq.' + order.id +
+        '&status=eq.booked&select=id', { headers: sbHeaders });
+      if (br.ok) {
+        const rows = await br.json();
+        const origin = new URL(context.request.url).origin;
+        for (const row of rows) {
+          await fetch(origin + '/api/meet-booking', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Meet-Internal': internal },
+            body: JSON.stringify({ booking_id: row.id, action: 'ensure' }),
+          }).catch(function () {});
+        }
+      }
+    }
+  } catch (e) {}
+  const url = (body && body.return_to === 'book')
+    ? 'https://museenglishapp.com/book/?paid=1&order_id=' + order.id
+    : 'https://museenglishapp.com/#/my-classes';
+  return json({ url: url, free: true });
 }

@@ -3631,7 +3631,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=9bc2bbbc';
+var STAFF_JS_URL = '/js/staff.js?v=c1a0a77b';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -16889,7 +16889,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612250046';
+var APP_VERSION = '202612251756';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -20070,6 +20070,22 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
     if (sIns.error) throw sIns.error;
     grpCountsTried = false; grpCounts = null;   /* seat counts changed */
     trackEvent('class_order_created', { product: product, method: iran ? 'manual' : 'stripe', group: g.id });
+    /* 100% code: the total is 0 — activate the order as paid (the seats
+       flip held -> paid via the usual reconcile/worker) instead of asking
+       for a payment that does not exist. On failure we fall through to
+       the normal branches and the seats stay held as usual. */
+    if (!(amounts.amount > 0)) {
+      var fa = await tchFreeActivate(order.id);
+      if (fa.ok) {
+        trackEvent('class_free_order', { product: product, group: g.id });
+        res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
+          'You are enrolled! No payment was needed — your discount covered the full price. Your enrollment details and guest invite links are in My classes.',
+          'ثبت‌نامت انجام شد! نیازی به پرداخت نبود — تخفیفت کل مبلغ رو پوشش داد. جزئیات ثبت‌نام و لینک‌های دعوت مهمان توی «کلاس‌های من» هست.')) +
+          '<br><a class="btn btn-orange btn-block" href="#/my-classes" style="margin-top:.8rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
+        buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
+        return;
+      }
+    }
     if (iran) {
       res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
         'Your enrollment is held for 24 hours. To pay in Toman, message Support and mention this semi-private class — once they confirm your payment, your enrollment is final.',
@@ -21396,7 +21412,7 @@ async function tchDiscountValidate(teacherId, code) {
     var r = await sb.rpc('validate_discount_code', { p_teacher_id: teacherId, p_code: code });
     if (r.error || r.data == null) return null;
     var pct = parseInt(r.data, 10);
-    return (pct >= 1 && pct <= 90) ? pct : null;
+    return (pct >= 1 && pct <= 100) ? pct : null;
   } catch (e) { return null; }
 }
 async function tchDiscountRedeem(orderId, teacherId, code) {
@@ -21416,6 +21432,25 @@ async function tchDiscountUndo(order) {
       discount_code: null, discount_percent: null, discount_amount: null
     }).eq('id', order.id);
   } catch (e) {}
+}
+/* Zero-total orders (a 100% code — discount-codes-100.sql): nothing to
+   charge, so no Stripe session and no "message Support to pay". The
+   checkout function recognises a pending order whose amount is 0 and
+   activates it server-side exactly like the Stripe webhook does (order
+   -> paid, its bookings -> booked), returning { free: true, url }. Used
+   by the private checkout here and the group buy in 27f-group-classes.js. */
+async function tchFreeActivate(orderId) {
+  try {
+    var sess = await sb.auth.getSession();
+    var tok = (sess && sess.data && sess.data.session && sess.data.session.access_token) || '';
+    var r = await fetch('/api/stripe-class-checkout', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order_id: orderId })
+    });
+    var d = await r.json().catch(function () { return {}; });
+    return { ok: !!(r.ok && d.free), url: d.url || '' };
+  } catch (e) { return { ok: false, url: '' }; }
 }
 /* Split a {irr, cad} price pair by a percent code. */
 function tchDiscSplit(pair, percent) {
@@ -21518,6 +21553,21 @@ async function tchDoCheckout(v, t) {
     });
     if (bIns.error) throw bIns.error;
     trackEvent('class_order_created', { product: sel.product, method: iran ? 'manual' : 'stripe' });
+    /* 100% code: the total is 0 — activate the order as a free booking
+       instead of asking for a payment that does not exist. On failure we
+       fall through to the normal branches (the order stays pending and
+       can be finished from My classes). */
+    if (!(amounts.amount > 0)) {
+      var fa = await tchFreeActivate(order.id);
+      if (fa.ok) {
+        trackEvent('class_free_order', { product: sel.product });
+        tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Booked! Your class is on ', 'رزرو شد! کلاست ')) +
+          '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +
+          esc(tchT('. The meeting link will appear in My classes before the session.', ' ـه. لینک جلسه قبل از شروع توی «کلاس‌های من» میاد.')) +
+          '<br><a class="btn btn-orange btn-block" href="#/my-classes" style="margin-top:.8rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>');
+        return;
+      }
+    }
     if (iran) {
       tchResultHTML(v, '<div class="card tchm-ok">✅ ' + esc(tchT('Your spot is saved for ', 'جات برای ')) +
         '<b>' + esc(tchWhenLabel(sel.slot)) + '</b>' +

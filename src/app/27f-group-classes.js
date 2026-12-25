@@ -596,6 +596,22 @@ async function grpDoBuy(v, g, product, n, buyBtn, box, disc) {
     if (sIns.error) throw sIns.error;
     grpCountsTried = false; grpCounts = null;   /* seat counts changed */
     trackEvent('class_order_created', { product: product, method: iran ? 'manual' : 'stripe', group: g.id });
+    /* 100% code: the total is 0 — activate the order as paid (the seats
+       flip held -> paid via the usual reconcile/worker) instead of asking
+       for a payment that does not exist. On failure we fall through to
+       the normal branches and the seats stay held as usual. */
+    if (!(amounts.amount > 0)) {
+      var fa = await tchFreeActivate(order.id);
+      if (fa.ok) {
+        trackEvent('class_free_order', { product: product, group: g.id });
+        res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
+          'You are enrolled! No payment was needed — your discount covered the full price. Your enrollment details and guest invite links are in My classes.',
+          'ثبت‌نامت انجام شد! نیازی به پرداخت نبود — تخفیفت کل مبلغ رو پوشش داد. جزئیات ثبت‌نام و لینک‌های دعوت مهمان توی «کلاس‌های من» هست.')) +
+          '<br><a class="btn btn-orange btn-block" href="#/my-classes" style="margin-top:.8rem">' + esc(tchT('My classes', 'کلاس‌های من')) + '</a></div>';
+        buyBtn.textContent = tchT('Enrolled ✓', 'ثبت‌نام شد ✓');
+        return;
+      }
+    }
     if (iran) {
       res.innerHTML = '<div class="card tchm-ok">✅ ' + esc(tchT(
         'Your enrollment is held for 24 hours. To pay in Toman, message Support and mention this semi-private class — once they confirm your payment, your enrollment is final.',
