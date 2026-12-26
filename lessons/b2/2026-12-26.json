@@ -1,0 +1,262 @@
+{
+ "date": "2026-12-26",
+ "theme": "review day",
+ "level": "b2",
+ "cefr": "B2",
+ "review": true,
+ "review_of": [
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25"
+ ],
+ "review_window_words": 21,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "extract v",
+   "pos": "verb",
+   "meaning": "To take out information or a substance.",
+   "example": "We need to extract data from the report.",
+   "pronunciation": "ɪkˈstrækt",
+   "persian": "استخراج کردن",
+   "photo": "media/b2/2026-12-23/photos/extract-v.jpg",
+   "word_audio": "media/b2/2026-12-23/word-audio/extract-v.mp3"
+  },
+  {
+   "word": "FAQ",
+   "pos": "noun",
+   "meaning": "Frequently Asked Questions; a list of common questions.",
+   "example": "Check the FAQ section for answers.",
+   "pronunciation": "ˌef eɪ ˈkju",
+   "persian": "سوالات متداول",
+   "photo": "media/b2/2026-12-23/photos/faq.jpg",
+   "word_audio": "media/b2/2026-12-23/word-audio/faq.mp3"
+  },
+  {
+   "word": "brownish",
+   "pos": "adjective",
+   "meaning": "somewhat brown in color",
+   "example": "The old photo had a brownish tint.",
+   "pronunciation": "ˈbraʊnɪʃ",
+   "persian": "قهوه‌ای مایل به",
+   "photo": "media/b2/2026-12-24/photos/brownish.jpg",
+   "word_audio": "media/b2/2026-12-24/word-audio/brownish.mp3"
+  },
+  {
+   "word": "increase v",
+   "pos": "verb",
+   "meaning": "To become larger in amount or number.",
+   "example": "The company wants to increase its sales.",
+   "pronunciation": "ɪnˈkris",
+   "persian": "افزایش یافتن، زیاد شدن",
+   "photo": "media/b2/2026-12-25/photos/increase-v.jpg",
+   "word_audio": "media/b2/2026-12-25/word-audio/increase-v.mp3"
+  },
+  {
+   "word": "image",
+   "pos": "noun",
+   "meaning": "A picture or a photograph.",
+   "example": "The website has many beautiful images of nature.",
+   "pronunciation": "ˈɪmɪdʒ",
+   "persian": "تصویر، عکس",
+   "photo": "media/b2/2026-12-25/photos/image.jpg",
+   "word_audio": "media/b2/2026-12-25/word-audio/image.mp3"
+  },
+  {
+   "word": "income tax",
+   "pos": "noun",
+   "meaning": "Money paid to the government from your earnings.",
+   "example": "Everyone has to pay income tax.",
+   "pronunciation": "ˈɪnkʌm ˈtæks",
+   "persian": "مالیات بر درآمد",
+   "photo": "media/b2/2026-12-25/photos/income-tax.jpg",
+   "word_audio": "media/b2/2026-12-25/word-audio/income-tax.mp3"
+  },
+  {
+   "word": "headquarters",
+   "pos": "noun",
+   "meaning": "The main office of an organization.",
+   "example": "The company's headquarters are in London.",
+   "pronunciation": "ˈhedkwɔrtərz",
+   "persian": "دفتر مرکزی، ستاد",
+   "photo": "media/b2/2026-12-25/photos/headquarters.jpg",
+   "word_audio": "media/b2/2026-12-25/word-audio/headquarters.mp3"
+  },
+  {
+   "word": "bury your head in the sand",
+   "pos": "idiom",
+   "meaning": "Avoid a difficult situation by pretending it does not exist.",
+   "example": "You can't just bury your head in the sand; face the problem.",
+   "pronunciation": "ˈberi jər ˈhed ɪn ðə ˈsænd",
+   "persian": "از واقعیت فرار کردن",
+   "photo": "media/b2/2026-12-24/photos/bury-your-head-in-the-sand.jpg",
+   "word_audio": "media/b2/2026-12-24/word-audio/bury-your-head-in-the-sand.mp3"
+  },
+  {
+   "word": "broad",
+   "pos": "adjective",
+   "meaning": "Wide; covering a large area.",
+   "example": "He has broad shoulders.",
+   "pronunciation": "brɔd",
+   "persian": "پهن، گسترده",
+   "photo": "media/b2/2026-12-24/photos/broad.jpg",
+   "word_audio": "media/b2/2026-12-24/word-audio/broad.mp3"
+  },
+  {
+   "word": "can't bear",
+   "pos": "phrase",
+   "meaning": "Cannot tolerate or accept something unpleasant.",
+   "example": "I can't bear the thought of working all weekend.",
+   "pronunciation": "ˈkænt ˈber",
+   "persian": "تحمل نکردن",
+   "photo": "media/b2/2026-12-24/photos/cant-bear.jpg",
+   "word_audio": "media/b2/2026-12-24/word-audio/cant-bear.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/b2/2026-12-26/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day at Headquarters",
+  "audio": "media/b2/2026-12-26/podcast.mp3",
+  "cover": null,
+  "transcript": "media/b2/2026-12-26/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "A Broad Day at Headquarters",
+  "audio": "media/b2/2026-12-26/shadowing.mp3",
+  "transcript": "media/b2/2026-12-26/shadowing-transcript.txt",
+  "sentence_audio": [
+   "media/b2/2026-12-26/shadowing-sentences/001.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/002.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/003.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/004.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/005.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/006.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/007.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/008.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/009.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/010.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/011.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/012.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/013.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/014.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/015.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/016.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/017.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/018.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/019.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/020.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/021.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/022.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/023.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/024.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/025.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/026.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/027.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/028.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/029.mp3",
+   "media/b2/2026-12-26/shadowing-sentences/030.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'extract v' mean?",
+   "options": [
+    "To take out information or a substance.",
+    "To become larger in amount or number.",
+    "A picture or a photograph.",
+    "Frequently Asked Questions; a list of common questions."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'FAQ' mean?",
+   "options": [
+    "Frequently Asked Questions; a list of common questions.",
+    "Wide; covering a large area.",
+    "somewhat brown in color",
+    "To become larger in amount or number."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'brownish' mean?",
+   "options": [
+    "Avoid a difficult situation by pretending it does not exist.",
+    "A picture or a photograph.",
+    "Wide; covering a large area.",
+    "somewhat brown in color"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'increase v' mean?",
+   "options": [
+    "Avoid a difficult situation by pretending it does not exist.",
+    "Wide; covering a large area.",
+    "Frequently Asked Questions; a list of common questions.",
+    "To become larger in amount or number."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'image' mean?",
+   "options": [
+    "Frequently Asked Questions; a list of common questions.",
+    "A picture or a photograph.",
+    "Money paid to the government from your earnings.",
+    "To become larger in amount or number."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'income tax' mean?",
+   "options": [
+    "somewhat brown in color",
+    "Wide; covering a large area.",
+    "Money paid to the government from your earnings.",
+    "Cannot tolerate or accept something unpleasant."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'headquarters' mean?",
+   "options": [
+    "Money paid to the government from your earnings.",
+    "Avoid a difficult situation by pretending it does not exist.",
+    "The main office of an organization.",
+    "Cannot tolerate or accept something unpleasant."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'bury your head in the sand' mean?",
+   "options": [
+    "Avoid a difficult situation by pretending it does not exist.",
+    "Money paid to the government from your earnings.",
+    "somewhat brown in color",
+    "The main office of an organization."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'broad' mean?",
+   "options": [
+    "Cannot tolerate or accept something unpleasant.",
+    "Wide; covering a large area.",
+    "To take out information or a substance.",
+    "Avoid a difficult situation by pretending it does not exist."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'can't bear' mean?",
+   "options": [
+    "A picture or a photograph.",
+    "Frequently Asked Questions; a list of common questions.",
+    "Cannot tolerate or accept something unpleasant.",
+    "Avoid a difficult situation by pretending it does not exist."
+   ],
+   "answer": 2
+  }
+ ]
+}

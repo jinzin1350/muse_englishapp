@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-26",
+  "theme": "review day",
+  "level": "b1",
+  "cefr": "B1",
+  "review": true,
+  "review_of": [
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "birthday card",
+      "pos": "phrase",
+      "meaning": "A card with a message given on someone's birthday.",
+      "example": "I bought a nice birthday card for my friend.",
+      "example_fa": "یک کارت تولد زیبا برای دوستم خریدم.",
+      "pronunciation": "ˈbɜrθdeɪ ˈkɑrd",
+      "persian": "کارت تولد",
+      "photo": "media/b1/2026-12-23/photos/birthday-card.jpg",
+      "word_audio": "media/b1/2026-12-23/word-audio/birthday-card.mp3"
+    },
+    {
+      "word": "broadcast",
+      "pos": "verb",
+      "meaning": "send out TV or radio programs",
+      "example": "The news is broadcast every hour.",
+      "example_fa": "اخبار هر ساعت پخش می‌شود.",
+      "pronunciation": "ˈbrɔdkæst",
+      "persian": "پخش کردن (رادیو/تلویزیون)",
+      "photo": "media/b1/2026-12-25/photos/broadcast.jpg",
+      "word_audio": "media/b1/2026-12-25/word-audio/broadcast.mp3"
+    },
+    {
+      "word": "blind",
+      "pos": "adjective",
+      "meaning": "Unable to see.",
+      "example": "The old man is blind.",
+      "example_fa": "پیرمرد نابینا است.",
+      "pronunciation": "blaɪnd",
+      "persian": "نابینا",
+      "photo": "media/b1/2026-12-24/photos/blind.jpg",
+      "word_audio": "media/b1/2026-12-24/word-audio/blind.mp3"
+    },
+    {
+      "word": "break in(to sth)",
+      "pos": "phrasal verb",
+      "meaning": "To enter a building illegally, often by force.",
+      "example": "Someone tried to break into the house last night.",
+      "example_fa": "دیشب کسی سعی کرد به زور وارد خانه شود.",
+      "pronunciation": "breɪk ˈɪntu",
+      "persian": "به زور وارد شدن، سرقت کردن",
+      "photo": "media/b1/2026-12-25/photos/break-into-sth.jpg",
+      "word_audio": "media/b1/2026-12-25/word-audio/break-into-sth.mp3"
+    },
+    {
+      "word": "besides [in addition]",
+      "pos": "preposition",
+      "meaning": "In addition to something or someone.",
+      "example": "Besides English, she speaks French.",
+      "example_fa": "او علاوه بر انگلیسی، فرانسوی هم صحبت می‌کند.",
+      "pronunciation": "bɪˈsaɪdz",
+      "persian": "علاوه بر، به جز",
+      "photo": "media/b1/2026-12-23/photos/besides-in-addition.jpg",
+      "word_audio": "media/b1/2026-12-23/word-audio/besides-in-addition.mp3"
+    },
+    {
+      "word": "bloke",
+      "pos": "noun",
+      "meaning": "(informal) A man.",
+      "example": "He's a nice bloke, always friendly.",
+      "example_fa": "او مرد خوبی است، همیشه مهربان است.",
+      "pronunciation": "bloʊk",
+      "persian": "(غیررسمی) مرد، رفیق",
+      "photo": "media/b1/2026-12-24/photos/bloke.jpg",
+      "word_audio": "media/b1/2026-12-24/word-audio/bloke.mp3"
+    },
+    {
+      "word": "board [blackboard]",
+      "pos": "noun",
+      "meaning": "A large surface for writing or drawing on.",
+      "example": "The teacher wrote the homework on the board.",
+      "example_fa": "معلم تکالیف را روی تخته نوشت.",
+      "pronunciation": "bɔrd",
+      "persian": "تخته سیاه، وایت‌برد",
+      "photo": "media/b1/2026-12-24/photos/board-blackboard.jpg",
+      "word_audio": "media/b1/2026-12-24/word-audio/board-blackboard.mp3"
+    },
+    {
+      "word": "bottle",
+      "pos": "noun",
+      "meaning": "A container, usually glass or plastic, for liquids.",
+      "example": "Please buy a bottle of water from the shop.",
+      "example_fa": "لطفاً یک بطری آب از مغازه بخر.",
+      "pronunciation": "ˈbɑdəl",
+      "persian": "بطری",
+      "photo": "media/b1/2026-12-25/photos/bottle.jpg",
+      "word_audio": "media/b1/2026-12-25/word-audio/bottle.mp3"
+    },
+    {
+      "word": "briefly",
+      "pos": "adverb",
+      "meaning": "For a short time; in a few words.",
+      "example": "He spoke briefly about his trip.",
+      "example_fa": "او به طور خلاصه درباره سفرش صحبت کرد.",
+      "pronunciation": "ˈbrifli",
+      "persian": "به طور خلاصه، برای مدت کوتاه",
+      "photo": "media/b1/2026-12-25/photos/briefly.jpg",
+      "word_audio": "media/b1/2026-12-25/word-audio/briefly.mp3"
+    },
+    {
+      "word": "box",
+      "pos": "noun",
+      "meaning": "A container with flat sides and a lid.",
+      "example": "She put all her old letters in a box.",
+      "example_fa": "او همه نامه‌های قدیمی‌اش را در یک جعبه گذاشت.",
+      "pronunciation": "bɑks",
+      "persian": "جعبه",
+      "photo": "media/b1/2026-12-25/photos/box.jpg",
+      "word_audio": "media/b1/2026-12-25/word-audio/box.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-26/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day on the Street",
+    "audio": "media/b1/2026-12-26/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-26/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Kind Bloke and the Birthday Card",
+    "audio": "media/b1/2026-12-26/shadowing.mp3",
+    "transcript": "media/b1/2026-12-26/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-26/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-26/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-26/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'birthday card' mean?",
+      "options": [
+        "A container with flat sides and a lid.",
+        "A card with a message given on someone's birthday.",
+        "Unable to see.",
+        "A container, usually glass or plastic, for liquids."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'broadcast' mean?",
+      "options": [
+        "send out TV or radio programs",
+        "Unable to see.",
+        "A large surface for writing or drawing on.",
+        "A card with a message given on someone's birthday."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'blind' mean?",
+      "options": [
+        "A large surface for writing or drawing on.",
+        "A container with flat sides and a lid.",
+        "Unable to see.",
+        "send out TV or radio programs"
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'break in(to sth)' mean?",
+      "options": [
+        "A container with flat sides and a lid.",
+        "A large surface for writing or drawing on.",
+        "send out TV or radio programs",
+        "To enter a building illegally, often by force."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'besides [in addition]' mean?",
+      "options": [
+        "To enter a building illegally, often by force.",
+        "A container, usually glass or plastic, for liquids.",
+        "send out TV or radio programs",
+        "In addition to something or someone."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'bloke' mean?",
+      "options": [
+        "A card with a message given on someone's birthday.",
+        "A container with flat sides and a lid.",
+        "(informal) A man.",
+        "A large surface for writing or drawing on."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'board [blackboard]' mean?",
+      "options": [
+        "To enter a building illegally, often by force.",
+        "(informal) A man.",
+        "A large surface for writing or drawing on.",
+        "A card with a message given on someone's birthday."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'bottle' mean?",
+      "options": [
+        "A container, usually glass or plastic, for liquids.",
+        "send out TV or radio programs",
+        "To enter a building illegally, often by force.",
+        "In addition to something or someone."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'briefly' mean?",
+      "options": [
+        "A container, usually glass or plastic, for liquids.",
+        "To enter a building illegally, often by force.",
+        "A large surface for writing or drawing on.",
+        "For a short time; in a few words."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'box' mean?",
+      "options": [
+        "In addition to something or someone.",
+        "A container with flat sides and a lid.",
+        "(informal) A man.",
+        "A card with a message given on someone's birthday."
+      ],
+      "answer": 1
+    }
+  ]
+}

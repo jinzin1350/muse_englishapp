@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-26",
+  "theme": "review day",
+  "level": "a1",
+  "cefr": "A1",
+  "review": true,
+  "review_of": [
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25"
+  ],
+  "review_window_words": 15,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "bookshop",
+      "pos": "noun",
+      "meaning": "A shop that sells books.",
+      "example": "I bought a new book at the bookshop.",
+      "example_fa": "من یک کتاب جدید از کتابفروشی خریدم.",
+      "pronunciation": "ˈbʊkʃɑp",
+      "persian": "کتابفروشی",
+      "photo": "media/a1/2026-12-24/photos/bookshop.jpg",
+      "word_audio": "media/a1/2026-12-24/word-audio/bookshop.mp3"
+    },
+    {
+      "word": "beard",
+      "pos": "noun",
+      "meaning": "Hair growing on a man's chin and cheeks.",
+      "example": "My father has a long beard.",
+      "example_fa": "پدرم ریش بلندی دارد.",
+      "pronunciation": "bɪrd",
+      "persian": "ریش",
+      "photo": "media/a1/2026-12-23/photos/beard.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/beard.mp3"
+    },
+    {
+      "example": "It is snowing outside.",
+      "example_fa": "بیرون در حال برف باریدن است.",
+      "meaning": "When snow is falling.",
+      "persian": "در حال برف باریدن",
+      "photo": "media/a1/2026-12-25/photos/snowing.jpg",
+      "pos": "verb",
+      "pronunciation": "ˈsnoʊɪŋ",
+      "word": "snowing",
+      "word_audio": "media/a1/2026-12-25/word-audio/snowing.mp3"
+    },
+    {
+      "word": "beauty",
+      "pos": "noun",
+      "meaning": "The quality of being beautiful.",
+      "example": "Her beauty is admired by everyone.",
+      "example_fa": "زیبایی او مورد تحسین همه است.",
+      "pronunciation": "ˈbjudi",
+      "persian": "زیبایی",
+      "photo": "media/a1/2026-12-23/photos/beauty.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/beauty.mp3"
+    },
+    {
+      "word": "Be careful",
+      "pos": "phrase",
+      "meaning": "Pay attention to avoid danger or mistakes.",
+      "example": "Be careful when you cross the road.",
+      "example_fa": "وقتی از خیابان رد می‌شوی، مراقب باش.",
+      "pronunciation": "bi ˈkerfəl",
+      "persian": "مراقب باش، مواظب باش",
+      "photo": "media/a1/2026-12-23/photos/be-careful.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/be-careful.mp3"
+    },
+    {
+      "word": "carrier bag",
+      "pos": "noun",
+      "meaning": "A bag for carrying things you buy from a shop.",
+      "example": "I put my groceries in a carrier bag.",
+      "example_fa": "من خریدهایم را در یک کیسهٔ خرید گذاشتم.",
+      "pronunciation": "ˈkæriər ˈbæɡ",
+      "persian": "کیسه خرید",
+      "photo": "media/a1/2026-12-24/photos/carrier-bag.jpg",
+      "word_audio": "media/a1/2026-12-24/word-audio/carrier-bag.mp3"
+    },
+    {
+      "word": "battery",
+      "pos": "noun",
+      "meaning": "A device that provides power for electronic things.",
+      "example": "My phone battery is low.",
+      "example_fa": "باتری گوشی‌ام ضعیف است.",
+      "pronunciation": "ˈbædəri",
+      "persian": "باتری",
+      "photo": "media/a1/2026-12-23/photos/battery.jpg",
+      "word_audio": "media/a1/2026-12-23/word-audio/battery.mp3"
+    },
+    {
+      "example": "I like to play in the snow.",
+      "example_fa": "دوست دارم در برف بازی کنم.",
+      "meaning": "Soft white flakes of ice falling from the sky.",
+      "persian": "برف",
+      "photo": "media/a1/2026-12-25/photos/snow.jpg",
+      "pos": "noun",
+      "pronunciation": "snoʊ",
+      "word": "snow",
+      "word_audio": "media/a1/2026-12-25/word-audio/snow.mp3"
+    },
+    {
+      "example": "It was a cold and rainy day.",
+      "example_fa": "روز سرد و بارانی بود.",
+      "meaning": "having a lot of rain",
+      "persian": "بارانی",
+      "photo": "media/a1/2026-12-25/photos/rainy.jpg",
+      "pos": "adjective",
+      "pronunciation": "ˈreɪni",
+      "word": "rainy",
+      "word_audio": "media/a1/2026-12-25/word-audio/rainy.mp3"
+    },
+    {
+      "word": "butcher(’ s)",
+      "pos": "noun",
+      "meaning": "A shop that sells meat.",
+      "example": "I bought some chicken at the butcher's.",
+      "example_fa": "من مقداری مرغ از قصابی خریدم.",
+      "pronunciation": "ˈbʊtʃərz",
+      "persian": "قصابی",
+      "photo": "media/a1/2026-12-24/photos/butchers.jpg",
+      "word_audio": "media/a1/2026-12-24/word-audio/butchers.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-26/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day Words",
+    "audio": "media/a1/2026-12-26/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-26/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-26/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Rainy and Snowy Review Day",
+    "audio": "media/a1/2026-12-26/shadowing.mp3",
+    "transcript": "media/a1/2026-12-26/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-26/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-26/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-26/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'bookshop' mean?",
+      "options": [
+        "A shop that sells books.",
+        "having a lot of rain",
+        "When snow is falling.",
+        "A device that provides power for electronic things."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'beard' mean?",
+      "options": [
+        "Hair growing on a man's chin and cheeks.",
+        "Pay attention to avoid danger or mistakes.",
+        "A device that provides power for electronic things.",
+        "A bag for carrying things you buy from a shop."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'snowing' mean?",
+      "options": [
+        "A shop that sells meat.",
+        "When snow is falling.",
+        "The quality of being beautiful.",
+        "Soft white flakes of ice falling from the sky."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'beauty' mean?",
+      "options": [
+        "The quality of being beautiful.",
+        "Soft white flakes of ice falling from the sky.",
+        "A shop that sells meat.",
+        "When snow is falling."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'Be careful' mean?",
+      "options": [
+        "Pay attention to avoid danger or mistakes.",
+        "Soft white flakes of ice falling from the sky.",
+        "The quality of being beautiful.",
+        "Hair growing on a man's chin and cheeks."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'carrier bag' mean?",
+      "options": [
+        "Soft white flakes of ice falling from the sky.",
+        "A bag for carrying things you buy from a shop.",
+        "A shop that sells meat.",
+        "A device that provides power for electronic things."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'battery' mean?",
+      "options": [
+        "having a lot of rain",
+        "A device that provides power for electronic things.",
+        "Pay attention to avoid danger or mistakes.",
+        "The quality of being beautiful."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'snow' mean?",
+      "options": [
+        "Pay attention to avoid danger or mistakes.",
+        "The quality of being beautiful.",
+        "Soft white flakes of ice falling from the sky.",
+        "A shop that sells books."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'rainy' mean?",
+      "options": [
+        "having a lot of rain",
+        "Pay attention to avoid danger or mistakes.",
+        "A shop that sells books.",
+        "Hair growing on a man's chin and cheeks."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'butcher(’ s)' mean?",
+      "options": [
+        "having a lot of rain",
+        "Hair growing on a man's chin and cheeks.",
+        "A shop that sells meat.",
+        "A bag for carrying things you buy from a shop."
+      ],
+      "answer": 2
+    }
+  ]
+}

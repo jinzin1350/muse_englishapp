@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-26",
+ "theme": "review day",
+ "level": "a2",
+ "cefr": "A2",
+ "review": true,
+ "review_of": [
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "album",
+   "pos": "noun",
+   "meaning": "a collection of songs by one artist",
+   "example": "I bought her new music album.",
+   "example_fa": "آلبوم موسیقی جدید او را خریدم.",
+   "pronunciation": "ˈælbəm",
+   "persian": "آلبوم (موسیقی)",
+   "photo": "media/a2/2026-12-25/photos/album.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/album.mp3"
+  },
+  {
+   "word": "also",
+   "pos": "adverb",
+   "meaning": "In addition; too.",
+   "example": "I like pizza, and I also like pasta.",
+   "example_fa": "من پیتزا دوست دارم و پاستا را هم دوست دارم.",
+   "pronunciation": "ˈɔlsoʊ",
+   "persian": "همچنین، نیز",
+   "photo": "media/a2/2026-12-25/photos/also.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/also.mp3"
+  },
+  {
+   "word": "complain",
+   "pos": "verb",
+   "meaning": "To say you are unhappy about something.",
+   "example": "I need to complain about the service.",
+   "example_fa": "باید درباره خدمات شکایت کنم.",
+   "pronunciation": "kəmˈpleɪn",
+   "persian": "شکایت کردن",
+   "photo": "media/a2/2026-12-23/photos/complain.jpg",
+   "word_audio": "media/a2/2026-12-23/word-audio/complain.mp3"
+  },
+  {
+   "word": "air",
+   "pos": "noun",
+   "meaning": "the gas around us that we breathe",
+   "example": "We need clean air to live.",
+   "example_fa": "ما برای زندگی به هوای پاک نیاز داریم.",
+   "pronunciation": "er",
+   "persian": "هوا",
+   "photo": "media/a2/2026-12-25/photos/air.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/air.mp3"
+  },
+  {
+   "word": "complaint",
+   "pos": "noun",
+   "meaning": "A statement that you are unhappy.",
+   "example": "I made a complaint about the food.",
+   "example_fa": "درباره غذا شکایتی ثبت کردم.",
+   "pronunciation": "kəmˈpleɪnt",
+   "persian": "شکایت",
+   "photo": "media/a2/2026-12-23/photos/complaint.jpg",
+   "word_audio": "media/a2/2026-12-23/word-audio/complaint.mp3"
+  },
+  {
+   "word": "cycle",
+   "pos": "verb",
+   "meaning": "To ride a bicycle.",
+   "example": "We like to cycle in the park.",
+   "example_fa": "ما دوست داریم در پارک دوچرخه‌سواری کنیم.",
+   "pronunciation": "ˈsaɪkəl",
+   "persian": "دوچرخه‌سواری کردن",
+   "photo": "media/a2/2026-12-23/photos/cycle.jpg",
+   "word_audio": "media/a2/2026-12-23/word-audio/cycle.mp3"
+  },
+  {
+   "word": "call a friend",
+   "pos": "phrase",
+   "meaning": "To phone a friend.",
+   "example": "I need to call a friend after work.",
+   "example_fa": "من باید بعد از کار به یک دوست زنگ بزنم.",
+   "pronunciation": "ˈkɔl ə ˈfrɛnd",
+   "persian": "به دوست زنگ زدن",
+   "photo": "media/a2/2026-12-24/photos/call-a-friend.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/call-a-friend.mp3"
+  },
+  {
+   "word": "character [good qualities]",
+   "pos": "noun",
+   "meaning": "Strong and good moral qualities.",
+   "example": "He showed great character by helping others.",
+   "example_fa": "او با کمک به دیگران شخصیت بزرگی از خود نشان داد.",
+   "pronunciation": "ˈkɛrɪktər",
+   "persian": "شخصیت، خصلت",
+   "photo": "media/a2/2026-12-24/photos/character-good-qualities.jpg",
+   "word_audio": "media/a2/2026-12-24/word-audio/character-good-qualities.mp3"
+  },
+  {
+   "word": "after",
+   "pos": "preposition",
+   "meaning": "later than something else",
+   "example": "We will go to the park after lunch.",
+   "example_fa": "بعد از ناهار به پارک می‌رویم.",
+   "pronunciation": "ˈæftər",
+   "persian": "بعد از، پس از",
+   "photo": "media/a2/2026-12-25/photos/after.jpg",
+   "word_audio": "media/a2/2026-12-25/word-audio/after.mp3"
+  },
+  {
+   "word": "cruise",
+   "pos": "noun",
+   "meaning": "A holiday on a ship, visiting different places.",
+   "example": "We went on a cruise to the Caribbean.",
+   "example_fa": "ما به سفری دریایی به کارائیب رفتیم.",
+   "pronunciation": "kruz",
+   "persian": "سفر دریایی",
+   "photo": "media/a2/2026-12-23/photos/cruise.jpg",
+   "word_audio": "media/a2/2026-12-23/word-audio/cruise.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-26/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Day Cruise Story",
+  "audio": "media/a2/2026-12-26/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-26/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-26/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Sara and the Cruise Album",
+  "audio": "media/a2/2026-12-26/shadowing.mp3",
+  "transcript": "media/a2/2026-12-26/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-26/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-26/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-26/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'album' mean?",
+   "options": [
+    "a collection of songs by one artist",
+    "A statement that you are unhappy.",
+    "later than something else",
+    "In addition; too."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'also' mean?",
+   "options": [
+    "A holiday on a ship, visiting different places.",
+    "To phone a friend.",
+    "A statement that you are unhappy.",
+    "In addition; too."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'complain' mean?",
+   "options": [
+    "A statement that you are unhappy.",
+    "In addition; too.",
+    "To phone a friend.",
+    "To say you are unhappy about something."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'air' mean?",
+   "options": [
+    "the gas around us that we breathe",
+    "a collection of songs by one artist",
+    "A statement that you are unhappy.",
+    "later than something else"
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'complaint' mean?",
+   "options": [
+    "To say you are unhappy about something.",
+    "Strong and good moral qualities.",
+    "the gas around us that we breathe",
+    "A statement that you are unhappy."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'cycle' mean?",
+   "options": [
+    "In addition; too.",
+    "To say you are unhappy about something.",
+    "To ride a bicycle.",
+    "Strong and good moral qualities."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'call a friend' mean?",
+   "options": [
+    "To ride a bicycle.",
+    "a collection of songs by one artist",
+    "To phone a friend.",
+    "the gas around us that we breathe"
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'character [good qualities]' mean?",
+   "options": [
+    "To ride a bicycle.",
+    "a collection of songs by one artist",
+    "To phone a friend.",
+    "Strong and good moral qualities."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'after' mean?",
+   "options": [
+    "A holiday on a ship, visiting different places.",
+    "In addition; too.",
+    "Strong and good moral qualities.",
+    "later than something else"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'cruise' mean?",
+   "options": [
+    "To ride a bicycle.",
+    "A holiday on a ship, visiting different places.",
+    "To say you are unhappy about something.",
+    "A statement that you are unhappy."
+   ],
+   "answer": 1
+  }
+ ]
+}
