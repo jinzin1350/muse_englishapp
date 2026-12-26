@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "joymoop-flat-mop-bucket-set",
+      "name_fa": "ست تی و سطل جوی‌موپ بدون نیاز به دست",
+      "name_en": "JOYMOOP Hands Free Flat Floor Mop and Bucket with Wringer Set",
+      "price_cad": 41.6,
+      "regular_cad": 60.0,
+      "discount_pct": 31,
+      "added_fa": "شنبه، ۲۶ دسامبر ۲۰۲۶",
+      "image": "img/joymoop-flat-mop-bucket-set.jpg",
+      "url": "https://www.amazon.ca/dp/B091F1RPHD?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "شست‌وشو و آب‌گیری بدون خیس شدن دست؛ امتیاز ۴.۴ از بیش از ۱۶ هزار خریدار"
+    },
+    {
+      "id": "keurig-k-supreme-coffee-maker",
+      "name_fa": "قهوه‌ساز تک‌نفره کیوریگ K-Supreme",
+      "name_en": "Keurig K-Supreme Single Serve K-Cup Pod Coffee Maker",
+      "price_cad": 89.98,
+      "regular_cad": 189.99,
+      "discount_pct": 53,
+      "added_fa": "شنبه، ۲۶ دسامبر ۲۰۲۶",
+      "image": "img/keurig-k-supreme-coffee-maker.jpg",
+      "url": "https://www.amazon.ca/dp/B08GM76WM8?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "قهوهٔ تازه در چند دقیقه با فناوری MultiStream؛ انتخابی کاربردی برای خانه و محل کار"
+    },
+    {
       "id": "blurams-2k-indoor-camera",
       "name_fa": "دوربین امنیتی داخلی بلورمز 2K",
       "name_en": "blurams Security Camera, 2K Indoor Camera 360-degree Pet Camera",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "نصب آسان بدون برق، دو نازل و فشار آب قابل تنظیم — امتیاز ۴.۵ از بیش از ۱۵ هزار نظر"
-    },
-    {
-      "id": "jbl-vibe-beam-2-pink",
-      "name_fa": "هدفون بی‌سیم جی‌بی‌ال وایب بیم ۲ صورتی",
-      "name_en": "JBL Vibe Beam 2 True Wireless Noise Cancelling Earbuds - Pink",
-      "price_cad": 49.98,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "سه‌شنبه، ۲۲ دسامبر ۲۰۲۶",
-      "image": "img/jbl-vibe-beam-2-pink.jpg",
-      "url": "https://www.amazon.ca/dp/B0DW9BKHQ3?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "حذف نویز فعال و ۴۰ ساعت پخش، مناسب رفت‌وآمد روزانه"
-    },
-    {
-      "id": "chefman-air-fryer-6qt",
-      "name_fa": "سرخ‌کن بدون روغن شف‌من ۶ کوارت",
-      "name_en": "Chefman Air Fryer - 6 QT Compact Airfryer",
-      "price_cad": 69.97,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "سه‌شنبه، ۲۲ دسامبر ۲۰۲۶",
-      "image": "img/chefman-air-fryer-6qt.jpg",
-      "url": "https://www.amazon.ca/dp/B0D5FX6VRL?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "پخت سریع و کم‌روغن برای خانواده، با پنجرهٔ دید و ۴ برنامهٔ آماده"
     }
   ],
-  "updated_fa": "جمعه ۴ دی"
+  "updated_fa": "شنبه ۵ دی"
 }
