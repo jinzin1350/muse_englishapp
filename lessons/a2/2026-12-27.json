@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-27",
+ "theme": "health & body",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "heel",
+   "pos": "noun",
+   "meaning": "The back part of your foot.",
+   "example": "My new shoes hurt my heels.",
+   "example_fa": "کفش‌های جدیدم پاشنه‌هایم را اذیت می‌کنند.",
+   "pronunciation": "hil",
+   "persian": "پاشنه پا",
+   "photo": "media/a2/2026-12-27/photos/heel.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/heel.mp3"
+  },
+  {
+   "word": "hip",
+   "pos": "noun",
+   "meaning": "The part of your body above your leg.",
+   "example": "She put her hands on her hips.",
+   "example_fa": "او دست‌هایش را روی لگنش گذاشت.",
+   "pronunciation": "hɪp",
+   "persian": "لگن، باسن",
+   "photo": "media/a2/2026-12-27/photos/hip.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/hip.mp3"
+  },
+  {
+   "word": "hurt v",
+   "pos": "verb",
+   "meaning": "To feel pain or cause pain to someone.",
+   "example": "My arm hurts a lot.",
+   "example_fa": "بازویم خیلی درد می‌کند.",
+   "pronunciation": "hərt",
+   "persian": "درد کردن، آسیب زدن",
+   "photo": "media/a2/2026-12-27/photos/hurt-v.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/hurt-v.mp3"
+  },
+  {
+   "word": "illness",
+   "pos": "noun",
+   "meaning": "A disease or period of being sick.",
+   "example": "He missed work due to a sudden illness.",
+   "example_fa": "او به دلیل یک بیماری ناگهانی سر کار نرفت.",
+   "pronunciation": "ˈɪlnəs",
+   "persian": "بیماری",
+   "photo": "media/a2/2026-12-27/photos/illness.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/illness.mp3"
+  },
+  {
+   "word": "knee",
+   "pos": "noun",
+   "meaning": "The middle joint of your leg.",
+   "example": "I hurt my knee playing football.",
+   "example_fa": "هنگام فوتبال بازی کردن به زانویم آسیب زدم.",
+   "pronunciation": "ni",
+   "persian": "زانو",
+   "photo": "media/a2/2026-12-27/photos/knee.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/knee.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-27/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Tom and the Hurt Knee",
+  "audio": "media/a2/2026-12-27/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-27/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-27/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Anna and Her Sore Knee",
+  "audio": "media/a2/2026-12-27/shadowing.mp3",
+  "transcript": "media/a2/2026-12-27/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-27/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-27/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-27/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'heel' mean?",
+   "options": [
+    "The part of your body above your leg.",
+    "To feel pain or cause pain to someone.",
+    "The back part of your foot.",
+    "A disease or period of being sick."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'hip' mean?",
+   "options": [
+    "The part of your body above your leg.",
+    "A disease or period of being sick.",
+    "To feel pain or cause pain to someone.",
+    "The back part of your foot."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'hurt v' mean?",
+   "options": [
+    "A disease or period of being sick.",
+    "The part of your body above your leg.",
+    "To feel pain or cause pain to someone.",
+    "The back part of your foot."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'illness' mean?",
+   "options": [
+    "To feel pain or cause pain to someone.",
+    "The part of your body above your leg.",
+    "A disease or period of being sick.",
+    "The middle joint of your leg."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'knee' mean?",
+   "options": [
+    "The middle joint of your leg.",
+    "The part of your body above your leg.",
+    "The back part of your foot.",
+    "To feel pain or cause pain to someone."
+   ],
+   "answer": 0
+  }
+ ]
+}

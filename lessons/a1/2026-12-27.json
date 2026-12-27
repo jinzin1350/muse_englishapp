@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-27",
+  "theme": "food & cooking",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "beauty salon",
+      "pos": "noun phrase",
+      "meaning": "A place where people go for hair and beauty treatments.",
+      "example": "My sister works at a beauty salon.",
+      "example_fa": "خواهرم در یک سالن زیبایی کار می‌کند.",
+      "pronunciation": "ˈbjudi səˈlɑn",
+      "persian": "سالن زیبایی، آرایشگاه",
+      "photo": "media/a1/2026-12-27/photos/beauty-salon.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/beauty-salon.mp3"
+    },
+    {
+      "word": "belt",
+      "pos": "noun",
+      "meaning": "A strip of material worn around the waist.",
+      "example": "He wears a black belt with his jeans.",
+      "example_fa": "او با شلوار جینش یک کمربند مشکی می‌بندد.",
+      "pronunciation": "bɛlt",
+      "persian": "کمربند",
+      "photo": "media/a1/2026-12-27/photos/belt.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/belt.mp3"
+    },
+    {
+      "word": "bill",
+      "pos": "noun",
+      "meaning": "A paper showing how much money you owe.",
+      "example": "Can I have the bill, please?",
+      "example_fa": "می‌شود صورتحساب را بدهید، لطفاً؟",
+      "pronunciation": "bɪl",
+      "persian": "صورتحساب",
+      "photo": "media/a1/2026-12-27/photos/bill.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/bill.mp3"
+    },
+    {
+      "word": "Bless you bles",
+      "pos": "phrase",
+      "meaning": "What you say when someone sneezes.",
+      "example": "\"Achoo!\" \"Bless you!\"",
+      "example_fa": "«عطسه!» «عافیت باشه!»",
+      "pronunciation": "ˈblɛs ju",
+      "persian": "عافیت باشه",
+      "photo": "media/a1/2026-12-27/photos/bless-you-bles.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/bless-you-bles.mp3"
+    },
+    {
+      "word": "blonde",
+      "pos": "noun",
+      "meaning": "A woman with light-colored or yellow hair.",
+      "example": "The blonde woman smiled at me.",
+      "example_fa": "زن مو بور به من لبخند زد.",
+      "pronunciation": "blɑnd",
+      "persian": "زن مو بور",
+      "photo": "media/a1/2026-12-27/photos/blonde.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/blonde.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-27/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Morning in Town",
+    "audio": "media/a1/2026-12-27/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-27/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-27/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Morning at the Beauty Salon",
+    "audio": "media/a1/2026-12-27/shadowing.mp3",
+    "transcript": "media/a1/2026-12-27/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-27/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-27/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-27/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'beauty salon' mean?",
+      "options": [
+        "A strip of material worn around the waist.",
+        "What you say when someone sneezes.",
+        "A woman with light-colored or yellow hair.",
+        "A place where people go for hair and beauty treatments."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'belt' mean?",
+      "options": [
+        "A paper showing how much money you owe.",
+        "A woman with light-colored or yellow hair.",
+        "A place where people go for hair and beauty treatments.",
+        "A strip of material worn around the waist."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'bill' mean?",
+      "options": [
+        "A woman with light-colored or yellow hair.",
+        "A place where people go for hair and beauty treatments.",
+        "A paper showing how much money you owe.",
+        "A strip of material worn around the waist."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'Bless you bles' mean?",
+      "options": [
+        "What you say when someone sneezes.",
+        "A paper showing how much money you owe.",
+        "A woman with light-colored or yellow hair.",
+        "A place where people go for hair and beauty treatments."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'blonde' mean?",
+      "options": [
+        "A place where people go for hair and beauty treatments.",
+        "What you say when someone sneezes.",
+        "A strip of material worn around the waist.",
+        "A woman with light-colored or yellow hair."
+      ],
+      "answer": 3
+    }
+  ]
+}

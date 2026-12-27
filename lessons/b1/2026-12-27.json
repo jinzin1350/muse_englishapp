@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-27",
+  "theme": "technology",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "double-click",
+      "pos": "verb",
+      "meaning": "Press a mouse button twice quickly.",
+      "example": "Double-click the icon to open the program.",
+      "example_fa": "برای باز کردن برنامه، روی نماد دوبار کلیک کنید.",
+      "pronunciation": "ˌdʌbəlˈklɪk",
+      "persian": "دوبار کلیک کردن",
+      "photo": "media/b1/2026-12-27/photos/double-click.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/double-click.mp3"
+    },
+    {
+      "word": "emergency",
+      "pos": "noun",
+      "meaning": "A serious situation needing quick action.",
+      "example": "Call 911 in an emergency.",
+      "example_fa": "در مواقع اضطراری با ۹۱۱ تماس بگیرید.",
+      "pronunciation": "ɪˈmɜrdʒənsi",
+      "persian": "وضعیت اضطراری",
+      "photo": "media/b1/2026-12-27/photos/emergency.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/emergency.mp3"
+    },
+    {
+      "word": "engaged [busy]",
+      "pos": "adjective",
+      "meaning": "Busy doing something; not available.",
+      "example": "The phone line was engaged.",
+      "example_fa": "خط تلفن اشغال بود.",
+      "pronunciation": "ɪnˈɡeɪdʒd",
+      "persian": "مشغول، اشغال (خط تلفن)",
+      "photo": "media/b1/2026-12-27/photos/engaged-busy.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/engaged-busy.mp3"
+    },
+    {
+      "word": "enter (a password)",
+      "pos": "verb",
+      "meaning": "To type information into a computer.",
+      "example": "Please enter your password to log in.",
+      "example_fa": "لطفاً برای ورود، رمز عبورتان را وارد کنید.",
+      "pronunciation": "ˈɛntər",
+      "persian": "وارد کردن (رمز عبور)",
+      "photo": "media/b1/2026-12-27/photos/enter-a-password.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/enter-a-password.mp3"
+    },
+    {
+      "word": "essential",
+      "pos": "adjective",
+      "meaning": "Absolutely necessary or important.",
+      "example": "Water is essential for life.",
+      "example_fa": "آب برای زندگی ضروری است.",
+      "pronunciation": "ɪˈsɛnʃəl",
+      "persian": "ضروری، حیاتی",
+      "photo": "media/b1/2026-12-27/photos/essential.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/essential.mp3"
+    },
+    {
+      "word": "existing",
+      "pos": "adjective",
+      "meaning": "Happening or being used now.",
+      "example": "We need to improve existing systems.",
+      "example_fa": "باید سیستم‌های موجود را بهبود دهیم.",
+      "pronunciation": "ɪɡˈzɪstɪŋ",
+      "persian": "موجود، فعلی",
+      "photo": "media/b1/2026-12-27/photos/existing.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/existing.mp3"
+    },
+    {
+      "word": "exit (stop using an application) v",
+      "pos": "verb",
+      "meaning": "To close a computer program or app.",
+      "example": "Remember to exit the program before turning off the computer.",
+      "example_fa": "یادتان باشد قبل از خاموش کردن رایانه از برنامه خارج شوید.",
+      "pronunciation": "ˈɛɡzɪt",
+      "persian": "خارج شدن (از برنامه)",
+      "photo": "media/b1/2026-12-27/photos/exit-stop-using-an-application-v.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/exit-stop-using-an-application-v.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-27/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Sara's First Day at the Office",
+    "audio": "media/b1/2026-12-27/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-27/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "Sara's First Day at the Office",
+    "audio": "media/b1/2026-12-27/shadowing.mp3",
+    "transcript": "media/b1/2026-12-27/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-27/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-27/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-27/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'double-click' mean?",
+      "options": [
+        "Press a mouse button twice quickly.",
+        "Absolutely necessary or important.",
+        "A serious situation needing quick action.",
+        "To type information into a computer."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'emergency' mean?",
+      "options": [
+        "To type information into a computer.",
+        "A serious situation needing quick action.",
+        "Happening or being used now.",
+        "To close a computer program or app."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'engaged [busy]' mean?",
+      "options": [
+        "Busy doing something; not available.",
+        "Absolutely necessary or important.",
+        "To type information into a computer.",
+        "Happening or being used now."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'enter (a password)' mean?",
+      "options": [
+        "To type information into a computer.",
+        "Absolutely necessary or important.",
+        "Happening or being used now.",
+        "A serious situation needing quick action."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'essential' mean?",
+      "options": [
+        "A serious situation needing quick action.",
+        "Busy doing something; not available.",
+        "Absolutely necessary or important.",
+        "Happening or being used now."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'existing' mean?",
+      "options": [
+        "Absolutely necessary or important.",
+        "Press a mouse button twice quickly.",
+        "Happening or being used now.",
+        "A serious situation needing quick action."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'exit (stop using an application) v' mean?",
+      "options": [
+        "To type information into a computer.",
+        "Absolutely necessary or important.",
+        "Press a mouse button twice quickly.",
+        "To close a computer program or app."
+      ],
+      "answer": 3
+    }
+  ]
+}
