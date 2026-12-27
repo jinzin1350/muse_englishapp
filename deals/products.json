@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "philips-sonicare-4100-toothbrush",
+      "name_fa": "مسواک برقی فیلیپس سونیکر ۴۱۰۰",
+      "name_en": "Philips Sonicare 4100 Rechargeable Electric Toothbrush",
+      "price_cad": 49.95,
+      "regular_cad": 84.99,
+      "discount_pct": 41,
+      "added_fa": "یکشنبه، ۲۷ دسامبر ۲۰۲۶",
+      "image": "img/philips-sonicare-4100-toothbrush.jpg",
+      "url": "https://www.amazon.ca/dp/B0CQ8RKJH1?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "تا ۷ برابر پلاک کمتر، سنسور فشار و تایمر ۲ دقیقه‌ای — لبخندی تمیزتر هر روز"
+    },
+    {
+      "id": "soundcore-liberty-4-nc-earbuds",
+      "name_fa": "هدفون بی‌سیم ساندکور لیبرتی ۴ NC",
+      "name_en": "soundcore by Anker Liberty 4 NC Wireless Noise Cancelling Earbuds",
+      "price_cad": 69.99,
+      "regular_cad": null,
+      "discount_pct": null,
+      "added_fa": "یکشنبه، ۲۷ دسامبر ۲۰۲۶",
+      "image": "img/soundcore-liberty-4-nc-earbuds.jpg",
+      "url": "https://www.amazon.ca/dp/B0BZV5MQKM?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "حذف نویز قوی، صدای Hi-Res و ۵۰ ساعت شارژ — برای رفت‌وآمد و سفر عالیه"
+    },
+    {
       "id": "joymoop-flat-mop-bucket-set",
       "name_fa": "ست تی و سطل جوی‌موپ بدون نیاز به دست",
       "name_en": "JOYMOOP Hands Free Flat Floor Mop and Bucket with Wringer Set",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "صدای سونی با ۲۲ ساعت شارژ و اتصال هم‌زمان به دو دستگاه؛ سبک و راحت برای استفادهٔ روزانه"
-    },
-    {
-      "id": "sunbeam-premium-heating-pad-king",
-      "name_fa": "پد گرمایشی سان‌بیم سایز کینگ",
-      "name_en": "Sunbeam Premium Heating Pad with XpressHeat Technology - King Size",
-      "price_cad": 31.99,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "چهارشنبه، ۲۳ دسامبر ۲۰۲۶",
-      "image": "img/sunbeam-premium-heating-pad-king.jpg",
-      "url": "https://www.amazon.ca/dp/B086MLSPXT?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "گرم شدن در ۳۰ ثانیه، ۶ درجه‌ی حرارت — برای کمردرد و گرفتگی عضلات در زمستان"
-    },
-    {
-      "id": "samodra-ultra-slim-bidet",
-      "name_fa": "بیده‌ی فوق‌باریک سامودرا",
-      "name_en": "SAMODRA Ultra-Slim Bidet Attachment",
-      "price_cad": 39.98,
-      "regular_cad": 58.95,
-      "discount_pct": 32,
-      "added_fa": "چهارشنبه، ۲۳ دسامبر ۲۰۲۶",
-      "image": "img/samodra-ultra-slim-bidet.jpg",
-      "url": "https://www.amazon.ca/dp/B08QHTVDM3?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "نصب آسان بدون برق، دو نازل و فشار آب قابل تنظیم — امتیاز ۴.۵ از بیش از ۱۵ هزار نظر"
     }
   ],
-  "updated_fa": "شنبه ۵ دی"
+  "updated_fa": "یکشنبه ۶ دی"
 }
