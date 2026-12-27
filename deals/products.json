@@ -1,18 +1,18 @@
 {
   "products": [
     {
-      "id": "philips-sonicare-4100-toothbrush",
-      "name_fa": "مسواک برقی فیلیپس سونیکر ۴۱۰۰",
-      "name_en": "Philips Sonicare 4100 Rechargeable Electric Toothbrush",
-      "price_cad": 49.95,
-      "regular_cad": 84.99,
-      "discount_pct": 41,
+      "id": "braun-silk-epil-7-epilator",
+      "name_fa": "اپیلاتور براون سیلک‌اپیل ۷",
+      "name_en": "Braun Silk-epil 7 Epilator, Wet and Dry, Wide Head, SE7-041, Silver",
+      "price_cad": 75.99,
+      "regular_cad": 99.99,
+      "discount_pct": 24,
       "added_fa": "یکشنبه، ۲۷ دسامبر ۲۰۲۶",
-      "image": "img/philips-sonicare-4100-toothbrush.jpg",
-      "url": "https://www.amazon.ca/dp/B0CQ8RKJH1?tag=alirezaebra0d-20",
+      "image": "img/braun-silk-epil-7-epilator.jpg",
+      "url": "https://www.amazon.ca/dp/B0CWJF37L8?tag=alirezaebra0d-20",
       "source": "amazon",
       "item_no": null,
-      "blurb_fa": "تا ۷ برابر پلاک کمتر، سنسور فشار و تایمر ۲ دقیقه‌ای — لبخندی تمیزتر هر روز"
+      "blurb_fa": "قابل استفاده خشک و زیر دوش، سری پهن و سری شیور همراه — پوستی صاف تا چند هفته"
     },
     {
       "id": "soundcore-liberty-4-nc-earbuds",
