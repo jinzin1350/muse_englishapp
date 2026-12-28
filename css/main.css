@@ -6848,3 +6848,47 @@ body.tchat-open{overflow:hidden}
   .dh-photo-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: #1B2A4A; display: flex; align-items: center; justify-content: center; font-size: 1.02rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
   .dh-lesson-theme { font-family: "Fredoka", "Avenir Next", sans-serif; font-weight: 600; }
 }
+
+/* ================= Quiz player — desktop redesign (Alireza's mockup, 2026-12-28) =================
+   Desktop only (>=1024px); the mobile quiz is unchanged (Alireza's order).
+   Sidebar stays visible during a quiz, the question sits in one wide white
+   card with the mascot on the left, and the feedback tray becomes a static
+   card under the question instead of a fixed bottom bar. Overrides only. */
+@media (min-width: 1024px) {
+  body.duo-playing .tabbar { display: flex; }
+  body.duo-playing #view { max-width: none; }
+
+  /* One card: top bar + body */
+  .duo-top { max-width: 1120px; margin: 1.1rem auto 0; padding: 1rem 1.5rem; position: static;
+    border-radius: 24px 24px 0 0; box-shadow: 0 10px 30px rgba(190, 130, 70, 0.08); }
+  .duo-x { border: 0; border-radius: 50%; box-shadow: 0 3px 10px rgba(27, 42, 74, 0.10); font-weight: 700; }
+  .duo-pbar { height: 12px; }
+  .duo-body { position: relative; max-width: 1120px; background: #fff; border-radius: 0 0 24px 24px;
+    box-shadow: 0 18px 40px rgba(190, 130, 70, 0.10); padding: 1.4rem 2.4rem 2.4rem 21rem; min-height: 460px; margin-bottom: 2rem; }
+  .duo-body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 19.5rem;
+    background: url("/media/home/mascot-read-book.png") center / 235px auto no-repeat;
+    border-right: 1px solid #F3E7D3; }
+
+  /* Question + options */
+  .duo-q { font-size: 1.6rem; margin: 0.2rem 0 1.6rem; }
+  .duo-q::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 99px;
+    background: linear-gradient(90deg, #FF9F2E, #F9610D); margin: 0.6rem auto 0; }
+  .duo-opts { gap: 0.85rem; }
+  .duo-opt { padding: 1.02rem 1.2rem; border-width: 1.5px; border-radius: 16px; font-size: 1.07rem;
+    font-weight: 600; box-shadow: 0 2px 8px rgba(35, 43, 77, 0.04); }
+  .duo-opt:not(:disabled):hover { border-color: #F5A623; background: #FFF9EF; }
+  .duo-opt .opt-key { background: #FDEBD7; border: 0; color: #1B2A4A; width: 40px; height: 40px; font-size: 1rem; }
+  .duo-say { background: #EEF2F9; border-color: #E4EAF4; border-radius: 14px; }
+
+  /* Assist / type-in actions: hint pill + orange check pill (mockup) */
+  .duo-hint-btn { display: inline-flex; width: auto; border: 2px solid #F5A623; background: #fff;
+    color: #E8590C; border-radius: 999px; padding: 0.7rem 1.5rem; }
+  .duo-check { display: block; width: 280px; margin-left: auto; border-radius: 999px;
+    background: linear-gradient(135deg, #FF9F2E, #F9610D); box-shadow: 0 10px 24px rgba(249, 97, 13, 0.35); }
+
+  /* Feedback tray: static card under the question */
+  .duo-tray-wrap { position: static; max-width: 1120px; margin: 0 auto 2.5rem; padding: 0; }
+  .duo-tray-inner { max-width: none; display: flex; flex-direction: column; }
+  .duo-tray { border-radius: 20px; }
+  .duo-continue { width: auto; min-width: 260px; align-self: flex-end; border-radius: 999px; padding: 1rem 2.2rem; }
+}
