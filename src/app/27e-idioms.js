@@ -200,17 +200,23 @@ async function renderIdiomPack(v, arg) {
   if (!pack) { v.innerHTML = '<div class="empty">No idiom pack yet — check back tomorrow.</div>'; return; }
   try { trackEvent('idiom_open', { date: pack.date }); } catch (e) {}
   IDM.currentDate = pack.date;
-  var doneScore = idmDoneScore(pack.date);
   v.innerHTML =
     '<a class="scn-back" href="#/idioms">‹ <span dir="rtl">مسیر اصطلاحات</span></a>' +
     '<div class="lesson-head"><div class="hero-date">' + esc(pack.date) + (pack.date === todayStr() ? ' · <b>Today</b>' : '') + '</div>' +
     '<h1 class="lesson-title">English Idioms</h1>' +
     '<p dir="rtl" style="margin:.2rem 0 0">اصطلاحات انگلیسی — هر روز ۵ اصطلاح از سریال‌هایی که همین‌جا می‌بینی 🎬</p></div>' +
-    pack.items.map(idmCardHTML).join('') +
+    idmPackBodyHTML(pack);
+  idmWirePack(v, pack);
+}
+function idmPackBodyHTML(pack) {
+  var doneScore = idmDoneScore(pack.date);
+  return pack.items.map(idmCardHTML).join('') +
     '<div class="card idm-quiz-card"><h3>📝 Quiz time</h3>' +
     '<p dir="rtl">۵ سؤال از اصطلاح‌های این پک — برای هر پک ۲۰ امتیاز ⭐</p>' +
     (doneScore !== null ? '<p dir="rtl">✓ این پک رو قبلاً تموم کردی — نمره‌ت: ' + doneScore + ' از ' + pack.items.length + '</p>' : '') +
     '<button class="btn idm-btn" data-action="quiz-start" data-kind="idiom">Start the quiz</button></div>';
+}
+function idmWirePack(v, pack) {
   v.querySelectorAll('[data-idm-play]').forEach(function (b) {
     b.addEventListener('click', function () { idmPlay(b, b.getAttribute('data-idm-play')); });
   });
@@ -221,6 +227,22 @@ async function renderIdiomPack(v, arg) {
     });
   });
   idmPaintSaveButtons(v, pack);
+}
+/* The lesson view's Idioms tab: this lesson date's pack, in place. */
+async function renderIdiomLessonTab(body, m) {
+  body.innerHTML = '<div class="empty">Loading…</div>';
+  await idmLoad();
+  var packs = (IDM.data && IDM.data.packs) || [];
+  var pack = packs.filter(function (p) { return p.date === (m && m.date); })[0];
+  if (!pack) {
+    body.innerHTML = '<div class="card plain"><p dir="rtl" style="margin:0 0 .7rem">برای این درس پک اصطلاحی ثبت نشده.</p>' +
+      '<a class="btn idm-btn" href="#/idioms">🔥 مسیر اصطلاحات</a></div>';
+    return;
+  }
+  IDM.currentDate = pack.date;
+  try { trackEvent('idiom_open', { date: pack.date, from: 'lesson-tab' }); } catch (e) {}
+  body.innerHTML = idmPackBodyHTML(pack);
+  idmWirePack(body, pack);
 }
 async function renderIdioms(v, arg) {
   if (arg) { renderIdiomPack(v, arg); } else { renderIdiomPath(v); }

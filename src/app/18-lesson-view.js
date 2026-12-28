@@ -12,7 +12,10 @@ function lessonTabsHTML(m) {
     /* Grammar tab (2026-11-18, Alireza's correction): a REAL lesson tab
        like the others — the Grammar Path renders inside the lesson body,
        NOT a link away to a separate page. Not a lesson step. */
-    ['grammar', 'Grammar', ICO.doc]
+    ['grammar', 'Grammar', ICO.doc],
+    /* Idioms tab (2026-12-28, Alireza's order): the day's idiom pack renders
+       inside the lesson body, like the Grammar tab. Not a lesson step. */
+    ['idioms', 'Idioms', ICO.flame]
   ].filter(function (t) { return t[0] !== 'podcast' || lessonHasPodcast(m); });
   return '<div class="lesson-tabs" role="tablist" aria-label="Lesson sections">' + tabs.map(function (t) {
     return '<button class="lesson-tab" role="tab" aria-selected="' + (state.lessonTab === t[0]) + '" data-action="lesson-tab" data-tab="' + t[0] + '"><span class="lt-ico">' + t[2] + '</span><span>' + t[1] + '</span></button>';
@@ -78,6 +81,7 @@ function renderLessonTab(body) {
   else if (tab === 'quiz') body.innerHTML = quizTabHTML(m);
   else if (tab === 'lessonpath') renderLessonPath(body);
   else if (tab === 'grammar') renderGrammarPath(body); /* Grammar Path inside the lesson (2026-11-18) — no navigation away. */
+  else if (tab === 'idioms') renderIdiomLessonTab(body, m); /* Day's idiom pack inside the lesson (2026-12-28) — 27e-idioms.js. */
   try { body.classList.toggle('fa-tr-off', !faTrVisible(m)); } catch (e) {}
   maybeShowLessonRating(body, m);
   refreshTrackCards();
