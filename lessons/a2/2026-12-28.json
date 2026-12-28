@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-28",
+  "theme": "travel & transport",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "cyclist",
+      "pos": "noun",
+      "meaning": "A person who rides a bicycle.",
+      "example": "The cyclist wore a helmet for safety.",
+      "example_fa": "دوچرخه‌سوار برای ایمنی کلاه پوشید.",
+      "pronunciation": "ˈsaɪklɪst",
+      "persian": "دوچرخه‌سوار",
+      "photo": "media/a2/2026-12-28/photos/cyclist.jpg",
+      "word_audio": "media/a2/2026-12-28/word-audio/cyclist.mp3"
+    },
+    {
+      "word": "damage n, v",
+      "pos": "noun, verb",
+      "meaning": "(n) Harm or injury. (v) To harm or injure something.",
+      "example": "The storm caused a lot of damage.",
+      "example_fa": "طوفان خسارت زیادی به بار آورد.",
+      "pronunciation": "ˈdæmɪdʒ",
+      "persian": "(اسم) آسیب، (فعل) آسیب زدن",
+      "photo": "media/a2/2026-12-28/photos/damage-n-v.jpg",
+      "word_audio": "media/a2/2026-12-28/word-audio/damage-n-v.mp3"
+    },
+    {
+      "word": "departures board",
+      "pos": "noun",
+      "meaning": "A screen showing flight or train departure times.",
+      "example": "Check the departures board for your gate number.",
+      "example_fa": "تابلوی پروازها/حرکت‌ها را برای شماره گیت خود بررسی کنید.",
+      "pronunciation": "dɪˈpɑrtʃərz ˈbɔrd",
+      "persian": "تابلوی پروازها/حرکت‌ها",
+      "photo": "media/a2/2026-12-28/photos/departures-board.jpg",
+      "word_audio": "media/a2/2026-12-28/word-audio/departures-board.mp3"
+    },
+    {
+      "word": "destination",
+      "pos": "noun",
+      "meaning": "The place where someone or something is going.",
+      "example": "Our flight's destination is Paris.",
+      "example_fa": "مقصد پرواز ما پاریس است.",
+      "pronunciation": "ˌdɛstɪˈneɪʃən",
+      "persian": "مقصد",
+      "photo": "media/a2/2026-12-28/photos/destination.jpg",
+      "word_audio": "media/a2/2026-12-28/word-audio/destination.mp3"
+    },
+    {
+      "word": "direct",
+      "pos": "adjective",
+      "meaning": "Going straight from one place to another.",
+      "example": "Is there a direct train to the city center?",
+      "example_fa": "آیا قطار مستقیمی به مرکز شهر هست؟",
+      "pronunciation": "dɪˈrɛkt",
+      "persian": "مستقیم",
+      "photo": "media/a2/2026-12-28/photos/direct.jpg",
+      "word_audio": "media/a2/2026-12-28/word-audio/direct.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-28/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Travel and Transport",
+    "audio": "media/a2/2026-12-28/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-28/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-28/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "Tom and the Direct Train",
+    "audio": "media/a2/2026-12-28/shadowing.mp3",
+    "transcript": "media/a2/2026-12-28/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-28/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-28/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-28/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'cyclist' mean?",
+      "options": [
+        "A person who rides a bicycle.",
+        "A screen showing flight or train departure times.",
+        "(n) Harm or injury. (v) To harm or injure something.",
+        "The place where someone or something is going."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'damage n, v' mean?",
+      "options": [
+        "The place where someone or something is going.",
+        "A person who rides a bicycle.",
+        "A screen showing flight or train departure times.",
+        "(n) Harm or injury. (v) To harm or injure something."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'departures board' mean?",
+      "options": [
+        "The place where someone or something is going.",
+        "A person who rides a bicycle.",
+        "(n) Harm or injury. (v) To harm or injure something.",
+        "A screen showing flight or train departure times."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'destination' mean?",
+      "options": [
+        "(n) Harm or injury. (v) To harm or injure something.",
+        "A screen showing flight or train departure times.",
+        "A person who rides a bicycle.",
+        "The place where someone or something is going."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'direct' mean?",
+      "options": [
+        "A person who rides a bicycle.",
+        "A screen showing flight or train departure times.",
+        "Going straight from one place to another.",
+        "(n) Harm or injury. (v) To harm or injure something."
+      ],
+      "answer": 2
+    }
+  ]
+}

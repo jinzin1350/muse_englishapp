@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-28",
+  "theme": "family & relationships",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "widowed",
+      "pos": "adjective",
+      "meaning": "having a husband or wife who died",
+      "example": "My grandmother is widowed.",
+      "example_fa": "مادربزرگم بیوه است.",
+      "pronunciation": "ˈwɪdoʊd",
+      "persian": "بیوه",
+      "photo": "media/a1/2026-12-28/photos/widowed.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/widowed.mp3"
+    },
+    {
+      "word": "wife",
+      "pos": "noun",
+      "meaning": "a married woman",
+      "example": "My friend and his wife live nearby.",
+      "example_fa": "دوستم و همسرش در همین نزدیکی زندگی می‌کنند.",
+      "pronunciation": "waɪf",
+      "persian": "همسر، زن",
+      "photo": "media/a1/2026-12-28/photos/wife.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/wife.mp3"
+    },
+    {
+      "word": "boots",
+      "pos": "noun",
+      "meaning": "Strong shoes that cover the foot and ankle.",
+      "example": "I wear my warm boots in winter.",
+      "example_fa": "در زمستان چکمه‌های گرمم را می‌پوشم.",
+      "pronunciation": "buːts",
+      "persian": "چکمه",
+      "photo": "media/a1/2026-12-28/photos/boots.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/boots.mp3"
+    },
+    {
+      "word": "Brazil",
+      "pos": "noun",
+      "meaning": "A large country in South America.",
+      "example": "Brazil is famous for its football team.",
+      "example_fa": "برزیل به خاطر تیم فوتبالش مشهور است.",
+      "pronunciation": "brəˈzɪl",
+      "persian": "برزیل",
+      "photo": "media/a1/2026-12-28/photos/brazil.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/brazil.mp3"
+    },
+    {
+      "word": "Brazilian",
+      "pos": "adjective, noun",
+      "meaning": "From or relating to Brazil.",
+      "example": "My friend is Brazilian and speaks Portuguese.",
+      "example_fa": "دوستم برزیلی است و پرتغالی صحبت می‌کند.",
+      "pronunciation": "brəˈzɪljən",
+      "persian": "برزیلی",
+      "photo": "media/a1/2026-12-28/photos/brazilian.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/brazilian.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-28/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Family and Brazil",
+    "audio": "media/a1/2026-12-28/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-28/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-28/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Family Trip to Brazil",
+    "audio": "media/a1/2026-12-28/shadowing.mp3",
+    "transcript": "media/a1/2026-12-28/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-28/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-28/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-28/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'widowed' mean?",
+      "options": [
+        "a married woman",
+        "having a husband or wife who died",
+        "Strong shoes that cover the foot and ankle.",
+        "A large country in South America."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'wife' mean?",
+      "options": [
+        "having a husband or wife who died",
+        "A large country in South America.",
+        "a married woman",
+        "Strong shoes that cover the foot and ankle."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'boots' mean?",
+      "options": [
+        "a married woman",
+        "A large country in South America.",
+        "having a husband or wife who died",
+        "Strong shoes that cover the foot and ankle."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'Brazil' mean?",
+      "options": [
+        "A large country in South America.",
+        "having a husband or wife who died",
+        "Strong shoes that cover the foot and ankle.",
+        "a married woman"
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'Brazilian' mean?",
+      "options": [
+        "having a husband or wife who died",
+        "From or relating to Brazil.",
+        "a married woman",
+        "Strong shoes that cover the foot and ankle."
+      ],
+      "answer": 1
+    }
+  ]
+}
