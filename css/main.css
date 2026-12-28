@@ -6938,3 +6938,43 @@ body.tchat-open{overflow:hidden}
   body.duo-playing .duo-continue { display: block; width: 280px; margin-left: auto; }
   body.duo-playing #view { padding-bottom: 240px; }
 }
+
+/* English Idioms (2026-12-28) — src/app/27e-idioms.js */
+.idm-chips{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1rem}
+.idm-chip{border:1.5px solid #EFE4D2;background:#fff;border-radius:999px;padding:.3rem .8rem;font:inherit;font-weight:700;cursor:pointer;color:#5B6478}
+.idm-chip.on{background:#232B4D;color:#fff;border-color:#232B4D}
+.idm-card{overflow:hidden;padding:0;margin-bottom:1.1rem}
+.idm-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.idm-body{padding:1rem 1.1rem 1.1rem}
+.idm-top{display:flex;align-items:center;gap:.6rem}
+.idm-num{flex:none;width:26px;height:26px;border-radius:50%;background:#FFF0D6;color:#C77F0A;font-weight:800;display:flex;align-items:center;justify-content:center}
+.idm-en{flex:1;margin:0;font-size:1.45rem;font-weight:800;color:#232B4D}
+.idm-play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#FF7A1A;color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 4px 12px rgba(249,115,22,.35)}
+.idm-ipa{color:#8A8FA0;font-size:1rem;margin:.15rem 0 .5rem}
+.idm-fa{font-weight:800;font-size:1.12rem;color:#232B4D;text-align:right}
+.idm-note{color:#5B6478;text-align:right;margin-top:.3rem;line-height:1.9}
+.idm-ex{margin-top:.7rem;font-size:1.02rem;background:#FBF7F0;border-radius:12px;padding:.6rem .8rem}
+.idm-ex b{color:#F9610D}
+.idm-quote{margin-top:.6rem;color:#5B6478;font-style:italic}
+.idm-src{display:inline-block;margin-inline-start:.5rem;background:#EFE9FB;color:#7C5CFC;font-style:normal;font-weight:700;font-size:.76rem;border-radius:999px;padding:.12rem .6rem}
+.idm-srcrow{margin-top:.6rem}.idm-srcrow .idm-src{margin-inline-start:0}
+.idm-quiz-card h3{margin:.2rem 0 .4rem}
+.idm-btn{background:linear-gradient(135deg,#FF9F2E,#F9610D);color:#fff;border:0;font-weight:800;border-radius:999px;padding:.7rem 1.6rem;cursor:pointer;font-size:1rem}
+.idm-q-count{color:#8A8FA0;font-size:.85rem;font-weight:700;margin-bottom:.4rem}
+.idm-q-fa{font-weight:700;margin:0 0 .3rem;text-align:right}
+.idm-q-head{font-size:1.25rem;font-weight:800;color:#232B4D;margin-bottom:.7rem}
+.idm-opt{display:block;width:100%;text-align:left;background:#FBF7F0;border:1.5px solid #EFE4D2;border-radius:12px;padding:.65rem .9rem;margin:.4rem 0;font:inherit;font-size:1rem;cursor:pointer;color:inherit}
+.idm-opt[dir=rtl]{text-align:right}
+.idm-opt.right{background:#E4F5DB;border-color:#58B368}
+.idm-opt.wrong{background:#FDE8E8;border-color:#E05252}
+.idm-done{text-align:center;padding:.6rem 0}
+.idm-done-ico{font-size:2.6rem}
+.idm-strip{margin-top:1.1rem}
+.idm-strip-h{font-size:1.05rem;margin-bottom:.55rem}
+.idm-strip-h span{color:#5B6478;font-weight:700}
+.idm-strip-words{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.idm-word{background:#FFF0D6;color:#9A6206;font-weight:700;border-radius:999px;padding:.25rem .75rem;font-size:.92rem}
+.idm-archive-card{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:inherit;margin-bottom:1rem}
+.idm-archive-ico{font-size:1.7rem}
+.idm-archive-card small{color:#8A8FA0}
+.idm-archive-arrow{margin-inline-start:auto;font-weight:800;color:#F9610D;font-size:1.2rem}

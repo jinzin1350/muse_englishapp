@@ -41,7 +41,7 @@ function shouldEnterAppMode() {
 }
 
 const PUBLIC_VIEWS = ['landing', 'signin', 'signup', 'preview', 'ptest', 'certificate', 'forgot', 'verify'];
-const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes', 'teacher-chat', 'group-claim', 'install'];
+const LEARNER_VIEWS = ['home', 'lesson', 'lessons', 'scores', 'review', 'profile', 'admin', 'admin-teacher', 'waiting', 'challenge', 'teacher', 'become-teacher', 'inbox', 'homework', 'planner', 'choose-teacher', 'progress', 'grammar', 'grammar-test', 'ielts', 'vocab', 'sentences', 'words', 'tricky', 'support', 'vip', 'chat', 'ptest', 'certificate', 'podcasts', 'shadowings', 'uber', 'scenarios', 'jobquest', 'nails', 'hair', 'makeup', 'canada', 'cashier', 'restaurant', 'series', 'teachers', 'my-classes', 'teacher-chat', 'group-claim', 'install', 'idioms'];
 const INPAGE_ANCHORS = ['how-it-works', 'levels'];
 /* Return-after-signup (Claude for Alireza, 2026-11-10): a signed-out visitor
    who opens one of these routes (e.g. the /fa/ielts/ CTA -> #/ielts) sees the
@@ -224,6 +224,7 @@ function show(view, arg) {
   else if (view === 'waiting') renderWaiting(v);
   else if (view === 'home') renderHome(v);
   else if (view === 'lesson') renderLesson(v, arg);
+  else if (view === 'idioms') renderIdioms(v, arg);   /* English Idioms: src/app/27e-idioms.js */
   else if (view === 'lessons') renderLessons(v);
   else if (view === 'scores') renderScores(v);
   else if (view === 'progress') renderScores(v); /* merged into Scores 2026-10-09 */

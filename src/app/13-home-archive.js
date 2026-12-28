@@ -247,7 +247,8 @@ function renderLessons(v) {
   const lessons = state.lessons;
   let html = '<div class="archive-page">' +
     '<div class="archive-head"><h1>Past lessons</h1>' +
-    '<p>' + lessons.length + (lessons.length === 1 ? ' lesson' : ' lessons') + ' · ' + esc(levelLabel(normalizeLevel(state.user.level))) + '</p></div>';
+    '<p>' + lessons.length + (lessons.length === 1 ? ' lesson' : ' lessons') + ' · ' + esc(levelLabel(normalizeLevel(state.user.level))) + '</p></div>' +
+    '<a class="card idm-archive-card" href="#/idioms"><span class="idm-archive-ico">🔥</span><span><b>English Idioms</b><br><small dir="rtl">هر روز ۵ اصطلاح از سریال‌ها — با عکس، صدا و کوئیز</small></span><span class="idm-archive-arrow">→</span></a>';
   if (!lessons.length) {
     html += '<div class="empty empty-dark">No lessons published yet — check back tomorrow.</div>';
   } else {

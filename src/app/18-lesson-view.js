@@ -36,6 +36,7 @@ function renderLesson(v, dateStr) {
     lessonTabsHTML(m) + '<div id="lesson-body"></div>';
   v.innerHTML = html;
   renderLessonTab($('#lesson-body'));
+  try { idiomStripInto(v, m.date); } catch (e) {}
 }
 
 /* Task 5 (2026-11-12): one-tap lesson rating, once per lesson. */
