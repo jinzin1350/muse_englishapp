@@ -63,8 +63,8 @@ function idmCardHTML(it, ix) {
     '<div class="idm-body">' +
       '<div class="idm-top"><span class="idm-num">' + (ix + 1) + '</span>' +
       '<h3 class="idm-en">' + esc(it.en) + '</h3>' +
-      '<button class="idm-play" data-idm-play="' + esc(it.audio) + '" aria-label="Listen">🔊</button></div>' +
-      '<div class="idm-ipa">' + esc(it.ipa) + '</div>' +
+      '<button class="idm-play" data-idm-play="' + esc(it.audio) + '" aria-label="Listen">🔊</button>' +
+      '<button class="save-word-btn idm-save" data-idm-save="' + esc(it.en) + '" aria-label="Bookmark this idiom" title="Save for later practice"><img src="/icons/bookmark.png" alt=""></button></div>' +
       '<div class="idm-fa" dir="rtl">' + esc(it.fa) + '</div>' +
       (it.note ? '<div class="idm-note" dir="rtl">' + esc(it.note) + '</div>' : '') +
       '<div class="idm-ex">' + idmBoldExample(it) + '</div>' +
@@ -98,49 +98,48 @@ function idmBuildQuiz(pack) {
   });
   return qs;
 }
-function idmRenderQuizStep(host, pack) {
-  var st = IDM.quiz;
-  if (st.i >= st.qs.length) {
-    var doneKey = 'el_idiom_done_' + pack.date;
-    var first = !localStorage.getItem(doneKey);
-    localStorage.setItem(doneKey, String(st.score));
-    if (first) {
-      try { awardPoints('idiom_pack', 20, pack.date, false, { score: st.score }); } catch (e) {}
-      try { trackEvent('idiom_quiz_done', { date: pack.date, score: st.score }); } catch (e) {}
-    }
-    host.innerHTML = '<div class="idm-done"><div class="idm-done-ico">' + (st.score >= 4 ? '🎉' : '💪') + '</div>' +
-      '<h3>' + st.score + ' / ' + st.qs.length + '</h3>' +
-      '<p dir="rtl">' + (st.score >= 4 ? 'آفرین! اصطلاح‌های امروز رو یاد گرفتی.' : 'خوب بود! یه بار دیگه کارت‌ها رو نگاه کن و دوباره امتحان کن.') + '</p>' +
-      '<button class="btn idm-btn" data-idm-retry="1">Try again</button></div>';
-    var rb = host.querySelector('[data-idm-retry]');
-    if (rb) rb.addEventListener('click', function () { idmStartQuiz(host, pack); });
-    return;
-  }
-  var q = st.qs[st.i];
-  host.innerHTML = '<div class="idm-q">' +
-    '<div class="idm-q-count">Question ' + (st.i + 1) + ' of ' + st.qs.length + '</div>' +
-    '<p class="idm-q-fa" dir="rtl">' + esc(q.q) + '</p>' +
-    '<div class="idm-q-head">' + esc(q.head) + '</div>' +
-    q.opts.map(function (o) {
-      var rtl = /[\u0600-\u06FF]/.test(o) ? ' dir="rtl"' : '';
-      return '<button class="idm-opt" data-idm-opt="' + esc(o) + '"' + rtl + '>' + esc(o) + '</button>';
-    }).join('') + '</div>';
-  host.querySelectorAll('[data-idm-opt]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var ok = b.getAttribute('data-idm-opt') === q.a;
-      if (ok) st.score++;
-      host.querySelectorAll('.idm-opt').forEach(function (o) {
-        o.disabled = true;
-        if (o.getAttribute('data-idm-opt') === q.a) o.classList.add('right');
-        else if (o === b) o.classList.add('wrong');
-      });
-      setTimeout(function () { st.i++; idmRenderQuizStep(host, pack); }, 750);
+/* Build the pack's quiz in the standard quiz-engine format (19-quiz.js):
+   kind 'idiom' runs in the same Duolingo-style player as every other quiz. */
+function buildIdiomDeck(dateStr) {
+  return idmLoad().then(function () {
+    var pack = idmPackFor(IDM.currentDate || dateStr || todayStr());
+    if (!pack) return [];
+    IDM.quizPack = pack;
+    return idmBuildQuiz(pack).map(function (x) {
+      var question, rtl = false;
+      if (x.kind === 'en2fa') question = '\u201C' + x.it.en + '\u201D \u06CC\u0639\u0646\u06CC \u0686\u06CC\u061F';
+      else if (x.kind === 'fa2en') { question = '\u00AB' + x.it.fa + '\u00BB \u0628\u0647 \u0627\u0646\u06AF\u0644\u06CC\u0633\u06CC \u0686\u06CC \u0645\u06CC\u200C\u0634\u0647\u061F'; rtl = true; }
+      else question = x.head;
+      return { qtype: 'select', kind: 'idiom', question: question, rtl: rtl,
+        options: x.opts, answer: x.opts.indexOf(x.a),
+        explanation: x.it.fa + ' — ' + (x.it.ex_teach || '') };
     });
   });
 }
-function idmStartQuiz(host, pack) {
-  IDM.quiz = { qs: idmBuildQuiz(pack), i: 0, score: 0 };
-  idmRenderQuizStep(host, pack);
+/* Bookmark an idiom into the shared saved_words store (same as lesson and
+   vocab saves, lesson_date ''), so it lands in Saved Words / Review. */
+async function idmToggleSave(btn, it) {
+  btn.disabled = true;
+  try {
+    var now = await toggleSaveWord(it.en, '', {
+      meaning: '', pronunciation: '', example: it.ex_teach || '',
+      persian: it.fa || '', pos: 'idiom', word_audio: it.audio || '', photo: it.img || '', level: ''
+    });
+    document.querySelectorAll('[data-idm-save]').forEach(function (b) {
+      if (b.getAttribute('data-idm-save') === it.en) b.classList.toggle('saved', now);
+    });
+    if (now && typeof maybeSoftPushPrompt === 'function') maybeSoftPushPrompt();
+  } finally { btn.disabled = false; }
+}
+async function idmPaintSaveButtons(v, pack) {
+  try {
+    var arr = await getSavedWords();
+    var set = {};
+    arr.forEach(function (x) { if (!x.lesson_date) set[String(x.word || '').toLowerCase()] = 1; });
+    v.querySelectorAll('[data-idm-save]').forEach(function (b) {
+      b.classList.toggle('saved', !!set[String(b.getAttribute('data-idm-save') || '').toLowerCase()]);
+    });
+  } catch (e) {}
 }
 function idmDoneScore(dateStr) {
   var s = localStorage.getItem('el_idiom_done_' + dateStr);
@@ -200,6 +199,8 @@ async function renderIdiomPack(v, arg) {
   var pack = idmPackFor(arg || todayStr());
   if (!pack) { v.innerHTML = '<div class="empty">No idiom pack yet — check back tomorrow.</div>'; return; }
   try { trackEvent('idiom_open', { date: pack.date }); } catch (e) {}
+  IDM.currentDate = pack.date;
+  var doneScore = idmDoneScore(pack.date);
   v.innerHTML =
     '<a class="scn-back" href="#/idioms">‹ <span dir="rtl">مسیر اصطلاحات</span></a>' +
     '<div class="lesson-head"><div class="hero-date">' + esc(pack.date) + (pack.date === todayStr() ? ' · <b>Today</b>' : '') + '</div>' +
@@ -207,13 +208,19 @@ async function renderIdiomPack(v, arg) {
     '<p dir="rtl" style="margin:.2rem 0 0">اصطلاحات انگلیسی — هر روز ۵ اصطلاح از سریال‌هایی که همین‌جا می‌بینی 🎬</p></div>' +
     pack.items.map(idmCardHTML).join('') +
     '<div class="card idm-quiz-card"><h3>📝 Quiz time</h3>' +
-    '<p dir="rtl">۵ سؤال از اصطلاح‌های امروز — برای هر پک ۲۰ امتیاز ⭐</p>' +
-    '<div id="idm-quiz"><button class="btn idm-btn" data-idm-start="1">Start the quiz</button></div></div>';
+    '<p dir="rtl">۵ سؤال از اصطلاح‌های این پک — برای هر پک ۲۰ امتیاز ⭐</p>' +
+    (doneScore !== null ? '<p dir="rtl">✓ این پک رو قبلاً تموم کردی — نمره‌ت: ' + doneScore + ' از ' + pack.items.length + '</p>' : '') +
+    '<button class="btn idm-btn" data-action="quiz-start" data-kind="idiom">Start the quiz</button></div>';
   v.querySelectorAll('[data-idm-play]').forEach(function (b) {
     b.addEventListener('click', function () { idmPlay(b, b.getAttribute('data-idm-play')); });
   });
-  var sb2 = v.querySelector('[data-idm-start]');
-  if (sb2) sb2.addEventListener('click', function () { idmStartQuiz(document.getElementById('idm-quiz'), pack); });
+  v.querySelectorAll('[data-idm-save]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var it = pack.items.filter(function (x) { return x.en === b.getAttribute('data-idm-save'); })[0];
+      if (it) idmToggleSave(b, it);
+    });
+  });
+  idmPaintSaveButtons(v, pack);
 }
 async function renderIdioms(v, arg) {
   if (arg) { renderIdiomPack(v, arg); } else { renderIdiomPath(v); }

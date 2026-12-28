@@ -54,6 +54,10 @@ async function startQuiz(kind, dateStr) {
     if (!m) m = { date: todayStr(), level: (state.user && state.user.level) || '', theme: '' };
     const allSaved = await getSavedWords();
     questions = buildSavedDeck(srsDueRows(allSaved), allSaved);
+  } else if (kind === 'idiom') {
+    if (!m) m = { date: todayStr(), level: (state.user && state.user.level) || '', theme: 'English Idioms' };
+    questions = await buildIdiomDeck(m.date);
+    if (typeof IDM !== 'undefined' && IDM.quizPack) { m.date = IDM.quizPack.date; m.theme = 'English Idioms'; }
   } else if (kind === 'tricky') {
     m = { date: todayStr(), level: (state.user && state.user.level) || (m && m.level) || '', theme: 'Tricky Bits' };
     questions = await buildTrickyDeck(state._trickyScope || 'all');
@@ -76,7 +80,7 @@ function beginQuizSession(kind, m, questions, prog) {
   let qHearts;
   if (prog) {
     qHearts = Math.max(prog.hearts || 0, getHearts());
-  } else if (kind === 'word' || kind === 'grammar' || kind === 'saved' || kind === 'sentence' || kind === 'srs' || kind === 'tricky') {
+  } else if (kind === 'word' || kind === 'grammar' || kind === 'saved' || kind === 'sentence' || kind === 'srs' || kind === 'tricky' || kind === 'idiom') {
     qHearts = sessionHeartGrant();
     setHearts(qHearts);
   } else {
@@ -126,7 +130,7 @@ function renderQuizView() {
   /* Fix 4: the mistakes review uses the same full-screen Duolingo-style player
      as the word/grammar quizzes (one question at a time, instant feedback,
      hearts, progress bar, XP/result screen). */
-  if (q.kind === 'word' || q.kind === 'assignment' || q.kind === 'grammar' || q.kind === 'mistakes' || q.kind === 'saved' || q.kind === 'sentence' || q.kind === 'srs' || q.kind === 'tricky') { renderDuoQuizView(); return; }
+  if (q.kind === 'word' || q.kind === 'assignment' || q.kind === 'grammar' || q.kind === 'mistakes' || q.kind === 'saved' || q.kind === 'sentence' || q.kind === 'srs' || q.kind === 'tricky' || q.kind === 'idiom') { renderDuoQuizView(); return; }
   const v = $('#view');
   const cur = q.questions[q.idx];
   const total = q.questions.length;
@@ -269,6 +273,12 @@ function finishQuiz() {
     saveAssignmentResult();
   } else if (q.kind === 'tricky') {
     /* XP is per answered question (5 XP each, awarded in duoAnswer). */
+  } else if (q.kind === 'idiom') {
+    /* Idiom pack (27e-idioms.js): mark the path node done; awardPoints is
+       idempotent on (action, ref), so the 20 XP lands once per pack date. */
+    try { localStorage.setItem('el_idiom_done_' + q.date, String(q.correct)); } catch (e) {}
+    awardPoints('idiom_pack', 20, q.date, false, { score: q.correct });
+    try { trackEvent('idiom_quiz_done', { date: q.date, score: q.correct }); } catch (e) {}
   }
   /* Sentence game completion bonus (Alireza, 2026-10-25): +20 once per
      lesson — 'saved' for the Review game, 'cat:<slug>' per bank topic. */
@@ -279,7 +289,7 @@ function finishQuiz() {
   }
   state.quiz = null;
   const praise = pct >= 85 ? 'Excellent work! ✨' : pct >= 60 ? 'Good — keep practicing! 💪' : 'Keep going — you\'ve got this! 📚';
-  const xpGain = q.kind === 'word' ? 10 + q.correct : (q.kind === 'sentence' ? (q.sbXp || 0) : (q.kind === 'tricky' ? 5 * (q.trickyAnswered || 0) : 10));
+  const xpGain = q.kind === 'word' ? 10 + q.correct : (q.kind === 'sentence' ? (q.sbXp || 0) : (q.kind === 'tricky' ? 5 * (q.trickyAnswered || 0) : (q.kind === 'idiom' ? 20 : 10)));
   /* resuming a quiz paused for a hearts review (Fix 2: word/grammar too) */
   const resumeA = (q.kind === 'mistakes' && state.pausedQuiz && state.pausedQuiz.kind !== 'mistakes') ? state.pausedQuiz : null;
   const resumeLabel = resumeA
