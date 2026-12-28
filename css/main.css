@@ -6978,3 +6978,9 @@ body.tchat-open{overflow:hidden}
 .idm-archive-ico{font-size:1.7rem}
 .idm-archive-card small{color:#8A8FA0}
 .idm-archive-arrow{margin-inline-start:auto;font-weight:800;color:#F9610D;font-size:1.2rem}
+
+/* ===== Idioms path hub (2026-12-28) — nodes reuse the .gp-* grammar-path styles ===== */
+.idp-path{padding:.4rem 0 1.2rem}
+.idp-path .gp-row{margin-top:1.05rem}
+.idp-path .gp-label b{color:#232B4D}
+.idp-path .gp-label small{color:#8A8FA0;font-weight:600}

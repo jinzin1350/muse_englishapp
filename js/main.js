@@ -10298,7 +10298,7 @@ function paintHome(v, mistakes, attempts) {
     '<div id="home-words-wrap"></div>' +
     '<div id="home-sentence-wrap"></div>';
   if (!simple) html += catalogHTML;
-  html += '<div id="home-grammar-wrap"></div>';
+  html += '<div id="home-grammar-wrap"></div><div id="home-idioms-wrap"></div>';
 
   // 0c — Homework from teacher (filled async; empty when none pending)
   html += '<div id="home-hw-wrap"></div>';
@@ -10375,7 +10375,7 @@ function paintHome(v, mistakes, attempts) {
 
   v.innerHTML = html;
   wireHomeMore();
-  paintReviewDue(); paintGrammarBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
+  paintReviewDue(); paintGrammarBanner(); if (typeof paintIdiomsBanner === 'function') paintIdiomsBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
   paintVocabBanner();
   paintWordsBanner();
   paintSentenceBanner();
@@ -10756,7 +10756,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '<div class="dh-grid">' + dhQuestsHTML() +
     '<div class="dh-col">' + dhLessonHTML(today) + (simpleD ? '' : dhMistakesHTML(mistakes)) + '</div></div>';
   if (!simpleD) html += catalogHTMLD;
-  html += '<div id="home-grammar-wrap"></div>';
+  html += '<div id="home-grammar-wrap"></div><div id="home-idioms-wrap"></div>';
   html += '<div id="home-hw-wrap"></div>';
   html += '<div class="dh-grid3">' +
     '<section class="dh-card" id="dh-progress">' + dhProgressHTML({}) + '</section>' +
@@ -10778,7 +10778,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   wireHomeMore();
   wireDhPlayer();
   refreshDhProgress();
-  paintReviewDue(); paintGrammarBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
+  paintReviewDue(); paintGrammarBanner(); if (typeof paintIdiomsBanner === 'function') paintIdiomsBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
   paintVocabBanner();
   paintWordsBanner();
   paintSentenceBanner();
@@ -11980,7 +11980,6 @@ function renderLesson(v, dateStr) {
     lessonTabsHTML(m) + '<div id="lesson-body"></div>';
   v.innerHTML = html;
   renderLessonTab($('#lesson-body'));
-  try { idiomStripInto(v, m.date); } catch (e) {}
 }
 
 /* Task 5 (2026-11-12): one-tap lesson rating, once per lesson. */
@@ -16893,7 +16892,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612281958';
+var APP_VERSION = '202612282257';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -19483,8 +19482,11 @@ function seriesCardHTML() {
    Persian meaning + note, American audio, a clean teaching example, the
    series line it came from, and a 5-question quiz at the end of the pack.
    Data: data/idioms/index.json {packs:[{date, items:[...]}]} — a nightly
-   job appends tomorrow's pack. The same pack is surfaced inside that
-   day's daily lesson via idiomStripInto(). */
+   job appends tomorrow's pack. Entry: home banner (paintIdiomsBanner,
+   #home-idioms-wrap) + the Past-lessons card. #/idioms is a grammar-path-
+   style node path (one node per day, growing daily); #/idioms/<date>
+   opens that day's pack. (The in-lesson strip was removed 2026-12-28 on
+   Alireza's order — the hub replaces it.) */
 
 var IDM = { data: null, audio: null, quiz: null };
 async function idmLoad() {
@@ -19618,20 +19620,69 @@ function idmStartQuiz(host, pack) {
   IDM.quiz = { qs: idmBuildQuiz(pack), i: 0, score: 0 };
   idmRenderQuizStep(host, pack);
 }
-async function renderIdioms(v, arg) {
+function idmDoneScore(dateStr) {
+  var s = localStorage.getItem('el_idiom_done_' + dateStr);
+  return s === null ? null : parseInt(s, 10);
+}
+function idmVisiblePacks() {
+  var t = todayStr();
+  return ((IDM.data && IDM.data.packs) || []).filter(function (p) { return p.date <= t; })
+    .slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+}
+var IDM_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function idmDateLabel(dateStr) {
+  var p = dateStr.split('-');
+  return IDM_MONTHS[parseInt(p[1], 10) - 1] + ' ' + parseInt(p[2], 10);
+}
+/* The path hub: one node per day, grammar-path style, growing daily. */
+async function renderIdiomPath(v) {
+  v.innerHTML = '<div class="empty">Loading…</div>';
+  await idmLoad();
+  var packs = idmVisiblePacks();
+  var t = todayStr();
+  var total = 0, learned = 0, donePacks = 0;
+  packs.forEach(function (p) {
+    total += p.items.length;
+    if (idmDoneScore(p.date) !== null) { learned += p.items.length; donePacks++; }
+  });
+  try { trackEvent('idiom_path_open', { packs: packs.length }); } catch (e) {}
+  var pct = packs.length ? Math.round(donePacks / packs.length * 100) : 0;
+  var dxs = [0, -46, -58, -46, 0, 46, 58, 46];
+  var nodes = packs.map(function (p, i) {
+    var done = idmDoneScore(p.date);
+    var isToday = p.date === t;
+    var sym = done !== null ? '✓' : (isToday ? '🔥' : String(i + 1));
+    var cls = 'gp-node' + (done !== null ? ' done' : '') + (isToday && done === null ? ' current' : '');
+    var score = done !== null ? '<span class="gp-score">✓ ' + done + '/' + p.items.length + '</span>' : '';
+    return '<div class="gp-row" style="transform:translateX(' + dxs[i % dxs.length] + 'px)">' +
+      (isToday && done === null ? '<span class="gp-start">START</span>' : '') +
+      '<a class="' + cls + '" href="#/idioms/' + p.date + '" aria-label="Idioms ' + p.date + '"><span class="gp-node-sym">' + sym + '</span></a>' +
+      '<span class="gp-label"><b>' + esc(p.items[0] ? p.items[0].en : '') + '</b><br><small>' +
+      (isToday ? 'Today · ' : '') + idmDateLabel(p.date) + ' · ' + p.items.length + ' idioms</small></span>' + score +
+      '</div>';
+  }).join('');
+  v.innerHTML =
+    '<div class="lesson-head"><h1 class="lesson-title">🔥 English Idioms</h1>' +
+    '<p dir="rtl" style="margin:.2rem 0 0">اصطلاحات انگلیسی — هر روز یه خونه‌ی تازه به مسیر اضافه می‌شه؛ هر خونه ۵ اصطلاح از سریال‌ها با عکس، صدا و کوئیز 🎬</p></div>' +
+    '<div class="gp-progress"><div class="gp-progress-txt" dir="rtl">تا امروز ' + learned + ' اصطلاح از ' + total + ' تا رو یاد گرفتی 🎉</div>' +
+    '<div class="gp-bar"><div class="gp-bar-fill" style="width:' + pct + '%"></div></div></div>' +
+    (packs.length ? '<div class="idp-path">' + nodes + '</div>'
+      : '<div class="empty">No idiom pack yet — check back tomorrow.</div>');
+  var cur = v.querySelector('.gp-node.current');
+  if (cur) setTimeout(function () { try { cur.scrollIntoView({ block: 'center' }); } catch (e) {} }, 80);
+}
+/* One day's pack: the 5 cards + quiz. */
+async function renderIdiomPack(v, arg) {
   v.innerHTML = '<div class="empty">Loading…</div>';
   var data = await idmLoad();
   var pack = idmPackFor(arg || todayStr());
   if (!pack) { v.innerHTML = '<div class="empty">No idiom pack yet — check back tomorrow.</div>'; return; }
   try { trackEvent('idiom_open', { date: pack.date }); } catch (e) {}
-  var chips = data.packs.map(function (p) {
-    return '<button class="idm-chip' + (p.date === pack.date ? ' on' : '') + '" data-idm-date="' + p.date + '">' + p.date.slice(5) + '</button>';
-  }).join('');
   v.innerHTML =
+    '<a class="scn-back" href="#/idioms">‹ <span dir="rtl">مسیر اصطلاحات</span></a>' +
     '<div class="lesson-head"><div class="hero-date">' + esc(pack.date) + (pack.date === todayStr() ? ' · <b>Today</b>' : '') + '</div>' +
     '<h1 class="lesson-title">English Idioms</h1>' +
     '<p dir="rtl" style="margin:.2rem 0 0">اصطلاحات انگلیسی — هر روز ۵ اصطلاح از سریال‌هایی که همین‌جا می‌بینی 🎬</p></div>' +
-    '<div class="idm-chips">' + chips + '</div>' +
     pack.items.map(idmCardHTML).join('') +
     '<div class="card idm-quiz-card"><h3>📝 Quiz time</h3>' +
     '<p dir="rtl">۵ سؤال از اصطلاح‌های امروز — برای هر پک ۲۰ امتیاز ⭐</p>' +
@@ -19639,29 +19690,28 @@ async function renderIdioms(v, arg) {
   v.querySelectorAll('[data-idm-play]').forEach(function (b) {
     b.addEventListener('click', function () { idmPlay(b, b.getAttribute('data-idm-play')); });
   });
-  v.querySelectorAll('[data-idm-date]').forEach(function (b) {
-    b.addEventListener('click', function () { window.location.hash = '#/idioms/' + b.getAttribute('data-idm-date'); });
-  });
   var sb2 = v.querySelector('[data-idm-start]');
   if (sb2) sb2.addEventListener('click', function () { idmStartQuiz(document.getElementById('idm-quiz'), pack); });
 }
-/* Strip inside the daily lesson: today's 5 idioms under the lesson. */
-async function idiomStripInto(v, dateStr) {
-  try {
-    if (!v || document.getElementById('idm-strip')) return;
-    await idmLoad();
-    var pack = idmPackFor(dateStr);
-    if (!pack || pack.date !== dateStr) return;
-    var d = document.createElement('div');
-    d.className = 'card idm-strip'; d.id = 'idm-strip';
-    d.innerHTML = '<div class="idm-strip-h">🔥 <b>Today’s Idioms</b> <span dir="rtl">اصطلاحات امروز</span></div>' +
-      '<div class="idm-strip-words">' + pack.items.map(function (it) { return '<span class="idm-word">' + esc(it.en) + '</span>'; }).join('') + '</div>' +
-      '<button class="btn idm-btn" id="idm-strip-go">Learn today’s 5 idioms →</button>';
-    v.appendChild(d);
-    document.getElementById('idm-strip-go').addEventListener('click', function () {
-      window.location.hash = '#/idioms/' + pack.date;
-    });
-  } catch (e) {}
+async function renderIdioms(v, arg) {
+  if (arg) { renderIdiomPack(v, arg); } else { renderIdiomPath(v); }
+}
+/* Home banner (mirrors paintGrammarBanner): fills #home-idioms-wrap. */
+function paintIdiomsBanner() {
+  var wrap = document.getElementById('home-idioms-wrap');
+  if (!wrap || wrap.getAttribute('data-done')) return;
+  wrap.setAttribute('data-done', '1');
+  wrap.innerHTML = '<a class="hm-card" href="#/idioms">' +
+    '<span class="hm-icon">🔥</span><span class="hm-main"><span class="hm-kicker">Idioms</span>' +
+    '<span class="hm-title">English Idioms</span>' +
+    '<span class="hm-subtxt" dir="rtl">هر روز ۵ اصطلاح تازه از سریال‌ها — با عکس، صدا و کوئیز</span></span>' +
+    '<span class="hm-btn hm-btn-soft">Explore →</span></a>';
+  idmLoad().then(function () {
+    var packs = idmVisiblePacks(), learned = 0;
+    packs.forEach(function (p) { if (idmDoneScore(p.date) !== null) learned += p.items.length; });
+    var sub = wrap.querySelector('.hm-subtxt');
+    if (sub && learned > 0) sub.textContent = 'تا امروز ' + learned + ' اصطلاح یاد گرفتی — امروز هم ۵ تای تازه منتظرته 🔥';
+  }).catch(function () {});
 }
 /* Semi-private GROUP classes (2-4 learners) — learner side (2026-12-22,
    plan v2). Teachers open a group (level BAND + topic + weekly schedule);

@@ -110,7 +110,7 @@ function paintHome(v, mistakes, attempts) {
     '<div id="home-words-wrap"></div>' +
     '<div id="home-sentence-wrap"></div>';
   if (!simple) html += catalogHTML;
-  html += '<div id="home-grammar-wrap"></div>';
+  html += '<div id="home-grammar-wrap"></div><div id="home-idioms-wrap"></div>';
 
   // 0c — Homework from teacher (filled async; empty when none pending)
   html += '<div id="home-hw-wrap"></div>';
@@ -187,7 +187,7 @@ function paintHome(v, mistakes, attempts) {
 
   v.innerHTML = html;
   wireHomeMore();
-  paintReviewDue(); paintGrammarBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
+  paintReviewDue(); paintGrammarBanner(); if (typeof paintIdiomsBanner === 'function') paintIdiomsBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
   paintVocabBanner();
   paintWordsBanner();
   paintSentenceBanner();
@@ -568,7 +568,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   html += '<div class="dh-grid">' + dhQuestsHTML() +
     '<div class="dh-col">' + dhLessonHTML(today) + (simpleD ? '' : dhMistakesHTML(mistakes)) + '</div></div>';
   if (!simpleD) html += catalogHTMLD;
-  html += '<div id="home-grammar-wrap"></div>';
+  html += '<div id="home-grammar-wrap"></div><div id="home-idioms-wrap"></div>';
   html += '<div id="home-hw-wrap"></div>';
   html += '<div class="dh-grid3">' +
     '<section class="dh-card" id="dh-progress">' + dhProgressHTML({}) + '</section>' +
@@ -590,7 +590,7 @@ function paintHomeDesktop(v, mistakes, attempts) {
   wireHomeMore();
   wireDhPlayer();
   refreshDhProgress();
-  paintReviewDue(); paintGrammarBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
+  paintReviewDue(); paintGrammarBanner(); if (typeof paintIdiomsBanner === 'function') paintIdiomsBanner(); paintIeltsBanner(); paintTrickyDue(); paintHomeCards(); kvPullAll(); paintSupportBadges();
   paintVocabBanner();
   paintWordsBanner();
   paintSentenceBanner();
