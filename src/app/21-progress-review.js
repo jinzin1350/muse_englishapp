@@ -115,7 +115,8 @@ function wordCounterHTML(compact) {
     inner = '<span class="hwc-ico" aria-hidden="true">📚</span>' +
       '<span class="hwc-txt"><b>You\u2019ve learned ' + n.toLocaleString('en-US') + ' words so far</b>' +
       '<span>Next goal: ' + next + ' words · reward +' + next + ' XP</span>' +
-      '<span class="hwc-bar"><i style="width:' + pct + '%"></i></span></span>' +
+      '<span class="hwc-bar-row"><span class="hwc-bar"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="hwc-pct" aria-hidden="true">' + pct + '%</span></span></span>' +
       '<span class="hwc-go" aria-hidden="true">›</span>';
   }
   return '<a class="hwc' + (compact ? ' hwc-compact' : '') + '" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';

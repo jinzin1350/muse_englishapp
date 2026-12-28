@@ -399,7 +399,7 @@ function dhLessonHTML(m) {
     '<div class="dh-htitles"><h2>Today\u2019s Lesson</h2></div>' +
     '<button class="dh-link" data-action="today-cta" data-date="' + esc(m.date) + '" data-tab="' + tab + '">Continue <span aria-hidden="true">›</span></button></div>' +
     '<div class="dh-lesson-body">' +
-    (cover ? '<img class="dh-lesson-photo" src="' + esc(cover) + '" alt="" loading="lazy">' : '') +
+    (cover ? '<span class="dh-photo-wrap"><img class="dh-lesson-photo" src="' + esc(cover) + '" alt="" loading="lazy"><span class="dh-photo-play" aria-hidden="true">▶</span></span>' : '') +
     '<div class="dh-lesson-info"><div class="dh-lesson-meta">' + esc(lvl) + ' · ' + wc + ' words</div>' +
     '<div class="dh-lesson-theme">' + esc(theme) + '</div>' +
     '<p class="dh-lesson-desc">Learn ' + wc + ' new words with pronunciation, podcast, shadowing and grammar.</p></div></div>' +

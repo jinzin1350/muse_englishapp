@@ -6764,3 +6764,87 @@ body.tchat-open{overflow:hidden}
 .ins-faq details{background:#fff;border:1px solid #e8e2d6;border-radius:14px;padding:4px 14px;margin:10px 0}
 .ins-faq summary{font-weight:700;color:#14244B;cursor:pointer;padding:8px 0}
 .ins-faq p{margin:0 0 12px;color:#5b6478;font-size:14.5px}
+
+/* ================= Desktop home redesign v7 (Alireza's mockup, 2026-12-28) =================
+   Dark navy sidebar + refreshed desktop home cards, matching the mockup
+   Alireza approved on 2026-12-28. Desktop only (>=1024px); mobile untouched.
+   Markup hooks added the same day: .tab-brand-logo / .tab-brand-tag and
+   .tab-quote-mascot (index.html), .hwc-pct (wordCounterHTML,
+   21-progress-review.js), .dh-photo-wrap / .dh-photo-play (dhLessonHTML,
+   16-home-profile-support.js). No existing rules edited — overrides only. */
+.hwc-pct { display: none; }
+.hwc-bar-row { display: contents; }
+.dh-photo-play { display: none; }
+.tab-brand-logo, .tab-brand-tag, .tab-quote-mascot { display: none; }
+
+@media (min-width: 1024px) {
+  /* Sidebar: dark navy */
+  body.logged-in .tabbar { background: linear-gradient(180deg, #0D1E42 0%, #0A1730 100%); width: 248px; padding: 1.35rem 1.05rem 1.15rem; border-radius: 0; box-shadow: 0 0 40px rgba(10, 23, 48, 0.25); }
+  body.logged-in #view { margin-left: 248px; }
+  body.logged-in #app-header .header-inner { margin-left: 248px; }
+  body.logged-in .mini-player { left: 260px; }
+  body.logged-in #class-promo { margin-left: 248px; }
+
+  .tab-brand { padding: 0.2rem 0.55rem 1.5rem; gap: 0.7rem; }
+  .tab-brand-logo { display: block; width: 44px; height: 44px; border-radius: 13px; flex: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+  .tab-brand-name { font-family: inherit; font-weight: 800; font-size: 1.13rem; color: #fff; display: flex; flex-direction: column; line-height: 1.2; }
+  .tab-brand-tag { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.05em; color: #8FA3CF; margin-top: 0.18rem; white-space: nowrap; }
+
+  body.logged-in .tab { color: #C2CFEC; border-radius: 14px; }
+  body.logged-in .tab:hover { background: rgba(255, 255, 255, 0.06); }
+  .tab.active, .tab[aria-current="page"] { background: linear-gradient(135deg, #FF9F2E, #F9610D); color: #fff; box-shadow: 0 8px 18px rgba(249, 97, 13, 0.35); }
+  .tab.active .tab-icon, .tab[aria-current="page"] .tab-icon { background: transparent; }
+  .tab.active .tab-label { font-weight: 800; }
+
+  .tab-quote { position: relative; min-height: 196px; border-radius: 20px; padding: 1.05rem 1.1rem;
+    background: linear-gradient(180deg, rgba(13, 30, 66, 0.88) 0%, rgba(13, 30, 66, 0.45) 55%, rgba(13, 30, 66, 0.15) 100%), url("/media/home/landscape-warm.webp") center bottom / cover no-repeat #13264D; }
+  .tab-quote p { position: relative; z-index: 1; color: #FFE9C4; font-size: 1.04rem; }
+  .tab-quote-mascot { display: block; position: absolute; right: 4px; bottom: 0; width: 104px; height: auto; z-index: 1; }
+
+  /* Header: rounded type + white pill profile (mockup) */
+  .welcome-block h1 { font-family: "Fredoka", "Avenir Next", "Trebuchet MS", sans-serif; font-weight: 700; font-size: 1.95rem; color: #16264C; }
+  body.logged-in .profile-btn { width: auto; height: auto; border-radius: 999px; background: #fff; border: none; padding: 0.32rem 0.6rem 0.32rem 0.32rem; gap: 0.4rem; box-shadow: 0 4px 14px rgba(27, 42, 74, 0.12); }
+  body.logged-in .profile-btn::after { content: "▾"; color: #8A93A6; font-size: 0.85rem; line-height: 1; }
+  body.logged-in .profile-initial { background: linear-gradient(135deg, #FF9A3D, #F9610D); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: inherit; font-size: 1rem; }
+  body.logged-in .inbox-btn { background: #fff; border-radius: 50%; box-shadow: 0 4px 14px rgba(27, 42, 74, 0.12); }
+
+  /* Home canvas */
+  body.view-home { background: #FFFBF2; }
+  body.view-home #view { background: #FFFBF2; }
+
+  /* Streak hero: divider + rounded type, no chevron puck (mockup) */
+  .stk-go { display: none; }
+  .stk-txt { border-left: 1px solid #EFDFC2; padding-left: 2.1rem; }
+  .stk-kicker { font-weight: 800; color: #1B2A4A; font-size: 1.1rem; }
+  .stk-num { font-family: "Fredoka", "Avenir Next", sans-serif; font-weight: 700; }
+  .stk-num::after { content: " 🔥"; font-size: 0.62em; }
+
+  /* Install banner */
+  .dhome .install-banner { width: 100%; margin: 1.25rem 0 0; padding: 1.05rem 1.35rem; border-radius: 20px; }
+  .dhome .install-banner-ico { background: #1B2A4A; border-radius: 14px; width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+  .dhome .install-banner-arrow { background: rgba(255, 255, 255, 0.25); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; }
+
+  /* Word counter card: percent at the end of the bar (mockup) */
+  .dhome .hwc { background: #fff; border: 1px solid #FBF0DC; border-radius: 20px; padding: 1.1rem 1.3rem; margin: 1.25rem 0 0; box-shadow: 0 6px 20px rgba(35, 43, 77, 0.05); }
+  .dhome .hwc-go { display: none; }
+  .dhome .hwc-txt b { font-size: 1.06rem; color: #1B2A4A; }
+  .hwc-bar-row { display: flex; align-items: center; gap: 0.85rem; margin-top: 0.5rem; }
+  .hwc-bar-row .hwc-bar { flex: 1; margin-top: 0; height: 9px; }
+  .hwc-pct { display: block; font-family: "Fredoka", sans-serif; font-weight: 700; color: #F97316; font-size: 1.08rem; }
+
+  /* Review-due card */
+  .dhome #home-review-wrap { margin-top: 1.25rem; }
+  .dhome .rev-due { margin-bottom: 0; padding: 0.9rem 1.3rem; border-radius: 18px; }
+  .dhome .rev-due-ico { background: #E1EBFD; border-radius: 12px; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .dhome .rev-due-txt { font-weight: 700; font-size: 1rem; }
+  .dhome .rev-due .g-b-cta { background: #FDEBD7; color: #E8590C; border-radius: 999px; padding: 0.55rem 1.15rem; font-weight: 700; border: 0; }
+
+  /* Dashboard cards */
+  .dh-card { border-radius: 26px; }
+  .dh-htitles h2 { font-family: "Fredoka", "Avenir Next", "Trebuchet MS", sans-serif; font-weight: 600; }
+  .dh-qrow { background: #FFF9EE; }
+  .dh-qico { background: #fff; box-shadow: 0 2px 8px rgba(190, 130, 70, 0.10); }
+  .dh-photo-wrap { position: relative; flex: none; display: block; }
+  .dh-photo-play { position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: #1B2A4A; display: flex; align-items: center; justify-content: center; font-size: 1.02rem; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+  .dh-lesson-theme { font-family: "Fredoka", "Avenir Next", sans-serif; font-weight: 600; }
+}

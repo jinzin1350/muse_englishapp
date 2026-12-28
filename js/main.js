@@ -10585,7 +10585,7 @@ function dhLessonHTML(m) {
     '<div class="dh-htitles"><h2>Today\u2019s Lesson</h2></div>' +
     '<button class="dh-link" data-action="today-cta" data-date="' + esc(m.date) + '" data-tab="' + tab + '">Continue <span aria-hidden="true">›</span></button></div>' +
     '<div class="dh-lesson-body">' +
-    (cover ? '<img class="dh-lesson-photo" src="' + esc(cover) + '" alt="" loading="lazy">' : '') +
+    (cover ? '<span class="dh-photo-wrap"><img class="dh-lesson-photo" src="' + esc(cover) + '" alt="" loading="lazy"><span class="dh-photo-play" aria-hidden="true">▶</span></span>' : '') +
     '<div class="dh-lesson-info"><div class="dh-lesson-meta">' + esc(lvl) + ' · ' + wc + ' words</div>' +
     '<div class="dh-lesson-theme">' + esc(theme) + '</div>' +
     '<p class="dh-lesson-desc">Learn ' + wc + ' new words with pronunciation, podcast, shadowing and grammar.</p></div></div>' +
@@ -15486,7 +15486,8 @@ function wordCounterHTML(compact) {
     inner = '<span class="hwc-ico" aria-hidden="true">📚</span>' +
       '<span class="hwc-txt"><b>You\u2019ve learned ' + n.toLocaleString('en-US') + ' words so far</b>' +
       '<span>Next goal: ' + next + ' words · reward +' + next + ' XP</span>' +
-      '<span class="hwc-bar"><i style="width:' + pct + '%"></i></span></span>' +
+      '<span class="hwc-bar-row"><span class="hwc-bar"><i style="width:' + pct + '%"></i></span>' +
+      '<span class="hwc-pct" aria-hidden="true">' + pct + '%</span></span></span>' +
       '<span class="hwc-go" aria-hidden="true">›</span>';
   }
   return '<a class="hwc' + (compact ? ' hwc-compact' : '') + '" href="#/scores" aria-label="Your word milestones">' + inner + '</a>';
@@ -16889,7 +16890,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612280550';
+var APP_VERSION = '202612281817';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
