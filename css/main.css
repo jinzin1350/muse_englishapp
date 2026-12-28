@@ -6984,3 +6984,9 @@ body.tchat-open{overflow:hidden}
 .idp-path .gp-row{margin-top:1.05rem}
 .idp-path .gp-label b{color:#232B4D}
 .idp-path .gp-label small{color:#8A8FA0;font-weight:600}
+
+/* ===== Lesson tabs: all 6 fit, no sideways scroll (2026-12-28, Alireza) ===== */
+.lesson-tabs{overflow-x:hidden;gap:.22rem;padding:.3rem}
+.lesson-tab{flex:1 1 0;min-width:0;padding:.5rem .06rem;font-size:.66rem}
+.lesson-tab .lt-ico svg{width:19px;height:19px}
+.lesson-tab span:not(.lt-ico){white-space:normal;text-align:center;line-height:1.25}
