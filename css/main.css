@@ -6892,3 +6892,36 @@ body.tchat-open{overflow:hidden}
   .duo-tray { border-radius: 20px; }
   .duo-continue { width: auto; min-width: 260px; align-self: flex-end; border-radius: 999px; padding: 1rem 2.2rem; }
 }
+
+/* ================= Saved words — desktop redesign (Alireza's mockup, 2026-12-28) =================
+   Desktop only (>=1024px); mobile unchanged. Scoped to the saved-words page
+   via #saved-words-sec; the title rules use the .rev-back + h1 pattern the
+   review subpages share. Overrides only. */
+@media (min-width: 1024px) {
+  #view:has(#saved-words-sec) { max-width: 1080px; }
+  .rev-back { font-size: 1.02rem; margin-bottom: 0.6rem; }
+  .rev-back + h1 { font-family: "Fredoka", "Avenir Next", "Trebuchet MS", sans-serif; font-weight: 700;
+    font-size: 2.05rem; color: #16264C; display: flex; align-items: center; gap: 0.85rem; margin: 0 0 1.3rem; }
+  .rev-back + h1::before { content: ""; flex: none; width: 52px; height: 52px; border-radius: 15px;
+    background: #FDEBD7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F9610D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+
+  #saved-words-sec .card { border-radius: 26px; padding: 2rem 2.2rem; box-shadow: 0 14px 40px rgba(190, 130, 70, 0.10); }
+  #saved-words-sec .tch-weekly-title { font-size: 1.32rem; font-weight: 800; color: #16264C; }
+  #saved-words-sec .srs-due-banner { border-radius: 16px; padding: 1rem 1.2rem; font-size: 0.95rem; margin-bottom: 1rem; }
+  #saved-words-sec .card .srs-due-banner .btn.btn-sm { background: linear-gradient(135deg, #FF9F2E, #F9610D); color: #fff;
+    border: 0; border-radius: 999px; padding: 0.7rem 1.45rem; font-weight: 800; font-size: 0.95rem;
+    box-shadow: 0 8px 20px rgba(249, 97, 13, 0.35); margin-left: auto; }
+  #saved-words-sec .card > div > .btn.btn-sm { background: #fff; border: 1.5px solid #EFE4D2; color: #1B2A4A;
+    border-radius: 999px; padding: 0.65rem 1.25rem; font-weight: 700; font-size: 0.93rem;
+    box-shadow: 0 3px 10px rgba(35, 43, 77, 0.05); }
+
+  #saved-words-sec .saved-row { position: relative; padding: 1.15rem 0 1.15rem 1.15rem; gap: 1rem; }
+  #saved-words-sec .saved-row::before { content: ""; position: absolute; left: 0; top: 1.2rem; bottom: 1.2rem;
+    width: 4px; border-radius: 99px; background: linear-gradient(180deg, #FF9F2E, #F9610D); }
+  #saved-words-sec .saved-word b { font-size: 1.22rem; color: #16264C; }
+  #saved-words-sec .saved-word > div[dir="auto"] { font-size: 0.95rem; font-weight: 600; color: #3E4A68; margin-top: 0.15rem; }
+  #saved-words-sec .srs-chip.srs-due { background: #FDEBD7; color: #D96C06; padding: 2px 10px; }
+
+  /* Mini player: orange ring on the play button (mockup) */
+  #mp-toggle { box-shadow: 0 0 0 2.5px #F97316; border-radius: 50%; }
+}
