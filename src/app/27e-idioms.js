@@ -56,6 +56,16 @@ function idmPlay(btn, url) {
     a.play();
   } catch (e) {}
 }
+function idmSrcHTML(it) {
+  if (it.link) return '<a class="idm-src idm-srclink" href="' + esc(it.link) + '">🎬 ' + esc(it.source) + ' ▶</a>';
+  return '<span class="idm-src">' + esc(it.source) + '</span>';
+}
+/* Explainer (Alireza 2026-12-28): these idioms come from the app's own
+   series — link readers into the Series section and the exact episode. */
+function idmAboutHTML() {
+  return '<div class="card idm-about"><p dir="rtl" style="margin:0 0 .6rem">این اصطلاح‌ها از سریال‌هایی اومدن که توی بخش «انگلیسی با سریال» گذاشتیم. اگه دوست داری، می‌تونی بری اونجا و کل سریال رو با صدای اصلی بازیگرها، متن انگلیسی و ترجمه‌ی فارسی ببینی و گوش بدی. روی برچسب 🎬 زیر هر اصطلاح هم بزنی، مستقیم می‌ری سرِ همون قسمتی که اون اصطلاح ازش اومده.</p>' +
+    '<a class="btn idm-btn" href="#/series">🎬 رفتن به بخش سریال‌ها</a></div>';
+}
 function idmCardHTML(it, ix) {
   var q = idmCleanQuote(it);
   return '<div class="card idm-card">' +
@@ -68,8 +78,8 @@ function idmCardHTML(it, ix) {
       '<div class="idm-fa" dir="rtl">' + esc(it.fa) + '</div>' +
       (it.note ? '<div class="idm-note" dir="rtl">' + esc(it.note) + '</div>' : '') +
       '<div class="idm-ex">' + idmBoldExample(it) + '</div>' +
-      (q ? '<div class="idm-quote">“' + esc(q) + '”<span class="idm-src">' + esc(it.source) + '</span></div>'
-          : '<div class="idm-srcrow"><span class="idm-src">' + esc(it.source) + '</span></div>') +
+      (q ? '<div class="idm-quote">“' + esc(q) + '”' + idmSrcHTML(it) + '</div>'
+          : '<div class="idm-srcrow">' + idmSrcHTML(it) + '</div>') +
     '</div></div>';
 }
 function idmShuffle(a) {
@@ -187,6 +197,7 @@ async function renderIdiomPath(v) {
     '<p dir="rtl" style="margin:.2rem 0 0">اصطلاحات انگلیسی — هر روز یه خونه‌ی تازه به مسیر اضافه می‌شه؛ هر خونه ۵ اصطلاح از سریال‌ها با عکس، صدا و کوئیز 🎬</p></div>' +
     '<div class="gp-progress"><div class="gp-progress-txt" dir="rtl">تا امروز ' + learned + ' اصطلاح از ' + total + ' تا رو یاد گرفتی 🎉</div>' +
     '<div class="gp-bar"><div class="gp-bar-fill" style="width:' + pct + '%"></div></div></div>' +
+    idmAboutHTML() +
     (packs.length ? '<div class="idp-path">' + nodes + '</div>'
       : '<div class="empty">No idiom pack yet — check back tomorrow.</div>');
   var cur = v.querySelector('.gp-node.current');
@@ -210,7 +221,7 @@ async function renderIdiomPack(v, arg) {
 }
 function idmPackBodyHTML(pack) {
   var doneScore = idmDoneScore(pack.date);
-  return pack.items.map(idmCardHTML).join('') +
+  return idmAboutHTML() + pack.items.map(idmCardHTML).join('') +
     '<div class="card idm-quiz-card"><h3>📝 Quiz time</h3>' +
     '<p dir="rtl">۵ سؤال از اصطلاح‌های این پک — برای هر پک ۲۰ امتیاز ⭐</p>' +
     (doneScore !== null ? '<p dir="rtl">✓ این پک رو قبلاً تموم کردی — نمره‌ت: ' + doneScore + ' از ' + pack.items.length + '</p>' : '') +
