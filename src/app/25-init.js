@@ -87,6 +87,7 @@ function isTeachersPath() { return /^\/teachers(\/|$)/.test(window.location.path
 
 var TW_SECTIONS = [
   ['overview', '🏠', 'Home'],
+  ['training', '🎯', 'Training'],
   ['students', '👥', 'Students'],
   ['homework', '📝', 'Homework'],
   ['reports', '📊', 'Reports'],
