@@ -6925,3 +6925,16 @@ body.tchat-open{overflow:hidden}
   /* Mini player: orange ring on the play button (mockup) */
   #mp-toggle { box-shadow: 0 0 0 2.5px #F97316; border-radius: 50%; }
 }
+
+/* Quiz tray fix (Alireza, 2026-12-28): on desktop the answer tray must stay
+   pinned to the bottom of the screen — the v8 static tray fell below the
+   fold and needed scrolling. Fixed again, aligned to the quiz card. */
+@media (min-width: 1024px) {
+  body.duo-playing .duo-tray-wrap { position: fixed; left: 248px; right: 0; bottom: 0; top: auto;
+    max-width: none; margin: 0; padding: 1.4rem 1rem 1rem; z-index: 30;
+    background: linear-gradient(180deg, rgba(255, 251, 242, 0), #FFFBF2 42%); }
+  body.duo-playing .duo-tray-inner { max-width: 1120px; margin: 0 auto; display: block; }
+  body.duo-playing .duo-tray { margin-bottom: 0.7rem; }
+  body.duo-playing .duo-continue { display: block; width: 280px; margin-left: auto; }
+  body.duo-playing #view { padding-bottom: 240px; }
+}
