@@ -87,7 +87,7 @@ async function apRenderSupportThread(v, userId) {
     btn.disabled = true;
     if (apFile) {
       var imgUrl = (typeof supUploadImage === 'function') ? await supUploadImage(apFile) : '';
-      if (!imgUrl) { if (err) err.textContent = 'The photo could not be uploaded — try again.'; btn.disabled = false; return; }
+      if (!imgUrl) { if (err) err.textContent = 'The photo could not be uploaded — try again.' + (typeof supUploadLastError !== 'undefined' && supUploadLastError ? ' (' + supUploadLastError + ')' : ''); btn.disabled = false; return; }
       body = (body ? body.slice(0, 1800) + '\n' : '') + imgUrl;
     }
     var ok = false;

@@ -3632,7 +3632,7 @@ function setChrome() {
    tools/build_app.py adds a small stand-in for each staff entry point (see
    STAFF_ENTRIES there) that loads the file and then calls the real function. */
 var __staffApi = null, __staffP = null;
-var STAFF_JS_URL = '/js/staff.js?v=e696be26';
+var STAFF_JS_URL = '/js/staff.js?v=ed1ae4a3';
 function __evalStaff(__staffSrc) { eval(__staffSrc); }
 function loadStaff() {
   if (__staffApi) return Promise.resolve(__staffApi);
@@ -11017,17 +11017,33 @@ function supCompressImage(file) {
   });
 }
 
+/* Last upload failure reason, shown in the composer so a failed send says
+   WHY (2026-12-29: Alireza's admin-panel photo kept failing silently —
+   the old code swallowed the error; server-side checks all passed). */
+var supUploadLastError = '';
 async function supUploadImage(file) {
-  if (!sb || !state.user || !state.user.id) return '';
+  supUploadLastError = '';
+  if (!sb || !state.user || !state.user.id) { supUploadLastError = 'not signed in'; return ''; }
   var blob = await supCompressImage(file);
   /* Path MUST start with the user's own id: the bucket's insert/update
      policies require (storage.foldername(name))[1] = auth.uid(). */
   var path = state.user.id + '/support/' + Date.now() + '.jpg';
-  try {
-    var up = await sb.storage.from('teacher-photos').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
-    if (up.error) return '';
-    return sb.storage.from('teacher-photos').getPublicUrl(path).data.publicUrl || '';
-  } catch (e) { return ''; }
+  /* Up to 3 attempts: a dropped connection mid-upload used to surface as a
+     bare "could not be uploaded" with no way back (Alireza, 2026-12-29). */
+  for (var attempt = 1; attempt <= 3; attempt++) {
+    try {
+      var up = await sb.storage.from('teacher-photos').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+      if (!up.error) {
+        supUploadLastError = '';
+        return sb.storage.from('teacher-photos').getPublicUrl(path).data.publicUrl || '';
+      }
+      supUploadLastError = (up.error && (up.error.message || up.error.error)) || 'upload rejected';
+    } catch (e) {
+      supUploadLastError = (e && e.message) || 'network error';
+    }
+    if (attempt < 3) await new Promise(function (r) { setTimeout(r, 900 * attempt); });
+  }
+  return '';
 }
 
 function supportMsgHTML(m, fa, asAdmin) {
@@ -11102,7 +11118,7 @@ async function renderSupport(v) {
     if (supFile) {
       var imgUrl = await supUploadImage(supFile);
       if (!imgUrl) {
-        if (err) err.textContent = fa ? 'عکس آپلود نشد؛ اتصالت رو چک کن و دوباره تلاش کن.' : 'The photo could not be uploaded — check your connection and try again.';
+        if (err) err.textContent = (fa ? 'عکس آپلود نشد؛ اتصالت رو چک کن و دوباره تلاش کن.' : 'The photo could not be uploaded — check your connection and try again.') + (typeof supUploadLastError !== 'undefined' && supUploadLastError ? ' (' + supUploadLastError + ')' : '');
         btn.disabled = false;
         return;
       }
@@ -16912,7 +16928,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612291730';
+var APP_VERSION = '202612291827';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
