@@ -39,8 +39,15 @@ SB = bk.SB
 def stars_html(n):
     if not n or n < 1:
         return ""
-    n = min(3, int(round(n)))
-    return '<span class="tc-stars" aria-hidden="true">' + "★" * n + "☆" * (3 - n) + "</span>"
+    n = max(1, min(6, int(round(n))))
+    return '<span class="tc-stars" aria-hidden="true">' + "★" * n + "☆" * (6 - n) + "</span>"
+
+
+# 2026-12-29, Alireza's order: on THIS landing page the scale is 6 stars —
+# Mehrad 6 lit, Hamid Mollazadeh 5 lit, every other teacher 1 lit.
+# (The app and /book/ keep their own star display; this override is local
+# to the book-teachers landing generator.)
+LANDING_STARS = {"mehrad": 6, "hamid-mollazadeh": 5}
 
 
 def cad(cents):
@@ -136,7 +143,7 @@ def main():
             "photo_url": bk.photo_url(t.get("photo_url") or ""),
             "bio": t.get("bio") or "", "specialty": t.get("specialty") or "",
             "experience_years": t.get("experience_years"),
-            "stars": int(stars) if stars else None,
+            "stars": LANDING_STARS.get(t.get("ref_code") or "", 1),
             "prices": prices,
         })
     out.sort(key=lambda t: (0 if t["ref_code"] == "mehrad" else 1, t["display_name"]))
