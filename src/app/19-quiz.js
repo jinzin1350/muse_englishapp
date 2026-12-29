@@ -43,23 +43,50 @@ async function startQuiz(kind, dateStr) {
       }
       return q;
     });
-    /* 🔊 in mistakes review (Alireza 2026-12-29): word mistakes are saved
-       without their question type or any audio, so the review player showed
-       no pronunciation buttons next to the words. Recover both from the
-       lesson the mistake came from (mk.date + mk.level): reverse questions
-       («…» به انگلیسی…) get their qtype back + per-option audio, listen
-       questions get the heard word's audio back. */
+    /* 🔊 in mistakes review (Alireza 2026-12-29): mistakes are saved without
+       their question type or any audio, so the review player showed no
+       pronunciation buttons next to the words. Recover both: reverse
+       questions («…» به انگلیسی…) get their qtype back + per-option audio,
+       listen questions get the heard word's audio back. Audio sources, in
+       order: the learner's saved words (kind 'saved' mistakes come from
+       there — the first fix missed them because it only accepted kind
+       'word'), then the lesson of mk.date + mk.level (kind 'word'). */
     try {
-      const need = {};
+      const elig = [];
       arr.forEach(function (mk, i) {
         const q = questions[i];
-        if (!q || (q.kind !== 'word' && q.kind !== 'mistakes')) return;
+        if (!q || (q.kind !== 'word' && q.kind !== 'saved' && q.kind !== 'mistakes')) return;
         const isRev = /به انگلیسی/.test(mk.question || '');
         const isLis = (mk.question || '') === 'Which word did you hear?';
         if (!isRev && !isLis) return;
-        const lv = String(mk.level || '').toLowerCase(), dt = String(mk.date || '');
+        elig.push({ q: q, mk: mk, isRev: isRev, isLis: isLis });
+      });
+      const applyMap = function (it, byWord, fillOnly) {
+        const opts = it.q.options || [];
+        it.q.word = opts[it.q.answer];
+        if (it.isRev) {
+          it.q.qtype = 'reverse'; it.q.rtl = true;
+          const prev = it.q.optAudio || [];
+          it.q.optAudio = opts.map(function (o, oi) { return (fillOnly && prev[oi]) ? prev[oi] : (byWord[o] || (fillOnly ? (prev[oi] || '') : '')); });
+        } else if (it.isLis && !it.q.audio && byWord[opts[it.q.answer]]) {
+          it.q.qtype = 'listen'; it.q.audio = byWord[opts[it.q.answer]];
+        }
+      };
+      /* Pass 1: saved words (they carry their own word_audio). */
+      try {
+        const sw = await getSavedWords();
+        const swMap = {};
+        (sw || []).forEach(function (w) { if (w && w.word && w.word_audio) swMap[w.word] = w.word_audio; });
+        elig.forEach(function (it) { applyMap(it, swMap, false); });
+      } catch (e) {}
+      /* Pass 2: the source lesson fills any slot still missing audio. */
+      const need = {};
+      elig.forEach(function (it) {
+        const missing = it.isRev ? (it.q.optAudio || []).some(function (a) { return !a; }) : !it.q.audio;
+        if (!missing) return;
+        const lv = String(it.mk.level || '').toLowerCase(), dt = String(it.mk.date || '');
         if (!/^[abc][12]$/.test(lv) || !/^\d{4}-\d{2}-\d{2}$/.test(dt)) return;
-        (need[lv + '|' + dt] = need[lv + '|' + dt] || []).push({ q: q, isRev: isRev, isLis: isLis });
+        (need[lv + '|' + dt] = need[lv + '|' + dt] || []).push(it);
       });
       await Promise.all(Object.keys(need).slice(0, 6).map(async function (k) {
         const parts = k.split('|'), lv = parts[0], dt = parts[1];
@@ -68,16 +95,7 @@ async function startQuiz(kind, dateStr) {
         if (!les || !Array.isArray(les.words)) return;
         const byWord = {};
         les.words.forEach(function (w) { if (w && w.word && w.word_audio) byWord[w.word] = w.word_audio; });
-        need[k].forEach(function (it) {
-          const opts = it.q.options || [];
-          it.q.word = opts[it.q.answer];
-          if (it.isRev) {
-            it.q.qtype = 'reverse'; it.q.rtl = true;
-            it.q.optAudio = opts.map(function (o) { return byWord[o] || ''; });
-          } else if (it.isLis && byWord[opts[it.q.answer]]) {
-            it.q.qtype = 'listen'; it.q.audio = byWord[opts[it.q.answer]];
-          }
-        });
+        need[k].forEach(function (it) { applyMap(it, byWord, true); });
       }));
     } catch (e) {}
   } else if (kind === 'saved') {
