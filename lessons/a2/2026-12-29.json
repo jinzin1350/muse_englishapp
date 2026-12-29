@@ -1,0 +1,146 @@
+{
+ "date": "2026-12-29",
+ "theme": "food & cooking",
+ "level": "a2",
+ "cefr": "A2",
+ "words": [
+  {
+   "word": "lamb",
+   "pos": "noun",
+   "meaning": "A young sheep, or its meat.",
+   "example": "We had roast lamb for dinner.",
+   "example_fa": "ما برای شام برهٔ کبابی خوردیم.",
+   "pronunciation": "læm",
+   "persian": "بره، گوشت بره",
+   "photo": "media/a2/2026-12-29/photos/lamb.jpg",
+   "word_audio": "media/a2/2026-12-29/word-audio/lamb.mp3"
+  },
+  {
+   "word": "lemon",
+   "pos": "noun",
+   "meaning": "A yellow, sour fruit.",
+   "example": "I like lemon in my tea.",
+   "example_fa": "من لیمو در چایم دوست دارم.",
+   "pronunciation": "ˈlemən",
+   "persian": "لیمو",
+   "photo": "media/a2/2026-12-29/photos/lemon.jpg",
+   "word_audio": "media/a2/2026-12-29/word-audio/lemon.mp3"
+  },
+  {
+   "word": "lettuce",
+   "pos": "noun",
+   "meaning": "A green leafy vegetable used in salads.",
+   "example": "I like lettuce in my sandwich.",
+   "example_fa": "من کاهو در ساندویچم دوست دارم.",
+   "pronunciation": "ˈletɪs",
+   "persian": "کاهو",
+   "photo": "media/a2/2026-12-29/photos/lettuce.jpg",
+   "word_audio": "media/a2/2026-12-29/word-audio/lettuce.mp3"
+  },
+  {
+   "word": "meat",
+   "pos": "noun",
+   "meaning": "Animal flesh eaten as food.",
+   "example": "I like to eat chicken meat.",
+   "example_fa": "من دوست دارم گوشت مرغ بخورم.",
+   "pronunciation": "mit",
+   "persian": "گوشت",
+   "photo": "media/a2/2026-12-29/photos/meat.jpg",
+   "word_audio": "media/a2/2026-12-29/word-audio/meat.mp3"
+  },
+  {
+   "word": "melon",
+   "pos": "noun",
+   "meaning": "A large, sweet fruit with a hard skin.",
+   "example": "I love eating fresh melon in summer.",
+   "example_fa": "من عاشق خوردن خربزهٔ تازه در تابستان هستم.",
+   "pronunciation": "ˈmelən",
+   "persian": "خربزه، طالبی",
+   "photo": "media/a2/2026-12-29/photos/melon.jpg",
+   "word_audio": "media/a2/2026-12-29/word-audio/melon.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-29/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Fresh Summer Lunch",
+  "audio": "media/a2/2026-12-29/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-29/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-29/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "Sara's Lamb Lunch",
+  "audio": "media/a2/2026-12-29/shadowing.mp3",
+  "transcript": "media/a2/2026-12-29/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-29/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-29/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-29/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'lamb' mean?",
+   "options": [
+    "A yellow, sour fruit.",
+    "A young sheep, or its meat.",
+    "Animal flesh eaten as food.",
+    "A green leafy vegetable used in salads."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'lemon' mean?",
+   "options": [
+    "A green leafy vegetable used in salads.",
+    "Animal flesh eaten as food.",
+    "A young sheep, or its meat.",
+    "A yellow, sour fruit."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'lettuce' mean?",
+   "options": [
+    "A green leafy vegetable used in salads.",
+    "A yellow, sour fruit.",
+    "A young sheep, or its meat.",
+    "Animal flesh eaten as food."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'meat' mean?",
+   "options": [
+    "A green leafy vegetable used in salads.",
+    "A young sheep, or its meat.",
+    "Animal flesh eaten as food.",
+    "A yellow, sour fruit."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'melon' mean?",
+   "options": [
+    "A yellow, sour fruit.",
+    "A large, sweet fruit with a hard skin.",
+    "A green leafy vegetable used in salads.",
+    "A young sheep, or its meat."
+   ],
+   "answer": 1
+  }
+ ]
+}

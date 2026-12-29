@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-29",
+ "theme": "health & body",
+ "level": "a1",
+ "cefr": "A1",
+ "words": [
+  {
+   "word": "skin",
+   "pos": "noun",
+   "meaning": "The outer covering of a person's body.",
+   "example": "My skin is soft.",
+   "example_fa": "پوست من نرم است.",
+   "pronunciation": "skɪn",
+   "persian": "پوست",
+   "photo": "media/a1/2026-12-29/photos/skin.jpg",
+   "word_audio": "media/a1/2026-12-29/word-audio/skin.mp3"
+  },
+  {
+   "word": "sneeze",
+   "pos": "verb",
+   "meaning": "To suddenly push air from your nose and mouth.",
+   "example": "I sneeze when I have a cold.",
+   "example_fa": "وقتی سرما می‌خورم عطسه می‌کنم.",
+   "pronunciation": "sniz",
+   "persian": "عطسه کردن",
+   "photo": "media/a1/2026-12-29/photos/sneeze.jpg",
+   "word_audio": "media/a1/2026-12-29/word-audio/sneeze.mp3"
+  },
+  {
+   "word": "stomach",
+   "pos": "noun",
+   "meaning": "The part of your body where food goes.",
+   "example": "My stomach hurts after eating too much.",
+   "example_fa": "بعد از پرخوری شکمم درد می‌کند.",
+   "pronunciation": "ˈstʌmək",
+   "persian": "معده، شکم",
+   "photo": "media/a1/2026-12-29/photos/stomach.jpg",
+   "word_audio": "media/a1/2026-12-29/word-audio/stomach.mp3"
+  },
+  {
+   "word": "stressed",
+   "pos": "adjective",
+   "meaning": "Feeling worried and unable to relax.",
+   "example": "I feel very stressed today.",
+   "example_fa": "امروز خیلی احساس استرس می‌کنم.",
+   "pronunciation": "strest",
+   "persian": "پراسترس، نگران",
+   "photo": "media/a1/2026-12-29/photos/stressed.jpg",
+   "word_audio": "media/a1/2026-12-29/word-audio/stressed.mp3"
+  },
+  {
+   "word": "teeth",
+   "pos": "noun",
+   "meaning": "Hard white parts in your mouth for eating.",
+   "example": "Brush your teeth twice a day.",
+   "example_fa": "دندان‌هایت را روزی دو بار مسواک بزن.",
+   "pronunciation": "tiθ",
+   "persian": "دندان‌ها",
+   "photo": "media/a1/2026-12-29/photos/teeth.jpg",
+   "word_audio": "media/a1/2026-12-29/word-audio/teeth.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a1/2026-12-29/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Health and Your Body",
+  "audio": "media/a1/2026-12-29/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a1/2026-12-29/podcast-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-29/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "A Healthy Day",
+  "audio": "media/a1/2026-12-29/shadowing.mp3",
+  "transcript": "media/a1/2026-12-29/shadowing-transcript.txt",
+  "transcript_fa": "media/a1/2026-12-29/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a1/2026-12-29/shadowing-sentences/001.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/002.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/003.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/004.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/005.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/006.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/007.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/008.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/009.mp3",
+   "media/a1/2026-12-29/shadowing-sentences/010.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'skin' mean?",
+   "options": [
+    "Feeling worried and unable to relax.",
+    "The part of your body where food goes.",
+    "To suddenly push air from your nose and mouth.",
+    "The outer covering of a person's body."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'sneeze' mean?",
+   "options": [
+    "To suddenly push air from your nose and mouth.",
+    "Feeling worried and unable to relax.",
+    "Hard white parts in your mouth for eating.",
+    "The outer covering of a person's body."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'stomach' mean?",
+   "options": [
+    "Hard white parts in your mouth for eating.",
+    "To suddenly push air from your nose and mouth.",
+    "The part of your body where food goes.",
+    "The outer covering of a person's body."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'stressed' mean?",
+   "options": [
+    "Hard white parts in your mouth for eating.",
+    "Feeling worried and unable to relax.",
+    "The outer covering of a person's body.",
+    "The part of your body where food goes."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'teeth' mean?",
+   "options": [
+    "Feeling worried and unable to relax.",
+    "The outer covering of a person's body.",
+    "Hard white parts in your mouth for eating.",
+    "To suddenly push air from your nose and mouth."
+   ],
+   "answer": 2
+  }
+ ]
+}
