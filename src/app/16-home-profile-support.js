@@ -640,6 +640,13 @@ function renderProfile(v) {
       '</div></div>');
   }
 
+  /* 2026-12-29, Alireza's order: the install guide sits ABOVE the VIP section
+     so learners see it the moment they open Profile (moved out of Help). */
+  var install = pf2Section('📲', uiLang() === 'fa' ? 'نصب اپ' : 'Install the app',
+    '<div class="pf2-card">' +
+    pf2Row(pf2Ico('📲') + '<span class="pf2-lbl">نصب اپ روی گوشی</span>', 'href="#/install"') +
+    '</div>');
+
   var vip = pf2Section('👑', 'VIP',
     '<div class="pf2-card">' +
     pf2Row(pf2Ico('👑') + '<span class="pf2-lbl">Muse VIP</span>', 'href="#/vip"') +
@@ -712,7 +719,6 @@ function renderProfile(v) {
 
   var help = pf2Section('❓', 'Help',
     '<div class="pf2-card">' +
-    pf2Row(pf2Ico('📲') + '<span class="pf2-lbl">نصب اپ روی گوشی</span>', 'href="#/install"') +
     pf2Row(pf2Ico('💬') + '<span class="pf2-lbl">Support — ask a question <span class="sup-badge hidden" data-sup-badge></span></span>', 'href="#/support"') +
     '</div>');
 
@@ -721,7 +727,7 @@ function renderProfile(v) {
 
   var emails = emailProfileSection(u);   /* 09d-email.js (Claude, 2026-12-13) */
 
-  v.innerHTML = '<div class="pf2">' + hero + account + level + vip + classes + notif + emails + admin + teaching + region + lang + help + accountSec + '</div>';
+  v.innerHTML = '<div class="pf2">' + hero + account + level + install + vip + classes + notif + emails + admin + teaching + region + lang + help + accountSec + '</div>';
   paintSupportBadges();
   emailWireProfile();
 }
