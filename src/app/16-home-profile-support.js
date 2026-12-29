@@ -835,11 +835,22 @@ function supCompressImage(file) {
 var supUploadLastError = '';
 async function supUploadImage(file) {
   supUploadLastError = '';
-  if (!sb || !state.user || !state.user.id) { supUploadLastError = 'not signed in'; return ''; }
+  if (!sb) { supUploadLastError = 'not signed in'; return ''; }
+  /* The uid comes from state.user when the app set it, else from the live
+     session: the /manage admin panel boots via apBoot() and NEVER sets
+     state.user, so the old guard failed every admin-panel photo upload
+     with "not signed in" (root cause found 2026-12-29 — no admin photo
+     had ever been sent). The session uid IS auth.uid() for the bucket
+     policy below. */
+  var uid = (state.user && state.user.id) || '';
+  if (!uid) {
+    try { var gu = await sb.auth.getUser(); uid = (gu.data && gu.data.user && gu.data.user.id) || ''; } catch (e) {}
+  }
+  if (!uid) { supUploadLastError = 'not signed in'; return ''; }
   var blob = await supCompressImage(file);
   /* Path MUST start with the user's own id: the bucket's insert/update
      policies require (storage.foldername(name))[1] = auth.uid(). */
-  var path = state.user.id + '/support/' + Date.now() + '.jpg';
+  var path = uid + '/support/' + Date.now() + '.jpg';
   /* Up to 3 attempts: a dropped connection mid-upload used to surface as a
      bare "could not be uploaded" with no way back (Alireza, 2026-12-29). */
   for (var attempt = 1; attempt <= 3; attempt++) {
