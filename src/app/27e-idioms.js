@@ -239,21 +239,13 @@ function idmWirePack(v, pack) {
   });
   idmPaintSaveButtons(v, pack);
 }
-/* The lesson view's Idioms tab: this lesson date's pack, in place. */
+/* The lesson view's Idioms tab: the node PATH renders inside the tab,
+   exactly like the Grammar tab (Alireza's correction, 2026-12-30 — the tab
+   used to dump the day's pack in place; he asked for the Duolingo-style
+   circles, tapping a node opens that day's pack at #/idioms/<date>). */
 async function renderIdiomLessonTab(body, m) {
-  body.innerHTML = '<div class="empty">Loading…</div>';
-  await idmLoad();
-  var packs = (IDM.data && IDM.data.packs) || [];
-  var pack = packs.filter(function (p) { return p.date === (m && m.date); })[0];
-  if (!pack) {
-    body.innerHTML = '<div class="card plain"><p dir="rtl" style="margin:0 0 .7rem">برای این درس پک اصطلاحی ثبت نشده.</p>' +
-      '<a class="btn idm-btn" href="#/idioms">🔥 مسیر اصطلاحات</a></div>';
-    return;
-  }
-  IDM.currentDate = pack.date;
-  try { trackEvent('idiom_open', { date: pack.date, from: 'lesson-tab' }); } catch (e) {}
-  body.innerHTML = idmPackBodyHTML(pack);
-  idmWirePack(body, pack);
+  try { trackEvent('idiom_path_open', { from: 'lesson-tab' }); } catch (e) {}
+  await renderIdiomPath(body);
 }
 async function renderIdioms(v, arg) {
   if (arg) { renderIdiomPack(v, arg); } else { renderIdiomPath(v); }

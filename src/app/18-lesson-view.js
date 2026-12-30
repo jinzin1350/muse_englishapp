@@ -13,8 +13,9 @@ function lessonTabsHTML(m) {
        like the others — the Grammar Path renders inside the lesson body,
        NOT a link away to a separate page. Not a lesson step. */
     ['grammar', 'Grammar', ICO.doc],
-    /* Idioms tab (2026-12-28, Alireza's order): the day's idiom pack renders
-       inside the lesson body, like the Grammar tab. Not a lesson step. */
+    /* Idioms tab (2026-12-28; corrected 2026-12-30, Alireza): the idiom
+       node PATH renders inside the lesson body, like the Grammar tab —
+       tapping a node opens that day's pack. Not a lesson step. */
     ['idioms', 'Idioms', ICO.flame]
   ].filter(function (t) { return t[0] !== 'podcast' || lessonHasPodcast(m); });
   return '<div class="lesson-tabs" role="tablist" aria-label="Lesson sections">' + tabs.map(function (t) {
