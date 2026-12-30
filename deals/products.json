@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "chefman-air-fryer-6in1-xl",
+      "name_fa": "ایرفرایر و فر چندکارهٔ شف‌من XL",
+      "name_en": "Chefman Air Fryer 6-in-1, XL 14-Quart Multifunctional Airfryer",
+      "price_cad": 69.97,
+      "regular_cad": 129.99,
+      "discount_pct": 46,
+      "added_fa": "چهارشنبه، ۳۰ دسامبر ۲۰۲۶",
+      "image": "img/chefman-air-fryer-6in1-xl.jpg",
+      "url": "https://www.amazon.ca/dp/B08DL8WH9V?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "ظرفیت XL خانوادگی با جوجه‌گردان و خشک‌کن؛ پخت سریع با روغن خیلی کم"
+    },
+    {
+      "id": "goveelife-air-purifier-1162",
+      "name_fa": "تصفیه‌هوای گووی‌لایف برای فضای بزرگ",
+      "name_en": "GoveeLife Air Purifier for Home Large Room, Up to 1162ft²",
+      "price_cad": 124.99,
+      "regular_cad": 189.99,
+      "discount_pct": 34,
+      "added_fa": "چهارشنبه، ۳۰ دسامبر ۲۰۲۶",
+      "image": "img/goveelife-air-purifier-1162.jpg",
+      "url": "https://www.amazon.ca/dp/B0FKFMVY4J?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "سنسور PM2.5 و کنترل با اپ؛ برای موی حیوان، گردوغبار و دود، تا ۱۱۶۲ فوت مربع"
+    },
+    {
       "id": "philips-sonicare-protectiveclean-4500",
       "name_fa": "مسواک برقی فیلیپس سونیکر پروتکتیوکلین ۴۵۰۰",
       "name_en": "Philips Sonicare ProtectiveClean 4500 Rechargeable Electric Toothbrush, White, HX6827/11",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "حذف نویز قوی، صدای Hi-Res و ۵۰ ساعت شارژ — برای رفت‌وآمد و سفر عالیه"
-    },
-    {
-      "id": "joymoop-flat-mop-bucket-set",
-      "name_fa": "ست تی و سطل جوی‌موپ بدون نیاز به دست",
-      "name_en": "JOYMOOP Hands Free Flat Floor Mop and Bucket with Wringer Set",
-      "price_cad": 41.6,
-      "regular_cad": 60.0,
-      "discount_pct": 31,
-      "added_fa": "شنبه، ۲۶ دسامبر ۲۰۲۶",
-      "image": "img/joymoop-flat-mop-bucket-set.jpg",
-      "url": "https://www.amazon.ca/dp/B091F1RPHD?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "شست‌وشو و آب‌گیری بدون خیس شدن دست؛ امتیاز ۴.۴ از بیش از ۱۶ هزار خریدار"
-    },
-    {
-      "id": "keurig-k-supreme-coffee-maker",
-      "name_fa": "قهوه‌ساز تک‌نفره کیوریگ K-Supreme",
-      "name_en": "Keurig K-Supreme Single Serve K-Cup Pod Coffee Maker",
-      "price_cad": 89.98,
-      "regular_cad": 189.99,
-      "discount_pct": 53,
-      "added_fa": "شنبه، ۲۶ دسامبر ۲۰۲۶",
-      "image": "img/keurig-k-supreme-coffee-maker.jpg",
-      "url": "https://www.amazon.ca/dp/B08GM76WM8?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "قهوهٔ تازه در چند دقیقه با فناوری MultiStream؛ انتخابی کاربردی برای خانه و محل کار"
     }
   ],
-  "updated_fa": "سه‌شنبه ۸ دی"
+  "updated_fa": "چهارشنبه ۹ دی"
 }
