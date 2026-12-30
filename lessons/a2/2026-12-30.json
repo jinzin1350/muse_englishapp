@@ -1,0 +1,259 @@
+{
+ "date": "2026-12-30",
+ "theme": "review day",
+ "level": "a2",
+ "cefr": "A2",
+ "review": true,
+ "review_of": [
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29"
+ ],
+ "review_window_words": 15,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "hurt v",
+   "pos": "verb",
+   "meaning": "To feel pain or cause pain to someone.",
+   "example": "My arm hurts a lot.",
+   "example_fa": "بازویم خیلی درد می‌کند.",
+   "pronunciation": "hərt",
+   "persian": "درد کردن، آسیب زدن",
+   "photo": "media/a2/2026-12-27/photos/hurt-v.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/hurt-v.mp3"
+  },
+  {
+   "word": "cyclist",
+   "pos": "noun",
+   "meaning": "A person who rides a bicycle.",
+   "example": "The cyclist wore a helmet for safety.",
+   "example_fa": "دوچرخه‌سوار برای ایمنی کلاه پوشید.",
+   "pronunciation": "ˈsaɪklɪst",
+   "persian": "دوچرخه‌سوار",
+   "photo": "media/a2/2026-12-28/photos/cyclist.jpg",
+   "word_audio": "media/a2/2026-12-28/word-audio/cyclist.mp3"
+  },
+  {
+   "word": "hip",
+   "pos": "noun",
+   "meaning": "The part of your body above your leg.",
+   "example": "She put her hands on her hips.",
+   "example_fa": "او دست‌هایش را روی لگنش گذاشت.",
+   "pronunciation": "hɪp",
+   "persian": "لگن، باسن",
+   "photo": "media/a2/2026-12-27/photos/hip.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/hip.mp3"
+  },
+  {
+   "word": "knee",
+   "pos": "noun",
+   "meaning": "The middle joint of your leg.",
+   "example": "I hurt my knee playing football.",
+   "example_fa": "هنگام فوتبال بازی کردن به زانویم آسیب زدم.",
+   "pronunciation": "ni",
+   "persian": "زانو",
+   "photo": "media/a2/2026-12-27/photos/knee.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/knee.mp3"
+  },
+  {
+   "word": "meat",
+   "pos": "noun",
+   "meaning": "Animal flesh eaten as food.",
+   "example": "I like to eat chicken meat.",
+   "example_fa": "من دوست دارم گوشت مرغ بخورم.",
+   "pronunciation": "mit",
+   "persian": "گوشت",
+   "photo": "media/a2/2026-12-29/photos/meat.jpg",
+   "word_audio": "media/a2/2026-12-29/word-audio/meat.mp3"
+  },
+  {
+   "word": "illness",
+   "pos": "noun",
+   "meaning": "A disease or period of being sick.",
+   "example": "He missed work due to a sudden illness.",
+   "example_fa": "او به دلیل یک بیماری ناگهانی سر کار نرفت.",
+   "pronunciation": "ˈɪlnəs",
+   "persian": "بیماری",
+   "photo": "media/a2/2026-12-27/photos/illness.jpg",
+   "word_audio": "media/a2/2026-12-27/word-audio/illness.mp3"
+  },
+  {
+   "word": "damage n, v",
+   "pos": "noun, verb",
+   "meaning": "(n) Harm or injury. (v) To harm or injure something.",
+   "example": "The storm caused a lot of damage.",
+   "example_fa": "طوفان خسارت زیادی به بار آورد.",
+   "pronunciation": "ˈdæmɪdʒ",
+   "persian": "(اسم) آسیب، (فعل) آسیب زدن",
+   "photo": "media/a2/2026-12-28/photos/damage-n-v.jpg",
+   "word_audio": "media/a2/2026-12-28/word-audio/damage-n-v.mp3"
+  },
+  {
+   "word": "destination",
+   "pos": "noun",
+   "meaning": "The place where someone or something is going.",
+   "example": "Our flight's destination is Paris.",
+   "example_fa": "مقصد پرواز ما پاریس است.",
+   "pronunciation": "ˌdɛstɪˈneɪʃən",
+   "persian": "مقصد",
+   "photo": "media/a2/2026-12-28/photos/destination.jpg",
+   "word_audio": "media/a2/2026-12-28/word-audio/destination.mp3"
+  },
+  {
+   "word": "departures board",
+   "pos": "noun",
+   "meaning": "A screen showing flight or train departure times.",
+   "example": "Check the departures board for your gate number.",
+   "example_fa": "تابلوی پروازها/حرکت‌ها را برای شماره گیت خود بررسی کنید.",
+   "pronunciation": "dɪˈpɑrtʃərz ˈbɔrd",
+   "persian": "تابلوی پروازها/حرکت‌ها",
+   "photo": "media/a2/2026-12-28/photos/departures-board.jpg",
+   "word_audio": "media/a2/2026-12-28/word-audio/departures-board.mp3"
+  },
+  {
+   "word": "direct",
+   "pos": "adjective",
+   "meaning": "Going straight from one place to another.",
+   "example": "Is there a direct train to the city center?",
+   "example_fa": "آیا قطار مستقیمی به مرکز شهر هست؟",
+   "pronunciation": "dɪˈrɛkt",
+   "persian": "مستقیم",
+   "photo": "media/a2/2026-12-28/photos/direct.jpg",
+   "word_audio": "media/a2/2026-12-28/word-audio/direct.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/a2/2026-12-30/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Reviewing Health, Travel and Food",
+  "audio": "media/a2/2026-12-30/podcast.mp3",
+  "cover": null,
+  "transcript": "media/a2/2026-12-30/podcast-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-30/podcast-transcript-fa.txt"
+ },
+ "shadowing": {
+  "title": "The Cyclist and the Direct Train",
+  "audio": "media/a2/2026-12-30/shadowing.mp3",
+  "transcript": "media/a2/2026-12-30/shadowing-transcript.txt",
+  "transcript_fa": "media/a2/2026-12-30/shadowing-transcript-fa.txt",
+  "sentence_audio": [
+   "media/a2/2026-12-30/shadowing-sentences/001.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/002.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/003.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/004.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/005.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/006.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/007.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/008.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/009.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/010.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/011.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/012.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/013.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/014.mp3",
+   "media/a2/2026-12-30/shadowing-sentences/015.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'hurt v' mean?",
+   "options": [
+    "The part of your body above your leg.",
+    "The middle joint of your leg.",
+    "The place where someone or something is going.",
+    "To feel pain or cause pain to someone."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'cyclist' mean?",
+   "options": [
+    "Going straight from one place to another.",
+    "The middle joint of your leg.",
+    "A person who rides a bicycle.",
+    "A screen showing flight or train departure times."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'hip' mean?",
+   "options": [
+    "Animal flesh eaten as food.",
+    "A screen showing flight or train departure times.",
+    "The part of your body above your leg.",
+    "(n) Harm or injury. (v) To harm or injure something."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'knee' mean?",
+   "options": [
+    "Going straight from one place to another.",
+    "The place where someone or something is going.",
+    "The part of your body above your leg.",
+    "The middle joint of your leg."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'meat' mean?",
+   "options": [
+    "The middle joint of your leg.",
+    "A disease or period of being sick.",
+    "Animal flesh eaten as food.",
+    "(n) Harm or injury. (v) To harm or injure something."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'illness' mean?",
+   "options": [
+    "Going straight from one place to another.",
+    "To feel pain or cause pain to someone.",
+    "A disease or period of being sick.",
+    "The part of your body above your leg."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'damage n, v' mean?",
+   "options": [
+    "The part of your body above your leg.",
+    "(n) Harm or injury. (v) To harm or injure something.",
+    "Animal flesh eaten as food.",
+    "A disease or period of being sick."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'destination' mean?",
+   "options": [
+    "A disease or period of being sick.",
+    "Animal flesh eaten as food.",
+    "The place where someone or something is going.",
+    "The part of your body above your leg."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'departures board' mean?",
+   "options": [
+    "The middle joint of your leg.",
+    "A person who rides a bicycle.",
+    "A screen showing flight or train departure times.",
+    "A disease or period of being sick."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'direct' mean?",
+   "options": [
+    "The middle joint of your leg.",
+    "A screen showing flight or train departure times.",
+    "Going straight from one place to another.",
+    "(n) Harm or injury. (v) To harm or injure something."
+   ],
+   "answer": 2
+  }
+ ]
+}

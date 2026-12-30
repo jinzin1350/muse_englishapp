@@ -1,0 +1,262 @@
+{
+ "date": "2026-12-30",
+ "theme": "review day",
+ "level": "b2",
+ "cefr": "B2",
+ "review": true,
+ "review_of": [
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29"
+ ],
+ "review_window_words": 21,
+ "review_sampled": 10,
+ "words": [
+  {
+   "word": "acclaim",
+   "pos": "noun",
+   "meaning": "public praise and approval for someone or something",
+   "example": "The film received international acclaim from critics.",
+   "pronunciation": "əˈkleɪm",
+   "persian": "تحسین، ستایش",
+   "photo": "media/b2/2026-12-29/photos/acclaim.jpg",
+   "word_audio": "media/b2/2026-12-29/word-audio/acclaim.mp3"
+  },
+  {
+   "word": "jetlag",
+   "pos": "noun",
+   "meaning": "Tiredness after a long flight across time zones.",
+   "example": "I had terrible jetlag after my trip to Asia.",
+   "pronunciation": "ˈdʒetlæɡ",
+   "persian": "پرواززدگی",
+   "photo": "media/b2/2026-12-27/photos/jetlag.jpg",
+   "word_audio": "media/b2/2026-12-27/word-audio/jetlag.mp3"
+  },
+  {
+   "word": "inheritance tax",
+   "pos": "noun",
+   "meaning": "Tax paid on money or property inherited.",
+   "example": "Inheritance tax can be very high.",
+   "pronunciation": "ɪnˈherətəns ˈtæks",
+   "persian": "مالیات بر ارث",
+   "photo": "media/b2/2026-12-28/photos/inheritance-tax.jpg",
+   "word_audio": "media/b2/2026-12-28/word-audio/inheritance-tax.mp3"
+  },
+  {
+   "word": "landing",
+   "pos": "noun",
+   "meaning": "The act of an aircraft arriving on the ground.",
+   "example": "The pilot made a smooth landing.",
+   "pronunciation": "ˈlændɪŋ",
+   "persian": "فرود",
+   "photo": "media/b2/2026-12-27/photos/landing.jpg",
+   "word_audio": "media/b2/2026-12-27/word-audio/landing.mp3"
+  },
+  {
+   "word": "accomplished",
+   "pos": "adjective",
+   "meaning": "very skilled at something",
+   "example": "She is an accomplished pianist and singer.",
+   "pronunciation": "əˈkɑmplɪʃt",
+   "persian": "ماهر، زبردست",
+   "photo": "media/b2/2026-12-29/photos/accomplished.jpg",
+   "word_audio": "media/b2/2026-12-29/word-audio/accomplished.mp3"
+  },
+  {
+   "word": "iron",
+   "pos": "verb",
+   "meaning": "To make clothes smooth using a hot iron.",
+   "example": "I need to iron my shirt before the trip.",
+   "pronunciation": "ˈaɪərn",
+   "persian": "اتو کردن",
+   "photo": "media/b2/2026-12-27/photos/iron.jpg",
+   "word_audio": "media/b2/2026-12-27/word-audio/iron.mp3"
+  },
+  {
+   "word": "journey",
+   "pos": "noun",
+   "meaning": "An act of travelling from one place to another.",
+   "example": "Our journey to the mountains was long but beautiful.",
+   "pronunciation": "ˈdʒərni",
+   "persian": "سفر",
+   "photo": "media/b2/2026-12-27/photos/journey.jpg",
+   "word_audio": "media/b2/2026-12-27/word-audio/journey.mp3"
+  },
+  {
+   "word": "interest",
+   "pos": "noun",
+   "meaning": "Money paid for borrowing money.",
+   "example": "You pay interest on a loan.",
+   "pronunciation": "ˈɪntrəst",
+   "persian": "بهره، سود",
+   "photo": "media/b2/2026-12-28/photos/interest.jpg",
+   "word_audio": "media/b2/2026-12-28/word-audio/interest.mp3"
+  },
+  {
+   "word": "accomplishment",
+   "pos": "noun",
+   "meaning": "something successful achieved after a lot of effort",
+   "example": "Finishing the marathon was a great accomplishment for him.",
+   "pronunciation": "əˈkɑmplɪʃmənt",
+   "persian": "دستاورد، موفقیت",
+   "photo": "media/b2/2026-12-29/photos/accomplishment.jpg",
+   "word_audio": "media/b2/2026-12-29/word-audio/accomplishment.mp3"
+  },
+  {
+   "word": "accomplice",
+   "pos": "noun",
+   "meaning": "a person who helps another commit a crime",
+   "example": "The police arrested the thief and his accomplice.",
+   "pronunciation": "əˈkɑmpləs",
+   "persian": "همدست، شریک جرم",
+   "photo": "media/b2/2026-12-29/photos/accomplice.jpg",
+   "word_audio": "media/b2/2026-12-29/word-audio/accomplice.mp3"
+  }
+ ],
+ "pronunciation_audio": "media/b2/2026-12-30/pronunciation.mp3",
+ "podcast": {
+  "title": "Muse English: Review Journeys and Money",
+  "audio": "media/b2/2026-12-30/podcast.mp3",
+  "cover": null,
+  "transcript": "media/b2/2026-12-30/podcast-transcript.txt"
+ },
+ "shadowing": {
+  "title": "The Traveler's Happy Landing",
+  "audio": "media/b2/2026-12-30/shadowing.mp3",
+  "transcript": "media/b2/2026-12-30/shadowing-transcript.txt",
+  "sentence_audio": [
+   "media/b2/2026-12-30/shadowing-sentences/001.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/002.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/003.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/004.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/005.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/006.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/007.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/008.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/009.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/010.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/011.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/012.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/013.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/014.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/015.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/016.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/017.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/018.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/019.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/020.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/021.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/022.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/023.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/024.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/025.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/026.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/027.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/028.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/029.mp3",
+   "media/b2/2026-12-30/shadowing-sentences/030.mp3"
+  ]
+ },
+ "quiz": [
+  {
+   "question": "What does 'acclaim' mean?",
+   "options": [
+    "Tiredness after a long flight across time zones.",
+    "To make clothes smooth using a hot iron.",
+    "An act of travelling from one place to another.",
+    "public praise and approval for someone or something"
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'jetlag' mean?",
+   "options": [
+    "The act of an aircraft arriving on the ground.",
+    "a person who helps another commit a crime",
+    "Tiredness after a long flight across time zones.",
+    "Tax paid on money or property inherited."
+   ],
+   "answer": 2
+  },
+  {
+   "question": "What does 'inheritance tax' mean?",
+   "options": [
+    "Tiredness after a long flight across time zones.",
+    "Tax paid on money or property inherited.",
+    "The act of an aircraft arriving on the ground.",
+    "a person who helps another commit a crime"
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'landing' mean?",
+   "options": [
+    "a person who helps another commit a crime",
+    "Money paid for borrowing money.",
+    "public praise and approval for someone or something",
+    "The act of an aircraft arriving on the ground."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'accomplished' mean?",
+   "options": [
+    "very skilled at something",
+    "An act of travelling from one place to another.",
+    "Tax paid on money or property inherited.",
+    "The act of an aircraft arriving on the ground."
+   ],
+   "answer": 0
+  },
+  {
+   "question": "What does 'iron' mean?",
+   "options": [
+    "Tax paid on money or property inherited.",
+    "To make clothes smooth using a hot iron.",
+    "An act of travelling from one place to another.",
+    "Money paid for borrowing money."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'journey' mean?",
+   "options": [
+    "To make clothes smooth using a hot iron.",
+    "An act of travelling from one place to another.",
+    "public praise and approval for someone or something",
+    "something successful achieved after a lot of effort"
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'interest' mean?",
+   "options": [
+    "An act of travelling from one place to another.",
+    "Tiredness after a long flight across time zones.",
+    "a person who helps another commit a crime",
+    "Money paid for borrowing money."
+   ],
+   "answer": 3
+  },
+  {
+   "question": "What does 'accomplishment' mean?",
+   "options": [
+    "An act of travelling from one place to another.",
+    "something successful achieved after a lot of effort",
+    "Money paid for borrowing money.",
+    "Tiredness after a long flight across time zones."
+   ],
+   "answer": 1
+  },
+  {
+   "question": "What does 'accomplice' mean?",
+   "options": [
+    "a person who helps another commit a crime",
+    "Money paid for borrowing money.",
+    "public praise and approval for someone or something",
+    "To make clothes smooth using a hot iron."
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-30",
+  "theme": "review day",
+  "level": "c1",
+  "cefr": "C1",
+  "review": true,
+  "review_of": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "battery farming",
+      "pos": "noun",
+      "meaning": "Keeping farm animals in small cages for mass production.",
+      "example": "Many consumers oppose battery farming due to ethical concerns.",
+      "pronunciation": "ˈbædəri ˈfɑrmɪŋ",
+      "persian": "مرغداری صنعتی (قفس)",
+      "photo": "media/c1/2026-12-27/photos/battery farming.jpg",
+      "word_audio": "media/c1/2026-12-27/word-audio/battery farming.mp3"
+    },
+    {
+      "word": "a scrap of",
+      "pos": "phrase",
+      "meaning": "A very small piece or amount of something.",
+      "example": "I don't have a scrap of evidence.",
+      "pronunciation": "ə ˈskræp əv",
+      "persian": "ذره‌ای، تکه‌ای کوچک",
+      "photo": "media/c1/2026-12-28/photos/a scrap of.jpg",
+      "word_audio": "media/c1/2026-12-28/word-audio/a scrap of.mp3"
+    },
+    {
+      "word": "allergic",
+      "pos": "adjective",
+      "meaning": "Having an adverse physical reaction to certain substances.",
+      "example": "She is allergic to peanuts.",
+      "pronunciation": "əˈlɜrdʒɪk",
+      "persian": "حساسیت داشتن، آلرژیک",
+      "photo": "media/c1/2026-12-27/photos/allergic.jpg",
+      "word_audio": "media/c1/2026-12-27/word-audio/allergic.mp3"
+    },
+    {
+      "word": "cook up a story",
+      "pos": "idiom",
+      "meaning": "To invent a false story or excuse.",
+      "example": "He tried to cook up a story to explain his absence.",
+      "pronunciation": "kʊk ʌp ə ˈstɔri",
+      "persian": "داستانی سرهم کردن",
+      "photo": "media/c1/2026-12-27/photos/cook up a story.jpg",
+      "word_audio": "media/c1/2026-12-27/word-audio/cook up a story.mp3"
+    },
+    {
+      "word": "demographic projections",
+      "pos": "noun phrase",
+      "meaning": "Forecasts about future population changes and trends.",
+      "example": "Demographic projections show an aging population in many countries.",
+      "pronunciation": "ˌdeməˈɡræfɪk prəˈdʒekʃənz",
+      "persian": "پیش‌بینی‌های جمعیتی",
+      "photo": "media/c1/2026-12-29/photos/demographic-projections.jpg",
+      "word_audio": "media/c1/2026-12-29/word-audio/demographic-projections.mp3"
+    },
+    {
+      "word": "abuse",
+      "pos": "verb",
+      "meaning": "To use something in a wrong or harmful way, or to treat someone badly.",
+      "example": "Some users abuse the system by creating fake accounts.",
+      "pronunciation": "əˈbjuz",
+      "persian": "سوءاستفاده کردن",
+      "photo": "media/c1/2026-12-28/photos/abuse.jpg",
+      "word_audio": "media/c1/2026-12-28/word-audio/abuse.mp3"
+    },
+    {
+      "word": "accede",
+      "pos": "verb",
+      "meaning": "To agree to a demand or request.",
+      "example": "The government finally acceded to the public's demands.",
+      "pronunciation": "ækˈsid",
+      "persian": "موافقت کردن، تن دادن",
+      "photo": "media/c1/2026-12-28/photos/accede.jpg",
+      "word_audio": "media/c1/2026-12-28/word-audio/accede.mp3"
+    },
+    {
+      "word": "destitute",
+      "pos": "adjective",
+      "meaning": "Without money, food, home, or possessions; extremely poor.",
+      "example": "The war left thousands of families completely destitute.",
+      "pronunciation": "ˈdestətut",
+      "persian": "بی‌چیز، فقیر مطلق",
+      "photo": "media/c1/2026-12-29/photos/destitute.jpg",
+      "word_audio": "media/c1/2026-12-29/word-audio/destitute.mp3"
+    },
+    {
+      "word": "denial",
+      "pos": "noun",
+      "meaning": "The refusal to accept that something is true.",
+      "example": "There is widespread denial about the severity of climate change.",
+      "pronunciation": "dɪˈnaɪəl",
+      "persian": "انکار",
+      "photo": "media/c1/2026-12-29/photos/denial.jpg",
+      "word_audio": "media/c1/2026-12-29/word-audio/denial.mp3"
+    },
+    {
+      "word": "convenience food",
+      "pos": "phrase",
+      "meaning": "Pre-prepared food requiring little cooking.",
+      "example": "Busy people often rely on convenience food for quick meals.",
+      "pronunciation": "kənˈvinjəns fud",
+      "persian": "غذای آماده",
+      "photo": "media/c1/2026-12-27/photos/convenience food.jpg",
+      "word_audio": "media/c1/2026-12-27/word-audio/convenience food.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c1/2026-12-30/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Reviewing Food, Farms and a Changing Town",
+    "audio": "media/c1/2026-12-30/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c1/2026-12-30/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Village That Changed Its Ways",
+    "audio": "media/c1/2026-12-30/shadowing.mp3",
+    "transcript": "media/c1/2026-12-30/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c1/2026-12-30/shadowing-sentences/001.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/002.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/003.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/004.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/005.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/006.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/007.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/008.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/009.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/010.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/011.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/012.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/013.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/014.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/015.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/016.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/017.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/018.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/019.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/020.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/021.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/022.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/023.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/024.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/025.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/026.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/027.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/028.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/029.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/030.mp3",
+      "media/c1/2026-12-30/shadowing-sentences/031.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'battery farming' mean?",
+      "options": [
+        "To use something in a wrong or harmful way, or to treat someone badly.",
+        "A very small piece or amount of something.",
+        "Without money, food, home, or possessions; extremely poor.",
+        "Keeping farm animals in small cages for mass production."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'a scrap of' mean?",
+      "options": [
+        "To use something in a wrong or harmful way, or to treat someone badly.",
+        "Forecasts about future population changes and trends.",
+        "A very small piece or amount of something.",
+        "Without money, food, home, or possessions; extremely poor."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'allergic' mean?",
+      "options": [
+        "Forecasts about future population changes and trends.",
+        "Without money, food, home, or possessions; extremely poor.",
+        "To agree to a demand or request.",
+        "Having an adverse physical reaction to certain substances."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'cook up a story' mean?",
+      "options": [
+        "To invent a false story or excuse.",
+        "Having an adverse physical reaction to certain substances.",
+        "A very small piece or amount of something.",
+        "The refusal to accept that something is true."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'demographic projections' mean?",
+      "options": [
+        "To agree to a demand or request.",
+        "Keeping farm animals in small cages for mass production.",
+        "To use something in a wrong or harmful way, or to treat someone badly.",
+        "Forecasts about future population changes and trends."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'abuse' mean?",
+      "options": [
+        "To use something in a wrong or harmful way, or to treat someone badly.",
+        "Having an adverse physical reaction to certain substances.",
+        "Pre-prepared food requiring little cooking.",
+        "To agree to a demand or request."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'accede' mean?",
+      "options": [
+        "Having an adverse physical reaction to certain substances.",
+        "Forecasts about future population changes and trends.",
+        "To agree to a demand or request.",
+        "To use something in a wrong or harmful way, or to treat someone badly."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'destitute' mean?",
+      "options": [
+        "Without money, food, home, or possessions; extremely poor.",
+        "A very small piece or amount of something.",
+        "To use something in a wrong or harmful way, or to treat someone badly.",
+        "To invent a false story or excuse."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'denial' mean?",
+      "options": [
+        "The refusal to accept that something is true.",
+        "Keeping farm animals in small cages for mass production.",
+        "To use something in a wrong or harmful way, or to treat someone badly.",
+        "To agree to a demand or request."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'convenience food' mean?",
+      "options": [
+        "To agree to a demand or request.",
+        "Forecasts about future population changes and trends.",
+        "Pre-prepared food requiring little cooking.",
+        "A very small piece or amount of something."
+      ],
+      "answer": 2
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-30",
+  "theme": "review day",
+  "level": "a1",
+  "cefr": "A1",
+  "review": true,
+  "review_of": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+  ],
+  "review_window_words": 15,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "skin",
+      "pos": "noun",
+      "meaning": "The outer covering of a person's body.",
+      "example": "My skin is soft.",
+      "example_fa": "پوست من نرم است.",
+      "pronunciation": "skɪn",
+      "persian": "پوست",
+      "photo": "media/a1/2026-12-29/photos/skin.jpg",
+      "word_audio": "media/a1/2026-12-29/word-audio/skin.mp3"
+    },
+    {
+      "word": "belt",
+      "pos": "noun",
+      "meaning": "A strip of material worn around the waist.",
+      "example": "He wears a black belt with his jeans.",
+      "example_fa": "او با شلوار جینش یک کمربند مشکی می‌بندد.",
+      "pronunciation": "bɛlt",
+      "persian": "کمربند",
+      "photo": "media/a1/2026-12-27/photos/belt.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/belt.mp3"
+    },
+    {
+      "word": "stomach",
+      "pos": "noun",
+      "meaning": "The part of your body where food goes.",
+      "example": "My stomach hurts after eating too much.",
+      "example_fa": "بعد از پرخوری شکمم درد می‌کند.",
+      "pronunciation": "ˈstʌmək",
+      "persian": "معده، شکم",
+      "photo": "media/a1/2026-12-29/photos/stomach.jpg",
+      "word_audio": "media/a1/2026-12-29/word-audio/stomach.mp3"
+    },
+    {
+      "word": "stressed",
+      "pos": "adjective",
+      "meaning": "Feeling worried and unable to relax.",
+      "example": "I feel very stressed today.",
+      "example_fa": "امروز خیلی احساس استرس می‌کنم.",
+      "pronunciation": "strest",
+      "persian": "پراسترس، نگران",
+      "photo": "media/a1/2026-12-29/photos/stressed.jpg",
+      "word_audio": "media/a1/2026-12-29/word-audio/stressed.mp3"
+    },
+    {
+      "word": "widowed",
+      "pos": "adjective",
+      "meaning": "having a husband or wife who died",
+      "example": "My grandmother is widowed.",
+      "example_fa": "مادربزرگم بیوه است.",
+      "pronunciation": "ˈwɪdoʊd",
+      "persian": "بیوه",
+      "photo": "media/a1/2026-12-28/photos/widowed.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/widowed.mp3"
+    },
+    {
+      "word": "Brazil",
+      "pos": "noun",
+      "meaning": "A large country in South America.",
+      "example": "Brazil is famous for its football team.",
+      "example_fa": "برزیل به خاطر تیم فوتبالش مشهور است.",
+      "pronunciation": "brəˈzɪl",
+      "persian": "برزیل",
+      "photo": "media/a1/2026-12-28/photos/brazil.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/brazil.mp3"
+    },
+    {
+      "word": "sneeze",
+      "pos": "verb",
+      "meaning": "To suddenly push air from your nose and mouth.",
+      "example": "I sneeze when I have a cold.",
+      "example_fa": "وقتی سرما می‌خورم عطسه می‌کنم.",
+      "pronunciation": "sniz",
+      "persian": "عطسه کردن",
+      "photo": "media/a1/2026-12-29/photos/sneeze.jpg",
+      "word_audio": "media/a1/2026-12-29/word-audio/sneeze.mp3"
+    },
+    {
+      "word": "Bless you bles",
+      "pos": "phrase",
+      "meaning": "What you say when someone sneezes.",
+      "example": "\"Achoo!\" \"Bless you!\"",
+      "example_fa": "«عطسه!» «عافیت باشه!»",
+      "pronunciation": "ˈblɛs ju",
+      "persian": "عافیت باشه",
+      "photo": "media/a1/2026-12-27/photos/bless-you-bles.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/bless-you-bles.mp3"
+    },
+    {
+      "word": "blonde",
+      "pos": "noun",
+      "meaning": "A woman with light-colored or yellow hair.",
+      "example": "The blonde woman smiled at me.",
+      "example_fa": "زن مو بور به من لبخند زد.",
+      "pronunciation": "blɑnd",
+      "persian": "زن مو بور",
+      "photo": "media/a1/2026-12-27/photos/blonde.jpg",
+      "word_audio": "media/a1/2026-12-27/word-audio/blonde.mp3"
+    },
+    {
+      "word": "wife",
+      "pos": "noun",
+      "meaning": "a married woman",
+      "example": "My friend and his wife live nearby.",
+      "example_fa": "دوستم و همسرش در همین نزدیکی زندگی می‌کنند.",
+      "pronunciation": "waɪf",
+      "persian": "همسر، زن",
+      "photo": "media/a1/2026-12-28/photos/wife.jpg",
+      "word_audio": "media/a1/2026-12-28/word-audio/wife.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-30/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Review Day in Town",
+    "audio": "media/a1/2026-12-30/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-30/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-30/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day with Tom and His Wife",
+    "audio": "media/a1/2026-12-30/shadowing.mp3",
+    "transcript": "media/a1/2026-12-30/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-30/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-30/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-30/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'skin' mean?",
+      "options": [
+        "The part of your body where food goes.",
+        "Feeling worried and unable to relax.",
+        "A strip of material worn around the waist.",
+        "The outer covering of a person's body."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'belt' mean?",
+      "options": [
+        "A strip of material worn around the waist.",
+        "Feeling worried and unable to relax.",
+        "having a husband or wife who died",
+        "A woman with light-colored or yellow hair."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'stomach' mean?",
+      "options": [
+        "A woman with light-colored or yellow hair.",
+        "The outer covering of a person's body.",
+        "To suddenly push air from your nose and mouth.",
+        "The part of your body where food goes."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'stressed' mean?",
+      "options": [
+        "What you say when someone sneezes.",
+        "Feeling worried and unable to relax.",
+        "having a husband or wife who died",
+        "The part of your body where food goes."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'widowed' mean?",
+      "options": [
+        "To suddenly push air from your nose and mouth.",
+        "A large country in South America.",
+        "The part of your body where food goes.",
+        "having a husband or wife who died"
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'Brazil' mean?",
+      "options": [
+        "A large country in South America.",
+        "The outer covering of a person's body.",
+        "What you say when someone sneezes.",
+        "A woman with light-colored or yellow hair."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'sneeze' mean?",
+      "options": [
+        "The outer covering of a person's body.",
+        "a married woman",
+        "A large country in South America.",
+        "To suddenly push air from your nose and mouth."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'Bless you bles' mean?",
+      "options": [
+        "The outer covering of a person's body.",
+        "A woman with light-colored or yellow hair.",
+        "What you say when someone sneezes.",
+        "Feeling worried and unable to relax."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'blonde' mean?",
+      "options": [
+        "Feeling worried and unable to relax.",
+        "The part of your body where food goes.",
+        "A woman with light-colored or yellow hair.",
+        "a married woman"
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'wife' mean?",
+      "options": [
+        "To suddenly push air from your nose and mouth.",
+        "a married woman",
+        "Feeling worried and unable to relax.",
+        "The outer covering of a person's body."
+      ],
+      "answer": 1
+    }
+  ]
+}

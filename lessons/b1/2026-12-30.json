@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-30",
+  "theme": "review day",
+  "level": "b1",
+  "cefr": "B1",
+  "review": true,
+  "review_of": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "by the way",
+      "pos": "phrase",
+      "meaning": "Used to introduce a new topic.",
+      "example": "By the way, did you call Sarah?",
+      "example_fa": "راستی، به سارا زنگ زدی؟",
+      "pronunciation": "baɪ ðə ˈweɪ",
+      "persian": "راستی، ضمناً",
+      "photo": "media/b1/2026-12-29/photos/by-the-way.jpg",
+      "word_audio": "media/b1/2026-12-29/word-audio/by-the-way.mp3"
+    },
+    {
+      "word": "burst into tears",
+      "pos": "phrase",
+      "meaning": "Suddenly start crying a lot.",
+      "example": "When she heard the news, she burst into tears.",
+      "example_fa": "وقتی خبر را شنید، ناگهان به گریه افتاد.",
+      "pronunciation": "bɜrst ˈɪntu ˈtɪrz",
+      "persian": "ناگهان به گریه افتادن",
+      "photo": "media/b1/2026-12-28/photos/burst-into-tears.jpg",
+      "word_audio": "media/b1/2026-12-28/word-audio/burst-into-tears.mp3"
+    },
+    {
+      "word": "by hand",
+      "pos": "phrase",
+      "meaning": "Using your hands, not a machine.",
+      "example": "She wrote the letter by hand.",
+      "example_fa": "او نامه را با دست نوشت.",
+      "pronunciation": "baɪ ˈhænd",
+      "persian": "با دست",
+      "photo": "media/b1/2026-12-29/photos/by-hand.jpg",
+      "word_audio": "media/b1/2026-12-29/word-audio/by-hand.mp3"
+    },
+    {
+      "word": "calculate",
+      "pos": "verb",
+      "meaning": "To find an answer using numbers.",
+      "example": "Can you calculate the total cost for me?",
+      "example_fa": "می‌توانی هزینهٔ کل را برایم حساب کنی؟",
+      "pronunciation": "ˈkælkjəleɪt",
+      "persian": "محاسبه کردن",
+      "photo": "media/b1/2026-12-29/photos/calculate.jpg",
+      "word_audio": "media/b1/2026-12-29/word-audio/calculate.mp3"
+    },
+    {
+      "word": "bus driver",
+      "pos": "noun",
+      "meaning": "A person who drives a bus.",
+      "example": "The bus driver was very friendly this morning.",
+      "example_fa": "راننده اتوبوس امروز صبح خیلی مهربان بود.",
+      "pronunciation": "ˈbʌs ˈdraɪvər",
+      "persian": "راننده اتوبوس",
+      "photo": "media/b1/2026-12-28/photos/bus-driver.jpg",
+      "word_audio": "media/b1/2026-12-28/word-audio/bus-driver.mp3"
+    },
+    {
+      "word": "emergency",
+      "pos": "noun",
+      "meaning": "A serious situation needing quick action.",
+      "example": "Call 911 in an emergency.",
+      "example_fa": "در مواقع اضطراری با ۹۱۱ تماس بگیرید.",
+      "pronunciation": "ɪˈmɜrdʒənsi",
+      "persian": "وضعیت اضطراری",
+      "photo": "media/b1/2026-12-27/photos/emergency.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/emergency.mp3"
+    },
+    {
+      "word": "essential",
+      "pos": "adjective",
+      "meaning": "Absolutely necessary or important.",
+      "example": "Water is essential for life.",
+      "example_fa": "آب برای زندگی ضروری است.",
+      "pronunciation": "ɪˈsɛnʃəl",
+      "persian": "ضروری، حیاتی",
+      "photo": "media/b1/2026-12-27/photos/essential.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/essential.mp3"
+    },
+    {
+      "word": "by mistake",
+      "pos": "phrase",
+      "meaning": "Accidentally; because of an error.",
+      "example": "I took the wrong bag by mistake.",
+      "example_fa": "کیف اشتباهی را سهواً برداشتم.",
+      "pronunciation": "baɪ mɪsˈteɪk",
+      "persian": "اشتباهاً، سهواً",
+      "photo": "media/b1/2026-12-29/photos/by-mistake.jpg",
+      "word_audio": "media/b1/2026-12-29/word-audio/by-mistake.mp3"
+    },
+    {
+      "word": "existing",
+      "pos": "adjective",
+      "meaning": "Happening or being used now.",
+      "example": "We need to improve existing systems.",
+      "example_fa": "باید سیستم‌های موجود را بهبود دهیم.",
+      "pronunciation": "ɪɡˈzɪstɪŋ",
+      "persian": "موجود، فعلی",
+      "photo": "media/b1/2026-12-27/photos/existing.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/existing.mp3"
+    },
+    {
+      "word": "engaged [busy]",
+      "pos": "adjective",
+      "meaning": "Busy doing something; not available.",
+      "example": "The phone line was engaged.",
+      "example_fa": "خط تلفن اشغال بود.",
+      "pronunciation": "ɪnˈɡeɪdʒd",
+      "persian": "مشغول، اشغال (خط تلفن)",
+      "photo": "media/b1/2026-12-27/photos/engaged-busy.jpg",
+      "word_audio": "media/b1/2026-12-27/word-audio/engaged-busy.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-30/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: The Kind Bus Driver Review",
+    "audio": "media/b1/2026-12-30/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-30/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Kind Bus Driver and the Emergency",
+    "audio": "media/b1/2026-12-30/shadowing.mp3",
+    "transcript": "media/b1/2026-12-30/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-30/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-30/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-30/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'by the way' mean?",
+      "options": [
+        "A person who drives a bus.",
+        "Suddenly start crying a lot.",
+        "Used to introduce a new topic.",
+        "Accidentally; because of an error."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'burst into tears' mean?",
+      "options": [
+        "Suddenly start crying a lot.",
+        "Absolutely necessary or important.",
+        "Busy doing something; not available.",
+        "To find an answer using numbers."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'by hand' mean?",
+      "options": [
+        "Happening or being used now.",
+        "Busy doing something; not available.",
+        "Using your hands, not a machine.",
+        "Suddenly start crying a lot."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'calculate' mean?",
+      "options": [
+        "To find an answer using numbers.",
+        "Using your hands, not a machine.",
+        "A person who drives a bus.",
+        "Accidentally; because of an error."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'bus driver' mean?",
+      "options": [
+        "A serious situation needing quick action.",
+        "A person who drives a bus.",
+        "Used to introduce a new topic.",
+        "Using your hands, not a machine."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'emergency' mean?",
+      "options": [
+        "A serious situation needing quick action.",
+        "Using your hands, not a machine.",
+        "Accidentally; because of an error.",
+        "Busy doing something; not available."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'essential' mean?",
+      "options": [
+        "A serious situation needing quick action.",
+        "To find an answer using numbers.",
+        "Used to introduce a new topic.",
+        "Absolutely necessary or important."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'by mistake' mean?",
+      "options": [
+        "Used to introduce a new topic.",
+        "Suddenly start crying a lot.",
+        "A serious situation needing quick action.",
+        "Accidentally; because of an error."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'existing' mean?",
+      "options": [
+        "Happening or being used now.",
+        "A serious situation needing quick action.",
+        "To find an answer using numbers.",
+        "Absolutely necessary or important."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'engaged [busy]' mean?",
+      "options": [
+        "A person who drives a bus.",
+        "Used to introduce a new topic.",
+        "Accidentally; because of an error.",
+        "Busy doing something; not available."
+      ],
+      "answer": 3
+    }
+  ]
+}

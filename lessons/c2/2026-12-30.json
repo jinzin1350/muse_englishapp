@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-30",
+  "theme": "review day",
+  "level": "c2",
+  "cefr": "C2",
+  "review": true,
+  "review_of": [
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+  ],
+  "review_window_words": 21,
+  "review_sampled": 10,
+  "words": [
+    {
+      "word": "haughty",
+      "pos": "adjective",
+      "meaning": "Arrogantly superior and disdainful.",
+      "example": "Her haughty attitude made her unpopular.",
+      "pronunciation": "ˈhɔti",
+      "persian": "متکبر، مغرور، خودبین",
+      "photo": "media/c2/2026-12-28/photos/haughty.jpg",
+      "word_audio": "media/c2/2026-12-28/word-audio/haughty.mp3"
+    },
+    {
+      "word": "breathe new life into",
+      "pos": "idiom",
+      "meaning": "To bring new energy or ideas to something.",
+      "example": "The new manager hopes to breathe new life into the team.",
+      "pronunciation": "ˈbrið ˈnu ˈlaɪf ˈɪntu",
+      "persian": "جان تازه بخشیدن، احیا کردن",
+      "photo": "media/c2/2026-12-27/photos/breathe new life into.jpg",
+      "word_audio": "media/c2/2026-12-27/word-audio/breathe new life into.mp3"
+    },
+    {
+      "word": "on the house",
+      "pos": "idiom",
+      "meaning": "Provided free by the establishment.",
+      "example": "The drinks were on the house after our long wait.",
+      "pronunciation": "ˈɑn ðə ˈhaʊs",
+      "persian": "مهمان خانه، رایگان",
+      "photo": "media/c2/2026-12-27/photos/on the house.jpg",
+      "word_audio": "media/c2/2026-12-27/word-audio/on the house.mp3"
+    },
+    {
+      "word": "hatred",
+      "pos": "noun",
+      "meaning": "Intense dislike or ill will.",
+      "example": "The conflict was fueled by deep-seated hatred.",
+      "pronunciation": "ˈheɪtrəd",
+      "persian": "نفرت، کینه، انزجار",
+      "photo": "media/c2/2026-12-28/photos/hatred.jpg",
+      "word_audio": "media/c2/2026-12-28/word-audio/hatred.mp3"
+    },
+    {
+      "word": "have a yearning for",
+      "pos": "idiom",
+      "meaning": "To have a strong, often melancholic, desire for something.",
+      "example": "He had a yearning for his homeland.",
+      "pronunciation": "hæv ə ˈjɜrnɪŋ fɔr",
+      "persian": "حسرت چیزی داشتن، اشتیاق شدید",
+      "photo": "media/c2/2026-12-28/photos/have a yearning for.jpg",
+      "word_audio": "media/c2/2026-12-28/word-audio/have a yearning for.mp3"
+    },
+    {
+      "word": "first class",
+      "pos": "adjective phrase",
+      "meaning": "Of the highest quality or standard; excellent.",
+      "example": "We enjoyed first class service on our flight.",
+      "pronunciation": "ˈfɜrst ˈklæs",
+      "persian": "درجه یک، عالی",
+      "photo": "media/c2/2026-12-29/photos/first-class.jpg",
+      "word_audio": "media/c2/2026-12-29/word-audio/first-class.mp3"
+    },
+    {
+      "word": "have a thirst for",
+      "pos": "idiom",
+      "meaning": "To have a strong desire for something, especially knowledge.",
+      "example": "She has a thirst for adventure and travel.",
+      "pronunciation": "hæv ə ˈθɜrst fɔr",
+      "persian": "تشنه چیزی بودن، میل شدید",
+      "photo": "media/c2/2026-12-28/photos/have a thirst for.jpg",
+      "word_audio": "media/c2/2026-12-28/word-audio/have a thirst for.mp3"
+    },
+    {
+      "word": "penthouse",
+      "pos": "noun",
+      "meaning": "A luxurious apartment on the top floor of a building.",
+      "example": "They bought a stunning penthouse with city views.",
+      "pronunciation": "ˈpɛnthaʊs",
+      "persian": "پنت‌هاوس",
+      "photo": "media/c2/2026-12-27/photos/penthouse.jpg",
+      "word_audio": "media/c2/2026-12-27/word-audio/penthouse.mp3"
+    },
+    {
+      "word": "nothing to write home about",
+      "pos": "idiom",
+      "meaning": "Not special or exciting; unremarkable.",
+      "example": "The hotel was clean, but nothing to write home about.",
+      "pronunciation": "ˈnʌθɪŋ tə ˈraɪt ˈhoʊm əˈbaʊt",
+      "persian": "چیز خاصی نیست، معمولی",
+      "photo": "media/c2/2026-12-27/photos/nothing to write home about.jpg",
+      "word_audio": "media/c2/2026-12-27/word-audio/nothing to write home about.mp3"
+    },
+    {
+      "word": "get around",
+      "pos": "phrasal verb",
+      "meaning": "To travel or move from place to place.",
+      "example": "It's easy to get around the city by subway.",
+      "pronunciation": "ˈɡet əˈraʊnd",
+      "persian": "رفت و آمد کردن، سفر کردن",
+      "photo": "media/c2/2026-12-29/photos/get-around.jpg",
+      "word_audio": "media/c2/2026-12-29/word-audio/get-around.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/c2/2026-12-30/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Reviewing Travel and Feelings",
+    "audio": "media/c2/2026-12-30/podcast.mp3",
+    "cover": null,
+    "transcript": "media/c2/2026-12-30/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "The Generous Hotel on the Hill",
+    "audio": "media/c2/2026-12-30/shadowing.mp3",
+    "transcript": "media/c2/2026-12-30/shadowing-transcript.txt",
+    "sentence_audio": [
+      "media/c2/2026-12-30/shadowing-sentences/001.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/002.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/003.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/004.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/005.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/006.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/007.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/008.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/009.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/010.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/011.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/012.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/013.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/014.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/015.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/016.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/017.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/018.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/019.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/020.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/021.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/022.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/023.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/024.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/025.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/026.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/027.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/028.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/029.mp3",
+      "media/c2/2026-12-30/shadowing-sentences/030.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'haughty' mean?",
+      "options": [
+        "Not special or exciting; unremarkable.",
+        "Arrogantly superior and disdainful.",
+        "A luxurious apartment on the top floor of a building.",
+        "Intense dislike or ill will."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'breathe new life into' mean?",
+      "options": [
+        "To have a strong desire for something, especially knowledge.",
+        "A luxurious apartment on the top floor of a building.",
+        "To bring new energy or ideas to something.",
+        "To have a strong, often melancholic, desire for something."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'on the house' mean?",
+      "options": [
+        "To travel or move from place to place.",
+        "Intense dislike or ill will.",
+        "To have a strong desire for something, especially knowledge.",
+        "Provided free by the establishment."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'hatred' mean?",
+      "options": [
+        "Intense dislike or ill will.",
+        "To have a strong desire for something, especially knowledge.",
+        "Arrogantly superior and disdainful.",
+        "Of the highest quality or standard; excellent."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'have a yearning for' mean?",
+      "options": [
+        "To have a strong, often melancholic, desire for something.",
+        "To bring new energy or ideas to something.",
+        "Intense dislike or ill will.",
+        "Arrogantly superior and disdainful."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'first class' mean?",
+      "options": [
+        "To have a strong, often melancholic, desire for something.",
+        "Provided free by the establishment.",
+        "Of the highest quality or standard; excellent.",
+        "Arrogantly superior and disdainful."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'have a thirst for' mean?",
+      "options": [
+        "To have a strong, often melancholic, desire for something.",
+        "To have a strong desire for something, especially knowledge.",
+        "To bring new energy or ideas to something.",
+        "A luxurious apartment on the top floor of a building."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'penthouse' mean?",
+      "options": [
+        "To travel or move from place to place.",
+        "To have a strong, often melancholic, desire for something.",
+        "A luxurious apartment on the top floor of a building.",
+        "Not special or exciting; unremarkable."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'nothing to write home about' mean?",
+      "options": [
+        "Of the highest quality or standard; excellent.",
+        "Intense dislike or ill will.",
+        "Not special or exciting; unremarkable.",
+        "To travel or move from place to place."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'get around' mean?",
+      "options": [
+        "Intense dislike or ill will.",
+        "To bring new energy or ideas to something.",
+        "To travel or move from place to place.",
+        "Arrogantly superior and disdainful."
+      ],
+      "answer": 2
+    }
+  ]
+}
