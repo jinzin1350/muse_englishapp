@@ -551,7 +551,7 @@ PAGES.append({
 PAGES.append({
     "path": "/fa/schools/",
     "kicker": "میوز برای مدارس و آموزشگاه‌ها",
-    "hero_img": "/media/landing/bg-sunset.webp",
+    "hero_img": "/media/landing/mascot-cta.webp",
     "status": "ready",
     "primary_keyword": "اپلیکیشن آموزش زبان برای مدارس",
     "secondary_keywords": ["نرم‌افزار آموزش زبان آموزشگاه", "کلاس زبان آنلاین برای مدارس", "پنل معلم و تکلیف آنلاین"],
