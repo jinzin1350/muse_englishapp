@@ -139,6 +139,76 @@
      "link": "#/series/friends-s01e01-full"
     }
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "items": [
+    {
+     "id": "idiom-0002",
+     "en": "freak out",
+     "ipa": "frɪk aʊt",
+     "fa": "ناگهان خیلی مضطرب یا هیجان‌زده شدن",
+     "note": "یعنی ناگهان خیلی عصبانی، مضطرب یا هیجان‌زده شدن و کنترل خود را از دست دادن.",
+     "ex_teach": "Don't freak out — we can fix this problem together.",
+     "ex_series": "And then I got really freaked out.",
+     "source": "Friends · S1 E1",
+     "link": "#/series/friends-s01e01-full",
+     "img": "/media/idioms/img/freak-out.jpg",
+     "audio": "/media/idioms/audio/freak-out.mp3"
+    },
+    {
+     "id": "idiom-0008",
+     "en": "let it go",
+     "ipa": "lɛt ɪt ɡoʊ",
+     "fa": "بی‌خیال شدن، ول کردن موضوع",
+     "note": "وقتی چیزی رو گم کردی یا اتفاقی افتاده که دیگه نمی‌شه درستش کرد.",
+     "ex_teach": "He was angry about the mistake, but he decided to let it go.",
+     "ex_series": "Could you let it go?",
+     "source": "Friends · S1 E5",
+     "link": "#/series/friends-s01e05-full",
+     "img": "/media/idioms/img/let-it-go.jpg",
+     "audio": "/media/idioms/audio/let-it-go.mp3"
+    },
+    {
+     "id": "idiom-0025",
+     "en": "get along",
+     "ipa": "ɡɛt əˈlɔŋ",
+     "fa": "با هم کنار آمدن، رابطه‌ی خوب داشتن",
+     "note": "وقتی دو نفر با هم سازگارند و دعوا ندارند می‌گوییم با هم کنار می‌آیند.",
+     "ex_teach": "My sister and I get along really well.",
+     "ex_series": "I think it's nicer when people just get along.",
+     "source": "Friends · S1 E8",
+     "link": "#/series/friends-s01e08-full",
+     "img": "/media/idioms/img/get-along.jpg",
+     "audio": "/media/idioms/audio/get-along.mp3"
+    },
+    {
+     "id": "idiom-0026",
+     "en": "go for it",
+     "ipa": "ɡoʊ fɔr ɪt",
+     "fa": "دل را به دریا زدن و اقدام کردن",
+     "note": "یعنی با وجود تردید، برای رسیدن به چیزی یا گفتن حرفی اقدام کردن.",
+     "ex_teach": "If you really want the job, go for it!",
+     "ex_series": "I'm telling you, she went to the airport, and she's going to go for it with Roz.",
+     "source": "Friends · S2 E1",
+     "link": "#/series/friends-s02e01-full",
+     "img": "/media/idioms/img/go-for-it.jpg",
+     "audio": "/media/idioms/audio/go-for-it.mp3"
+    },
+    {
+     "id": "idiom-0029",
+     "en": "run into someone",
+     "ipa": "rʌn ˈɪntu ˈsʌmwʌn",
+     "fa": "اتفاقی کسی را دیدن، به کسی برخوردن",
+     "note": "دیدار غیرمنتظره و بدون برنامه با یک آشنا.",
+     "ex_teach": "You never know who you might run into at the airport.",
+     "ex_series": "I just kind of ran into him last night.",
+     "source": "Friends · S2 E1",
+     "link": "#/series/friends-s02e01-full",
+     "img": "/media/idioms/img/run-into-someone.jpg",
+     "audio": "/media/idioms/audio/run-into-someone.mp3"
+    }
+   ]
   }
  ]
 }
