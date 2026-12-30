@@ -1,0 +1,72 @@
+/* Unified site header (2026-12-30, Alireza's order) — ONE header for every public
+   page: Digikala-style two rows, sticky, categorized dropdowns mirroring the site
+   structure. Markup comes from tools/site_header.py; do not fork per page. */
+.shdr{position:sticky;top:0;z-index:200;background:#fff;box-shadow:0 1px 0 rgba(20,30,45,.07),0 12px 30px -20px rgba(20,30,45,.28);
+  font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#1c2733;text-align:right}
+.shdr *{box-sizing:border-box}
+.shdr a{text-decoration:none;color:inherit}
+.shdr-row1{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px 24px 9px}
+.shdr-brand{display:flex;align-items:center;gap:10px;flex:none;font-weight:800;font-size:21px;color:#14213d}
+.shdr-brand img{width:40px;height:40px;border-radius:11px}
+.shdr-search{flex:1;max-width:600px;display:flex;align-items:center;gap:9px;background:#f0f2f5;border:1px solid #e6e9ee;border-radius:13px;padding:10px 15px}
+.shdr-search input{flex:1;border:0;background:transparent;font:inherit;font-size:14.5px;color:#1c2733;outline:none;min-width:0}
+.shdr-search input::placeholder{color:#7a8699}
+.shdr-acts{display:flex;align-items:center;gap:12px;flex:none;margin-inline-start:auto}
+.shdr-login{font-size:14.5px;font-weight:600;color:#3c4756;border:1px solid #d9dee6;border-radius:11px;padding:8px 17px}
+.shdr-login:hover{border-color:#f76707;color:#e8590c}
+.shdr-cta{background:#f76707;color:#fff!important;font-weight:700;font-size:14.5px;border-radius:11px;padding:9px 20px;box-shadow:0 8px 18px -8px rgba(247,103,7,.65)}
+.shdr-burger{display:none;background:#fff;border:1px solid #d9dee6;border-radius:11px;width:41px;height:41px;font-size:18px;color:#3c4756;cursor:pointer;align-items:center;justify-content:center}
+.shdr-nav{max-width:1280px;margin:0 auto;display:flex;align-items:stretch;gap:2px;padding:0 24px;border-top:1px solid #eef1f4;position:relative}
+.shdr-cat{position:relative;display:flex;align-items:stretch}
+.shdr-catbtn{position:relative;display:flex;align-items:center;font-size:14.5px;color:#3c4756;padding:11px 10px 12px;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer}
+a.shdr-catbtn:hover,.shdr-cat:hover .shdr-catbtn{color:#e8590c}
+.shdr-catbtn.on{color:#e8590c;font-weight:700}
+.shdr-catbtn.on::after{content:'';position:absolute;right:10px;left:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:#f76707}
+.shdr-chev{background:none;border:0;font:inherit;font-size:10px;color:#98a2b3;cursor:pointer;padding:0 6px 0 0;margin-inline-start:-6px}
+.shdr-panel{display:none;position:absolute;top:100%;inset-inline-start:0;background:#fff;border:1px solid #eef1f4;border-radius:0 0 18px 18px;box-shadow:0 34px 44px -22px rgba(20,30,45,.35);padding:16px;z-index:210}
+.shdr-cat:hover .shdr-panel,.shdr-cat:focus-within .shdr-panel,.shdr-cat.open .shdr-panel{display:block}
+.shdr-small{min-width:290px}
+.shdr-small a{display:block;padding:9px 11px;border-radius:12px}
+.shdr-small a:hover{background:#fff4ec}
+.shdr-small a b{display:block;font-size:14.5px;color:#1c2733}
+.shdr-small a span{display:block;font-size:12.5px;color:#7a8699;margin-top:1px}
+.shdr-mega{width:min(860px,92vw)}
+.shdr-cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 22px}
+.shdr-lvl{display:flex;gap:11px;align-items:flex-start;padding:9px 10px;border-radius:13px}
+.shdr-lvl:hover{background:#fff4ec}
+.shdr-chip{flex:none;width:44px;height:44px;border-radius:12px;background:#fff1e6;color:#e8590c;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.shdr-lvl b{display:block;font-size:14.5px;color:#1c2733}
+.shdr-lvl span span{display:block;font-size:12.5px;color:#7a8699;line-height:1.65}
+.shdr-vocab{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 22px}
+.shdr-vocab a{padding:7px 10px;border-radius:10px;font-size:14px;color:#3c4756}
+.shdr-vocab a:hover{background:#fff4ec;color:#e8590c}
+.shdr-foot{display:block;margin-top:12px;padding-top:11px;border-top:1px dashed #e8ecf1;font-size:14px;color:#e8590c;font-weight:700}
+.shdr-drawer{display:none}
+@media(max-width:1100px){
+  .shdr-nav{display:none}
+  .shdr-search{display:none}
+  .shdr-login{display:none}
+  .shdr-burger{display:flex}
+  .shdr-row1{padding:10px 14px;gap:10px}
+  .shdr-drawer{display:none;border-top:1px solid #eef1f4;padding:8px 14px 14px;max-height:72vh;overflow:auto;background:#fff}
+  .shdr.drawer-open .shdr-drawer{display:block}
+  .shdr-dhome{display:block;padding:12px 4px;font-size:15.5px;font-weight:600;border-bottom:1px solid #f1f3f6;color:#1c2733}
+  .shdr-dcat{border-bottom:1px solid #f1f3f6}
+  .shdr-dcat summary{list-style:none;cursor:pointer;padding:12px 4px;font-size:15.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;color:#1c2733}
+  .shdr-dcat summary::-webkit-details-marker{display:none}
+  .shdr-dcat summary::after{content:'+';color:#98a2b3;font-size:18px}
+  .shdr-dcat[open ] summary::after{content:'−'}
+  .shdr-dcat[open ] summary{color:#e8590c}
+  .shdr-dsub{padding:0 8px 10px}
+  .shdr-dsub a{display:flex;justify-content:space-between;gap:10px;padding:8.5px 6px;font-size:14.5px;color:#4a5568;border-bottom:1px dashed #f4f6f8}
+  .shdr-dsub a span{color:#98a2b3;font-size:12.5px}
+}
+/* The /fa/ base stylesheet colors every link orange (#landing a) — the header
+   keeps its own colors. */
+#landing .shdr a{color:inherit}
+#landing .shdr .shdr-catbtn{color:#3c4756}
+#landing .shdr .shdr-catbtn.on{color:#e8590c}
+#landing .shdr .shdr-cta{color:#fff}
+#landing .shdr .shdr-brand{color:#14213d}
+#landing .shdr .shdr-foot{color:#e8590c}
+#landing .shdr .shdr-login{color:#3c4756}

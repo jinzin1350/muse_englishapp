@@ -28,6 +28,7 @@ Usage: python3 tools/build_teachers_page.py   (writes book-teachers/index.html)
 Reads the service key from ~/.config/supabase/service_role_key.
 """
 import json, os, sys, html, urllib.request
+import site_header  # the ONE unified site header (2026-12-30)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_book_page as bk
@@ -222,6 +223,8 @@ def main():
         .replace("%%FAQ%%", faq_html) \
         .replace("%%FAQ_LD%%", faq_ld) \
         .replace("%%MIN_SINGLE_CAD%%", bk.fa_cad(mins["single"])) \
+        .replace("%%SITE_HEADER%%", site_header.header_html("classes")) \
+        .replace("%%SITE_HEADER_TAGS%%", site_header.HEAD_TAGS) \
         .replace("%%TRIAL_CAD%%", bk.fa_cad(mins["trial"]))
     dest = os.path.join(REPO, "book-teachers", "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -252,15 +255,10 @@ TEMPLATE = r"""<!doctype html>
 <meta property="og:locale" content="fa_IR">
 <link rel="stylesheet" href="book-teachers.css?v=5">
 <script type="application/ld+json">%%FAQ_LD%%</script>
+%%SITE_HEADER_TAGS%%
 </head>
 <body>
-<header class="header"><div class="shell header-inner">
-<a class="brand" href="/" dir="ltr"><img src="/icons/icon-192.png" alt="" aria-hidden="true"><span>Muse English</span></a>
-<nav class="header-nav">
-<a class="button ghost" href="/install">نصب اپ</a>
-<a class="button primary" href="/book/">رزرو کلاس</a>
-</nav>
-</div></header>
+%%SITE_HEADER%%
 
 <main>
 <section class="hero">

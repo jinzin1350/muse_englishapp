@@ -1175,7 +1175,49 @@ def app_fa_step():
     write(p, t)
     return 1
 
-EXTRA_STEPS = [vocab_step, grammar_step, about_step, no_en_step, app_fa_step]
+def unify_header_step():
+    """The ONE unified site header (2026-12-30, Alireza's order; added by Muse):
+    every blog page's old header variant (bnav+mobile menu, lnav, gnav, fa-top,
+    bare nav) is replaced by tools/site_header.py's categorized dropdown header,
+    and the shared header CSS/JS tags are injected once. Runs LAST so it sees the
+    final Persian pages; idempotent — a page already carrying the canonical
+    header is left byte-identical."""
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import site_header
+    pats = [
+        re.compile(r'<nav class="bnav">.*?</nav>\s*(<div class="mobov".*?</div>\s*)?(<div class="mobmenu".*?</div>)?', re.S),
+        re.compile(r'<header class="(?:gnav|fa-top|shdr)"[^>]*>.*?</header>', re.S),
+        re.compile(r'<nav class="lnav">.*?</nav>', re.S),
+        re.compile(r'<nav><div class="wrap"><a class="logo"[^>]*>.*?</a></div></nav>', re.S),
+    ]
+    n = 0
+    missing = []
+    for p in sorted(glob.glob(os.path.join(REPO, "blog", "**", "*.html"), recursive=True)):
+        t = open(p, encoding="utf-8").read()
+        if 'muse-lang' not in t and '<html lang="fa"' not in t:
+            continue
+        rel = os.path.relpath(p, REPO).replace(os.sep, "/")
+        hdr = site_header.header_html(site_header.active_for("/" + rel))
+        u = t
+        done = False
+        for pat in pats:
+            if pat.search(u):
+                u = pat.sub(lambda m: hdr, u, count=1)
+                done = True
+                break
+        if not done:
+            missing.append(rel)
+            continue
+        if "site-header.css" not in u:
+            u = u.replace("</head>", site_header.HEAD_TAGS + "\n</head>", 1)
+        if u != t:
+            write(p, u)
+            n += 1
+    if missing:
+        print("blog_fa: unify_header — no known header found in: " + ", ".join(missing[:12]))
+    return n
+
+EXTRA_STEPS = [vocab_step, grammar_step, about_step, no_en_step, app_fa_step, unify_header_step]
 
 if __name__ == "__main__":
     main()
