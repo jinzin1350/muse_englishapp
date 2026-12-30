@@ -1783,6 +1783,17 @@ async function apRenderUsers(v) {
     body.innerHTML = '<div class="empty">Could not load users: ' + esc((e && e.message) || e) + '</div>';
     return;
   }
+  /* Teachers are managed in the Teachers section, not in this learner list
+     (Alireza, 2026-12-30): drop every account holding an approved teachers
+     row. Accounts and profiles themselves are untouched — display only. */
+  try {
+    const tr = await sb.from('teachers').select('user_id').eq('status', 'approved');
+    if (!tr.error && tr.data) {
+      const tIds = {};
+      tr.data.forEach(function (t) { tIds[t.user_id] = 1; });
+      users = users.filter(function (u) { return !tIds[u.user_id]; });
+    }
+  } catch (e) {}
   /* Phone numbers live on profiles (admin_user_stats predates the phone
      column) — fetch them directly and merge by user id. Best-effort: if
      the query fails, the Phone column simply shows —. */
