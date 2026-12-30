@@ -16994,7 +16994,7 @@ function bindEvents() {
 /* Auto-refresh on new deploy (2026-10-09): APP_VERSION is baked into this bundle
    at push time. If the server's version.json is newer, reload once so the user
    never keeps running a stale cached bundle. Skipped mid-quiz. */
-var APP_VERSION = '202612292009';
+var APP_VERSION = '202612300623';
 function checkAppVersion() {
   try {
     if (!APP_VERSION || APP_VERSION === '__APP_VERSION__') return;
@@ -21179,13 +21179,15 @@ function tchEffectiveTeacher(t) {
   return t;
 }
 /* Gold stars from teachers.onboarding.stars (admin-set): ★ per star,
-   ☆ for the rest up to 3. No value = nothing rendered. */
+   ☆ for the rest up to 6 (6-star scale since 2026-12-30, Alireza's order —
+   Mehrad 6, Hamid 5, the funnel teachers 1; was a 3-star scale until then).
+   No value = nothing rendered. */
 function tchStarsHTML(t) {
   var n = t && t.stars;
   if (!n || n < 1) return '';
-  n = Math.min(3, Math.round(n));
+  n = Math.min(6, Math.round(n));
   var s = '';
-  for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆';
+  for (var i = 0; i < 6; i++) s += i < n ? '★' : '☆';
   return '<span class="tchm-stars" aria-hidden="true">' + s + '</span>';
 }
 function tchPhotoHTML(t, cls) {

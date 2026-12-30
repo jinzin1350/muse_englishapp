@@ -86,8 +86,8 @@ def resolve(key, teacher_row, global_row):
 def stars_html(n):
     if not n or n < 1:
         return ""
-    n = min(3, int(round(n)))
-    return '<span class="bk-stars" aria-hidden="true">' + "★" * n + "☆" * (3 - n) + "</span>"
+    n = min(6, int(round(n)))
+    return '<span class="bk-stars" aria-hidden="true">' + "★" * n + "☆" * (6 - n) + "</span>"
 
 def photo_url(u):
     if not u:
