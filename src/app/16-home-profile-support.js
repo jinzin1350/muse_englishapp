@@ -814,13 +814,21 @@ function supCompressImage(file) {
       var im = new Image();
       im.onload = function () {
         try {
-          var max = 1200, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+          /* Smaller than before (was max 1200px / q0.82): full-size phone
+             photos on slow uplinks died mid-upload with "Failed to fetch"
+             (Alireza, 2026-12-30 — hit-or-miss sends). Max 1024px / q0.78,
+             and if the result is still >900 KB, one more pass at q0.6. */
+          var max = 1024, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
           var sc = Math.min(1, max / Math.max(w, h));
           var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
           var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
           cv.getContext('2d').drawImage(im, 0, 0, cw, ch);
           URL.revokeObjectURL(url);
-          cv.toBlob(function (b) { resolve(b || file); }, 'image/jpeg', 0.82);
+          cv.toBlob(function (b) {
+            if (b && b.size > 900000) {
+              cv.toBlob(function (b2) { resolve((b2 && b2.size < b.size) ? b2 : b); }, 'image/jpeg', 0.6);
+            } else resolve(b || file);
+          }, 'image/jpeg', 0.78);
         } catch (e) { resolve(file); }
       };
       im.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
@@ -851,9 +859,11 @@ async function supUploadImage(file) {
   /* Path MUST start with the user's own id: the bucket's insert/update
      policies require (storage.foldername(name))[1] = auth.uid(). */
   var path = uid + '/support/' + Date.now() + '.jpg';
-  /* Up to 3 attempts: a dropped connection mid-upload used to surface as a
-     bare "could not be uploaded" with no way back (Alireza, 2026-12-29). */
-  for (var attempt = 1; attempt <= 3; attempt++) {
+  /* Up to 4 attempts with longer backoff: a dropped connection mid-upload
+     used to surface as a bare "could not be uploaded" with no way back
+     (Alireza, 2026-12-29; still hit-or-miss on slow uplinks 2026-12-30 —
+     the smaller compressed blob plus patience is the fix). */
+  for (var attempt = 1; attempt <= 4; attempt++) {
     try {
       var up = await sb.storage.from('teacher-photos').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
       if (!up.error) {
@@ -864,7 +874,7 @@ async function supUploadImage(file) {
     } catch (e) {
       supUploadLastError = (e && e.message) || 'network error';
     }
-    if (attempt < 3) await new Promise(function (r) { setTimeout(r, 900 * attempt); });
+    if (attempt < 4) await new Promise(function (r) { setTimeout(r, 1400 * attempt); });
   }
   return '';
 }
