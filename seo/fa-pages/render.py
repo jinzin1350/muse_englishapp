@@ -28,13 +28,15 @@ FA_PAGES = [("/fa/", "صفحهٔ اصلی"), ("/fa/ielts/", "آزمون آزما
             ("/fa/mohajerat/", "مهاجرت به کانادا"), ("/fa/az-sefr/", "شروع از صفر"),
             ("/fa/app-zaban-rayegan/", "اپ‌های رایگان یادگیری انگلیسی"),
             ("/fa/podcast/", "پادکست"), ("/fa/shadowing/", "شدوئینگ"),
+            ("/fa/celpip/", "سلپیپ برای شهروندی"), ("/fa/pte/", "آزمون PTE"),
             ("/fa/schools/", "مدارس و آموزشگاه‌ها")] + SECTION_LINKS
 LEVELS = [("/blog/a1/", "A1، مبتدی"), ("/blog/a2/", "A2، مقدماتی"), ("/blog/b1/", "B1، متوسط"),
           ("/blog/b2/", "B2، بالاتر از متوسط"), ("/blog/c1/", "C1، پیشرفته"), ("/blog/c2/", "C2، تسلط کامل")]
 CRUMB = {"/fa/": "صفحهٔ اصلی", "/fa/ielts/": "آزمون آزمایشی آیلتس",
          "/fa/mohajerat/": "زبان انگلیسی برای مهاجرت به کانادا", "/fa/az-sefr/": "آموزش زبان انگلیسی از صفر",
          "/fa/podcast/": "پادکست آموزش زبان انگلیسی", "/fa/shadowing/": "شدوئینگ (تکرار هم‌زمان)",
-         "/fa/schools/": "میوز برای مدارس و آموزشگاه‌ها"}
+         "/fa/schools/": "میوز برای مدارس و آموزشگاه‌ها",
+         "/fa/celpip/": "سلپیپ برای شهروندی کانادا", "/fa/pte/": "آزمون PTE Core برای کانادا"}
 # Card icons (the English landing's own illustrations), picked by the card title.
 ICONS = [("پادکست", "icon-podcast"), ("تلفظ", "icon-shadow"), ("چکاپ گرامر", "icon-grammar"), ("راهنمای گرامر", "lvl-b1-book"),
          ("گرامر", "icon-grammar"), ("آزمون آزمایشی", "icon-quiz"), ("آزمون", "icon-quiz"), ("معنی فارسی", "icon-photos"),

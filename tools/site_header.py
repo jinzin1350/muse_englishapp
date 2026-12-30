@@ -29,9 +29,13 @@ CATS = [
     ("vocab", "لغت‌ها", None, "mega-vocab"),
     ("grammar", "گرامر", [("/blog/grammar/", "همه‌ی راهنماهای گرامر", "۱۰۷ موضوع از A1 تا C2 با مثال و تمرین"),
                           ("/#/", "مسیر گرامر در اپ", "قدم‌به‌قدم از A1 تا B1، با کوئیز هر درس")], "small"),
-    ("ielts", "آیلتس", [("/fa/ielts/", "آزمون آزمایشی آیلتس", "آزمون کامل با نمره و تحلیل پاسخ‌ها"),
+    ("ielts", "آزمون‌های زبان", [("/fa/ielts/", "آزمون آزمایشی آیلتس", "آزمون کامل با نمره و تحلیل پاسخ‌ها"),
+                        ("/fa/celpip/", "سلپیپ برای شهروندی", "نمره‌ی لازم و نکته‌های CELPIP برای شهروندی کانادا"),
+                        ("/fa/pte/", "آزمون PTE Core", "ساختار، جدول CLB و نکته‌های آزمون پیرسون"),
                         ("/fa/mohajerat/", "نمره‌ی زبان برای مهاجرت", "آیلتس، سلپیپ و PTE برای کانادا")], "small"),
     ("canada", "مهاجرت و کانادا", [("/fa/mohajerat/", "مهاجرت به کانادا", "آزمون‌ها، نمره‌ها و مسیر یادگیری"),
+                                   ("/fa/celpip/", "سلپیپ برای شهروندی", "سریع‌ترین راه اثبات زبان برای شهروندی"),
+                                   ("/fa/pte/", "آزمون PTE Core", "آزمون کامپیوتری پیرسون برای اقامت و شهروندی"),
                                    ("/fa/canada-life/", "زندگی در کانادا", "انگلیسیِ زندگی واقعی در کانادا")], "small"),
     ("paths", "مسیرهای یادگیری", [("/fa/az-sefr/", "شروع از صفر", "برای کسی که از الفبا شروع می‌کند"),
                                   ("/fa/serial/", "انگلیسی با سریال", "یادگیری با دیالوگ‌های واقعی سریال‌ها"),
@@ -104,7 +108,7 @@ def active_for(path):
     if path.startswith("/blog/vocabulary"): return "vocab"
     if path.startswith("/blog/grammar"): return "grammar"
     if path.startswith("/blog/"): return "lessons"
-    if path.startswith("/fa/ielts"): return "ielts"
+    if path.startswith("/fa/ielts") or path.startswith("/fa/celpip") or path.startswith("/fa/pte"): return "ielts"
     if path.startswith("/fa/mohajerat") or path.startswith("/fa/canada-life"): return "canada"
     if path.startswith("/fa/schools"): return "schools"
     if path.startswith("/book") or path.startswith("/teach"): return "classes"
