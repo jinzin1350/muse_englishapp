@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-31",
+  "theme": "technology",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "FAQs",
+      "pos": "noun",
+      "meaning": "Frequently Asked Questions; common questions and answers.",
+      "example": "The website has a list of FAQs.",
+      "example_fa": "وب‌سایت فهرستی از سوالات متداول دارد.",
+      "pronunciation": "ˌɛfeɪˈkjuz",
+      "persian": "سوالات متداول",
+      "photo": "media/b1/2026-12-31/photos/faqs.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/faqs.mp3"
+    },
+    {
+      "word": "file (computer)",
+      "pos": "noun",
+      "meaning": "A collection of data stored on a computer.",
+      "example": "Save your work in a new file.",
+      "example_fa": "کارت را در یک فایل جدید ذخیره کن.",
+      "pronunciation": "faɪl",
+      "persian": "فایل (کامپیوتر)",
+      "photo": "media/b1/2026-12-31/photos/file-computer.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/file-computer.mp3"
+    },
+    {
+      "word": "file menu",
+      "pos": "noun",
+      "meaning": "A list of options for managing files in software.",
+      "example": "Click on the file menu to save your document.",
+      "example_fa": "برای ذخیرهٔ سندت روی منوی فایل کلیک کن.",
+      "pronunciation": "ˈfaɪl ˈmɛnju",
+      "persian": "منوی فایل",
+      "photo": "media/b1/2026-12-31/photos/file-menu.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/file-menu.mp3"
+    },
+    {
+      "word": "get through [make contact]",
+      "pos": "phrasal verb",
+      "meaning": "Successfully make contact by phone.",
+      "example": "I tried to call, but I couldn't get through.",
+      "example_fa": "سعی کردم تماس بگیرم، اما نتوانستم وصل شوم.",
+      "pronunciation": "ˈɡɛt ˈθru",
+      "persian": "تماس گرفتن، وصل شدن",
+      "photo": "media/b1/2026-12-31/photos/get-through.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/get-through.mp3"
+    },
+    {
+      "word": "give sb a ring",
+      "pos": "idiom",
+      "meaning": "Call someone on the phone.",
+      "example": "I'll give you a ring later tonight.",
+      "example_fa": "امشب بعداً به تو زنگ می‌زنم.",
+      "pronunciation": "ˈɡɪv ˈsʌmbədi ə ˈrɪŋ",
+      "persian": "به کسی زنگ زدن",
+      "photo": "media/b1/2026-12-31/photos/give-sb-a-ring.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/give-sb-a-ring.mp3"
+    },
+    {
+      "word": "go online",
+      "pos": "phrase",
+      "meaning": "To connect to the internet.",
+      "example": "I go online to check my emails.",
+      "example_fa": "برای بررسی ایمیل‌هایم آنلاین می‌شوم.",
+      "pronunciation": "ˈɡoʊ ɑnˈlaɪn",
+      "persian": "آنلاین شدن",
+      "photo": "media/b1/2026-12-31/photos/go-online.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/go-online.mp3"
+    },
+    {
+      "word": "hard drive/disk",
+      "pos": "noun",
+      "meaning": "A computer part that stores information.",
+      "example": "I need more space on my hard drive.",
+      "example_fa": "روی هارد درایوم به فضای بیشتری نیاز دارم.",
+      "pronunciation": "ˈhɑrd ˈdraɪv, ˈhɑrd ˈdɪsk",
+      "persian": "هارد دیسک",
+      "photo": "media/b1/2026-12-31/photos/hard-drive-disk.jpg",
+      "word_audio": "media/b1/2026-12-31/word-audio/hard-drive-disk.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2026-12-31/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Technology Made Simple",
+    "audio": "media/b1/2026-12-31/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2026-12-31/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "A Calm Day with Technology",
+    "audio": "media/b1/2026-12-31/shadowing.mp3",
+    "transcript": "media/b1/2026-12-31/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2026-12-31/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2026-12-31/shadowing-sentences/001.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/002.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/003.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/004.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/005.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/006.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/007.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/008.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/009.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/010.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/011.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/012.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/013.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/014.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/015.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/016.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/017.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/018.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/019.mp3",
+      "media/b1/2026-12-31/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'FAQs' mean?",
+      "options": [
+        "A list of options for managing files in software.",
+        "A collection of data stored on a computer.",
+        "A computer part that stores information.",
+        "Frequently Asked Questions; common questions and answers."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'file (computer)' mean?",
+      "options": [
+        "To connect to the internet.",
+        "A computer part that stores information.",
+        "A collection of data stored on a computer.",
+        "Successfully make contact by phone."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'file menu' mean?",
+      "options": [
+        "A collection of data stored on a computer.",
+        "To connect to the internet.",
+        "Call someone on the phone.",
+        "A list of options for managing files in software."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'get through [make contact]' mean?",
+      "options": [
+        "Call someone on the phone.",
+        "Successfully make contact by phone.",
+        "To connect to the internet.",
+        "Frequently Asked Questions; common questions and answers."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'give sb a ring' mean?",
+      "options": [
+        "To connect to the internet.",
+        "Frequently Asked Questions; common questions and answers.",
+        "A list of options for managing files in software.",
+        "Call someone on the phone."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'go online' mean?",
+      "options": [
+        "Successfully make contact by phone.",
+        "To connect to the internet.",
+        "A collection of data stored on a computer.",
+        "Call someone on the phone."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'hard drive/disk' mean?",
+      "options": [
+        "A computer part that stores information.",
+        "To connect to the internet.",
+        "Successfully make contact by phone.",
+        "Frequently Asked Questions; common questions and answers."
+      ],
+      "answer": 0
+    }
+  ]
+}

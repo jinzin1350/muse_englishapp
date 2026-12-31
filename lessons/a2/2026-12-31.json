@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-31",
+  "theme": "work & career",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "attract attention",
+      "pos": "phrase",
+      "meaning": "Make people notice something or someone.",
+      "example": "The bright red car attracted a lot of attention.",
+      "example_fa": "ماشین قرمز روشن توجه زیادی را جلب کرد.",
+      "pronunciation": "əˈtrækt əˈtenʃən",
+      "persian": "جلب توجه کردن",
+      "photo": "media/a2/2026-12-31/photos/attract-attention.jpg",
+      "word_audio": "media/a2/2026-12-31/word-audio/attract-attention.mp3"
+    },
+    {
+      "word": "bakery",
+      "pos": "noun",
+      "meaning": "A place where bread and cakes are baked and sold.",
+      "example": "The smell from the bakery is wonderful.",
+      "example_fa": "بوی نانوایی فوق‌العاده است.",
+      "pronunciation": "ˈbeɪkəri",
+      "persian": "نانوایی، شیرینی پزی",
+      "photo": "media/a2/2026-12-31/photos/bakery.jpg",
+      "word_audio": "media/a2/2026-12-31/word-audio/bakery.mp3"
+    },
+    {
+      "word": "branch (of a company)",
+      "pos": "noun",
+      "meaning": "A local office or shop of a larger company.",
+      "example": "The bank has a new branch opening next month.",
+      "example_fa": "بانک ماه آینده یک شعبه جدید باز می‌کند.",
+      "pronunciation": "bræntʃ",
+      "persian": "شعبه (شرکت)",
+      "photo": "media/a2/2026-12-31/photos/branch-of-a-company.jpg",
+      "word_audio": "media/a2/2026-12-31/word-audio/branch-of-a-company.mp3"
+    },
+    {
+      "word": "break down",
+      "pos": "phrasal verb",
+      "meaning": "To stop working (for a machine or vehicle).",
+      "example": "My car broke down on the way to work.",
+      "example_fa": "ماشینم در راه رفتن به سر کار خراب شد.",
+      "pronunciation": "ˈbreɪk ˈdaʊn",
+      "persian": "خراب شدن، از کار افتادن",
+      "photo": "media/a2/2026-12-31/photos/break-down.jpg",
+      "word_audio": "media/a2/2026-12-31/word-audio/break-down.mp3"
+    },
+    {
+      "word": "brick",
+      "pos": "noun",
+      "meaning": "A hard block used for building walls.",
+      "example": "The house is made of red bricks.",
+      "example_fa": "خانه از آجرهای قرمز ساخته شده است.",
+      "pronunciation": "brɪk",
+      "persian": "آجر",
+      "photo": "media/a2/2026-12-31/photos/brick.jpg",
+      "word_audio": "media/a2/2026-12-31/word-audio/brick.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2026-12-31/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Work in Our Town",
+    "audio": "media/a2/2026-12-31/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2026-12-31/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-31/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "The Bakery on Brick Street",
+    "audio": "media/a2/2026-12-31/shadowing.mp3",
+    "transcript": "media/a2/2026-12-31/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2026-12-31/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2026-12-31/shadowing-sentences/001.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/002.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/003.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/004.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/005.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/006.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/007.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/008.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/009.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/010.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/011.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/012.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/013.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/014.mp3",
+      "media/a2/2026-12-31/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'attract attention' mean?",
+      "options": [
+        "A local office or shop of a larger company.",
+        "A hard block used for building walls.",
+        "To stop working (for a machine or vehicle).",
+        "Make people notice something or someone."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'bakery' mean?",
+      "options": [
+        "Make people notice something or someone.",
+        "A place where bread and cakes are baked and sold.",
+        "A hard block used for building walls.",
+        "A local office or shop of a larger company."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'branch (of a company)' mean?",
+      "options": [
+        "A hard block used for building walls.",
+        "A local office or shop of a larger company.",
+        "To stop working (for a machine or vehicle).",
+        "Make people notice something or someone."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'break down' mean?",
+      "options": [
+        "Make people notice something or someone.",
+        "To stop working (for a machine or vehicle).",
+        "A local office or shop of a larger company.",
+        "A place where bread and cakes are baked and sold."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'brick' mean?",
+      "options": [
+        "To stop working (for a machine or vehicle).",
+        "A hard block used for building walls.",
+        "A local office or shop of a larger company.",
+        "Make people notice something or someone."
+      ],
+      "answer": 1
+    }
+  ]
+}

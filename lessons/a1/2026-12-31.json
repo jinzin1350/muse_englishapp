@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-31",
+  "theme": "cities & daily life",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "cottage",
+      "pos": "noun",
+      "meaning": "A small house, usually in the countryside.",
+      "example": "We stayed in a small cottage by the sea.",
+      "example_fa": "ما در یک کلبه کوچک کنار دریا ماندیم.",
+      "pronunciation": "ˈkɑtɪdʒ",
+      "persian": "کلبه",
+      "photo": "media/a1/2026-12-31/photos/cottage.jpg",
+      "word_audio": "media/a1/2026-12-31/word-audio/cottage.mp3"
+    },
+    {
+      "word": "cupboard",
+      "pos": "noun",
+      "meaning": "A piece of furniture with doors for storing things.",
+      "example": "Put the plates in the kitchen cupboard.",
+      "example_fa": "بشقاب‌ها را در کمد آشپزخانه بگذار.",
+      "pronunciation": "ˈkʌbərd",
+      "persian": "کمد، گنجه",
+      "photo": "media/a1/2026-12-31/photos/cupboard.jpg",
+      "word_audio": "media/a1/2026-12-31/word-audio/cupboard.mp3"
+    },
+    {
+      "word": "curtains",
+      "pos": "noun",
+      "meaning": "Pieces of cloth that cover a window.",
+      "example": "Please close the curtains, it's too bright.",
+      "example_fa": "لطفاً پرده‌ها را ببند، خیلی روشن است.",
+      "pronunciation": "ˈkɜrtənz",
+      "persian": "پرده",
+      "photo": "media/a1/2026-12-31/photos/curtains.jpg",
+      "word_audio": "media/a1/2026-12-31/word-audio/curtains.mp3"
+    },
+    {
+      "word": "department store",
+      "pos": "noun",
+      "meaning": "A large shop selling many types of goods.",
+      "example": "We bought new clothes at the department store.",
+      "example_fa": "ما لباس‌های جدید را از فروشگاه بزرگ خریدیم.",
+      "pronunciation": "dɪˈpɑrtmənt stɔr",
+      "persian": "فروشگاه بزرگ",
+      "photo": "media/a1/2026-12-31/photos/department-store.jpg",
+      "word_audio": "media/a1/2026-12-31/word-audio/department-store.mp3"
+    },
+    {
+      "word": "directions",
+      "pos": "noun",
+      "meaning": "Instructions on how to get to a place.",
+      "example": "Can you give me directions to the station?",
+      "example_fa": "می‌توانی مسیر رسیدن به ایستگاه را به من بگویی؟",
+      "pronunciation": "dɪˈrɛkʃənz",
+      "persian": "مسیر، راهنمایی",
+      "photo": "media/a1/2026-12-31/photos/directions.jpg",
+      "word_audio": "media/a1/2026-12-31/word-audio/directions.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2026-12-31/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Cottage and a Big Shop",
+    "audio": "media/a1/2026-12-31/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2026-12-31/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-31/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day at the Cottage",
+    "audio": "media/a1/2026-12-31/shadowing.mp3",
+    "transcript": "media/a1/2026-12-31/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2026-12-31/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2026-12-31/shadowing-sentences/001.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/002.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/003.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/004.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/005.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/006.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/007.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/008.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/009.mp3",
+      "media/a1/2026-12-31/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'cottage' mean?",
+      "options": [
+        "A piece of furniture with doors for storing things.",
+        "A small house, usually in the countryside.",
+        "A large shop selling many types of goods.",
+        "Instructions on how to get to a place."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'cupboard' mean?",
+      "options": [
+        "Pieces of cloth that cover a window.",
+        "A small house, usually in the countryside.",
+        "A piece of furniture with doors for storing things.",
+        "A large shop selling many types of goods."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'curtains' mean?",
+      "options": [
+        "A large shop selling many types of goods.",
+        "Pieces of cloth that cover a window.",
+        "Instructions on how to get to a place.",
+        "A piece of furniture with doors for storing things."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'department store' mean?",
+      "options": [
+        "A small house, usually in the countryside.",
+        "Instructions on how to get to a place.",
+        "A large shop selling many types of goods.",
+        "A piece of furniture with doors for storing things."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'directions' mean?",
+      "options": [
+        "A large shop selling many types of goods.",
+        "A piece of furniture with doors for storing things.",
+        "Instructions on how to get to a place.",
+        "Pieces of cloth that cover a window."
+      ],
+      "answer": 2
+    }
+  ]
+}
