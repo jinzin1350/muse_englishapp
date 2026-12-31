@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "oral-b-io-series-5-limited-white",
+      "name_fa": "مسواک برقی اورال-بی آی‌او سری ۵ لیمیتد سفید",
+      "name_en": "Oral-B iO Series 5 Limited Electric Toothbrush with (3) Brush Head, Rechargeable, White",
+      "price_cad": 130.0,
+      "regular_cad": 249.99,
+      "discount_pct": 48,
+      "added_fa": "پنجشنبه، ۳۱ دسامبر ۲۰۲۶",
+      "image": "img/oral-b-io-series-5-limited-white.jpg",
+      "url": "https://www.amazon.ca/dp/B0B5HR8HX8?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "سه سری یدک، حسگر فشار و تمیزکنندگی عمیق‌تر؛ انتخاب حرفه‌ای برای مراقبت روزانه از دندان."
+    },
+    {
+      "id": "jbl-vibe-flex-2-blue",
+      "name_fa": "ایرپاد بی‌سیم جی‌بی‌ال وایب فلکس ۲ آبی",
+      "name_en": "JBL Vibe Flex 2 True Wireless Earbuds - Blue",
+      "price_cad": 49.98,
+      "regular_cad": 99.98,
+      "discount_pct": 50,
+      "added_fa": "پنجشنبه، ۳۱ دسامبر ۲۰۲۶",
+      "image": "img/jbl-vibe-flex-2-blue.jpg",
+      "url": "https://www.amazon.ca/dp/B0DW99BZST?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "صدای بیس جی‌بی‌ال، تا ۴۰ ساعت شارژ و مقاوم در برابر آب و گردوغبار؛ نصف قیمت لیست."
+    },
+    {
       "id": "chefman-air-fryer-6in1-xl",
       "name_fa": "ایرفرایر و فر چندکارهٔ شف‌من XL",
       "name_en": "Chefman Air Fryer 6-in-1, XL 14-Quart Multifunctional Airfryer",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "مکش قوی برای لکه‌های فرش، مبل و صندلی ماشین — جمع‌وجور و کاربردی برای خونه"
-    },
-    {
-      "id": "braun-silk-epil-7-epilator",
-      "name_fa": "اپیلاتور براون سیلک‌اپیل ۷",
-      "name_en": "Braun Silk-epil 7 Epilator, Wet and Dry, Wide Head, SE7-041, Silver",
-      "price_cad": 75.99,
-      "regular_cad": 99.99,
-      "discount_pct": 24,
-      "added_fa": "یکشنبه، ۲۷ دسامبر ۲۰۲۶",
-      "image": "img/braun-silk-epil-7-epilator.jpg",
-      "url": "https://www.amazon.ca/dp/B0CWJF37L8?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "قابل استفاده خشک و زیر دوش، سری پهن و سری شیور همراه — پوستی صاف تا چند هفته"
-    },
-    {
-      "id": "soundcore-liberty-4-nc-earbuds",
-      "name_fa": "هدفون بی‌سیم ساندکور لیبرتی ۴ NC",
-      "name_en": "soundcore by Anker Liberty 4 NC Wireless Noise Cancelling Earbuds",
-      "price_cad": 69.99,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "یکشنبه، ۲۷ دسامبر ۲۰۲۶",
-      "image": "img/soundcore-liberty-4-nc-earbuds.jpg",
-      "url": "https://www.amazon.ca/dp/B0BZV5MQKM?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "حذف نویز قوی، صدای Hi-Res و ۵۰ ساعت شارژ — برای رفت‌وآمد و سفر عالیه"
     }
   ],
-  "updated_fa": "چهارشنبه ۹ دی"
+  "updated_fa": "پنجشنبه ۱۰ دی"
 }
