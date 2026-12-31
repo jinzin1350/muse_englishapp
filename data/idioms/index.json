@@ -1,214 +1,284 @@
 {
- "packs": [
-  {
-   "date": "2026-12-28",
-   "items": [
-    {
-     "id": "idiom-0118",
-     "en": "hit the road",
-     "ipa": "hɪt ðə roʊd",
-     "fa": "زدن به جاده / راه افتادن و رفتن",
-     "note": "دستور یا پیشنهاد برای ترک کردن جایی و راه افتادن.",
-     "ex_teach": "We have a long drive ahead, so let's hit the road early.",
-     "ex_series": "I'm going to hit the road.",
-     "source": "Friends · S2 E22",
-     "img": "/media/idioms/img/hit-the-road.jpg",
-     "audio": "/media/idioms/audio/hit-the-road.mp3",
-     "link": "#/series/friends-s02e22-full"
-    },
-    {
-     "id": "idiom-3696",
-     "en": "under the weather",
-     "ipa": "ˈʌndər ðə ˈwɛðər",
-     "fa": "کمی ناخوش و بیمار بودن",
-     "note": "برای سرماخوردگی و کسالت خفیف به کار می‌رود.",
-     "ex_teach": "I can't come to work today. I'm feeling a bit under the weather.",
-     "ex_series": "I'm a little under the weather.",
-     "source": "House of Cards · S1 E3",
-     "img": "/media/idioms/img/under-the-weather.jpg",
-     "audio": "/media/idioms/audio/under-the-weather.mp3",
-     "link": "#/series/house-of-cards-s01e03-full"
-    },
-    {
-     "id": "idiom-3647",
-     "en": "over the moon",
-     "ipa": "ˈoʊvər ðə mun",
-     "fa": "از خوشحالی بال درآوردن",
-     "note": "برای خوشحالی بسیار زیاد.",
-     "ex_teach": "She was over the moon when she passed her exam.",
-     "ex_series": "Claire will be over the moon.",
-     "source": "House of Cards · S1 E1",
-     "img": "/media/idioms/img/over-the-moon.jpg",
-     "audio": "/media/idioms/audio/over-the-moon.mp3",
-     "link": "#/series/house-of-cards-s01e01-full"
-    },
-    {
-     "id": "idiom-3572",
-     "en": "call it a day",
-     "ipa": "kɔl ɪt ə deɪ",
-     "fa": "کار را برای امروز تمام کردن",
-     "note": "وقتی تصمیم می‌گیری دیگر ادامه ندهی.",
-     "ex_teach": "We've finished the report, so let's call it a day.",
-     "ex_series": "Maybe we take the scapegoat and call it a day.",
-     "source": "The Diplomat · S1 E7",
-     "img": "/media/idioms/img/call-it-a-day.jpg",
-     "audio": "/media/idioms/audio/call-it-a-day.mp3",
-     "link": "#/series/the-diplomat-s01e07-full"
-    },
-    {
-     "id": "idiom-3162",
-     "en": "get out of hand",
-     "ipa": "ɡɛt aʊt əv hænd",
-     "fa": "از کنترل خارج شدن",
-     "note": "وقتی اوضاع از دست در می‌رود و از حد معمول می‌گذرد.",
-     "ex_teach": "The party got out of hand when more and more guests arrived.",
-     "ex_series": "if things got a little out of hand back there, but in our defense look at you.",
-     "source": "Modern Family · S1 E18",
-     "img": "/media/idioms/img/get-out-of-hand.jpg",
-     "audio": "/media/idioms/audio/get-out-of-hand.mp3",
-     "link": "#/series/modern-family-s01e18-full"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-29",
-   "items": [
-    {
-     "id": "idiom-0004",
-     "en": "hang out",
-     "ipa": "hæŋ aʊt",
-     "fa": "با هم وقت گذروندن / دور هم بودن",
-     "note": "یعنی بدون برنامه خاصی با کسی وقت گذراندن و خوش بودن؛ از پرکاربردترین عبارت‌های مکالمه روزمره است.",
-     "ex_teach": "On weekends, I hang out with my friends at the park.",
-     "ex_series": "…I think I'm just gonna hang out here tonight.",
-     "source": "Friends · S1 E1",
-     "img": "/media/idioms/img/hang-out.jpg",
-     "audio": "/media/idioms/audio/hang-out.mp3",
-     "link": "#/series/friends-s01e01-full"
-    },
-    {
-     "id": "idiom-0005",
-     "en": "figure out",
-     "ipa": "ˈfɪɡjər aʊt",
-     "fa": "فهمیدن / راهش رو پیدا کردن",
-     "note": "برای فهمیدن یا حل کردن چیزی که اولش معلوم نیست.",
-     "ex_teach": "I can't figure out how this machine works.",
-     "ex_series": "Everything was figured out.",
-     "source": "Friends · S1 E4",
-     "img": "/media/idioms/img/figure-out.jpg",
-     "audio": "/media/idioms/audio/figure-out.mp3",
-     "link": "#/series/friends-s01e04-full"
-    },
-    {
-     "id": "idiom-0011",
-     "en": "calm down",
-     "ipa": "kɑm daʊn",
-     "fa": "آرام شدن / خونسردی رو حفظ کردن",
-     "note": "عبارت پرکاربرد برای آرام کردن کسی که عصبانی، هیجان‌زده یا مضطرب است.",
-     "ex_teach": "Take a deep breath and calm down.",
-     "ex_series": "Calm down.",
-     "source": "Friends · S1 E2",
-     "img": "/media/idioms/img/calm-down.jpg",
-     "audio": "/media/idioms/audio/calm-down.mp3",
-     "link": "#/series/friends-s01e02-full"
-    },
-    {
-     "id": "idiom-0017",
-     "en": "no big deal",
-     "ipa": "noʊ bɪɡ dil",
-     "fa": "مهم نیست / چیز بزرگی نیست",
-     "note": "برای آروم کردن طرف مقابل بعد از یه اشتباه کوچیک.",
-     "ex_teach": "Don't worry about the mistake. It's no big deal.",
-     "ex_series": "No, it's, it's no big deal.",
-     "source": "Friends · S2 E13",
-     "img": "/media/idioms/img/no-big-deal.jpg",
-     "audio": "/media/idioms/audio/no-big-deal.mp3",
-     "link": "#/series/friends-s02e13-full"
-    },
-    {
-     "id": "idiom-0019",
-     "en": "all of a sudden",
-     "ipa": "ɔl əv ə ˈsʌdən",
-     "fa": "یهو / ناگهان",
-     "note": "هم‌معنی suddenly است ولی محاوره‌ای‌تر و خیلی پرکاربرد.",
-     "ex_teach": "All of a sudden, the lights went out.",
-     "ex_series": "When all of a sudden, I realized…",
-     "source": "Friends · S1 E1",
-     "img": "/media/idioms/img/all-of-a-sudden.jpg",
-     "audio": "/media/idioms/audio/all-of-a-sudden.mp3",
-     "link": "#/series/friends-s01e01-full"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-30",
-   "items": [
-    {
-     "id": "idiom-0002",
-     "en": "freak out",
-     "ipa": "frɪk aʊt",
-     "fa": "ناگهان خیلی مضطرب یا هیجان‌زده شدن",
-     "note": "یعنی ناگهان خیلی عصبانی، مضطرب یا هیجان‌زده شدن و کنترل خود را از دست دادن.",
-     "ex_teach": "Don't freak out — we can fix this problem together.",
-     "ex_series": "And then I got really freaked out.",
-     "source": "Friends · S1 E1",
-     "link": "#/series/friends-s01e01-full",
-     "img": "/media/idioms/img/freak-out.jpg",
-     "audio": "/media/idioms/audio/freak-out.mp3"
-    },
-    {
-     "id": "idiom-0008",
-     "en": "let it go",
-     "ipa": "lɛt ɪt ɡoʊ",
-     "fa": "بی‌خیال شدن، ول کردن موضوع",
-     "note": "وقتی چیزی رو گم کردی یا اتفاقی افتاده که دیگه نمی‌شه درستش کرد.",
-     "ex_teach": "He was angry about the mistake, but he decided to let it go.",
-     "ex_series": "Could you let it go?",
-     "source": "Friends · S1 E5",
-     "link": "#/series/friends-s01e05-full",
-     "img": "/media/idioms/img/let-it-go.jpg",
-     "audio": "/media/idioms/audio/let-it-go.mp3"
-    },
-    {
-     "id": "idiom-0025",
-     "en": "get along",
-     "ipa": "ɡɛt əˈlɔŋ",
-     "fa": "با هم کنار آمدن، رابطه‌ی خوب داشتن",
-     "note": "وقتی دو نفر با هم سازگارند و دعوا ندارند می‌گوییم با هم کنار می‌آیند.",
-     "ex_teach": "My sister and I get along really well.",
-     "ex_series": "I think it's nicer when people just get along.",
-     "source": "Friends · S1 E8",
-     "link": "#/series/friends-s01e08-full",
-     "img": "/media/idioms/img/get-along.jpg",
-     "audio": "/media/idioms/audio/get-along.mp3"
-    },
-    {
-     "id": "idiom-0026",
-     "en": "go for it",
-     "ipa": "ɡoʊ fɔr ɪt",
-     "fa": "دل را به دریا زدن و اقدام کردن",
-     "note": "یعنی با وجود تردید، برای رسیدن به چیزی یا گفتن حرفی اقدام کردن.",
-     "ex_teach": "If you really want the job, go for it!",
-     "ex_series": "I'm telling you, she went to the airport, and she's going to go for it with Roz.",
-     "source": "Friends · S2 E1",
-     "link": "#/series/friends-s02e01-full",
-     "img": "/media/idioms/img/go-for-it.jpg",
-     "audio": "/media/idioms/audio/go-for-it.mp3"
-    },
-    {
-     "id": "idiom-0029",
-     "en": "run into someone",
-     "ipa": "rʌn ˈɪntu ˈsʌmwʌn",
-     "fa": "اتفاقی کسی را دیدن، به کسی برخوردن",
-     "note": "دیدار غیرمنتظره و بدون برنامه با یک آشنا.",
-     "ex_teach": "You never know who you might run into at the airport.",
-     "ex_series": "I just kind of ran into him last night.",
-     "source": "Friends · S2 E1",
-     "link": "#/series/friends-s02e01-full",
-     "img": "/media/idioms/img/run-into-someone.jpg",
-     "audio": "/media/idioms/audio/run-into-someone.mp3"
-    }
-   ]
-  }
- ]
+    "packs": [
+        {
+            "date": "2026-12-28",
+            "items": [
+                {
+                    "id": "idiom-0118",
+                    "en": "hit the road",
+                    "ipa": "hɪt ðə roʊd",
+                    "fa": "زدن به جاده / راه افتادن و رفتن",
+                    "note": "دستور یا پیشنهاد برای ترک کردن جایی و راه افتادن.",
+                    "ex_teach": "We have a long drive ahead, so let's hit the road early.",
+                    "ex_series": "I'm going to hit the road.",
+                    "source": "Friends · S2 E22",
+                    "img": "/media/idioms/img/hit-the-road.jpg",
+                    "audio": "/media/idioms/audio/hit-the-road.mp3",
+                    "link": "#/series/friends-s02e22-full"
+                },
+                {
+                    "id": "idiom-3696",
+                    "en": "under the weather",
+                    "ipa": "ˈʌndər ðə ˈwɛðər",
+                    "fa": "کمی ناخوش و بیمار بودن",
+                    "note": "برای سرماخوردگی و کسالت خفیف به کار می‌رود.",
+                    "ex_teach": "I can't come to work today. I'm feeling a bit under the weather.",
+                    "ex_series": "I'm a little under the weather.",
+                    "source": "House of Cards · S1 E3",
+                    "img": "/media/idioms/img/under-the-weather.jpg",
+                    "audio": "/media/idioms/audio/under-the-weather.mp3",
+                    "link": "#/series/house-of-cards-s01e03-full"
+                },
+                {
+                    "id": "idiom-3647",
+                    "en": "over the moon",
+                    "ipa": "ˈoʊvər ðə mun",
+                    "fa": "از خوشحالی بال درآوردن",
+                    "note": "برای خوشحالی بسیار زیاد.",
+                    "ex_teach": "She was over the moon when she passed her exam.",
+                    "ex_series": "Claire will be over the moon.",
+                    "source": "House of Cards · S1 E1",
+                    "img": "/media/idioms/img/over-the-moon.jpg",
+                    "audio": "/media/idioms/audio/over-the-moon.mp3",
+                    "link": "#/series/house-of-cards-s01e01-full"
+                },
+                {
+                    "id": "idiom-3572",
+                    "en": "call it a day",
+                    "ipa": "kɔl ɪt ə deɪ",
+                    "fa": "کار را برای امروز تمام کردن",
+                    "note": "وقتی تصمیم می‌گیری دیگر ادامه ندهی.",
+                    "ex_teach": "We've finished the report, so let's call it a day.",
+                    "ex_series": "Maybe we take the scapegoat and call it a day.",
+                    "source": "The Diplomat · S1 E7",
+                    "img": "/media/idioms/img/call-it-a-day.jpg",
+                    "audio": "/media/idioms/audio/call-it-a-day.mp3",
+                    "link": "#/series/the-diplomat-s01e07-full"
+                },
+                {
+                    "id": "idiom-3162",
+                    "en": "get out of hand",
+                    "ipa": "ɡɛt aʊt əv hænd",
+                    "fa": "از کنترل خارج شدن",
+                    "note": "وقتی اوضاع از دست در می‌رود و از حد معمول می‌گذرد.",
+                    "ex_teach": "The party got out of hand when more and more guests arrived.",
+                    "ex_series": "if things got a little out of hand back there, but in our defense look at you.",
+                    "source": "Modern Family · S1 E18",
+                    "img": "/media/idioms/img/get-out-of-hand.jpg",
+                    "audio": "/media/idioms/audio/get-out-of-hand.mp3",
+                    "link": "#/series/modern-family-s01e18-full"
+                }
+            ]
+        },
+        {
+            "date": "2026-12-29",
+            "items": [
+                {
+                    "id": "idiom-0004",
+                    "en": "hang out",
+                    "ipa": "hæŋ aʊt",
+                    "fa": "با هم وقت گذروندن / دور هم بودن",
+                    "note": "یعنی بدون برنامه خاصی با کسی وقت گذراندن و خوش بودن؛ از پرکاربردترین عبارت‌های مکالمه روزمره است.",
+                    "ex_teach": "On weekends, I hang out with my friends at the park.",
+                    "ex_series": "…I think I'm just gonna hang out here tonight.",
+                    "source": "Friends · S1 E1",
+                    "img": "/media/idioms/img/hang-out.jpg",
+                    "audio": "/media/idioms/audio/hang-out.mp3",
+                    "link": "#/series/friends-s01e01-full"
+                },
+                {
+                    "id": "idiom-0005",
+                    "en": "figure out",
+                    "ipa": "ˈfɪɡjər aʊt",
+                    "fa": "فهمیدن / راهش رو پیدا کردن",
+                    "note": "برای فهمیدن یا حل کردن چیزی که اولش معلوم نیست.",
+                    "ex_teach": "I can't figure out how this machine works.",
+                    "ex_series": "Everything was figured out.",
+                    "source": "Friends · S1 E4",
+                    "img": "/media/idioms/img/figure-out.jpg",
+                    "audio": "/media/idioms/audio/figure-out.mp3",
+                    "link": "#/series/friends-s01e04-full"
+                },
+                {
+                    "id": "idiom-0011",
+                    "en": "calm down",
+                    "ipa": "kɑm daʊn",
+                    "fa": "آرام شدن / خونسردی رو حفظ کردن",
+                    "note": "عبارت پرکاربرد برای آرام کردن کسی که عصبانی، هیجان‌زده یا مضطرب است.",
+                    "ex_teach": "Take a deep breath and calm down.",
+                    "ex_series": "Calm down.",
+                    "source": "Friends · S1 E2",
+                    "img": "/media/idioms/img/calm-down.jpg",
+                    "audio": "/media/idioms/audio/calm-down.mp3",
+                    "link": "#/series/friends-s01e02-full"
+                },
+                {
+                    "id": "idiom-0017",
+                    "en": "no big deal",
+                    "ipa": "noʊ bɪɡ dil",
+                    "fa": "مهم نیست / چیز بزرگی نیست",
+                    "note": "برای آروم کردن طرف مقابل بعد از یه اشتباه کوچیک.",
+                    "ex_teach": "Don't worry about the mistake. It's no big deal.",
+                    "ex_series": "No, it's, it's no big deal.",
+                    "source": "Friends · S2 E13",
+                    "img": "/media/idioms/img/no-big-deal.jpg",
+                    "audio": "/media/idioms/audio/no-big-deal.mp3",
+                    "link": "#/series/friends-s02e13-full"
+                },
+                {
+                    "id": "idiom-0019",
+                    "en": "all of a sudden",
+                    "ipa": "ɔl əv ə ˈsʌdən",
+                    "fa": "یهو / ناگهان",
+                    "note": "هم‌معنی suddenly است ولی محاوره‌ای‌تر و خیلی پرکاربرد.",
+                    "ex_teach": "All of a sudden, the lights went out.",
+                    "ex_series": "When all of a sudden, I realized…",
+                    "source": "Friends · S1 E1",
+                    "img": "/media/idioms/img/all-of-a-sudden.jpg",
+                    "audio": "/media/idioms/audio/all-of-a-sudden.mp3",
+                    "link": "#/series/friends-s01e01-full"
+                }
+            ]
+        },
+        {
+            "date": "2026-12-30",
+            "items": [
+                {
+                    "id": "idiom-0002",
+                    "en": "freak out",
+                    "ipa": "frɪk aʊt",
+                    "fa": "ناگهان خیلی مضطرب یا هیجان‌زده شدن",
+                    "note": "یعنی ناگهان خیلی عصبانی، مضطرب یا هیجان‌زده شدن و کنترل خود را از دست دادن.",
+                    "ex_teach": "Don't freak out — we can fix this problem together.",
+                    "ex_series": "And then I got really freaked out.",
+                    "source": "Friends · S1 E1",
+                    "link": "#/series/friends-s01e01-full",
+                    "img": "/media/idioms/img/freak-out.jpg",
+                    "audio": "/media/idioms/audio/freak-out.mp3"
+                },
+                {
+                    "id": "idiom-0008",
+                    "en": "let it go",
+                    "ipa": "lɛt ɪt ɡoʊ",
+                    "fa": "بی‌خیال شدن، ول کردن موضوع",
+                    "note": "وقتی چیزی رو گم کردی یا اتفاقی افتاده که دیگه نمی‌شه درستش کرد.",
+                    "ex_teach": "He was angry about the mistake, but he decided to let it go.",
+                    "ex_series": "Could you let it go?",
+                    "source": "Friends · S1 E5",
+                    "link": "#/series/friends-s01e05-full",
+                    "img": "/media/idioms/img/let-it-go.jpg",
+                    "audio": "/media/idioms/audio/let-it-go.mp3"
+                },
+                {
+                    "id": "idiom-0025",
+                    "en": "get along",
+                    "ipa": "ɡɛt əˈlɔŋ",
+                    "fa": "با هم کنار آمدن، رابطه‌ی خوب داشتن",
+                    "note": "وقتی دو نفر با هم سازگارند و دعوا ندارند می‌گوییم با هم کنار می‌آیند.",
+                    "ex_teach": "My sister and I get along really well.",
+                    "ex_series": "I think it's nicer when people just get along.",
+                    "source": "Friends · S1 E8",
+                    "link": "#/series/friends-s01e08-full",
+                    "img": "/media/idioms/img/get-along.jpg",
+                    "audio": "/media/idioms/audio/get-along.mp3"
+                },
+                {
+                    "id": "idiom-0026",
+                    "en": "go for it",
+                    "ipa": "ɡoʊ fɔr ɪt",
+                    "fa": "دل را به دریا زدن و اقدام کردن",
+                    "note": "یعنی با وجود تردید، برای رسیدن به چیزی یا گفتن حرفی اقدام کردن.",
+                    "ex_teach": "If you really want the job, go for it!",
+                    "ex_series": "I'm telling you, she went to the airport, and she's going to go for it with Roz.",
+                    "source": "Friends · S2 E1",
+                    "link": "#/series/friends-s02e01-full",
+                    "img": "/media/idioms/img/go-for-it.jpg",
+                    "audio": "/media/idioms/audio/go-for-it.mp3"
+                },
+                {
+                    "id": "idiom-0029",
+                    "en": "run into someone",
+                    "ipa": "rʌn ˈɪntu ˈsʌmwʌn",
+                    "fa": "اتفاقی کسی را دیدن، به کسی برخوردن",
+                    "note": "دیدار غیرمنتظره و بدون برنامه با یک آشنا.",
+                    "ex_teach": "You never know who you might run into at the airport.",
+                    "ex_series": "I just kind of ran into him last night.",
+                    "source": "Friends · S2 E1",
+                    "link": "#/series/friends-s02e01-full",
+                    "img": "/media/idioms/img/run-into-someone.jpg",
+                    "audio": "/media/idioms/audio/run-into-someone.mp3"
+                }
+            ]
+        },
+        {
+            "date": "2026-12-31",
+            "items": [
+                {
+                    "id": "idiom-0003",
+                    "en": "check it out",
+                    "ipa": "tʃɛk ɪt aʊt",
+                    "fa": "ببینش، نگاهش کن، امتحانش کن",
+                    "note": "برای جلب توجه کسی به چیزی و دعوت به دیدن یا امتحان کردنش؛ فیل موقع نشان دادن فرمان صوتی ماشین می‌گوید.",
+                    "ex_teach": "I found a great new restaurant — you should check it out.",
+                    "ex_series": "Ross, check it out.",
+                    "source": "Friends · S1 E4",
+                    "link": "#/series/friends-s01e04-full",
+                    "img": "/media/idioms/img/check-it-out.jpg",
+                    "audio": "/media/idioms/audio/check-it-out.mp3"
+                },
+                {
+                    "id": "idiom-0006",
+                    "en": "move on",
+                    "ipa": "muv ɑn",
+                    "fa": "از یه رابطه گذشتن و زندگی رو ادامه دادن",
+                    "note": "بعد از یک جدایی یا اتفاق ناراحت‌کننده، دیگر به گذشته نچسبیدن و زندگی را ادامه دادن.",
+                    "ex_teach": "It was hard at first, but she finally decided to move on.",
+                    "ex_series": "Move on.",
+                    "source": "Friends · S2 E1",
+                    "link": "#/series/friends-s02e01-full",
+                    "img": "/media/idioms/img/move-on.jpg",
+                    "audio": "/media/idioms/audio/move-on.mp3"
+                },
+                {
+                    "id": "idiom-0007",
+                    "en": "break up with someone",
+                    "ipa": "breɪk ʌp wɪð ˈsʌmwʌn",
+                    "fa": "با کسی به هم زدن، رابطه رو تموم کردن",
+                    "note": "فعل عبارتی استاندارد برای پایان دادن به رابطهٔ عاطفی.",
+                    "ex_teach": "She decided to break up with him after months of arguing.",
+                    "ex_series": "Why do you have to break up with her?",
+                    "source": "Friends · S1 E5",
+                    "link": "#/series/friends-s01e05-full",
+                    "img": "/media/idioms/img/break-up-with-someone.jpg",
+                    "audio": "/media/idioms/audio/break-up-with-someone.mp3"
+                },
+                {
+                    "id": "idiom-0009",
+                    "en": "what's up?",
+                    "ipa": "wʌts ʌp",
+                    "fa": "چه خبر؟ چه شده؟",
+                    "note": "سلام و احوال‌پرسی خودمانی یا پرسیدن این‌که موضوع چیست.",
+                    "ex_teach": "Hey, what's up? You look worried.",
+                    "ex_series": "What's up, man?",
+                    "source": "Friends · S1 E7",
+                    "link": "#/series/friends-s01e07-full",
+                    "img": "/media/idioms/img/what-s-up.jpg",
+                    "audio": "/media/idioms/audio/what-s-up.mp3"
+                },
+                {
+                    "id": "idiom-0027",
+                    "en": "find out",
+                    "ipa": "faɪnd aʊt",
+                    "fa": "فهمیدن، پی بردن به چیزی",
+                    "note": "یعنی بعد از پرس‌وجو یا اتفاقی، از یک حقیقت باخبر شدن.",
+                    "ex_teach": "I called the office to find out what time the meeting starts.",
+                    "ex_series": "Okay, so what did you find out?",
+                    "source": "Friends · S2 E1",
+                    "link": "#/series/friends-s02e01-full",
+                    "img": "/media/idioms/img/find-out.jpg",
+                    "audio": "/media/idioms/audio/find-out.mp3"
+                }
+            ]
+        }
+    ]
 }
