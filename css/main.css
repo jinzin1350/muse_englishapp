@@ -2766,6 +2766,11 @@ body.duo-playing{padding-bottom:0!important;}
    clears the bottom navigation and never covers card arrows/titles.
    Overrides Claude's #askm-fab bottom:86px — relay to Claude. */
 body #askm-fab{bottom:calc(118px + env(safe-area-inset-bottom))}
+/* Owner-only (Alireza's order, 2026-12-31): for HIS account only, the Ask Muse
+   FAB stays visible during quizzes — Claude's body.duo-playing #askm-fab{display:none}
+   still applies to every other learner. The .askm-owner body class is set by
+   ownerAskmSync() in src/app/06-router-chrome.js. Relay to Claude. */
+body.duo-playing.askm-owner #askm-fab:not([hidden]){display:block}
 .scnc-uber{background:linear-gradient(120deg,#FFF6E9,#FFE7CB)}
 .scnc-uber .scnc-wave{color:#F68B1F}
 .scnc-general{background:linear-gradient(120deg,#F2F8FF,#DCEBFF)}

@@ -268,9 +268,25 @@ function show(view, arg) {
   else if (view === 'teacher-chat') renderTeacherChat(v, arg);  /* AI teacher chat: src/app/28-teachers.js */
   else if (view === 'group-claim') renderGroupClaim(v, arg);    /* group class guest seat claim: src/app/27f-group-classes.js */
   askMuseSync();   /* Ask Muse button (src/app/17-ask-muse.js, Claude) */
+  ownerAskmSync(); /* owner-only quiz exception for that button (defined below) */
   pwaTrackOpen();  /* installed-app vs browser opens (src/app/04-lesson-data-audio-pwa.js, Claude) */
   classPromoSync();  /* class promo bar (src/app/28-teachers.js) */
   notifCampMaybe();  /* notification popup, Home only, rules in src/app/28-notif-campaign.js */
+}
+
+/* Owner-only (Alireza's order, 2026-12-31): Claude hides the Ask Muse FAB while a
+   quiz is on screen (css: body.duo-playing #askm-fab{display:none}) so learners are
+   not pulled out mid-quiz. Alireza wants the button — and the panel — available on
+   quiz pages for HIS account only, nobody else. This only tags <body> with
+   .askm-owner when the signed-in user is Alireza; the matching CSS override lives
+   next to the other #askm-fab override in css/main.css. Claude's 17-ask-muse.js is
+   untouched: the [[...]] links inside Muse's answers still wait until the quiz
+   ends (askmInQuiz), even for him. Relay to Claude. */
+var ASKM_OWNER_UID = '986e3c55-a1de-49d8-aae0-ab59d19015d6';
+function ownerAskmSync() {
+  try {
+    document.body.classList.toggle('askm-owner', !!(state.user && state.user.id === ASKM_OWNER_UID));
+  } catch (e) {}
 }
 
 /* ---------------- chrome (headers / profile menu / nav) ---------------- */
