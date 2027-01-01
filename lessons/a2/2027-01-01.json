@@ -1,0 +1,146 @@
+{
+  "date": "2027-01-01",
+  "theme": "nature & environment",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "bacon",
+      "pos": "noun",
+      "meaning": "Salted meat from a pig, often eaten for breakfast.",
+      "example": "I like to eat bacon and eggs for breakfast.",
+      "example_fa": "دوست دارم برای صبحانه بیکن و تخم‌مرغ بخورم.",
+      "pronunciation": "ˈbeɪkən",
+      "persian": "بیکن (گوشت خوک نمک‌سود)",
+      "photo": "media/a2/2027-01-01/photos/bacon.jpg",
+      "word_audio": "media/a2/2027-01-01/word-audio/bacon.mp3"
+    },
+    {
+      "word": "bear",
+      "pos": "noun",
+      "meaning": "A large, furry wild animal.",
+      "example": "We saw a big bear in the forest.",
+      "example_fa": "ما یک خرس بزرگ در جنگل دیدیم.",
+      "pronunciation": "ber",
+      "persian": "خرس",
+      "photo": "media/a2/2027-01-01/photos/bear.jpg",
+      "word_audio": "media/a2/2027-01-01/word-audio/bear.mp3"
+    },
+    {
+      "word": "bee",
+      "pos": "noun",
+      "meaning": "A flying insect that makes honey.",
+      "example": "A bee flew into the garden.",
+      "example_fa": "یک زنبور عسل به داخل باغ پرواز کرد.",
+      "pronunciation": "bi",
+      "persian": "زنبور عسل",
+      "photo": "media/a2/2027-01-01/photos/bee.jpg",
+      "word_audio": "media/a2/2027-01-01/word-audio/bee.mp3"
+    },
+    {
+      "word": "bird",
+      "pos": "noun",
+      "meaning": "An animal with wings that can fly.",
+      "example": "A small bird sang in the tree.",
+      "example_fa": "یک پرنده‌ی کوچک روی درخت آواز خواند.",
+      "pronunciation": "bərd",
+      "persian": "پرنده",
+      "photo": "media/a2/2027-01-01/photos/bird.jpg",
+      "word_audio": "media/a2/2027-01-01/word-audio/bird.mp3"
+    },
+    {
+      "word": "blow (ing) v",
+      "pos": "verb",
+      "meaning": "When wind moves, it blows.",
+      "example": "The wind is blowing strongly today.",
+      "example_fa": "باد امروز به شدت می‌وزد.",
+      "pronunciation": "bloʊ",
+      "persian": "وزیدن (باد)",
+      "photo": "media/a2/2027-01-01/photos/blow-ing-v.jpg",
+      "word_audio": "media/a2/2027-01-01/word-audio/blow-ing-v.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2027-01-01/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Day in Nature",
+    "audio": "media/a2/2027-01-01/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2027-01-01/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2027-01-01/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Day in Nature",
+    "audio": "media/a2/2027-01-01/shadowing.mp3",
+    "transcript": "media/a2/2027-01-01/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2027-01-01/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2027-01-01/shadowing-sentences/001.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/002.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/003.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/004.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/005.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/006.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/007.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/008.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/009.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/010.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/011.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/012.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/013.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/014.mp3",
+      "media/a2/2027-01-01/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'bacon' mean?",
+      "options": [
+        "A large, furry wild animal.",
+        "A flying insect that makes honey.",
+        "Salted meat from a pig, often eaten for breakfast.",
+        "An animal with wings that can fly."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'bear' mean?",
+      "options": [
+        "A large, furry wild animal.",
+        "Salted meat from a pig, often eaten for breakfast.",
+        "A flying insect that makes honey.",
+        "An animal with wings that can fly."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'bee' mean?",
+      "options": [
+        "Salted meat from a pig, often eaten for breakfast.",
+        "A large, furry wild animal.",
+        "An animal with wings that can fly.",
+        "A flying insect that makes honey."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'bird' mean?",
+      "options": [
+        "Salted meat from a pig, often eaten for breakfast.",
+        "An animal with wings that can fly.",
+        "A large, furry wild animal.",
+        "A flying insect that makes honey."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'blow (ing) v' mean?",
+      "options": [
+        "Salted meat from a pig, often eaten for breakfast.",
+        "A large, furry wild animal.",
+        "When wind moves, it blows.",
+        "A flying insect that makes honey."
+      ],
+      "answer": 2
+    }
+  ]
+}

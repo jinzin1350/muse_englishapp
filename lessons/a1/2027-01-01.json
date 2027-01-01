@@ -1,0 +1,141 @@
+{
+  "date": "2027-01-01",
+  "theme": "travel & transport",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "luggage",
+      "pos": "noun",
+      "meaning": "bags and cases that you take when travelling.",
+      "example": "Please put your luggage in the car.",
+      "example_fa": "لطفاً چمدان‌هایتان را در ماشین بگذارید.",
+      "pronunciation": "ˈlʌɡɪdʒ",
+      "persian": "چمدان، بار سفر",
+      "photo": "media/a1/2027-01-01/photos/luggage.jpg",
+      "word_audio": "media/a1/2027-01-01/word-audio/luggage.mp3"
+    },
+    {
+      "word": "nightlife",
+      "pos": "noun",
+      "meaning": "Entertainment available in the evening.",
+      "example": "The city has exciting nightlife.",
+      "example_fa": "این شهر تفریحات شبانه‌ی هیجان‌انگیزی دارد.",
+      "pronunciation": "ˈnaɪtlaɪf",
+      "persian": "تفریحات شبانه",
+      "photo": "media/a1/2027-01-01/photos/nightlife.jpg",
+      "word_audio": "media/a1/2027-01-01/word-audio/nightlife.mp3"
+    },
+    {
+      "word": "package holiday",
+      "pos": "noun",
+      "meaning": "A holiday where travel and hotel are included.",
+      "example": "We booked a package holiday to Spain.",
+      "example_fa": "ما یک تور مسافرتی به اسپانیا رزرو کردیم.",
+      "pronunciation": "ˈpækɪdʒ ˈhɑlədeɪ",
+      "persian": "تور مسافرتی",
+      "photo": "media/a1/2027-01-01/photos/package holiday.jpg",
+      "word_audio": "media/a1/2027-01-01/word-audio/package holiday.mp3"
+    },
+    {
+      "word": "passport",
+      "pos": "noun",
+      "meaning": "An official document for international travel.",
+      "example": "Don't forget your passport when you travel.",
+      "example_fa": "وقتی سفر می‌کنی، گذرنامه‌ات را فراموش نکن.",
+      "pronunciation": "ˈpæspɔrt",
+      "persian": "گذرنامه",
+      "photo": "media/a1/2027-01-01/photos/passport.jpg",
+      "word_audio": "media/a1/2027-01-01/word-audio/passport.mp3"
+    },
+    {
+      "word": "postcard",
+      "pos": "noun",
+      "meaning": "A card with a picture, sent by mail.",
+      "example": "I sent a postcard from my holiday.",
+      "example_fa": "من از سفرم یک کارت پستال فرستادم.",
+      "pronunciation": "ˈpoʊstˌkɑrd",
+      "persian": "کارت پستال",
+      "photo": "media/a1/2027-01-01/photos/postcard.jpg",
+      "word_audio": "media/a1/2027-01-01/word-audio/postcard.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a1/2027-01-01/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: A Happy Trip",
+    "audio": "media/a1/2027-01-01/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2027-01-01/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2027-01-01/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Happy Trip",
+    "audio": "media/a1/2027-01-01/shadowing.mp3",
+    "transcript": "media/a1/2027-01-01/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2027-01-01/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2027-01-01/shadowing-sentences/001.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/002.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/003.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/004.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/005.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/006.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/007.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/008.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/009.mp3",
+      "media/a1/2027-01-01/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'luggage' mean?",
+      "options": [
+        "A holiday where travel and hotel are included.",
+        "Entertainment available in the evening.",
+        "An official document for international travel.",
+        "bags and cases that you take when travelling."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'nightlife' mean?",
+      "options": [
+        "Entertainment available in the evening.",
+        "An official document for international travel.",
+        "A card with a picture, sent by mail.",
+        "A holiday where travel and hotel are included."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'package holiday' mean?",
+      "options": [
+        "A card with a picture, sent by mail.",
+        "Entertainment available in the evening.",
+        "bags and cases that you take when travelling.",
+        "A holiday where travel and hotel are included."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'passport' mean?",
+      "options": [
+        "bags and cases that you take when travelling.",
+        "Entertainment available in the evening.",
+        "A card with a picture, sent by mail.",
+        "An official document for international travel."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'postcard' mean?",
+      "options": [
+        "bags and cases that you take when travelling.",
+        "A card with a picture, sent by mail.",
+        "Entertainment available in the evening.",
+        "An official document for international travel."
+      ],
+      "answer": 1
+    }
+  ]
+}

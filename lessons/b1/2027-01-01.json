@@ -1,0 +1,192 @@
+{
+  "date": "2027-01-01",
+  "theme": "health & body",
+  "level": "b1",
+  "cefr": "B1",
+  "words": [
+    {
+      "word": "calculation",
+      "pos": "noun",
+      "meaning": "The process of finding an answer using numbers.",
+      "example": "Her calculation for the bill was correct.",
+      "example_fa": "محاسبه‌ی او برای صورت‌حساب درست بود.",
+      "pronunciation": "ˌkælkjəˈleɪʃən",
+      "persian": "محاسبه",
+      "photo": "media/b1/2027-01-01/photos/calculation.jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/calculation.mp3"
+    },
+    {
+      "word": "call for sb",
+      "pos": "phrasal verb",
+      "meaning": "To ask someone to come to a place.",
+      "example": "I will call for you at 7 PM.",
+      "example_fa": "ساعت هفت عصر دنبالت می‌آیم.",
+      "pronunciation": "ˈkɔl fər ˈsʌmbədi",
+      "persian": "دنبال کسی رفتن",
+      "photo": "media/b1/2027-01-01/photos/call for sb.jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/call for sb.mp3"
+    },
+    {
+      "word": "can (of cola)",
+      "pos": "noun",
+      "meaning": "A metal container holding cola.",
+      "example": "He drank a can of cola.",
+      "example_fa": "او یک قوطی نوشابه نوشید.",
+      "pronunciation": "kæn",
+      "persian": "قوطی نوشابه",
+      "photo": "media/b1/2027-01-01/photos/can (of cola).jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/can (of cola).mp3"
+    },
+    {
+      "word": "can't help it",
+      "pos": "idiom",
+      "meaning": "Unable to stop yourself from doing something.",
+      "example": "I laugh when I'm nervous; I can't help it.",
+      "example_fa": "وقتی عصبی هستم می‌خندم؛ نمی‌توانم جلوی خودم را بگیرم.",
+      "pronunciation": "ˈkænt ˈhelp ɪt",
+      "persian": "نتوانستن جلوی خود را گرفتن",
+      "photo": "media/b1/2027-01-01/photos/can't help it.jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/can't help it.mp3"
+    },
+    {
+      "word": "cardinal number",
+      "pos": "noun",
+      "meaning": "A number showing quantity, like one, two, three.",
+      "example": "\"Five\" is a cardinal number, not an ordinal one.",
+      "example_fa": "«پنج» یک عدد اصلی است، نه یک عدد ترتیبی.",
+      "pronunciation": "ˈkɑrdənəl ˈnʌmbər",
+      "persian": "عدد اصلی",
+      "photo": "media/b1/2027-01-01/photos/cardinal number.jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/cardinal number.mp3"
+    },
+    {
+      "word": "care",
+      "pos": "noun",
+      "meaning": "The process of looking after someone or something.",
+      "example": "Elderly people need good medical care.",
+      "example_fa": "سالمندان به مراقبت پزشکی خوب نیاز دارند.",
+      "pronunciation": "ker",
+      "persian": "مراقبت، نگهداری",
+      "photo": "media/b1/2027-01-01/photos/care.jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/care.mp3"
+    },
+    {
+      "word": "careful",
+      "pos": "adjective",
+      "meaning": "Acting with caution to avoid mistakes or danger.",
+      "example": "Be careful when you cross the road.",
+      "example_fa": "وقتی از خیابان رد می‌شوی مراقب باش.",
+      "pronunciation": "ˈkerfəl",
+      "persian": "مراقب، محتاط",
+      "photo": "media/b1/2027-01-01/photos/careful.jpg",
+      "word_audio": "media/b1/2027-01-01/word-audio/careful.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/b1/2027-01-01/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Health, Numbers and Care",
+    "audio": "media/b1/2027-01-01/podcast.mp3",
+    "cover": null,
+    "transcript": "media/b1/2027-01-01/podcast-transcript.txt"
+  },
+  "shadowing": {
+    "title": "A Careful Walk",
+    "audio": "media/b1/2027-01-01/shadowing.mp3",
+    "transcript": "media/b1/2027-01-01/shadowing-transcript.txt",
+    "transcript_fa": "media/b1/2027-01-01/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/b1/2027-01-01/shadowing-sentences/001.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/002.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/003.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/004.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/005.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/006.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/007.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/008.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/009.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/010.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/011.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/012.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/013.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/014.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/015.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/016.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/017.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/018.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/019.mp3",
+      "media/b1/2027-01-01/shadowing-sentences/020.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'calculation' mean?",
+      "options": [
+        "Unable to stop yourself from doing something.",
+        "The process of finding an answer using numbers.",
+        "A number showing quantity, like one, two, three.",
+        "The process of looking after someone or something."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'call for sb' mean?",
+      "options": [
+        "A number showing quantity, like one, two, three.",
+        "To ask someone to come to a place.",
+        "Unable to stop yourself from doing something.",
+        "A metal container holding cola."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'can (of cola)' mean?",
+      "options": [
+        "The process of looking after someone or something.",
+        "The process of finding an answer using numbers.",
+        "A metal container holding cola.",
+        "A number showing quantity, like one, two, three."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'can't help it' mean?",
+      "options": [
+        "Acting with caution to avoid mistakes or danger.",
+        "A metal container holding cola.",
+        "Unable to stop yourself from doing something.",
+        "A number showing quantity, like one, two, three."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'cardinal number' mean?",
+      "options": [
+        "Acting with caution to avoid mistakes or danger.",
+        "A number showing quantity, like one, two, three.",
+        "Unable to stop yourself from doing something.",
+        "The process of looking after someone or something."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'care' mean?",
+      "options": [
+        "The process of looking after someone or something.",
+        "The process of finding an answer using numbers.",
+        "Unable to stop yourself from doing something.",
+        "Acting with caution to avoid mistakes or danger."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'careful' mean?",
+      "options": [
+        "To ask someone to come to a place.",
+        "A number showing quantity, like one, two, three.",
+        "Acting with caution to avoid mistakes or danger.",
+        "A metal container holding cola."
+      ],
+      "answer": 2
+    }
+  ]
+}
