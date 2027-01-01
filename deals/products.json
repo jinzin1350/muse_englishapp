@@ -1,6 +1,34 @@
 {
   "products": [
     {
+      "id": "levoit-dual150-3l-humidifier",
+      "name_fa": "رطوبت‌ساز لی‌ویت ۳ لیتری Dual 150",
+      "name_en": "Levoit Humidifiers for Bedroom Large Room, 3L Top Fill, Oil Diffuser, White",
+      "price_cad": 54.99,
+      "regular_cad": null,
+      "discount_pct": null,
+      "added_fa": "جمعه، ۱ ژانویه ۲۰۲۷",
+      "image": "img/levoit-dual150-3l-humidifier.jpg",
+      "url": "https://www.amazon.ca/dp/B09W21XFS5?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "برای هوای خشک زمستان کانادا؛ پرکردن از بالا، صدای خیلی کم و مناسب اتاق‌خواب."
+    },
+    {
+      "id": "anker-100w-gan-ii-3port-charger",
+      "name_fa": "شارژر آنکر ۱۰۰ وات سه‌پورت GaN II",
+      "name_en": "Anker 100W USB-C Charger, Compact and Fast 3-Port (GaN II) Wall Adapter",
+      "price_cad": 64.99,
+      "regular_cad": null,
+      "discount_pct": null,
+      "added_fa": "جمعه، ۱ ژانویه ۲۰۲۷",
+      "image": "img/anker-100w-gan-ii-3port-charger.jpg",
+      "url": "https://www.amazon.ca/dp/B09Q52CXX1?tag=alirezaebra0d-20",
+      "source": "amazon",
+      "item_no": null,
+      "blurb_fa": "یک شارژر کوچک برای لپ‌تاپ، گوشی و تبلت؛ هم‌زمان سه دستگاه را شارژ می‌کند."
+    },
+    {
       "id": "oral-b-io-series-5-limited-white",
       "name_fa": "مسواک برقی اورال-بی آی‌او سری ۵ لیمیتد سفید",
       "name_en": "Oral-B iO Series 5 Limited Electric Toothbrush with (3) Brush Head, Rechargeable, White",
@@ -83,35 +111,7 @@
       "source": "amazon",
       "item_no": null,
       "blurb_fa": "تا ۱۲۰ ساعت باتری و میکروفون جداشدنی؛ انتخاب محبوب گیمرها"
-    },
-    {
-      "id": "philips-3000-handheld-steamer",
-      "name_fa": "بخارگر دستی لباس فیلیپس سری ۳۰۰۰",
-      "name_en": "Philips 3000 Series Handheld Clothing Steamer",
-      "price_cad": 44.99,
-      "regular_cad": 69.99,
-      "discount_pct": 36,
-      "added_fa": "دوشنبه، ۲۸ دسامبر ۲۰۲۶",
-      "image": "img/philips-3000-handheld-steamer.jpg",
-      "url": "https://www.amazon.ca/dp/B0CGBWLNF1?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "تاشو و سبک، آماده در ۳۰ ثانیه — چروک لباس بدون میز اتو، عالی برای خونه و سفر"
-    },
-    {
-      "id": "bissell-little-green-portable-cleaner",
-      "name_fa": "لکه‌بر و شوینده فرش و مبل بیسل لیتل گرین",
-      "name_en": "BISSELL Little Green Portable Carpet & Upholstery Cleaner",
-      "price_cad": 98.99,
-      "regular_cad": null,
-      "discount_pct": null,
-      "added_fa": "دوشنبه، ۲۸ دسامبر ۲۰۲۶",
-      "image": "img/bissell-little-green-portable-cleaner.jpg",
-      "url": "https://www.amazon.ca/dp/B08W233WWS?tag=alirezaebra0d-20",
-      "source": "amazon",
-      "item_no": null,
-      "blurb_fa": "مکش قوی برای لکه‌های فرش، مبل و صندلی ماشین — جمع‌وجور و کاربردی برای خونه"
     }
   ],
-  "updated_fa": "پنجشنبه ۱۰ دی"
+  "updated_fa": "جمعه ۱۱ دی"
 }
