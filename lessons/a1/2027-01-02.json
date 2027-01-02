@@ -1,0 +1,141 @@
+{
+  "date": "2027-01-02",
+  "theme": "food & cooking",
+  "level": "a1",
+  "cefr": "A1",
+  "words": [
+    {
+      "word": "British",
+      "pos": "adjective",
+      "meaning": "From Great Britain or its culture.",
+      "example": "He speaks with a British accent.",
+      "pronunciation": "ˈbrɪdɪʃ",
+      "persian": "بریتانیایی",
+      "photo": "media/a1/2027-01-02/photos/British.jpg",
+      "word_audio": "media/a1/2027-01-02/word-audio/British.mp3",
+      "example_fa": "او با لهجه‌ی بریتانیایی صحبت می‌کند."
+    },
+    {
+      "word": "burger",
+      "pos": "noun",
+      "meaning": "a flat round piece of minced meat",
+      "example": "I want a cheese burger.",
+      "pronunciation": "ˈbɜrɡər",
+      "persian": "همبرگر",
+      "photo": "media/a1/2027-01-02/photos/burger.jpg",
+      "word_audio": "media/a1/2027-01-02/word-audio/burger.mp3",
+      "example_fa": "من یک چیزبرگر می‌خواهم."
+    },
+    {
+      "word": "café",
+      "pos": "noun",
+      "meaning": "A small restaurant selling coffee and snacks.",
+      "example": "Let's meet at the café for coffee.",
+      "pronunciation": "kæˈfeɪ",
+      "persian": "کافه، قهوه‌خانه",
+      "photo": "media/a1/2027-01-02/photos/café.jpg",
+      "word_audio": "media/a1/2027-01-02/word-audio/café.mp3",
+      "example_fa": "بیا در کافه برای قهوه همدیگر را ببینیم."
+    },
+    {
+      "word": "call",
+      "pos": "verb",
+      "meaning": "To speak loudly to get attention.",
+      "example": "I will call your name.",
+      "pronunciation": "kɔl",
+      "persian": "صدا زدن",
+      "photo": "media/a1/2027-01-02/photos/call.jpg",
+      "word_audio": "media/a1/2027-01-02/word-audio/call.mp3",
+      "example_fa": "اسم تو را صدا می‌زنم."
+    },
+    {
+      "word": "call back",
+      "pos": "phrasal verb",
+      "meaning": "To return a phone call.",
+      "example": "I will call you back soon.",
+      "pronunciation": "ˈkɔl ˈbæk",
+      "persian": "تماس گرفتن (دوباره)",
+      "photo": "media/a1/2027-01-02/photos/call back.jpg",
+      "word_audio": "media/a1/2027-01-02/word-audio/call back.mp3",
+      "example_fa": "به‌زودی دوباره به تو زنگ می‌زنم."
+    }
+  ],
+  "pronunciation_audio": "media/a1/2027-01-02/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Food and the Café",
+    "audio": "media/a1/2027-01-02/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a1/2027-01-02/podcast-transcript.txt",
+    "transcript_fa": "media/a1/2027-01-02/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "A Burger at the Café",
+    "audio": "media/a1/2027-01-02/shadowing.mp3",
+    "transcript": "media/a1/2027-01-02/shadowing-transcript.txt",
+    "transcript_fa": "media/a1/2027-01-02/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a1/2027-01-02/shadowing-sentences/001.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/002.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/003.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/004.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/005.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/006.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/007.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/008.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/009.mp3",
+      "media/a1/2027-01-02/shadowing-sentences/010.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'British' mean?",
+      "options": [
+        "a flat round piece of minced meat",
+        "To speak loudly to get attention.",
+        "From Great Britain or its culture.",
+        "A small restaurant selling coffee and snacks."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'burger' mean?",
+      "options": [
+        "From Great Britain or its culture.",
+        "a flat round piece of minced meat",
+        "To return a phone call.",
+        "A small restaurant selling coffee and snacks."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'café' mean?",
+      "options": [
+        "To return a phone call.",
+        "A small restaurant selling coffee and snacks.",
+        "From Great Britain or its culture.",
+        "To speak loudly to get attention."
+      ],
+      "answer": 1
+    },
+    {
+      "question": "What does 'call' mean?",
+      "options": [
+        "a flat round piece of minced meat",
+        "To return a phone call.",
+        "A small restaurant selling coffee and snacks.",
+        "To speak loudly to get attention."
+      ],
+      "answer": 3
+    },
+    {
+      "question": "What does 'call back' mean?",
+      "options": [
+        "From Great Britain or its culture.",
+        "To return a phone call.",
+        "a flat round piece of minced meat",
+        "A small restaurant selling coffee and snacks."
+      ],
+      "answer": 1
+    }
+  ]
+}

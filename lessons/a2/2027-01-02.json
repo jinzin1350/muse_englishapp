@@ -1,0 +1,146 @@
+{
+  "date": "2027-01-02",
+  "theme": "education & learning",
+  "level": "a2",
+  "cefr": "A2",
+  "words": [
+    {
+      "word": "at least",
+      "pos": "phrase",
+      "meaning": "Not less than; minimum.",
+      "example": "You should drink at least eight glasses of water.",
+      "pronunciation": "ət ˈlist",
+      "persian": "حداقل، دست کم",
+      "example_fa": "باید حداقل هشت لیوان آب بنوشی.",
+      "photo": "media/a2/2027-01-02/photos/at least.jpg",
+      "word_audio": "media/a2/2027-01-02/word-audio/at least.mp3"
+    },
+    {
+      "word": "basic",
+      "pos": "adjective",
+      "meaning": "Simple and necessary, forming the main part.",
+      "example": "You need to learn basic English words first.",
+      "pronunciation": "ˈbeɪsɪk",
+      "persian": "اساسی، پایه، ابتدایی",
+      "example_fa": "اول باید کلمات پایه‌ی انگلیسی را یاد بگیری.",
+      "photo": "media/a2/2027-01-02/photos/basic.jpg",
+      "word_audio": "media/a2/2027-01-02/word-audio/basic.mp3"
+    },
+    {
+      "word": "behave",
+      "pos": "verb",
+      "meaning": "Act in a particular way, good or bad.",
+      "example": "Please behave well in class.",
+      "pronunciation": "bɪˈheɪv",
+      "persian": "رفتار کردن",
+      "example_fa": "لطفاً در کلاس خوب رفتار کن.",
+      "photo": "media/a2/2027-01-02/photos/behave.jpg",
+      "word_audio": "media/a2/2027-01-02/word-audio/behave.mp3"
+    },
+    {
+      "word": "bilingual",
+      "pos": "adjective",
+      "meaning": "Able to speak two languages well.",
+      "example": "She is bilingual in English and French.",
+      "pronunciation": "baɪˈlɪŋɡwəl",
+      "persian": "دوزبانه",
+      "example_fa": "او به انگلیسی و فرانسوی دوزبانه است.",
+      "photo": "media/a2/2027-01-02/photos/bilingual.jpg",
+      "word_audio": "media/a2/2027-01-02/word-audio/bilingual.mp3"
+    },
+    {
+      "word": "borrow",
+      "pos": "verb",
+      "meaning": "Take something from someone and return it later.",
+      "example": "Can I borrow your pen for a moment?",
+      "pronunciation": "ˈbɑroʊ",
+      "persian": "قرض گرفتن",
+      "example_fa": "می‌توانم خودکارت را برای یک لحظه قرض بگیرم؟",
+      "photo": "media/a2/2027-01-02/photos/borrow.jpg",
+      "word_audio": "media/a2/2027-01-02/word-audio/borrow.mp3"
+    }
+  ],
+  "pronunciation_audio": "media/a2/2027-01-02/pronunciation.mp3",
+  "podcast": {
+    "title": "Muse English: Education and Learning",
+    "audio": "media/a2/2027-01-02/podcast.mp3",
+    "cover": null,
+    "transcript": "media/a2/2027-01-02/podcast-transcript.txt",
+    "transcript_fa": "media/a2/2027-01-02/podcast-transcript-fa.txt"
+  },
+  "shadowing": {
+    "title": "Learning at School",
+    "audio": "media/a2/2027-01-02/shadowing.mp3",
+    "transcript": "media/a2/2027-01-02/shadowing-transcript.txt",
+    "transcript_fa": "media/a2/2027-01-02/shadowing-transcript-fa.txt",
+    "sentence_audio": [
+      "media/a2/2027-01-02/shadowing-sentences/001.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/002.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/003.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/004.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/005.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/006.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/007.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/008.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/009.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/010.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/011.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/012.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/013.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/014.mp3",
+      "media/a2/2027-01-02/shadowing-sentences/015.mp3"
+    ]
+  },
+  "quiz": [
+    {
+      "question": "What does 'at least' mean?",
+      "options": [
+        "Not less than; minimum.",
+        "Act in a particular way, good or bad.",
+        "Able to speak two languages well.",
+        "Simple and necessary, forming the main part."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'basic' mean?",
+      "options": [
+        "Simple and necessary, forming the main part.",
+        "Act in a particular way, good or bad.",
+        "Able to speak two languages well.",
+        "Not less than; minimum."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'behave' mean?",
+      "options": [
+        "Not less than; minimum.",
+        "Able to speak two languages well.",
+        "Act in a particular way, good or bad.",
+        "Simple and necessary, forming the main part."
+      ],
+      "answer": 2
+    },
+    {
+      "question": "What does 'bilingual' mean?",
+      "options": [
+        "Able to speak two languages well.",
+        "Not less than; minimum.",
+        "Simple and necessary, forming the main part.",
+        "Act in a particular way, good or bad."
+      ],
+      "answer": 0
+    },
+    {
+      "question": "What does 'borrow' mean?",
+      "options": [
+        "Not less than; minimum.",
+        "Take something from someone and return it later.",
+        "Act in a particular way, good or bad.",
+        "Simple and necessary, forming the main part."
+      ],
+      "answer": 1
+    }
+  ]
+}
