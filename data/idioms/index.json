@@ -349,6 +349,76 @@
      "audio": "/media/idioms/audio/count-on-someone.mp3"
     }
    ]
+  },
+  {
+   "date": "2027-01-02",
+   "items": [
+    {
+     "id": "idiom-0010",
+     "en": "go out with someone",
+     "ipa": "ɡoʊ aʊt wɪð ˈsʌmwʌn",
+     "fa": "با کسی قرار عاشقانه رفتن / در رابطه بودن",
+     "note": "برای شروع رابطه یا بیرون رفتن با قصد آشنایی عاشقانه است.",
+     "ex_teach": "Tom has been going out with Anna for three months.",
+     "ex_series": "You go out with tons of girls.",
+     "source": "Friends · S1 E5",
+     "link": "#/series/friends-s01e05-full",
+     "img": "/media/idioms/img/go-out-with-someone.jpg",
+     "audio": "/media/idioms/audio/go-out-with-someone.mp3"
+    },
+    {
+     "id": "idiom-0013",
+     "en": "here we go",
+     "ipa": "hɪr wi ɡoʊ",
+     "fa": "شروع شد! (باز همون ماجرا)",
+     "note": "وقتی اتفاق قابل‌پیش‌بینی و کلافه‌کننده‌ای شروع می‌شه.",
+     "ex_teach": "Oh no, Dad is telling that story again — here we go.",
+     "ex_series": "OK, here we go.",
+     "source": "Friends · S1 E5",
+     "link": "#/series/friends-s01e05-full",
+     "img": "/media/idioms/img/here-we-go.jpg",
+     "audio": "/media/idioms/audio/here-we-go.mp3"
+    },
+    {
+     "id": "idiom-0016",
+     "en": "for your information",
+     "ipa": "fɔr jʊər ˌɪnfərˈmeɪʃən",
+     "fa": "جهت اطلاعت، برای این‌که بدانی",
+     "note": "وقتی با کمی لحن جدی یا دفاعی می‌خواهی اطلاعاتی را به کسی برسانی که ظاهراً نمی‌داند.",
+     "ex_teach": "For your information, I already finished the report yesterday.",
+     "ex_series": "For your information, I'm going to see him so I can put all those feelings behind me.",
+     "source": "Friends · S2 E4",
+     "link": "#/series/friends-s02e04-full",
+     "img": "/media/idioms/img/for-your-information.jpg",
+     "audio": "/media/idioms/audio/for-your-information.mp3"
+    },
+    {
+     "id": "idiom-0022",
+     "en": "big deal",
+     "ipa": "bɪɡ dil",
+     "fa": "چه اهمیتی دارد؟ مگر چه شده؟",
+     "note": "برای کوچیک نشون دادن یه موضوع؛ «سن ریچارد مگه چیه».",
+     "ex_teach": "So I was five minutes late — it's not a big deal.",
+     "ex_series": "So, he's a little older, big deal.",
+     "source": "Friends · S2 E20",
+     "link": "#/series/friends-s02e20-full",
+     "img": "/media/idioms/img/big-deal.jpg",
+     "audio": "/media/idioms/audio/big-deal.mp3"
+    },
+    {
+     "id": "idiom-0028",
+     "en": "no way",
+     "ipa": "noʊ weɪ",
+     "fa": "امکان نداره / عمراً",
+     "note": "برای رد کردن قاطع یک پیشنهاد یا نشان دادن ناباوری شدید گفته می‌شود.",
+     "ex_teach": "No way am I going to jump into that cold water!",
+     "ex_series": "No way, I've been going to the guy for 12 years.",
+     "source": "Friends · S2 E1",
+     "link": "#/series/friends-s02e01-full",
+     "img": "/media/idioms/img/no-way.jpg",
+     "audio": "/media/idioms/audio/no-way.mp3"
+    }
+   ]
   }
  ]
 }
